@@ -1,0 +1,78 @@
+{
+  "id": "proj_web_weather_dashboard",
+  "title": "Build a Real-Time Weather Dashboard",
+  "description": "Create a modern dashboard that fetches live weather data from an external API (OpenWeatherMap). This project teaches you how to handle asynchronous data, parse JSON in JavaScript, and update the UI dynamically.",
+  "category": "Web Development",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 120,
+  "xpReward": 150,
+  "prerequisiteCourseId": "javascript_full_course",
+  "prerequisiteModuleIndex": 7,
+  "iconPath": "assets/icons/JavaScript full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Dashboard Layout & UI",
+      "objective": "Build the visual structure for your weather app, including a search bar and data display areas.",
+      "why": "A dashboard needs to be clean and informative. Users should be able to see the most important information (temperature, city, weather condition) at a glance, with secondary details (humidity, wind) organized neatly.",
+      "instruction": "Create an `index.html` and `style.css`. Build a container with an `<input>` for searching cities and a results area where you'll inject the data using JavaScript.",
+      "codeSnippet": "<!-- HTML -->\n<div class=\"weather-card\">\n    <div class=\"search\">\n        <input type=\"text\" placeholder=\"Enter city name\" spellcheck=\"false\">\n        <button><img src=\"search.png\"></button>\n    </div>\n    <div class=\"weather\">\n        <img src=\"rain.png\" class=\"weather-icon\">\n        <h1 class=\"temp\">22°c</h1>\n        <h2 class=\"city\">New York</h2>\n        <div class=\"details\">\n            <div class=\"col\">\n                <p class=\"humidity\">50%</p>\n                <p>Humidity</p>\n            </div>\n            <div class=\"col\">\n                <p class=\"wind\">15 km/h</p>\n                <p>Wind Speed</p>\n            </div>\n        </div>\n    </div>\n</div>",
+      "expectedOutput": "A static dashboard layout ready to receive dynamic data.",
+      "hint": "Use Flexbox for the 'details' section to align the humidity and wind columns side-by-side.",
+      "conceptsTaught": ["Dashboard design", "UI/UX organization", "Form elements", "Icon integration"]
+    },
+    {
+      "id": "step_2",
+      "title": "Introduction to Fetch API",
+      "objective": "Learn how to make network requests to a server and retrieve data.",
+      "why": "The web is powered by data. Modern apps don't reload the whole page to get new info — they use 'fetch' to get data in the background. This is the foundation of almost every app you use today.",
+      "instruction": "Create a `script.js` file. Write an `async` function that uses the `fetch()` method to call the OpenWeatherMap API with a city name and your API Key.",
+      "codeSnippet": "const apiKey = \"YOUR_API_KEY_HERE\";\nconst apiUrl = \"https://api.openweathermap.org/data/2.5/weather?units=metric&q=\";\n\nasync function checkWeather(city) {\n    const response = await fetch(apiUrl + city + `&appid=${apiKey}`);\n    var data = await response.json();\n    \n    console.log(data);\n}",
+      "expectedOutput": "A JSON object in your browser's console containing weather data for the city.",
+      "hint": "You'll need a free API key from openweathermap.org. If you don't have one, you can mock the response data to test your logic first.",
+      "conceptsTaught": ["Asynchronous JS (async/await)", "Fetch API", "API Keys", "JSON data"]
+    },
+    {
+      "id": "step_3",
+      "title": "Dynamic UI Updates",
+      "objective": "Take the data from the API and display it in your HTML elements.",
+      "why": "Data is just numbers and strings until you show it to the user. 'DOM Manipulation' is the process of using JavaScript to change what's on the screen without a page refresh.",
+      "instruction": "In your function, select the HTML elements (like `.city` and `.temp`) and update their `innerHTML` with the data from the API response.",
+      "codeSnippet": "async function checkWeather(city) {\n    const response = await fetch(apiUrl + city + `&appid=${apiKey}`);\n    var data = await response.json();\n\n    document.querySelector(\".city\").innerHTML = data.name;\n    document.querySelector(\".temp\").innerHTML = Math.round(data.main.temp) + \"°c\";\n    document.querySelector(\".humidity\").innerHTML = data.main.humidity + \"%\";\n    document.querySelector(\".wind\").innerHTML = data.wind.speed + \" km/h\";\n}",
+      "expectedOutput": "The dashboard updates with the real city name and current temperature from the API.",
+      "hint": "Math.round() is used to get rid of the decimals in the temperature for a cleaner look.",
+      "conceptsTaught": ["DOM manipulation", "querySelector", "Updating text content", "Number formatting"]
+    },
+    {
+      "id": "step_4",
+      "title": "Conditional Weather Icons",
+      "objective": "Change the weather icon based on the condition (Clouds, Rain, Clear, etc.).",
+      "why": "Visual cues are faster to process than text. Showing a sun icon for clear weather and a cloud icon for cloudy weather makes your app feel professional and 'alive'.",
+      "instruction": "Check the `data.weather[0].main` value and update the `src` of your weather icon image accordingly using an if/else or switch statement.",
+      "codeSnippet": "const weatherIcon = document.querySelector(\".weather-icon\");\n\nif(data.weather[0].main == \"Clouds\"){\n    weatherIcon.src = \"images/clouds.png\";\n} else if(data.weather[0].main == \"Clear\"){\n    weatherIcon.src = \"images/clear.png\";\n} else if(data.weather[0].main == \"Rain\"){\n    weatherIcon.src = \"images/rain.png\";\n} else if(data.weather[0].main == \"Drizzle\"){\n    weatherIcon.src = \"images/drizzle.png\";\n} else if(data.weather[0].main == \"Mist\"){\n    weatherIcon.src = \"images/mist.png\";\n}",
+      "expectedOutput": "The icon changes to match the current weather description.",
+      "hint": "Make sure your image file names match exactly what you use in your code!",
+      "conceptsTaught": ["Conditional logic in UI", "Attribute manipulation", "Asset management", "Switch statements"]
+    },
+    {
+      "id": "step_5",
+      "title": "Error Handling & Loading States",
+      "objective": "Handle cases where the city doesn't exist or the network fails.",
+      "why": "The web is unpredictable. A user might type 'Abcxyz' as a city. If your app just stops working, it's a bad experience. Professional apps always handle errors and show feedback.",
+      "instruction": "Check the response status code. If it's 404 (Not Found), display an error message. Also, hide the weather info until a successful search is made.",
+      "codeSnippet": "if(response.status == 404) {\n    document.querySelector(\".error\").style.display = \"block\";\n    document.querySelector(\".weather\").style.display = \"none\";\n} else {\n    // ... update data ...\n    document.querySelector(\".weather\").style.display = \"block\";\n    document.querySelector(\".error\").style.display = \"none\";\n}",
+      "expectedOutput": "A clear 'Invalid city name' message appears when a fake city is searched.",
+      "hint": "Setting `display: none` is the easiest way to hide elements that aren't ready yet.",
+      "conceptsTaught": ["HTTP status codes", "Error UX", "CSS display property", "Conditional styling"]
+    }
+  ],
+  "completionSummary": "You've built a real-world, data-driven application! You mastered the Fetch API, asynchronous JavaScript, and dynamic DOM manipulation. This is the core skillset of a modern Frontend or Fullstack developer. You can now connect your apps to any of the thousands of public APIs available on the web.",
+  "skillsLearned": [
+    "Working with external REST APIs",
+    "Asynchronous programming with async/await",
+    "Parsing and navigating JSON data",
+    "Complex DOM manipulation and attribute updates",
+    "Error handling and state management in UI"
+  ],
+  "nextProjectSuggestion": "proj_web_js_quiz_app"
+}

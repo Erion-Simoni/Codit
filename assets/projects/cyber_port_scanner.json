@@ -1,0 +1,78 @@
+{
+  "id": "proj_cyber_port_scanner",
+  "title": "Build a Network Port Scanner",
+  "description": "Build a professional network security tool that scans a target host for open ports. This project teaches you the fundamentals of networking, socket programming, and how hackers and security pros map out a network.",
+  "category": "Cybersecurity",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 90,
+  "xpReward": 150,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 8,
+  "iconPath": "assets/icons/Cyber Security icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Introduction to Sockets",
+      "objective": "Understand how computers talk to each other and set up your first network connection.",
+      "why": "In networking, a 'socket' is the endpoint of a communication link. To check if a port is open, you try to create a socket connection to it. If it succeeds, the port is open. If it fails, it's closed or filtered.",
+      "instruction": "Create a file named `port_scanner.py`. Import the `socket` module and write a function to try and connect to a single port on 'localhost' (your own computer).",
+      "codeSnippet": "import socket\n\ndef scan_port(target, port):\n    \"\"\"Try to connect to a target host on a specific port.\"\"\"\n    try:\n        # Create a socket object (AF_INET = IPv4, SOCK_STREAM = TCP)\n        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        # Set a timeout so we don't wait forever\n        s.settimeout(0.5)\n        \n        # Try to connect (returns 0 if successful)\n        result = s.connect_ex((target, port))\n        \n        if result == 0:\n            print(f'Port {port}: OPEN')\n        \n        s.close()\n    except Exception as e:\n        print(f'Error scanning port {port}: {e}')\n\nif __name__ == '__main__':\n    scan_port('127.0.0.1', 80)",
+      "expectedOutput": "Port 80: OPEN (or nothing if port 80 is closed on your PC)",
+      "hint": "connect_ex() is better than connect() for scanning because it returns an error code instead of raising an exception, making your code cleaner and faster.",
+      "conceptsTaught": ["Socket programming", "TCP/IP basics", "Timeouts", "Error codes"]
+    },
+    {
+      "id": "step_2",
+      "title": "Scanning a Range of Ports",
+      "objective": "Expand your script to scan multiple ports in a sequence.",
+      "why": "Security professionals rarely scan just one port. They scan ranges (like 1 to 1024) to find services like Web (80), SSH (22), or FTP (21). Automation is key to finding vulnerabilities across thousands of ports.",
+      "instruction": "Wrap your scanning logic in a loop that iterates through a range of ports. Add a nice banner and timing information so the user knows how long the scan took.",
+      "codeSnippet": "import time\n\ndef run_scanner(target, start_port, end_port):\n    print(f'Starting scan on host: {target}')\n    print('-' * 40)\n    start_time = time.time()\n\n    for port in range(start_port, end_port + 1):\n        scan_port(target, port)\n\n    end_time = time.time()\n    print(f'\\nScan completed in {end_time - start_time:.2f} seconds.')",
+      "expectedOutput": "Starting scan on host: 127.0.0.1\n----------------------------------------\nPort 135: OPEN\nPort 443: OPEN\nPort 445: OPEN\n\nScan completed in 12.45 seconds.",
+      "hint": "Start with a small range (e.g., 20-100) to test your code quickly before scanning larger ranges.",
+      "conceptsTaught": ["Looping for automation", "Time measurements", "Sequential scanning", "Network latency"]
+    },
+    {
+      "id": "step_3",
+      "title": "Hostname Resolution",
+      "objective": "Allow the user to enter a website name (like 'google.com') instead of just an IP address.",
+      "why": "We remember names, not numbers. DNS (Domain Name System) translates names to IPs. Your scanner should handle both so it's user-friendly and professional.",
+      "instruction": "Use `socket.gethostbyname()` to convert a hostname into an IP address. Handle cases where the hostname can't be found.",
+      "codeSnippet": "def resolve_target(hostname):\n    try:\n        target_ip = socket.gethostbyname(hostname)\n        return target_ip\n    except socket.gaierror:\n        print(f'Error: Could not resolve hostname {hostname}')\n        return None",
+      "expectedOutput": "IP for google.com is 142.250.190.46",
+      "hint": "A 'gaierror' stands for 'get address info error', which usually means the DNS lookup failed or there's no internet connection.",
+      "conceptsTaught": ["DNS resolution", "Hostname lookup", "Exception handling (gaierror)", "IP networking"]
+    },
+    {
+      "id": "step_4",
+      "title": "Identifying Services",
+      "objective": "Tell the user what service is likely running on an open port (e.g., 80 = HTTP).",
+      "why": "Knowing a port is open is only half the battle. Knowing what is RUNNING on that port is how you identify the attack surface. Most common ports have standardized services assigned to them.",
+      "instruction": "Create a dictionary of common ports and their services. When a port is found open, look up its name in the dictionary and display it.",
+      "codeSnippet": "COMMON_PORTS = {\n    21: 'FTP', 22: 'SSH', 23: 'Telnet', 25: 'SMTP',\n    53: 'DNS', 80: 'HTTP', 110: 'POP3', 443: 'HTTPS',\n    3306: 'MySQL', 3389: 'RDP', 8080: 'HTTP-Proxy'\n}\n\ndef get_service_name(port):\n    return COMMON_PORTS.get(port, 'Unknown Service')",
+      "expectedOutput": "Port 80: OPEN (HTTP)\nPort 3306: OPEN (MySQL)",
+      "hint": "For even more accuracy, you could use socket.getservbyport(port), but a custom dictionary gives you more control over the descriptions.",
+      "conceptsTaught": ["Service mapping", "Port standards", "Dictionary lookups", "Network reconnaissance"]
+    },
+    {
+      "id": "step_5",
+      "title": "Optimizing with Multithreading",
+      "objective": "Make your scanner 100x faster by scanning multiple ports at the exact same time.",
+      "why": "Sequential scanning is slow — scanning 65,535 ports one-by-one would take hours. Multithreading allows your program to start hundreds of scans simultaneously, finishing the entire range in seconds.",
+      "instruction": "Import the `threading` module. Instead of calling `scan_port` in a loop, create a new thread for each port scan and start it.",
+      "codeSnippet": "import threading\n\ndef threaded_scan(target, start, end):\n    threads = []\n    for port in range(start, end + 1):\n        t = threading.Thread(target=scan_port, args=(target, port))\n        threads.append(t)\n        t.start()\n    \n    # Wait for all threads to finish\n    for t in threads:\n        t.join()",
+      "expectedOutput": "Scan completed in 0.52 seconds.",
+      "hint": "Be careful! Starting 10,000 threads at once can crash your computer. In a real tool, you would use a 'Thread Pool' to limit the number of active threads to 100 or 200.",
+      "conceptsTaught": ["Multithreading", "Parallel processing", "Performance optimization", "Concurrency vs Parallelism"]
+    }
+  ],
+  "completionSummary": "You've built a high-performance network security tool! You learned how to work with low-level sockets, resolve DNS, map network services, and use multithreading to build professional-grade software. This tool is the foundation for network discovery and security auditing.",
+  "skillsLearned": [
+    "Low-level Socket programming (TCP)",
+    "Network reconnaissance and port mapping",
+    "DNS resolution and IP management",
+    "Multithreading for performance optimization",
+    "Building real-world security utilities"
+  ],
+  "nextProjectSuggestion": "proj_cyber_password_analyzer"
+}

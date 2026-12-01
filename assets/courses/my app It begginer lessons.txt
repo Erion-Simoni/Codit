@@ -1,0 +1,1820 @@
+It Begginer :
+📦 Module 1: Introduction to IT & Networking
+
+Below is clean structured content you can copy into your app (JSON-like format).
+
+🧩 LESSON 1 — What is IT?
+📘 Content
+
+Title: What is Information Technology?
+
+Body:
+Information Technology (IT) refers to the use of computers, networks, and software to store, process, and share data.
+
+IT is used in almost every part of modern life including communication, business, education, and entertainment.
+
+Examples of IT:
+
+Sending messages using apps
+
+Browsing websites
+
+Online banking
+
+Cloud storage
+
+Key Terms:
+
+Data: Information such as text, images, or videos
+
+Hardware: Physical devices like computers and routers
+
+Software: Programs and applications
+
+❓ Quiz
+
+Q1: What does IT stand for?
+A. Internet Tools
+B. Information Technology ✅
+C. Integrated Technology
+
+Q2: Which of these is hardware?
+A. Windows OS
+B. Router ✅
+C. Chrome Browser
+
+🧩 LESSON 2 — What is a Network?
+📘 Content
+
+Title: Understanding Networks
+
+Body:
+A network is a group of devices connected together to share information and resources.
+
+Devices in a network can include:
+
+Computers
+
+Smartphones
+
+Printers
+
+Servers
+
+Networks allow devices to communicate and share data efficiently.
+
+Example:
+Your home Wi-Fi connects your phone, laptop, and TV into one network.
+
+❓ Quiz
+
+Q1: What is a network?
+A. A single computer
+B. Connected devices sharing data ✅
+C. A software program
+
+Q2: Which device is part of a network?
+A. Phone ✅
+B. Table
+C. Chair
+
+🧩 LESSON 3 — Types of Networks
+📘 Content
+
+Title: Types of Networks
+
+Body:
+Networks are classified based on size and coverage.
+
+LAN (Local Area Network):
+
+Small area (home, office)
+
+High speed
+
+WAN (Wide Area Network):
+
+Covers large areas (countries, continents)
+
+Example: The Internet
+
+MAN (Metropolitan Area Network):
+
+Covers a city or large campus
+
+❓ Quiz
+
+Q1: Which network is used at home?
+A. WAN
+B. LAN ✅
+C. MAN
+
+Q2: The Internet is an example of:
+A. LAN
+B. WAN ✅
+C. PAN
+
+🧩 LESSON 4 — Internet vs Intranet
+📘 Content
+
+Title: Internet vs Intranet
+
+Body:
+
+Internet:
+A global network accessible to everyone.
+
+Intranet:
+A private network used within an organization.
+
+Differences:
+
+Internet = Public
+
+Intranet = Private
+
+❓ Quiz
+
+Q1: Which network is private?
+A. Internet
+B. Intranet ✅
+
+Q2: Google is part of:
+A. Intranet
+B. Internet ✅
+
+🧩 LESSON 5 — Network Devices
+📘 Content
+
+Title: Basic Network Devices
+
+Body:
+
+Router:
+Connects your network to the internet.
+
+Switch:
+Connects devices inside a network.
+
+Access Point:
+Provides wireless (Wi-Fi) connectivity.
+
+Server:
+Provides services like websites or files.
+
+❓ Quiz
+
+Q1: Which device gives Wi-Fi?
+A. Switch
+B. Access Point ✅
+C. Monitor
+
+Q2: What does a router do?
+A. Stores files
+B. Connects to internet ✅
+C. Displays images
+
+🧩 LESSON 6 — How Data Travels
+📘 Content
+
+Title: How Data Moves in a Network
+
+Body:
+When you open a website:
+
+Your device sends a request
+
+The request goes through a router
+
+It reaches a server on the internet
+
+The server sends data back
+
+Data travels in small pieces called packets.
+
+❓ Quiz
+
+Q1: Data is sent in:
+A. Blocks
+B. Packets ✅
+C. Files
+
+Q2: Where does data go first?
+A. Printer
+B. Router ✅
+C. Screen
+
+🧩 LESSON 7 — Introduction to Cisco & CCNA
+📘 Content
+
+Title: Cisco and CCNA Basics
+
+Body:
+
+Cisco is one of the largest networking companies in the world.
+
+CCNA (Cisco Certified Network Associate) is a certification that teaches:
+
+Networking fundamentals
+
+Routing and switching
+
+Security basics
+
+It is a starting point for IT careers.
+
+❓ Quiz
+
+Q1: What is CCNA?
+A. Programming language
+B. Networking certification ✅
+C. Hardware device
+
+Q2: Cisco is a:
+A. Gaming company
+B. Networking company ✅
+C. Social media platform
+
+
+📦 Module 2: Networking Basics (APP CONTENT)
+🧩 LESSON 1 — IP Address
+📘 Content
+
+Title: What is an IP Address?
+
+Body:
+An IP Address (Internet Protocol Address) is a unique number assigned to every device on a network.
+
+It allows devices to identify and communicate with each other.
+
+Example:
+192.168.1.1
+
+Think of it like a home address — it tells data where to go.
+
+Types of IP Addresses:
+
+IPv4:
+
+Most common
+
+Format: 4 numbers separated by dots
+
+Example: 192.168.0.1
+
+IPv6:
+
+Newer version
+
+Longer format
+
+Example: 2001:0db8:85a3::8a2e:0370:7334
+
+Key Points:
+
+Every device needs an IP
+
+No IP = no internet communication
+
+❓ Quiz
+
+Q1: What is an IP address used for?
+A. Display images
+B. Identify devices on a network ✅
+C. Store files
+
+Q2: Which is an IPv4 address?
+A. 2001:db8::1
+B. 192.168.1.1 ✅
+C. FE80::1
+
+🧩 LESSON 2 — Public vs Private IP
+📘 Content
+
+Title: Public and Private IP Addresses
+
+Body:
+
+Public IP:
+
+Used on the internet
+
+Assigned by ISP
+
+Unique globally
+
+Private IP:
+
+Used inside local networks
+
+Not accessible from internet
+
+Private IP Ranges:
+
+192.168.x.x
+
+10.x.x.x
+
+172.16.x.x – 172.31.x.x
+
+Example:
+Your home:
+
+Router → Public IP
+
+Devices → Private IP
+
+❓ Quiz
+
+Q1: Which IP is used inside home networks?
+A. Public
+B. Private ✅
+
+Q2: Who gives public IP?
+A. Router
+B. ISP ✅
+C. Switch
+
+🧩 LESSON 3 — MAC Address
+📘 Content
+
+Title: What is a MAC Address?
+
+Body:
+A MAC (Media Access Control) Address is a unique identifier assigned to a device’s network interface.
+
+It is permanent and set by the manufacturer.
+
+Format Example:
+00:1A:2B:3C:4D:5E
+
+Key Differences:
+
+IP Address → changes (dynamic)
+
+MAC Address → fixed (hardware)
+
+Use:
+
+Used inside local networks
+
+Helps switches identify devices
+
+❓ Quiz
+
+Q1: MAC address is:
+A. Software-based
+B. Hardware-based ✅
+
+Q2: MAC address is used by:
+A. Switches ✅
+B. Monitors
+C. Printers
+
+🧩 LESSON 4 — DNS (Domain Name System)
+📘 Content
+
+Title: How DNS Works
+
+Body:
+DNS translates domain names into IP addresses.
+
+Example:
+You type:
+google.com
+DNS converts it to:
+142.250.x.x
+
+Why DNS exists:
+
+Humans remember names
+
+Computers use numbers
+
+Process:
+
+User enters website
+
+DNS finds IP
+
+Browser connects to server
+
+❓ Quiz
+
+Q1: What does DNS do?
+A. Stores files
+B. Converts names to IPs ✅
+C. Blocks websites
+
+Q2: DNS helps:
+A. Computers remember names
+B. Humans avoid remembering IPs ✅
+
+🧩 LESSON 5 — DHCP
+📘 Content
+
+Title: What is DHCP?
+
+Body:
+DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to devices.
+
+Without DHCP:
+You must manually set IP
+
+With DHCP:
+IP is assigned automatically
+
+Process:
+
+Device connects to network
+
+Requests IP
+
+DHCP server assigns IP
+
+Common Example:
+Your home router is a DHCP server
+
+❓ Quiz
+
+Q1: DHCP is used to:
+A. Assign IP addresses ✅
+B. Store data
+C. Block traffic
+
+Q2: Without DHCP, IP must be:
+A. Deleted
+B. Manual ✅
+C. Random
+
+🧩 LESSON 6 — Default Gateway
+📘 Content
+
+Title: What is a Default Gateway?
+
+Body:
+A Default Gateway is the device that connects your local network to other networks (usually the internet).
+
+Usually:
+Your router is the default gateway
+
+Example:
+
+PC wants to access Google
+
+Sends data to gateway (router)
+
+Router sends it to internet
+
+❓ Quiz
+
+Q1: Default gateway is usually:
+A. Printer
+B. Router ✅
+C. Switch
+
+Q2: It is used to:
+A. Store files
+B. Connect networks ✅
+
+🧩 LESSON 7 — Ports & Protocols (Basic Intro)
+📘 Content
+
+Title: Ports and Protocols
+
+Body:
+
+Protocol:
+Rules for communication between devices
+
+Examples:
+
+HTTP → websites
+
+HTTPS → secure websites
+
+FTP → file transfer
+
+Port:
+A number used to identify services on a device
+
+Examples:
+
+80 → HTTP
+
+443 → HTTPS
+
+21 → FTP
+
+Simple Idea:
+
+IP = house address
+
+Port = room inside the house
+
+❓ Quiz
+
+Q1: HTTPS uses port:
+A. 80
+B. 443 ✅
+C. 21
+
+Q2: Protocol is:
+A. Hardware
+B. Communication rules ✅
+
+📦 Module 3: OSI Model (APP CONTENT)
+🧩 LESSON 1 — What is the OSI Model?
+📘 Content
+
+Title: Introduction to the OSI Model
+
+Body:
+The OSI Model (Open Systems Interconnection Model) is a framework used to understand how data travels through a network.
+
+It divides networking into 7 layers, each with a specific role.
+
+Why it matters:
+
+Helps understand networking
+
+Helps troubleshoot problems
+
+Used in certifications like Cisco CCNA
+
+7 Layers Overview (Top → Bottom):
+
+Application
+
+Presentation
+
+Session
+
+Transport
+
+Network
+
+Data Link
+
+Physical
+
+Simple Memory Tip:
+👉 “All People Seem To Need Data Processing”
+
+❓ Quiz
+
+Q1: How many layers are in OSI?
+A. 5
+B. 7 ✅
+C. 9
+
+Q2: OSI model is used to:
+A. Store data
+B. Understand networking ✅
+C. Build hardware
+
+🧩 LESSON 2 — Layer 7: Application Layer
+📘 Content
+
+Title: Application Layer
+
+Body:
+This is the layer closest to the user.
+
+It provides network services to applications.
+
+Examples:
+
+Web browsers
+
+Email apps
+
+Messaging apps
+
+Protocols:
+
+HTTP / HTTPS
+
+FTP
+
+SMTP
+
+Simple Idea:
+👉 This is what the user interacts with
+
+❓ Quiz
+
+Q1: Application layer is used by:
+A. Users and apps ✅
+B. Cables
+C. Hardware
+
+🧩 LESSON 3 — Layer 6: Presentation Layer
+📘 Content
+
+Title: Presentation Layer
+
+Body:
+This layer formats and translates data so different systems can understand it.
+
+Functions:
+
+Encryption (security)
+
+Compression
+
+Data formatting
+
+Example:
+
+Converting data into readable format
+
+Encrypting HTTPS traffic
+
+❓ Quiz
+
+Q1: Presentation layer handles:
+A. Encryption ✅
+B. Routing
+C. Cables
+
+🧩 LESSON 4 — Layer 5: Session Layer
+📘 Content
+
+Title: Session Layer
+
+Body:
+This layer manages communication sessions between devices.
+
+Functions:
+
+Starts session
+
+Maintains session
+
+Ends session
+
+Example:
+
+Keeping you logged into a website
+
+❓ Quiz
+
+Q1: Session layer is responsible for:
+A. IP addressing
+B. Managing sessions ✅
+C. Physical cables
+
+🧩 LESSON 5 — Layer 4: Transport Layer
+📘 Content
+
+Title: Transport Layer
+
+Body:
+This layer ensures reliable data delivery.
+
+Protocols:
+
+TCP (reliable, slower)
+
+UDP (faster, less reliable)
+
+Functions:
+
+Error checking
+
+Data segmentation
+
+Flow control
+
+Example:
+
+TCP → web browsing
+
+UDP → video streaming
+
+❓ Quiz
+
+Q1: Which is reliable?
+A. UDP
+B. TCP ✅
+
+Q2: UDP is:
+A. Slower
+B. Faster but less reliable ✅
+
+🧩 LESSON 6 — Layer 3: Network Layer
+📘 Content
+
+Title: Network Layer
+
+Body:
+This layer handles IP addressing and routing.
+
+Functions:
+
+Logical addressing (IP)
+
+Path selection
+
+Devices:
+
+Routers
+
+❓ Quiz
+
+Q1: Network layer uses:
+A. MAC address
+B. IP address ✅
+
+Q2: Which device works here?
+A. Router ✅
+B. Monitor
+
+🧩 LESSON 7 — Layer 2: Data Link Layer
+📘 Content
+
+Title: Data Link Layer
+
+Body:
+This layer handles communication between devices on the same network.
+
+Functions:
+
+MAC addressing
+
+Error detection
+
+Devices:
+
+Switches
+
+❓ Quiz
+
+Q1: Data link uses:
+A. IP
+B. MAC ✅
+
+Q2: Device here:
+A. Router
+B. Switch ✅
+
+🧩 LESSON 8 — Layer 1: Physical Layer
+📘 Content
+
+Title: Physical Layer
+
+Body:
+This is the lowest layer.
+
+It deals with physical transmission of data.
+
+Examples:
+
+Cables
+
+Electrical signals
+
+Network ports
+
+❓ Quiz
+
+Q1: Physical layer includes:
+A. Software
+B. Cables ✅
+
+🧩 LESSON 9 — How OSI Works Together
+📘 Content
+
+Title: OSI Model in Action
+
+Body:
+When you send data:
+
+It goes from Layer 7 → Layer 1 (sending)
+
+Then Layer 1 → Layer 7 (receiving)
+
+Process:
+
+Data is broken into pieces
+
+Each layer adds information
+
+Rebuilt on the other side
+
+Simple Analogy:
+Sending a package:
+
+Write message → Pack → Ship → Deliver → Open
+
+❓ Quiz
+
+Q1: Data flows:
+A. Random
+B. Layer by layer ✅
+
+📦 Module 4: Networking Devices & Media (APP CONTENT)
+🧩 LESSON 1 — What are Network Devices?
+📘 Content
+
+Title: Introduction to Network Devices
+
+Body:
+Network devices are hardware components used to connect, manage, and control communication between devices in a network.
+
+They allow data to move from one device to another.
+
+Common Network Devices:
+
+Router
+
+Switch
+
+Access Point
+
+Firewall
+
+Modem
+
+Simple Idea:
+👉 Devices are the “infrastructure” of a network
+
+❓ Quiz
+
+Q1: Network devices are:
+A. Software
+B. Hardware used to connect devices ✅
+C. Mobile apps
+
+🧩 LESSON 2 — Router
+📘 Content
+
+Title: What is a Router?
+
+Body:
+A router connects different networks together, usually your local network to the internet.
+
+Functions:
+
+Routes data between networks
+
+Assigns IP addresses (DHCP)
+
+Connects to ISP
+
+Example:
+Home router connects:
+
+Your devices → Internet
+
+Key Point:
+👉 Router works at Network Layer (Layer 3)
+
+❓ Quiz
+
+Q1: Router connects:
+A. Devices only
+B. Networks ✅
+C. Screens
+
+🧩 LESSON 3 — Switch
+📘 Content
+
+Title: What is a Switch?
+
+Body:
+A switch connects devices within the same network.
+
+Functions:
+
+Uses MAC addresses
+
+Sends data only to the correct device
+
+Improves network efficiency
+
+Example:
+Office network connecting multiple PCs
+
+Key Point:
+👉 Switch works at Data Link Layer (Layer 2)
+
+❓ Quiz
+
+Q1: Switch uses:
+A. IP
+B. MAC ✅
+
+🧩 LESSON 4 — Router vs Switch
+📘 Content
+
+Title: Router vs Switch
+
+Body:
+
+Router:
+
+Connects networks
+
+Uses IP address
+
+Works on Layer 3
+
+Switch:
+
+Connects devices
+
+Uses MAC address
+
+Works on Layer 2
+
+Simple Analogy:
+
+Router = city-to-city road
+
+Switch = streets inside a city
+
+❓ Quiz
+
+Q1: Which uses IP?
+A. Router ✅
+B. Switch
+
+Q2: Which connects devices inside network?
+A. Switch ✅
+B. Router
+
+🧩 LESSON 5 — Access Point (Wi-Fi)
+📘 Content
+
+Title: What is an Access Point?
+
+Body:
+An Access Point (AP) provides wireless connectivity to devices.
+
+Functions:
+
+Creates Wi-Fi network
+
+Connects wireless devices to wired network
+
+Example:
+
+Home Wi-Fi
+
+Office wireless network
+
+Key Point:
+👉 Works like a wireless bridge
+
+❓ Quiz
+
+Q1: Access Point provides:
+A. Storage
+B. Wi-Fi ✅
+
+🧩 LESSON 6 — Modem
+📘 Content
+
+Title: What is a Modem?
+
+Body:
+A modem connects your network to your Internet Service Provider (ISP).
+
+Functions:
+
+Converts signals between ISP and your router
+
+Example:
+
+Cable modem
+
+DSL modem
+
+Simple Idea:
+👉 Modem = connection to ISP
+
+❓ Quiz
+
+Q1: Modem connects to:
+A. Switch
+B. ISP ✅
+
+🧩 LESSON 7 — Firewall (Basic)
+📘 Content
+
+Title: What is a Firewall?
+
+Body:
+A firewall is a security device that monitors and controls network traffic.
+
+Functions:
+
+Blocks unauthorized access
+
+Allows safe traffic
+
+Protects network
+
+Example:
+
+Blocking hackers
+
+Allowing web traffic
+
+❓ Quiz
+
+Q1: Firewall is used for:
+A. Speed
+B. Security ✅
+
+🧩 LESSON 8 — Network Cables
+📘 Content
+
+Title: Types of Network Cables
+
+Body:
+
+Ethernet Cable:
+
+Most common
+
+Used in LAN
+
+Fiber Optic Cable:
+
+Very fast
+
+Used for long distances
+
+Coaxial Cable:
+
+Used by cable internet
+
+Simple Comparison:
+
+Ethernet → normal use
+
+Fiber → high speed
+
+Coax → ISP connection
+
+❓ Quiz
+
+Q1: Fastest cable:
+A. Ethernet
+B. Fiber ✅
+
+🧩 LESSON 9 — Network Topologies
+📘 Content
+
+Title: Network Topologies
+
+Body:
+Topology is how devices are arranged in a network.
+
+Types:
+
+Star:
+
+All devices connect to one central device
+
+Bus:
+
+All devices share one cable
+
+Ring:
+
+Devices connected in a loop
+
+Most Common:
+👉 Star topology
+
+❓ Quiz
+
+Q1: Most used topology:
+A. Ring
+B. Star ✅
+
+🧩 LESSON 10 — Real-World Network Example
+📘 Content
+
+Title: How a Home Network Works
+
+Body:
+
+Typical setup:
+
+ISP → Modem → Router → Switch → Devices
+
+Flow:
+
+Internet comes from ISP
+
+Modem converts signal
+
+Router distributes network
+
+Devices connect via Wi-Fi or cable
+
+❓ Quiz
+
+Q1: First device after ISP:
+A. Router
+B. Modem ✅
+
+📦 Module 5: IP Addressing & Subnetting (APP CONTENT)
+🧩 LESSON 1 — Binary Basics
+📘 Content
+
+Title: Understanding Binary
+
+Body:
+Computers do not understand normal numbers (base 10).
+They use binary (base 2) which only has:
+
+0
+
+1
+
+Example:
+Decimal: 5
+Binary: 101
+
+Why binary matters:
+IP addresses are actually stored in binary, not decimal.
+
+Simple Breakdown:
+Each position represents a power of 2:
+
+Position	Value
+1	128
+2	64
+3	32
+4	16
+5	8
+6	4
+7	2
+8	1
+❓ Quiz
+
+Q1: Binary uses:
+A. 0–9
+B. 0 and 1 ✅
+
+Q2: Computers use binary because:
+A. It is faster for humans
+B. It matches electronic signals ✅
+
+🧩 LESSON 2 — IPv4 Structure
+📘 Content
+
+Title: Structure of IPv4 Address
+
+Body:
+An IPv4 address has 4 parts (octets) separated by dots.
+
+Example:
+192.168.1.1
+
+Each part:
+
+Range: 0–255
+
+8 bits (binary)
+
+Full Structure:
+
+Total bits: 32
+
+4 × 8 bits
+
+Important:
+
+Each device must have a unique IP
+
+❓ Quiz
+
+Q1: IPv4 has how many parts?
+A. 2
+B. 4 ✅
+
+Q2: Max value per octet:
+A. 100
+B. 255 ✅
+
+🧩 LESSON 3 — Subnet Mask
+📘 Content
+
+Title: What is a Subnet Mask?
+
+Body:
+A subnet mask defines which part of an IP address is:
+
+Network
+
+Host
+
+Example:
+IP: 192.168.1.10
+Mask: 255.255.255.0
+
+Meaning:
+
+First 3 parts = network
+
+Last part = host
+
+Common Masks:
+
+255.255.255.0 → /24
+
+255.255.0.0 → /16
+
+255.0.0.0 → /8
+
+❓ Quiz
+
+Q1: Subnet mask is used to:
+A. Speed internet
+B. Divide network and host ✅
+
+🧩 LESSON 4 — CIDR Notation
+📘 Content
+
+Title: CIDR Notation
+
+Body:
+CIDR is a shorter way to write subnet masks.
+
+Example:
+255.255.255.0 = /24
+
+Meaning:
+
+/24 → first 24 bits = network
+
+More Examples:
+
+/8 → large network
+
+/16 → medium
+
+/24 → small
+
+❓ Quiz
+
+Q1: /24 equals:
+A. 255.255.255.0 ✅
+B. 255.0.0.0
+
+🧩 LESSON 5 — Network vs Host
+📘 Content
+
+Title: Network and Host
+
+Body:
+
+Every IP has two parts:
+
+Network:
+
+Identifies the network
+
+Host:
+
+Identifies device
+
+Example:
+192.168.1.10 /24
+
+Network → 192.168.1.0
+
+Host → .10
+
+❓ Quiz
+
+Q1: Host identifies:
+A. Network
+B. Device ✅
+
+🧩 LESSON 6 — Basic Subnetting Idea
+📘 Content
+
+Title: Introduction to Subnetting
+
+Body:
+Subnetting divides a large network into smaller networks.
+
+Why use subnetting:
+
+Better performance
+
+More control
+
+Improved security
+
+Example:
+192.168.1.0 → split into:
+
+192.168.1.0
+
+192.168.1.128
+
+❓ Quiz
+
+Q1: Subnetting is used to:
+A. Combine networks
+B. Divide networks ✅
+
+🧩 LESSON 7 — Why Subnetting Matters
+📘 Content
+
+Title: Importance of Subnetting
+
+Body:
+
+Subnetting helps:
+
+Reduce traffic
+
+Improve security
+
+Organize networks
+
+Real Example:
+Company:
+
+HR network
+
+IT network
+
+Guest network
+
+❓ Quiz
+
+Q1: Subnetting improves:
+A. Organization ✅
+B. Screen resolution
+
+📦 Module 6: Basic Network Configuration (CLI) (APP CONTENT)
+🧩 LESSON 1 — What is CLI?
+📘 Content
+
+Title: Command Line Interface (CLI)
+
+Body:
+CLI (Command Line Interface) is a way to configure network devices using text commands instead of a graphical interface.
+
+Used by:
+
+Network engineers
+
+System administrators
+
+Why CLI is important:
+
+More powerful
+
+Faster
+
+Industry standard (especially in Cisco devices)
+
+Example:
+Instead of clicking buttons, you type commands.
+
+❓ Quiz
+
+Q1: CLI uses:
+A. Mouse clicks
+B. Text commands ✅
+
+🧩 LESSON 2 — Accessing a Device
+📘 Content
+
+Title: How to Access Network Devices
+
+Body:
+
+You can access routers/switches using:
+
+Console cable
+
+SSH (remote)
+
+Telnet (older, not secure)
+
+Most common:
+👉 Console connection for beginners
+
+Tools:
+
+Terminal software (like PuTTY)
+
+❓ Quiz
+
+Q1: Secure remote access:
+A. Telnet
+B. SSH ✅
+
+🧩 LESSON 3 — Basic CLI Modes
+📘 Content
+
+Title: CLI Modes Explained
+
+Body:
+
+Devices have different modes:
+
+User Mode:
+
+Limited access
+
+Symbol: >
+
+Privileged Mode:
+
+Full access
+
+Command: enable
+
+Symbol: #
+
+Configuration Mode:
+
+Used to configure device
+
+Command: configure terminal
+
+❓ Quiz
+
+Q1: Command to enter privileged mode:
+A. start
+B. enable ✅
+
+🧩 LESSON 4 — Basic Commands
+📘 Content
+
+Title: Essential CLI Commands
+
+Body:
+
+Show commands:
+
+show running-config → current config
+
+show ip interface brief → IP summary
+
+Configuration commands:
+
+configure terminal
+
+hostname NAME
+
+Saving config:
+
+write memory
+or
+
+copy running-config startup-config
+
+❓ Quiz
+
+Q1: Show current config:
+A. show config
+B. show running-config ✅
+
+🧩 LESSON 5 — Setting Hostname & Passwords
+📘 Content
+
+Title: Basic Device Setup
+
+Body:
+
+Set hostname:
+
+hostname Router1
+
+Set password:
+
+enable password 1234
+
+Secure console:
+
+line console 0
+password 1234
+login
+
+Important:
+Always secure devices!
+
+❓ Quiz
+
+Q1: Hostname command:
+A. name device
+B. hostname NAME ✅
+
+🧩 LESSON 6 — Configuring IP Address
+📘 Content
+
+Title: Assigning IP to Interface
+
+Body:
+
+Example:
+
+interface gig0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+
+Explanation:
+
+Select interface
+
+Assign IP
+
+Enable interface
+
+Important:
+👉 no shutdown = turns interface ON
+
+❓ Quiz
+
+Q1: Command to enable interface:
+A. start
+B. no shutdown ✅
+
+🧩 LESSON 7 — Saving Configuration
+📘 Content
+
+Title: Saving Your Work
+
+Body:
+
+If you don’t save, config is lost after reboot.
+
+Save command:
+
+copy running-config startup-config
+
+Simple Idea:
+
+Running = current
+
+Startup = saved
+
+❓ Quiz
+
+Q1: Save config command:
+A. save file
+B. copy running-config startup-config ✅
+
+🧩 LESSON 8 — Basic Network Test
+📘 Content
+
+Title: Testing Connectivity
+
+Body:
+
+Ping command:
+
+ping 192.168.1.1
+
+Purpose:
+
+Check if device is reachable
+
+Result:
+
+Success → network works
+
+Fail → problem exists
+
+❓ Quiz
+
+Q1: Ping is used to:
+A. Save config
+B. Test connectivity ✅
+
+📦 Module 7: Practice, Labs & Real-World Scenarios (APP CONTENT)
+🧩 LESSON 1 — Why Practice Matters
+📘 Content
+
+Title: Importance of Practice
+
+Body:
+Learning networking is not just theory — it requires practice.
+
+Practice helps you:
+
+Understand real-world problems
+
+Build confidence
+
+Prepare for jobs
+
+Key Idea:
+👉 “You don’t learn networking by reading — you learn by doing”
+
+❓ Quiz
+
+Q1: Networking is learned best by:
+A. Reading only
+B. Practice ✅
+
+🧩 LESSON 2 — Basic Lab: Home Network Setup
+📘 Content
+
+Title: Build a Simple Network
+
+Body:
+
+Scenario:
+You want to set up internet at home.
+
+Devices Needed:
+
+Modem
+
+Router
+
+Laptop/Phone
+
+Steps:
+
+Connect ISP → Modem
+
+Connect Modem → Router
+
+Connect devices to router
+
+Test internet
+
+Goal:
+Understand how devices connect
+
+❓ Quiz
+
+Q1: First device after ISP:
+A. Router
+B. Modem ✅
+
+🧩 LESSON 3 — Basic Lab: IP Configuration
+📘 Content
+
+Title: Configure IP Address
+
+Body:
+
+Scenario:
+Two PCs cannot communicate.
+
+Fix:
+Assign IPs manually:
+
+PC1:
+
+192.168.1.1
+
+PC2:
+
+192.168.1.2
+
+Subnet:
+
+255.255.255.0
+
+Test:
+Use ping to check connection
+
+❓ Quiz
+
+Q1: Same subnet is required for:
+A. Communication ✅
+B. Power supply
+
+🧩 LESSON 4 — Basic Lab: Using CLI
+📘 Content
+
+Title: Configure a Router
+
+Body:
+
+Steps:
+
+enable
+configure terminal
+hostname MyRouter
+interface gig0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+
+Goal:
+
+Learn basic CLI
+
+Configure device
+
+❓ Quiz
+
+Q1: Command to enter config mode:
+A. config
+B. configure terminal ✅
+
+🧩 LESSON 5 — Troubleshooting Basics
+📘 Content
+
+Title: Fixing Network Problems
+
+Body:
+
+Steps to troubleshoot:
+
+Check cables
+
+Check IP address
+
+Check router
+
+Ping test
+
+Common Problems:
+
+Wrong IP
+
+Cable unplugged
+
+Router off
+
+❓ Quiz
+
+Q1: First troubleshooting step:
+A. Restart everything
+B. Check physical connection ✅
+
+🧩 LESSON 6 — Real-World Scenario
+📘 Content
+
+Title: Office Network Problem
+
+Body:
+
+Scenario:
+Employees cannot access internet.
+
+Possible Causes:
+
+Router down
+
+Wrong IP
+
+DNS issue
+
+Solution Approach:
+
+Ping router
+
+Check IP
+
+Check DNS
+
+❓ Quiz
+
+Q1: If ping fails, problem could be:
+A. Screen issue
+B. Network issue ✅
+
+🧩 LESSON 7 — Beginner Level Final Test
+📘 Content
+
+Title: Final Assessment
+
+Body:
+
+Questions:
+
+What does a router do?
+👉 Connects networks
+
+What is an IP address?
+👉 Device identifier
+
+What does DNS do?
+👉 Converts names to IP
+
+What is OSI Layer 3?
+👉 Network layer
+
+What command saves config?
+👉 copy running-config startup-config
+
+❓ Quiz
+
+Q1: OSI Layer 2 uses:
+A. IP
+B. MAC ✅
+
+
+
+

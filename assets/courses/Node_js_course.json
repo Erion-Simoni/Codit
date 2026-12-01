@@ -1,0 +1,922 @@
+[
+  {
+    "id": "nodejs_backend_beginner",
+    "title": "JavaScript Backend Development (Node.js)",
+    "path": "Programming",
+    "level": "Beginner",
+    "description": "Build scalable backend applications with Node.js and Express. Learn APIs, middleware, and database integration.",
+    "imagePath": "assets/icons/node.js course icon.png",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Introduction to Backend & Node.js",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Backend Development?",
+            "summary": "Backend development is everything that happens behind the scenes of a web application.\n\nFrontend = What users see (UI)\nBackend = Logic, database, authentication, APIs\n\nExample:\n\nWhen a user logs into a website:\n\nFrontend sends login data (email/password)\nBackend verifies credentials\nBackend sends response (success or error)\n\nBackend Responsibilities:\n\nHandle requests from clients\nProcess data and business logic\nCommunicate with databases\nReturn responses (JSON, HTML)\n\nReal Scenario:\n\nYou open Instagram:\n\nFrontend shows UI\nBackend fetches posts, users, likes\nBackend sends data via API\n\nKey Terms:\n\nServer: A machine that processes requests\nAPI: Communication layer between frontend & backend\nDatabase: Stores application data",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Backend is responsible for:",
+                "options": [
+                  "Designing UI",
+                  "Handling logic and data",
+                  "Styling pages"
+                ],
+                "answer": "Handling logic and data"
+              },
+              {
+                "question": "Frontend interacts with backend using:",
+                "options": [
+                  "CSS",
+                  "APIs",
+                  "Images"
+                ],
+                "answer": "APIs"
+              },
+              {
+                "question": "A server is:",
+                "options": [
+                  "A UI framework",
+                  "A machine that processes requests",
+                  "A database only"
+                ],
+                "answer": "A machine that processes requests"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "What is Node.js?",
+            "summary": "Node.js is a runtime that allows you to run JavaScript on the server.\n\nNormally:\nJavaScript runs in browser\n\nWith Node.js:\nJavaScript runs on server\n\nWhy Node.js is powerful:\n\nFast (uses V8 engine from Chrome)\nNon-blocking (async operations)\nGreat for APIs and real-time apps\n\nExample:\n```javascript\nconst http = require('http');\n\nconst server = http.createServer((req, res) => {\n  res.end('Hello World');\n});\n\nserver.listen(3000);\n```\n\nThis creates a simple backend server.\n\nUse Cases:\n\nREST APIs\nReal-time chat apps\nStreaming apps\n\nKey Terms:\n\nRuntime: Environment to run code\nV8 Engine: Executes JavaScript\nEvent Loop: Handles async operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Node.js allows JavaScript to run:",
+                "options": [
+                  "Only in browser",
+                  "On servers",
+                  "On mobile only"
+                ],
+                "answer": "On servers"
+              },
+              {
+                "question": "Node.js uses:",
+                "options": [
+                  "Python engine",
+                  "V8 engine",
+                  "Java engine"
+                ],
+                "answer": "V8 engine"
+              },
+              {
+                "question": "Node.js is best for:",
+                "options": [
+                  "Styling pages",
+                  "Backend development",
+                  "Photoshop editing"
+                ],
+                "answer": "Backend development"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Installing Node.js & Environment Setup",
+            "summary": "To start backend development, install Node.js.\n\nSteps:\n\nDownload Node.js from official website\nInstall LTS version\nVerify installation:\n\nnode -v\nnpm -v\n\nNPM (Node Package Manager):\n\nUsed to install libraries\n\nExample:\n\nnpm init -y\n\nCreates package.json file.\n\npackage.json stores:\n\nProject name\nDependencies\nScripts\n\nInstall package:\n\nnpm install express\n\nKey Terms:\n\nNPM: Package manager\nDependency: External library\npackage.json: Project config file",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "npm is used to:",
+                "options": [
+                  "Run HTML",
+                  "Install packages",
+                  "Design UI"
+                ],
+                "answer": "Install packages"
+              },
+              {
+                "question": "package.json stores:",
+                "options": [
+                  "Images",
+                  "Project configuration",
+                  "Videos"
+                ],
+                "answer": "Project configuration"
+              },
+              {
+                "question": "node -v checks:",
+                "options": [
+                  "Internet speed",
+                  "Node version",
+                  "Database"
+                ],
+                "answer": "Node version"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "Core Node.js Concepts",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Modules & require()",
+            "summary": "Node.js uses modules to organize code.\n\nBuilt-in modules:\n\nhttp\nfs\npath\n\nExample:\n```javascript\nconst fs = require('fs');\n\nfs.writeFileSync('file.txt', 'Hello');\n```\n\nCustom module:\n```javascript\n// math.js\nexports.add = (a,b) => a + b;\n\n// main.js\nconst math = require('./math');\nconsole.log(math.add(2,3));\n```\n\nBenefits:\n\nReusable code\nCleaner structure\n\nKey Terms:\n\nModule: Reusable code file\nrequire(): Imports module",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "require() is used to:",
+                "options": [
+                  "Delete files",
+                  "Import modules",
+                  "Run server"
+                ],
+                "answer": "Import modules"
+              },
+              {
+                "question": "Modules help:",
+                "options": [
+                  "Organize code",
+                  "Slow apps",
+                  "Delete data"
+                ],
+                "answer": "Organize code"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Asynchronous Programming",
+            "summary": "Node.js is asynchronous (non-blocking).\n\nBlocking example:\n\nRead file → wait → continue\n\nNon-blocking:\n\nStart reading → continue → callback later\n\nExample:\n\nfs.readFile('file.txt', (err, data) => {\n  console.log(data);\n});\n\nPromises:\n\nfetchData()\n  .then(data => console.log(data))\n\nAsync/Await:\n\nconst data = await fetchData();\n\nBenefits:\n\nFaster apps\nHandles many users\n\nKey Terms:\n\nCallback: Function after task\nPromise: Future result\nAsync/Await: Cleaner async syntax",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Async means:",
+                "options": [
+                  "Blocking code",
+                  "Non-blocking execution",
+                  "Deleting data"
+                ],
+                "answer": "Non-blocking execution"
+              },
+              {
+                "question": "Promises represent:",
+                "options": [
+                  "Past value",
+                  "Future value",
+                  "CSS style"
+                ],
+                "answer": "Future value"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Event Loop Explained",
+            "summary": "Event loop is the heart of Node.js.\n\nIt handles:\n\nAsync operations\nCallbacks\nRequests\n\nFlow:\n\nCall stack executes code\nAsync tasks go to background\nEvent loop pushes results back\n\nExample:\n\nsetTimeout(() => console.log('Hello'), 1000);\nconsole.log('Start');\n\nOutput:\nStart\nHello\n\nWhy important:\n\nHandles thousands of users efficiently\n\nKey Terms:\n\nCall Stack: Executes code\nEvent Queue: Stores callbacks\nEvent Loop: Manages execution",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Event loop handles:",
+                "options": [
+                  "CSS",
+                  "Async operations",
+                  "Images"
+                ],
+                "answer": "Async operations"
+              },
+              {
+                "question": "setTimeout is:",
+                "options": [
+                  "Blocking",
+                  "Async",
+                  "Database"
+                ],
+                "answer": "Async"
+              }
+            ]
+          }
+        ]
+      }
+,
+      {
+        "id": "m_3",
+        "title": "Introduction to Express.js",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Express.js?",
+            "summary": "Express.js is a minimal and flexible Node.js framework used to build web servers and APIs quickly.\n\nWhy use Express:\n\nSimplifies server creation\nHandles routing easily\nSupports middleware\n\nBasic Example:\n```javascript\nconst express = require('express');\nconst app = express();\n\napp.get('/', (req, res) => {\n  res.send('Hello World');\n});\n\napp.listen(3000);\n```\n\nThis creates a web server.\n\nKey Concepts:\n\nApp: Express application\nRoute: Endpoint URL\nRequest (req): Incoming data\nResponse (res): Data sent back",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Express.js is used to:",
+                "options": [
+                  "Design UI",
+                  "Build backend servers",
+                  "Edit images"
+                ],
+                "answer": "Build backend servers"
+              },
+              {
+                "question": "app.get() defines:",
+                "options": [
+                  "Database",
+                  "Route",
+                  "CSS"
+                ],
+                "answer": "Route"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Routing in Express",
+            "summary": "Routing determines how the server responds to requests.\n\nHTTP Methods:\n\nGET → Fetch data\nPOST → Create data\nPUT → Update data\nDELETE → Remove data\n\nExample:\n```javascript\napp.get('/users', (req, res) => {\n  res.send('All users');\n});\n\napp.post('/users', (req, res) => {\n  res.send('User created');\n});\n\n// Route Parameters\napp.get('/users/:id', (req, res) => {\n  res.send(req.params.id);\n});\n```\n\nKey Terms:\n\nEndpoint: URL path\nHTTP Method: Type of request\nParams: Dynamic route values",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "GET method is used to:",
+                "options": [
+                  "Delete data",
+                  "Fetch data",
+                  "Update data"
+                ],
+                "answer": "Fetch data"
+              },
+              {
+                "question": "POST method is used to:",
+                "options": [
+                  "Create data",
+                  "Read data",
+                  "Delete data"
+                ],
+                "answer": "Create data"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Middleware in Express",
+            "summary": "Middleware are functions that run between request and response.\n\nUse cases:\n\nLogging\nAuthentication\nParsing JSON\n\nExample:\n\napp.use((req, res, next) => {\n  console.log('Request received');\n  next();\n});\n\nBuilt-in middleware:\n\napp.use(express.json());\n\nCustom middleware:\n\nfunction auth(req, res, next) {\n  if (true) next();\n  else res.send('Unauthorized');\n}\n\nKey Terms:\n\nMiddleware: Function in request cycle\nnext(): Pass control forward",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Middleware runs:",
+                "options": [
+                  "After response",
+                  "Between request and response",
+                  "Only in frontend"
+                ],
+                "answer": "Between request and response"
+              },
+              {
+                "question": "next() is used to:",
+                "options": [
+                  "Stop execution",
+                  "Continue to next middleware",
+                  "Delete request"
+                ],
+                "answer": "Continue to next middleware"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "Building REST APIs",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is a REST API?",
+            "summary": "REST (Representational State Transfer) is a standard for building APIs.\n\nREST Principles:\n\nStateless requests\nClient-server separation\nUse HTTP methods\n\nExample API:\n\nGET /products → get all products\nPOST /products → create product\n\nResponse format (JSON):\n\n{\n  \"name\": \"Phone\",\n  \"price\": 500\n}\n\nKey Terms:\n\nAPI: Communication interface\nJSON: Data format\nEndpoint: API route",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "REST API uses:",
+                "options": [
+                  "CSS",
+                  "HTTP methods",
+                  "Images"
+                ],
+                "answer": "HTTP methods"
+              },
+              {
+                "question": "JSON is:",
+                "options": [
+                  "Programming language",
+                  "Data format",
+                  "Database"
+                ],
+                "answer": "Data format"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "CRUD Operations",
+            "summary": "CRUD = Create, Read, Update, Delete.\n\nMapping:\n\nCreate → POST\nRead → GET\nUpdate → PUT\nDelete → DELETE\n\nExample:\n\napp.post('/users', (req, res) => {});\napp.get('/users', (req, res) => {});\napp.put('/users/:id', (req, res) => {});\napp.delete('/users/:id', (req, res) => {});\n\nReal Example:\n\nUser system:\n\nCreate account\nView profile\nUpdate profile\nDelete account",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "CRUD stands for:",
+                "options": [
+                  "Create Read Update Delete",
+                  "Copy Run Update Delete",
+                  "Create Remove Upload Download"
+                ],
+                "answer": "Create Read Update Delete"
+              },
+              {
+                "question": "DELETE method:",
+                "options": [
+                  "Adds data",
+                  "Removes data",
+                  "Reads data"
+                ],
+                "answer": "Removes data"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Handling Request Data",
+            "summary": "Backend receives data from client.\n\nTypes:\n\nreq.params → URL parameters\nreq.query → query strings\nreq.body → POST data\n\nExample:\n\napp.get('/user/:id', (req, res) => {\n  console.log(req.params.id);\n});\n\napp.post('/user', (req, res) => {\n  console.log(req.body);\n});\n\nImportant:\n\nUse express.json() to parse JSON\n\nKey Terms:\n\nBody: Data sent in request\nQuery: URL parameters",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "req.body contains:",
+                "options": [
+                  "Headers",
+                  "Request data",
+                  "CSS"
+                ],
+                "answer": "Request data"
+              },
+              {
+                "question": "req.params is used for:",
+                "options": [
+                  "Dynamic URL values",
+                  "Database",
+                  "Frontend"
+                ],
+                "answer": "Dynamic URL values"
+              }
+            ]
+          }
+        ]
+      }
+,
+      {
+        "id": "m_5",
+        "title": "Databases & MongoDB",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Introduction to Databases",
+            "summary": "A database stores and manages application data.\n\nTypes of Databases:\n\nRelational (SQL): Tables, rows, columns (MySQL, PostgreSQL)\nNoSQL: Flexible structure (MongoDB)\n\nBackend Flow:\n\nClient → Request → Server → Database → Response\n\nExample:\n\nUser signs up → backend stores user in database\n\nWhy databases matter:\n\nPersistent data storage\nFast data retrieval\nScalability\n\nKey Terms:\n\nDatabase: Data storage system\nCollection/Table: Group of data\nRecord/Document: Single data entry",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Database is used to:",
+                "options": [
+                  "Style UI",
+                  "Store data",
+                  "Run JavaScript"
+                ],
+                "answer": "Store data"
+              },
+              {
+                "question": "MongoDB is:",
+                "options": [
+                  "SQL database",
+                  "NoSQL database",
+                  "Frontend framework"
+                ],
+                "answer": "NoSQL database"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "What is MongoDB?",
+            "summary": "MongoDB is a NoSQL database that stores data as JSON-like documents.\n\nExample Document:\n\n{\n  \"name\": \"John\",\n  \"age\": 25\n}\n\nFeatures:\n\nFlexible schema\nFast performance\nEasy integration with Node.js\n\nCollections:\n\nUsers\nProducts\nOrders\n\nMongoDB uses BSON (binary JSON).\n\nKey Terms:\n\nDocument: JSON object\nCollection: Group of documents\nBSON: Binary JSON format",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "MongoDB stores data as:",
+                "options": [
+                  "Tables",
+                  "Documents",
+                  "Images"
+                ],
+                "answer": "Documents"
+              },
+              {
+                "question": "Collection is:",
+                "options": [
+                  "Single record",
+                  "Group of documents",
+                  "API"
+                ],
+                "answer": "Group of documents"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Connecting Node.js to MongoDB",
+            "summary": "To connect Node.js to MongoDB, use libraries like mongoose.\n\nInstall:\n\nnpm install mongoose\n\nExample:\n\nconst mongoose = require('mongoose');\n\nmongoose.connect('mongodb://localhost:27017/test')\n  .then(() => console.log('Connected'));\n\nThis connects your backend to database.\n\nBest Practice:\n\nUse environment variables for DB URI\n\nKey Terms:\n\nConnection: Link to database\nURI: Database address",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "mongoose is used to:",
+                "options": [
+                  "Style UI",
+                  "Connect Node to MongoDB",
+                  "Run CSS"
+                ],
+                "answer": "Connect Node to MongoDB"
+              },
+              {
+                "question": "Database URI is:",
+                "options": [
+                  "Password",
+                  "Database address",
+                  "Frontend URL"
+                ],
+                "answer": "Database address"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Mongoose & Data Modeling",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Schemas and Models",
+            "summary": "Mongoose uses schemas to define structure of data.\n\nExample:\n```javascript\nconst userSchema = new mongoose.Schema({\n  name: String,\n  age: Number\n});\n\nconst User = mongoose.model('User', userSchema);\n```\n\nSchema defines fields.\nModel interacts with database.\n\nKey Terms:\n\nSchema: Structure definition\nModel: Interface for DB operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Schema defines:",
+                "options": [
+                  "UI",
+                  "Data structure",
+                  "Routes"
+                ],
+                "answer": "Data structure"
+              },
+              {
+                "question": "Model is used to:",
+                "options": [
+                  "Style pages",
+                  "Interact with database",
+                  "Run server"
+                ],
+                "answer": "Interact with database"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "CRUD with Mongoose",
+            "summary": "Using models, we perform CRUD operations.\n\nCreate:\n\nconst user = new User({ name: 'John' });\nawait user.save();\n\nRead:\n\nconst users = await User.find();\n\nUpdate:\n\nawait User.findByIdAndUpdate(id, { name: 'Mike' });\n\nDelete:\n\nawait User.findByIdAndDelete(id);\n\nKey Terms:\n\nsave(): Create document\nfind(): Read data\nupdate/delete methods",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "save() is used to:",
+                "options": [
+                  "Delete data",
+                  "Create data",
+                  "Update data"
+                ],
+                "answer": "Create data"
+              },
+              {
+                "question": "find() returns:",
+                "options": [
+                  "UI",
+                  "Documents",
+                  "CSS"
+                ],
+                "answer": "Documents"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Validation & Schema Rules",
+            "summary": "Schemas can enforce validation.\n\nExample:\n\nconst userSchema = new mongoose.Schema({\n  email: { type: String, required: true },\n  age: { type: Number, min: 18 }\n});\n\nBenefits:\n\nPrevents bad data\nEnsures consistency\n\nKey Terms:\n\nValidation: Data checking\nRequired: Mandatory field",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Validation ensures:",
+                "options": [
+                  "Bad data",
+                  "Correct data",
+                  "Faster UI"
+                ],
+                "answer": "Correct data"
+              },
+              {
+                "question": "required: true means:",
+                "options": [
+                  "Optional field",
+                  "Mandatory field",
+                  "Delete field"
+                ],
+                "answer": "Mandatory field"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "Authentication & Security",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "User Authentication Basics",
+            "summary": "Authentication verifies user identity.\n\nExample:\n\nUser logs in → backend checks credentials → returns token\n\nCommon methods:\n\nSession-based\nToken-based (JWT)\n\nKey Terms:\n\nAuthentication: Verify identity\nAuthorization: Access control",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Authentication means:",
+                "options": [
+                  "Design UI",
+                  "Verify identity",
+                  "Delete data"
+                ],
+                "answer": "Verify identity"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "JWT (JSON Web Tokens)",
+            "summary": "JWT is used for secure authentication.\n\nFlow:\n\nUser logs in\nServer generates token\nClient stores token\nClient sends token in requests\n\nExample:\n\nconst jwt = require('jsonwebtoken');\n\nconst token = jwt.sign({ id: user._id }, 'secret');\n\nBenefits:\n\nStateless authentication\nSecure communication\n\nKey Terms:\n\nToken: Access key\nSecret: Signing key",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "JWT is used for:",
+                "options": [
+                  "Styling",
+                  "Authentication",
+                  "Images"
+                ],
+                "answer": "Authentication"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Password Hashing",
+            "summary": "Never store plain passwords.\n\nUse bcrypt:\n\nnpm install bcrypt\n\nExample:\n\nconst bcrypt = require('bcrypt');\n\nconst hash = await bcrypt.hash(password, 10);\n\nCompare:\n\nawait bcrypt.compare(password, hash);\n\nKey Terms:\n\nHashing: One-way encryption\nSalt: Random data added",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Passwords should be:",
+                "options": [
+                  "Plain text",
+                  "Hashed",
+                  "Deleted"
+                ],
+                "answer": "Hashed"
+              },
+              {
+                "question": "bcrypt is used to:",
+                "options": [
+                  "Style UI",
+                  "Hash passwords",
+                  "Run server"
+                ],
+                "answer": "Hash passwords"
+              }
+            ]
+          }
+        ]
+      }
+,
+      {
+        "id": "m_8",
+        "title": "Advanced Express & Project Structure",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Project Structure Best Practices",
+            "summary": "As applications grow, structure becomes critical.\n\nRecommended Structure:\n\n/controllers → Logic\n/routes → Endpoints\n/models → Database schemas\n/middleware → Custom middleware\n/config → Configuration files\n\nExample:\n\nroutes/user.js\ncontrollers/userController.js\n\nBenefits:\n\nClean code\nScalability\nMaintainability\n\nKey Terms:\n\nMVC: Model View Controller\nSeparation of Concerns: Organizing code responsibilities",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Controllers handle:",
+                "options": [
+                  "UI",
+                  "Logic",
+                  "CSS"
+                ],
+                "answer": "Logic"
+              },
+              {
+                "question": "Routes define:",
+                "options": [
+                  "Database",
+                  "Endpoints",
+                  "Styles"
+                ],
+                "answer": "Endpoints"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Error Handling",
+            "summary": "Proper error handling improves reliability.\n\nExample:\n\napp.use((err, req, res, next) => {\n  res.status(500).json({ error: err.message });\n});\n\nTry/Catch:\n\ntry {\n  // code\n} catch (err) {\n  console.log(err);\n}\n\nBest Practices:\n\nUse centralized error handler\nReturn proper status codes\n\nKey Terms:\n\nError middleware\nStatus codes (200, 404, 500)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "500 status code means:",
+                "options": [
+                  "Success",
+                  "Server error",
+                  "Not found"
+                ],
+                "answer": "Server error"
+              },
+              {
+                "question": "Try/catch is used for:",
+                "options": [
+                  "Styling",
+                  "Handling errors",
+                  "Routing"
+                ],
+                "answer": "Handling errors"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Environment Variables",
+            "summary": "Environment variables store sensitive data.\n\nExamples:\n\nDatabase URI\nJWT secret\nAPI keys\n\nUse dotenv:\n\nnpm install dotenv\n\nExample:\n\nrequire('dotenv').config();\nconsole.log(process.env.PORT);\n\nCreate .env file:\n\nPORT=3000\nDB_URI=your_db_url\n\nKey Terms:\n\n.env file\nprocess.env",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Environment variables store:",
+                "options": [
+                  "Images",
+                  "Sensitive data",
+                  "CSS"
+                ],
+                "answer": "Sensitive data"
+              },
+              {
+                "question": ".env file is used for:",
+                "options": [
+                  "UI design",
+                  "Configuration",
+                  "Routing"
+                ],
+                "answer": "Configuration"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "File Handling & Uploads",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Working with Files",
+            "summary": "Node.js can read and write files using fs module.\n\nExample:\n\nconst fs = require('fs');\n\nfs.writeFileSync('test.txt', 'Hello');\n\nfs.readFileSync('test.txt');\n\nUse cases:\n\nLogs\nFile storage\nData processing\n\nKey Terms:\n\nfs module\nread/write operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "fs module is used for:",
+                "options": [
+                  "Routing",
+                  "File operations",
+                  "Database"
+                ],
+                "answer": "File operations"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "File Uploads with Multer",
+            "summary": "Multer is used to handle file uploads.\n\nInstall:\n\nnpm install multer\n\nExample:\n\nconst multer = require('multer');\nconst upload = multer({ dest: 'uploads/' });\n\napp.post('/upload', upload.single('file'), (req, res) => {\n  res.send('File uploaded');\n});\n\nUse cases:\n\nProfile pictures\nDocuments\nMedia uploads",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Multer is used for:",
+                "options": [
+                  "Authentication",
+                  "File uploads",
+                  "Routing"
+                ],
+                "answer": "File uploads"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_10",
+        "title": "Deployment & Production",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Preparing for Deployment",
+            "summary": "Before deploying:\n\nRemove console logs\nUse environment variables\nHandle errors properly\n\nSet production scripts:\n\n\"start\": \"node server.js\"\n\nKey Terms:\n\nProduction\nBuild",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Production environment is:",
+                "options": [
+                  "Testing only",
+                  "Live app",
+                  "Frontend"
+                ],
+                "answer": "Live app"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Deploying Backend",
+            "summary": "Popular platforms:\n\nRender\nRailway\nVercel (serverless)\n\nSteps:\n\nPush code to GitHub\nConnect to platform\nSet environment variables\nDeploy\n\nKey Terms:\n\nHosting\nDeployment",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Deployment means:",
+                "options": [
+                  "Writing code",
+                  "Publishing app online",
+                  "Deleting project"
+                ],
+                "answer": "Publishing app online"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_11",
+        "title": "Final Project & Assessment",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Final Project: Build a Full Backend",
+            "summary": "Build a complete backend API.\n\nRequirements:\n\nUser authentication (JWT)\nCRUD operations\nMongoDB database\nError handling\n\nExample Project:\n\nTask Manager API:\n\nUsers create account\nLogin\nCreate tasks\nUpdate/delete tasks\n\nThis project combines all course concepts.",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Final Course Quiz (25 Questions)",
+            "summary": "Complete this final assessment to finish the Node.js backend development course and earn your certificate!",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the main purpose of backend development?",
+                "options": ["Design UI", "Handle logic and data", "Create animations", "Edit images"],
+                "answer": "Handle logic and data"
+              },
+              {
+                "question": "Node.js allows JavaScript to run:",
+                "options": ["Only in browsers", "On servers", "Only on mobile", "Inside CSS"],
+                "answer": "On servers"
+              },
+              {
+                "question": "Which engine powers Node.js?",
+                "options": ["SpiderMonkey", "V8", "Java VM", "Python Engine"],
+                "answer": "V8"
+              },
+              {
+                "question": "What does npm stand for?",
+                "options": ["Node Package Manager", "New Project Module", "Node Process Manager", "Network Package Module"],
+                "answer": "Node Package Manager"
+              },
+              {
+                "question": "Which file stores project configuration?",
+                "options": ["index.js", "package.json", "server.js", "config.js"],
+                "answer": "package.json"
+              },
+              {
+                "question": "require() is used to:",
+                "options": ["Delete files", "Import modules", "Run server", "Create UI"],
+                "answer": "Import modules"
+              },
+              {
+                "question": "Node.js is known for being:",
+                "options": ["Blocking", "Synchronous", "Non-blocking", "Slow"],
+                "answer": "Non-blocking"
+              },
+              {
+                "question": "Which of these handles async operations?",
+                "options": ["Call stack", "Event loop", "CSS engine", "HTML parser"],
+                "answer": "Event loop"
+              },
+              {
+                "question": "Express.js is:",
+                "options": ["Database", "Frontend framework", "Backend framework", "CSS library"],
+                "answer": "Backend framework"
+              },
+              {
+                "question": "Which method is used to fetch data?",
+                "options": ["POST", "DELETE", "GET", "PUT"],
+                "answer": "GET"
+              },
+              {
+                "question": "POST method is used to:",
+                "options": ["Fetch data", "Create data", "Delete data", "Read files"],
+                "answer": "Create data"
+              },
+              {
+                "question": "Middleware is:",
+                "options": ["Database tool", "Function between request and response", "UI component", "CSS file"],
+                "answer": "Function between request and response"
+              },
+              {
+                "question": "What does REST stand for?",
+                "options": ["Random Endpoint Service Tool", "Representational State Transfer", "Remote Server Technology", "Rapid System Transfer"],
+                "answer": "Representational State Transfer"
+              },
+              {
+                "question": "JSON is used for:",
+                "options": ["Styling", "Data format", "Database engine", "Routing"],
+                "answer": "Data format"
+              },
+              {
+                "question": "CRUD stands for:",
+                "options": ["Create Read Update Delete", "Copy Run Update Delete", "Create Remove Upload Download", "Code Run Update Deploy"],
+                "answer": "Create Read Update Delete"
+              },
+              {
+                "question": "MongoDB stores data as:",
+                "options": ["Tables", "Documents", "Images", "CSS"],
+                "answer": "Documents"
+              },
+              {
+                "question": "Mongoose is used to:",
+                "options": ["Style UI", "Connect Node.js to MongoDB", "Run CSS", "Build frontend"],
+                "answer": "Connect Node.js to MongoDB"
+              },
+              {
+                "question": "Schema defines:",
+                "options": ["UI layout", "Data structure", "Routes", "Animations"],
+                "answer": "Data structure"
+              },
+              {
+                "question": "JWT is used for:",
+                "options": ["Styling", "Authentication", "Images", "Database"],
+                "answer": "Authentication"
+              },
+              {
+                "question": "bcrypt is used for:",
+                "options": ["Routing", "Hashing passwords", "Styling", "Deployment"],
+                "answer": "Hashing passwords"
+              },
+              {
+                "question": "Environment variables are used to store:",
+                "options": ["Images", "Sensitive data", "CSS", "Routes"],
+                "answer": "Sensitive data"
+              },
+              {
+                "question": "Which module is used for file handling?",
+                "options": ["http", "fs", "express", "path"],
+                "answer": "fs"
+              },
+              {
+                "question": "Multer is used for:",
+                "options": ["Authentication", "File uploads", "Routing", "Database"],
+                "answer": "File uploads"
+              },
+              {
+                "question": "Deployment means:",
+                "options": ["Writing code", "Publishing app online", "Deleting project", "Styling UI"],
+                "answer": "Publishing app online"
+              },
+              {
+                "question": "What does req.body contain?",
+                "options": ["CSS", "Request data", "Images", "Routes"],
+                "answer": "Request data"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

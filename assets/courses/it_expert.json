@@ -1,0 +1,1687 @@
+[
+  {
+    "id": "it_expert",
+    "title": "IT Expert",
+    "path": "IT",
+    "level": "Expert",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Enterprise Security Engineering",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Threat Modeling",
+            "summary": "Threat modeling is a structured approach to identifying and mitigating security risks before they cause damage. It is essential for enterprise networks, cloud systems, and critical applications.\n\nKey Steps in Threat Modeling:\n\nIdentify Assets:\n\nServers, databases, applications, endpoints, sensitive data\n\nExample: Customer PII stored in SQL database\n\nIdentify Threats:\n\nExternal threats: phishing, ransomware, malware\n\nInternal threats: insider misuse, privilege abuse\n\nEnvironmental threats: natural disasters affecting datacenters\n\nPrioritize Risks:\n\nEvaluate likelihood vs impact\n\nUse a risk matrix (High, Medium, Low)\n\nExample: Database breach → high impact, medium likelihood → high priority\n\nTechniques:\n\nSTRIDE model (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)\n\nAttack trees: visualize attack paths and countermeasures\n\nReal-World Example:\n\nCompany stores financial records in cloud storage\n\nThreat: misconfigured IAM policy allows public access\n\nMitigation: apply least privilege, continuous audits, and encryption\n\nBest Practices:\n\nDocument threats systematically\n\nUpdate threat model regularly\n\nIntegrate threat modeling in SDLC",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Threat modeling is:",
+                "options": [
+                  "Reactive",
+                  "Proactive"
+                ],
+                "answer": "Proactive"
+              },
+              {
+                "question": "Risk assessment helps:",
+                "options": [
+                  "Ignore risks",
+                  "Prioritize risks"
+                ],
+                "answer": "Prioritize risks"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Designing Secure Enterprise Networks",
+            "summary": "A secure network architecture protects assets while ensuring operational efficiency. It involves layered defense strategies and segmentation to reduce attack surfaces.\n\nCore Concepts:\n\nDefense in Depth:\n\nMultiple layers: perimeter firewall → IDS/IPS → endpoint protection → encryption\n\nExample: A breach at the perimeter firewall will still be contained by internal segmentation\n\nNetwork Segmentation:\n\nDivide network into VLANs or zones: Finance VLAN, HR VLAN, Guest VLAN\n\nBenefits: limits lateral movement, improves monitoring\n\nMicro-Segmentation:\n\nSDN or hypervisor-based segmentation for more granular control\n\nExample: In cloud, segment workloads by application and compliance level\n\nArchitecture Considerations:\n\nDMZ for public-facing services\n\nSeparate management network for administrative devices\n\nVPN gateways for remote access\n\nReal-World Scenario:\n\nCompany runs ERP and HR systems on separate VLANs\n\nFirewall rules allow only ERP admins to access ERP servers\n\nNetwork monitoring detects unusual lateral traffic → rapid response\n\nDiagram Description (for app):\n\nLayered diagram showing Internet → Perimeter Firewall → DMZ → Internal Segments → Critical Assets",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Defense in depth means:",
+                "options": [
+                  "Single layer",
+                  "Multiple layers of security"
+                ],
+                "answer": "Multiple layers of security"
+              },
+              {
+                "question": "Segmentation improves:",
+                "options": [
+                  "Speed only",
+                  "Security"
+                ],
+                "answer": "Security"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Next-Generation Firewall Features",
+            "summary": "Next-Gen Firewalls (NGFW) combine traditional firewall capabilities with advanced features for modern threats.\n\nCapabilities:\n\nApplication Awareness: Control traffic per app, e.g., block Facebook but allow Zoom\n\nIntrusion Detection/Prevention: Detect malware signatures or abnormal patterns\n\nSSL/TLS Inspection: Inspect encrypted traffic without disrupting operations\n\nUser Identity Integration: Map firewall rules to Active Directory or LDAP users\n\nDeployment Example:\n\nRemote workforce downloads potentially malicious attachment\n\nNGFW detects anomaly → alerts security team → blocks file transfer\n\nBest Practices:\n\nRegularly update signatures and firewall firmware\n\nCombine with SIEM for log analysis\n\nDefine strict policies for outbound connections\n\nMini Case Study:\n\nA mid-sized company had recurring malware infections\n\nInstalled NGFW with application awareness and IPS\n\nResult: Malware attempts blocked, improved network visibility, 40% fewer incidents",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "NGFW inspects:",
+                "options": [
+                  "Only IP packets",
+                  "Application-level traffic"
+                ],
+                "answer": "Application-level traffic"
+              },
+              {
+                "question": "User-based firewall rules map to:",
+                "options": [
+                  "IP addresses only",
+                  "Active Directory/LDAP users"
+                ],
+                "answer": "Active Directory/LDAP users"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Secure Remote Access",
+            "summary": "VPNs provide encrypted remote access, but Zero Trust models verify continuously rather than trusting a network connection.\n\nComparison:\n\nFeature\tVPN\tZero Trust (ZTNA)\n\nTrust Level\tOnce connected\tContinuous verification\n\nAccess\tNetwork-wide\tApplication-level\n\nSecurity\tPerimeter-based\tLeast privilege & contextual\n\nTechnologies:\n\nIPSec VPN: Encrypted tunnels, site-to-site connectivity\n\nSSL VPN: Secure client-to-server connections\n\nZTNA: Grants access only to approved applications, checks device health\n\nWorkflow Example:\n\nEmployee tries to access cloud app from home laptop\n\nZTNA verifies identity (MFA) and device posture (patches, antivirus)\n\nOnly allowed applications are accessible, nothing else\n\nBenefits:\n\nReduces lateral movement risk\n\nProtects cloud and SaaS applications\n\nSupports hybrid work securely",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Zero Trust verifies:",
+                "options": [
+                  "Once",
+                  "Continuously"
+                ],
+                "answer": "Continuously"
+              },
+              {
+                "question": "ZTNA access is granted per:",
+                "options": [
+                  "Network",
+                  "Application"
+                ],
+                "answer": "Application"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Protecting Systems & Users",
+            "summary": "Security hardening ensures systems and users follow secure practices.\n\nSteps for Hardening Systems:\n\nDisable unused services → reduces attack vectors\n\nApply patches → prevents exploits on outdated software\n\nEnforce strong passwords & MFA → limits account compromise\n\nAudit and logging → detect anomalies and suspicious activity\n\nConfigure firewall & endpoint controls → block unauthorized traffic\n\nPolicy Implementation:\n\nNetwork Access Policy: Defines who can access which resources\n\nAcceptable Use Policy: Outlines permitted employee behavior\n\nIncident Response Policy: Steps for detection, containment, eradication, and recovery\n\nMini Case Study:\n\nServer with default admin accounts and no patching was breached\n\nAfter hardening (disable accounts, patch OS, enforce MFA) → zero incidents in 12 months\n\nBest Practices:\n\nAutomate patching and compliance scanning\n\nConduct periodic audits\n\nTrain users on security hygiene",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Hardening reduces:",
+                "options": [
+                  "Attack surface",
+                  "Cables"
+                ],
+                "answer": "Attack surface"
+              },
+              {
+                "question": "MFA helps:",
+                "options": [
+                  "Reduce unauthorized access",
+                  "Increase speed"
+                ],
+                "answer": "Reduce unauthorized access"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "Cloud Infrastructure & Services",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding IaaS, PaaS, and SaaS",
+            "summary": "Cloud computing provides on-demand IT resources over the internet. Choosing the right cloud model depends on control, flexibility, and responsibility.\n\nModels:\n\nIaaS (Infrastructure as a Service):\n\nVirtual servers, storage, networking\n\nUsers manage OS, apps, and data\n\nExample: AWS EC2, Azure VMs\n\nPaaS (Platform as a Service):\n\nPlatform for building and deploying apps without managing underlying infrastructure\n\nExample: Azure App Service, Google App Engine\n\nSaaS (Software as a Service):\n\nFully managed software delivered via the internet\n\nExample: Microsoft 365, Salesforce\n\nUse Cases:\n\nIaaS → Custom infrastructure, testing, disaster recovery\n\nPaaS → Rapid application development\n\nSaaS → Productivity and CRM solutions\n\nAdvantages of Cloud:\n\nScalability\n\nCost efficiency\n\nGlobal availability\n\nConsiderations:\n\nCompliance and data residency\n\nSecurity responsibilities (shared responsibility model)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SaaS provides:",
+                "options": [
+                  "Infrastructure",
+                  "Fully managed software"
+                ],
+                "answer": "Fully managed software"
+              },
+              {
+                "question": "IaaS gives:",
+                "options": [
+                  "Platform only",
+                  "Virtual machines and storage"
+                ],
+                "answer": "Virtual machines and storage"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "VPCs, Subnets, and Routing in the Cloud",
+            "summary": "Cloud networking mirrors enterprise networking but with virtualized resources.\n\nComponents:\n\nVPC (Virtual Private Cloud): Isolated network in cloud environment\n\nSubnets: Divide VPC into smaller network segments for better control\n\nRoute Tables & Gateways: Control traffic flow inside and outside VPC\n\nExample:\n\nVPC has two subnets: Public subnet for web servers, Private subnet for databases\n\nInternet Gateway → allows public subnet access to the Internet\n\nNAT Gateway → enables private subnet to access Internet securely\n\nBenefits:\n\nIsolation for sensitive workloads\n\nSegmentation for security and performance\n\nEasier scaling with cloud services\n\nMini Case Study:\n\nCompany migrates on-prem ERP to cloud\n\nConfigures separate VPC for production and development\n\nEnsures no cross-traffic between environments → reduces accidental data exposure",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "VPC stands for:",
+                "options": [
+                  "Virtual Private Cloud",
+                  "Virtual Physical Connection"
+                ],
+                "answer": "Virtual Private Cloud"
+              },
+              {
+                "question": "NAT Gateway is used for:",
+                "options": [
+                  "Outbound traffic from private subnet",
+                  "Internal routing only"
+                ],
+                "answer": "Outbound traffic from private subnet"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Protecting Cloud Resources",
+            "summary": "Cloud security requires combining technology, policies, and continuous monitoring.\n\nKey Practices:\n\nIdentity & Access Management (IAM): Assign roles and permissions carefully\n\nEncryption:\n\nData at rest: disk encryption, database encryption\n\nData in transit: TLS/SSL\n\nLogging & Monitoring:\n\nCloudTrail, CloudWatch, Azure Monitor\n\nDetect suspicious activity, unauthorized access\n\nShared Responsibility Model:\n\nProvider secures infrastructure\n\nCustomer secures applications and data\n\nScenario:\n\nUnauthorized user tries to access cloud storage\n\nIAM denies access based on policy, logs event for auditing\n\nAdvanced Tips:\n\nEnable MFA for all users\n\nRegularly review permissions and unused accounts\n\nImplement network ACLs and security groups",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Cloud security is:",
+                "options": [
+                  "Only provider’s responsibility",
+                  "Shared responsibility"
+                ],
+                "answer": "Shared responsibility"
+              },
+              {
+                "question": "Encryption protects:",
+                "options": [
+                  "Only storage",
+                  "Data in transit and at rest"
+                ],
+                "answer": "Data in transit and at rest"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Containerization & Orchestration",
+            "summary": "Containers package applications and dependencies in isolated environments for portability.\n\nKey Concepts:\n\nContainers: Lightweight, consistent runtime environment\n\nDocker: Popular container platform\n\nKubernetes (K8s): Orchestrates container clusters\n\nKubernetes Components:\n\nPod: Smallest deployable unit\n\nService: Exposes pods to other pods or users\n\nDeployment: Ensures desired number of pods run\n\nExample Workflow:\n\nDeveloper packages app in Docker container\n\nPushes to container registry\n\nKubernetes deploys container across cluster nodes\n\nLoad balancing and auto-scaling ensure high availability\n\nBenefits:\n\nRapid deployment\n\nHigh scalability\n\nEfficient resource utilization",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Kubernetes manages:",
+                "options": [
+                  "Virtual machines only",
+                  "Container clusters"
+                ],
+                "answer": "Container clusters"
+              },
+              {
+                "question": "A Pod in K8s is:",
+                "options": [
+                  "Entire cluster",
+                  "Smallest deployable container unit"
+                ],
+                "answer": "Smallest deployable container unit"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Automating Cloud Deployments",
+            "summary": "IaC allows you to deploy cloud infrastructure using code, improving repeatability and reducing errors.\n\nPopular Tools:\n\nTerraform: Multi-cloud provisioning, declarative syntax\n\nCloudFormation (AWS): AWS-only, templates define resources\n\nAnsible: Automation and orchestration for cloud and on-prem\n\nBenefits:\n\nVersion control for infrastructure\n\nRapid, repeatable deployments\n\nReduced human errors\n\nExample Scenario:\n\nDevOps engineer defines network, subnets, and security groups in Terraform\n\nTerraform provisions resources automatically in multiple regions\n\nSame configuration can be reused for staging, testing, and production\n\nBest Practices:\n\nUse modular templates for reusability\n\nStore templates in Git with versioning\n\nAutomate testing of deployments",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IaC stands for:",
+                "options": [
+                  "Infrastructure as Code"
+                ],
+                "answer": "Infrastructure as Code"
+              },
+              {
+                "question": "Terraform is used for:",
+                "options": [
+                  "Manual server setup",
+                  "Automated cloud provisioning"
+                ],
+                "answer": "Automated cloud provisioning"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_3",
+        "title": "Virtualization & Data Center Technologies",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Hypervisors and VMs",
+            "summary": "Virtualization allows multiple virtual machines (VMs) to run on a single physical host, optimizing resource usage and improving flexibility.\n\nHypervisor Types:\n\nType 1 (Bare-metal):\n\nRuns directly on hardware, no OS required\n\nExample: VMware ESXi, Microsoft Hyper-V\n\nUse case: Enterprise server virtualization\n\nType 2 (Hosted):\n\nRuns on top of an OS\n\nExample: VMware Workstation, VirtualBox\n\nUse case: Developer or testing environments\n\nVM Management Tasks:\n\nCreating, cloning, and snapshotting VMs\n\nAllocating CPU, memory, and storage resources\n\nMonitoring VM performance and utilization\n\nExample Workflow:\n\nDeploy a new VM on a Type 1 hypervisor\n\nAssign 4 vCPUs, 8 GB RAM, 100 GB storage\n\nInstall OS and applications\n\nSnapshot the VM for rollback capability\n\nBenefits:\n\nConsolidates hardware\n\nIncreases flexibility and scalability\n\nEnables disaster recovery with snapshots and replication",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Type 1 hypervisor runs:",
+                "options": [
+                  "On host OS",
+                  "Directly on hardware"
+                ],
+                "answer": "Directly on hardware"
+              },
+              {
+                "question": "VM snapshots are used for:",
+                "options": [
+                  "Rollback and recovery",
+                  "Speeding up network"
+                ],
+                "answer": "Rollback and recovery"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Enterprise Storage Fundamentals",
+            "summary": "Data storage is critical in data centers; virtualization relies heavily on fast and reliable storage.\n\nStorage Types:\n\nNAS (Network-Attached Storage):\n\nFile-level storage accessed via network protocols (NFS, SMB)\n\nExample: Shared files for departments\n\nSAN (Storage Area Network):\n\nBlock-level storage accessed via Fibre Channel or iSCSI\n\nExample: Databases and VM storage for high performance\n\nKey Concepts:\n\nRAID levels (1, 5, 6, 10) for redundancy and performance\n\nTiered storage for balancing cost and speed\n\nSnapshots and replication for disaster recovery\n\nMini Case Study:\n\nCompany hosts virtualized ERP system on SAN\n\nSAN replication to secondary site ensures zero downtime in case of primary failure",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "NAS provides:",
+                "options": [
+                  "File-level storage",
+                  "Block-level storage"
+                ],
+                "answer": "File-level storage"
+              },
+              {
+                "question": "SAN is primarily used for:",
+                "options": [
+                  "Personal storage",
+                  "High-performance enterprise storage"
+                ],
+                "answer": "High-performance enterprise storage"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Virtualized Data Center Components",
+            "summary": "A Software-Defined Data Center (SDDC) virtualizes all components: compute, storage, and networking.\n\nComponents:\n\nSoftware-Defined Networking (SDN): Centralized network control\n\nSoftware-Defined Storage (SDS): Storage managed via software policies\n\nCompute Virtualization: Hypervisors and VM orchestration\n\nBenefits:\n\nFlexibility: Provision resources programmatically\n\nScalability: Add compute/storage/networking without hardware changes\n\nCost efficiency: Optimizes utilization\n\nWorkflow Example:\n\nProvision new VM with automated storage allocation from SDS\n\nConfigure network policies via SDN controller\n\nDeploy application workload\n\nDiagram Description:\n\nPhysical servers → Hypervisor → VMs\n\nSDS layer abstracts storage\n\nSDN layer manages network traffic dynamically",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SDS stands for:",
+                "options": [
+                  "Software-Defined Storage",
+                  "Server Data System"
+                ],
+                "answer": "Software-Defined Storage"
+              },
+              {
+                "question": "SDDC centralizes:",
+                "options": [
+                  "Compute, storage, networking"
+                ],
+                "answer": "Compute, storage, networking"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Protecting Virtual Environments",
+            "summary": "Virtualization introduces unique security challenges; proper configuration is essential.\n\nBest Practices:\n\nIsolate management interfaces from production traffic\n\nRegularly patch hypervisors and VMs\n\nUse role-based access control (RBAC) for admins\n\nMonitor VM sprawl to prevent unmanaged systems\n\nEncrypt VM storage and network traffic\n\nScenario:\n\nUnauthorized user gains access to VM console\n\nProper RBAC and network isolation prevent access to critical production systems\n\nMini Case Study:\n\nOrganization implements RBAC, encrypts VM disks, and restricts console access\n\nResults: No security incidents over 12 months despite rapid VM provisioning",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "RBAC helps:",
+                "options": [
+                  "Grant all admins full access",
+                  "Restrict access based on role"
+                ],
+                "answer": "Restrict access based on role"
+              },
+              {
+                "question": "VM encryption protects against:",
+                "options": [
+                  "Disk theft",
+                  "Network speed"
+                ],
+                "answer": "Disk theft"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Ensuring Performance and Availability",
+            "summary": "Monitoring virtual environments is critical to ensure performance, availability, and cost efficiency.\n\nKey Metrics:\n\nCPU and memory utilization per VM\n\nNetwork throughput and latency\n\nStorage IOPS and capacity\n\nTools:\n\nVMware vRealize Operations\n\nMicrosoft System Center\n\nOpen-source: Prometheus, Grafana\n\nOptimization Techniques:\n\nRightsize VMs to avoid wasted resources\n\nBalance workloads across hosts\n\nAutomate scaling based on demand\n\nWorkflow Example:\n\nMonitor VM CPU utilization → alerts triggered at 80%\n\nAutomatically migrate VM to less loaded host via vMotion\n\nMaintain consistent performance for applications",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Rightsizing VMs means:",
+                "options": [
+                  "Adjusting resources to actual usage"
+                ],
+                "answer": "Adjusting resources to actual usage"
+              },
+              {
+                "question": "vMotion is used for:",
+                "options": [
+                  "Network routing",
+                  "Live VM migration"
+                ],
+                "answer": "Live VM migration"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_4",
+        "title": "Identity & Access Management (IAM)",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Identity & Access Management",
+            "summary": "IAM is a framework for ensuring that the right individuals have access to the right resources at the right time. Proper IAM is critical for enterprise security and regulatory compliance.\n\nKey Components:\n\nIdentity: Users, services, and devices\n\nAuthentication: Verifying identity (passwords, MFA, biometrics)\n\nAuthorization: Determining which resources a user can access\n\nAudit & Monitoring: Logging access for security and compliance\n\nBenefits:\n\nReduces unauthorized access\n\nCentralizes user management\n\nSupports compliance with standards like GDPR, HIPAA, ISO 27001\n\nReal-World Example:\n\nHR employee logs in via single sign-on (SSO) to access payroll system\n\nIAM checks role-based policy → grants access only to payroll module",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IAM ensures:",
+                "options": [
+                  "Everyone has full access",
+                  "Correct access for the right users"
+                ],
+                "answer": "Correct access for the right users"
+              },
+              {
+                "question": "Authentication verifies:",
+                "options": [
+                  "Permissions",
+                  "Identity"
+                ],
+                "answer": "Identity"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Simplifying Authentication",
+            "summary": "SSO allows users to log in once and access multiple systems without re-authentication. Federation extends SSO across organizations.\n\nSSO Methods:\n\nSAML (Security Assertion Markup Language)\n\nOAuth / OpenID Connect\n\nFederation:\n\nExample: Partner company users access shared applications without creating separate accounts\n\nReduces password fatigue and improves security\n\nWorkflow Example:\n\nUser logs in at corporate portal\n\nIAM authenticates credentials via SAML\n\nIssued token grants access to email, ERP, and collaboration tools\n\nBenefits:\n\nStreamlined user experience\n\nReduced IT support tickets for password resets\n\nCentralized access control",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SSO allows:",
+                "options": [
+                  "One login for multiple apps",
+                  "Different login per app"
+                ],
+                "answer": "One login for multiple apps"
+              },
+              {
+                "question": "Federation enables:",
+                "options": [
+                  "Cross-organization access",
+                  "Only internal apps"
+                ],
+                "answer": "Cross-organization access"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Strengthening User Authentication",
+            "summary": "MFA adds additional verification layers beyond username/password, reducing account compromise risk.\n\nFactors:\n\nSomething you know: password, PIN\n\nSomething you have: token, mobile app\n\nSomething you are: biometric (fingerprint, facial recognition)\n\nExample Scenario:\n\nUser logs in to cloud email\n\nSystem requires password + OTP sent to mobile device\n\nUnauthorized login is blocked if device or biometric factor fails\n\nBenefits:\n\nSignificantly reduces credential theft\n\nMandatory for regulatory compliance in finance, healthcare, and government\n\nBest Practices:\n\nEnforce MFA for all privileged users\n\nUse adaptive MFA (context-aware)\n\nEducate users about phishing and social engineering attacks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "MFA requires:",
+                "options": [
+                  "Only password",
+                  "Multiple factors"
+                ],
+                "answer": "Multiple factors"
+              },
+              {
+                "question": "Something you have includes:",
+                "options": [
+                  "Token",
+                  "Password"
+                ],
+                "answer": "Token"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Controlling Access with Policies",
+            "summary": "Access control models define how users interact with resources.\n\nRBAC (Role-Based Access Control):\n\nUsers assigned roles (e.g., Admin, HR, Finance)\n\nRoles determine permissions\n\nSimplifies policy management in large organizations\n\nABAC (Attribute-Based Access Control):\n\nAccess decisions based on user, resource, environment attributes\n\nExample: Allow access to payroll only from corporate network during business hours\n\nReal-World Scenario:\n\nFinance analyst role → access only to financial reports\n\nAttempt from unauthorized IP → access denied via ABAC policy\n\nBenefits:\n\nMinimized risk of privilege abuse\n\nScalable for enterprise systems\n\nSupports granular, context-aware access control",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "RBAC assigns permissions based on:",
+                "options": [
+                  "Individual users",
+                  "Roles"
+                ],
+                "answer": "Roles"
+              },
+              {
+                "question": "ABAC uses:",
+                "options": [
+                  "Attributes like location, time, device"
+                ],
+                "answer": "Attributes like location, time, device"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Managing User Identities from Onboarding to Offboarding",
+            "summary": "Identity lifecycle management ensures users are granted and revoked access appropriately.\n\nLifecycle Stages:\n\nProvisioning: Create user accounts, assign roles, provision applications\n\nModification: Update access when job roles or responsibilities change\n\nDe-provisioning: Remove access when employee leaves or role changes\n\nWorkflow Example:\n\nNew hire added to HR system → IAM automatically provisions email, collaboration, and VPN access\n\nPromotion → IAM updates roles and permissions\n\nTermination → IAM disables accounts, revokes access automatically\n\nBenefits:\n\nPrevents orphaned accounts\n\nReduces insider threat risk\n\nEnsures compliance with audits\n\nBest Practices:\n\nAutomate provisioning/de-provisioning\n\nIntegrate IAM with HR systems\n\nRegularly review access rights",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "De-provisioning ensures:",
+                "options": [
+                  "Users keep all previous access",
+                  "Access is revoked when no longer needed"
+                ],
+                "answer": "Access is revoked when no longer needed"
+              },
+              {
+                "question": "Automated provisioning improves:",
+                "options": [
+                  "Security and efficiency"
+                ],
+                "answer": "Security and efficiency"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Zero Trust Architecture",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Zero Trust",
+            "summary": "Zero Trust is a security model that assumes no user or device is trusted by default, regardless of network location. This approach replaces traditional perimeter-based security with continuous verification.\n\nKey Principles:\n\nNever trust, always verify: Every request is authenticated and authorized\n\nLeast privilege access: Users and devices have only the minimum necessary permissions\n\nMicrosegmentation: Network is divided into small segments to contain breaches\n\nContinuous monitoring: Real-time visibility into access and activity\n\nExample Scenario:\n\nEmployee connects from a corporate laptop in a branch office\n\nAccess request to sensitive application triggers:\n\nDevice posture check (patches, antivirus)\n\nUser authentication (MFA)\n\nRole-based access check\n\nOnly approved access is granted\n\nBenefits:\n\nReduces lateral movement in case of breaches\n\nImproves protection for remote and hybrid work environments\n\nSupports compliance with regulations (NIST, GDPR, HIPAA)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Zero Trust assumes:",
+                "options": [
+                  "All internal traffic is safe",
+                  "No user or device is trusted by default"
+                ],
+                "answer": "No user or device is trusted by default"
+              },
+              {
+                "question": "Least privilege access means:",
+                "options": [
+                  "Users have full permissions",
+                  "Users have only necessary permissions"
+                ],
+                "answer": "Users have only necessary permissions"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Containing Threats with Network Segmentation",
+            "summary": "Microsegmentation breaks networks into smaller zones to limit lateral movement if a breach occurs.\n\nKey Techniques:\n\nVLAN-based segmentation\n\nSoftware-Defined Networking (SDN) policies\n\nHost-level firewalls\n\nExample:\n\nWeb server in one segment, database in another\n\nEven if web server is compromised, attacker cannot access database without authentication and policy approval\n\nDiagram Description (for app content):\n\nNetwork divided into microsegments with access control points\n\nTraffic between segments monitored and restricted\n\nBenefits:\n\nLimits impact of breaches\n\nSimplifies monitoring and auditing\n\nEnables granular access control",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Microsegmentation limits:",
+                "options": [
+                  "Network speed",
+                  "Lateral movement of attackers"
+                ],
+                "answer": "Lateral movement of attackers"
+              },
+              {
+                "question": "SDN can be used to:",
+                "options": [
+                  "Programmatically enforce microsegmentation"
+                ],
+                "answer": "Programmatically enforce microsegmentation"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Real-Time Security Enforcement",
+            "summary": "Continuous verification ensures that users and devices remain compliant throughout the session.\n\nKey Elements:\n\nIdentity verification at every request\n\nDevice posture checks (OS patches, antivirus, encryption)\n\nBehavior analytics to detect anomalies\n\nWorkflow Example:\n\nUser logs in from remote device\n\nSystem checks device posture\n\nAnomalous behavior detected → access reduced or blocked\n\nSecurity team alerted\n\nTools and Technologies:\n\nSIEM (Security Information and Event Management)\n\nUEBA (User and Entity Behavior Analytics)\n\nCloud Access Security Brokers (CASB)\n\nBenefits:\n\nEarly detection of suspicious activity\n\nLimits potential damage from compromised accounts\n\nProvides visibility across cloud and on-premises environments",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Continuous verification ensures:",
+                "options": [
+                  "User/device is trusted only at login",
+                  "User/device is verified continuously"
+                ],
+                "answer": "User/device is verified continuously"
+              },
+              {
+                "question": "UEBA helps detect:",
+                "options": [
+                  "Misconfigurations",
+                  "Anomalous user behavior"
+                ],
+                "answer": "Anomalous user behavior"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Securing the Endpoint",
+            "summary": "Device posture refers to the security state of the device attempting access. Zero Trust requires checks before granting access.\n\nKey Checks:\n\nOS and software patch level\n\nAntivirus and malware protection\n\nEncryption of data at rest\n\nCompliance with security policies\n\nExample:\n\nEmployee attempts to access sensitive data from laptop with outdated antivirus\n\nAccess is denied until device is remediated\n\nBest Practices:\n\nImplement endpoint detection and response (EDR) tools\n\nAutomate compliance checks before granting access\n\nEducate users on endpoint security hygiene",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Device posture check ensures:",
+                "options": [
+                  "Device meets security requirements",
+                  "Network speed is optimal"
+                ],
+                "answer": "Device meets security requirements"
+              },
+              {
+                "question": "Endpoint security is critical because:",
+                "options": [
+                  "It prevents physical theft",
+                  "It ensures device trustworthiness"
+                ],
+                "answer": "It ensures device trustworthiness"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Designing and Enforcing Policies",
+            "summary": "Policies define how access is granted, monitored, and revoked in Zero Trust.\n\nSteps for Implementation:\n\nDefine critical assets and classify sensitivity\n\nMap users, devices, and applications\n\nSet access policies based on least privilege, role, and context\n\nDeploy enforcement mechanisms (SDN, CASB, MFA)\n\nContinuously monitor and adjust policies\n\nExample Scenario:\n\nFinance team requires access to accounting system only during office hours\n\nUsers accessing from unmanaged devices → MFA triggered or access blocked\n\nSuspicious activity → alerts sent to security operations center (SOC)\n\nBest Practices:\n\nAutomate policy enforcement\n\nConduct regular audits and penetration tests\n\nIntegrate with IAM and monitoring tools",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Zero Trust policies enforce:",
+                "options": [
+                  "Network-wide trust",
+                  "Granular access control based on roles, devices, and context"
+                ],
+                "answer": "Granular access control based on roles, devices, and context"
+              },
+              {
+                "question": "Continuous monitoring helps:",
+                "options": [
+                  "Reduce compliance audits",
+                  "Detect anomalies in real time"
+                ],
+                "answer": "Detect anomalies in real time"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_6",
+        "title": "Automation & DevOps for IT Experts",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding DevOps Culture and Automation",
+            "summary": "DevOps combines development and operations to enable faster, reliable, and automated delivery of applications. Automation is a core principle to reduce human error and improve efficiency.\n\nKey Principles of DevOps:\n\nCollaboration: Development, operations, and security teams work together\n\nContinuous Integration (CI): Code changes are automatically tested and integrated\n\nContinuous Delivery (CD): Code is deployed automatically to staging/production\n\nAutomation: Infrastructure, testing, and deployment are automated\n\nExample Scenario:\n\nDeveloper pushes code to repository\n\nCI pipeline automatically builds, tests, and validates code\n\nCD pipeline deploys the application to production automatically\n\nBenefits:\n\nFaster application delivery\n\nReduced manual errors\n\nIncreased reliability and consistency",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "DevOps combines:",
+                "options": [
+                  "Development and Security only",
+                  "Development and Operations"
+                ],
+                "answer": "Development and Operations"
+              },
+              {
+                "question": "CI/CD pipelines help:",
+                "options": [
+                  "Manual deployment",
+                  "Automate build and deployment"
+                ],
+                "answer": "Automate build and deployment"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Automating Infrastructure Deployment",
+            "summary": "IaC allows managing and provisioning infrastructure using code, reducing human error and enabling version control.\n\nKey Tools:\n\nTerraform: Multi-cloud provisioning, declarative syntax\n\nAnsible: Automates configuration and deployment\n\nCloudFormation: AWS-specific, template-driven infrastructure\n\nExample Workflow:\n\nDefine VPC, subnets, and security groups in Terraform template\n\nExecute Terraform plan → provisions resources automatically\n\nApply version control to templates → consistent deployments across environments\n\nBenefits:\n\nRepeatable and reliable deployments\n\nQuick rollback in case of failures\n\nVersion control for infrastructure changes",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IaC allows:",
+                "options": [
+                  "Manual provisioning",
+                  "Infrastructure provisioning with code"
+                ],
+                "answer": "Infrastructure provisioning with code"
+              },
+              {
+                "question": "Terraform is used for:",
+                "options": [
+                  "Software development",
+                  "Automating cloud infrastructure"
+                ],
+                "answer": "Automating cloud infrastructure"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Managing Servers and Applications Consistently",
+            "summary": "Configuration management ensures all systems are configured consistently and automatically.\n\nKey Tools:\n\nAnsible: Agentless automation using YAML playbooks\n\nPuppet: Declarative system configuration\n\nChef: Infrastructure automation using recipes\n\nExample Scenario:\n\nDeploy 50 Linux servers\n\nAnsible playbook installs required packages, sets firewall rules, configures SSH\n\nServers are consistent and compliant with security standards\n\nBenefits:\n\nReduced configuration drift\n\nFaster provisioning\n\nEasier compliance management",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Configuration management tools:",
+                "options": [
+                  "Automate server setup",
+                  "Only monitor network"
+                ],
+                "answer": "Automate server setup"
+              },
+              {
+                "question": "Ansible uses:",
+                "options": [
+                  "YAML playbooks",
+                  "Python scripts only"
+                ],
+                "answer": "YAML playbooks"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Automating Application Build, Test, and Deployment",
+            "summary": "CI/CD pipelines are automated workflows that build, test, and deploy code continuously.\n\nPipeline Stages:\n\nBuild: Compile code and create artifacts\n\nTest: Run automated tests (unit, integration, security)\n\nDeploy: Deploy to staging/production\n\nMonitor: Continuous feedback and logging\n\nExample Workflow:\n\nDeveloper commits code to Git repository\n\nCI pipeline runs unit tests → generates build artifact\n\nCD pipeline deploys artifact to staging → automated smoke tests\n\nApproved artifact deployed to production\n\nBenefits:\n\nFaster release cycles\n\nReduced manual errors\n\nContinuous feedback for quality improvement",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "CI/CD pipelines automate:",
+                "options": [
+                  "Code building and deployment",
+                  "Only networking"
+                ],
+                "answer": "Code building and deployment"
+              },
+              {
+                "question": "CI stands for:",
+                "options": [
+                  "Continuous Improvement",
+                  "Continuous Integration"
+                ],
+                "answer": "Continuous Integration"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Applying DevOps Principles to Networks",
+            "summary": "Network automation applies DevOps principles to networking, reducing manual CLI configuration.\n\nKey Techniques:\n\nAPIs: Configure devices programmatically\n\nPython scripts: Automate repetitive tasks\n\nSDN controllers: Centralized network control\n\nExample Scenario:\n\nConfigure 100 switches using Python and Netmiko\n\nUse Ansible to push configuration changes to routers\n\nMonitor changes with automated scripts\n\nBenefits:\n\nFaster deployment of network configurations\n\nReduced human errors\n\nCentralized management and monitoring",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Network automation reduces:",
+                "options": [
+                  "Errors",
+                  "Hardware costs"
+                ],
+                "answer": "Errors"
+              },
+              {
+                "question": "Python in networking is used for:",
+                "options": [
+                  "Cable testing",
+                  "Automation and configuration"
+                ],
+                "answer": "Automation and configuration"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Continuous Monitoring of Systems and Networks",
+            "summary": "Monitoring and observability ensure that infrastructure, applications, and networks are performing optimally.\n\nKey Tools:\n\nPrometheus & Grafana: Metrics collection and visualization\n\nELK Stack (Elasticsearch, Logstash, Kibana): Log aggregation and analysis\n\nNagios / Zabbix: Traditional infrastructure monitoring\n\nWorkflow Example:\n\nCollect metrics from servers, network devices, and applications\n\nVisualize in Grafana dashboards\n\nTrigger alerts on anomalies (CPU spikes, packet loss)\n\nAutomatically remediate minor issues with scripts\n\nBenefits:\n\nEarly detection of failures\n\nPerformance optimization\n\nData-driven decision-making",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Observability involves:",
+                "options": [
+                  "Collecting and analyzing system data",
+                  "Only monitoring physical devices"
+                ],
+                "answer": "Collecting and analyzing system data"
+              },
+              {
+                "question": "Grafana is used for:",
+                "options": [
+                  "Visualizing metrics",
+                  "Running CI pipelines"
+                ],
+                "answer": "Visualizing metrics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_7",
+        "title": "Enterprise Security Operations & SOC",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Introduction to Security Operations",
+            "summary": "Security Operations (SecOps) focuses on monitoring, detecting, and responding to cybersecurity incidents across an organization. It combines people, processes, and technology to protect digital assets.\n\nKey Components:\n\nMonitoring: Continuous surveillance of systems, networks, and applications\n\nDetection: Identifying suspicious activity using alerts, logs, and threat intelligence\n\nResponse: Containing and mitigating security incidents\n\nRecovery: Restoring affected systems to normal operations\n\nExample Scenario:\n\nSIEM alerts detect unusual login attempts on critical server\n\nSOC team investigates and finds a compromised account\n\nAccount is locked, attack mitigated, and incident documented\n\nBenefits:\n\nReduces dwell time of attackers\n\nImproves incident response efficiency\n\nStrengthens overall cybersecurity posture",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Security Operations focus on:",
+                "options": [
+                  "Monitoring, detecting, responding",
+                  "Only monitoring"
+                ],
+                "answer": "Monitoring, detecting, responding"
+              },
+              {
+                "question": "SOC stands for:",
+                "options": [
+                  "Security Operations Center",
+                  "Systems Operations Control"
+                ],
+                "answer": "Security Operations Center"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Understanding SOC Team Structure",
+            "summary": "A Security Operations Center (SOC) is a centralized unit that monitors, detects, and responds to security events.\n\nSOC Roles:\n\nTier 1 Analyst: Monitors alerts, performs initial triage\n\nTier 2 Analyst: Investigates incidents, escalates complex cases\n\nTier 3 Analyst / Threat Hunter: Performs deep analysis, forensic investigation\n\nSOC Manager: Oversees operations, ensures SLA compliance\n\nIncident Response Team: Handles containment and remediation\n\nExample Workflow:\n\nTier 1 analyst receives alert\n\nTier 2 analyst investigates logs and network activity\n\nTier 3 analyst identifies root cause and recommends remediation\n\nSOC manager reports to management\n\nBenefits:\n\nClear division of responsibility\n\nFaster and more effective incident handling\n\nBetter documentation and accountability",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Tier 1 SOC analysts mainly:",
+                "options": [
+                  "Investigate deeply",
+                  "Monitor and triage alerts"
+                ],
+                "answer": "Monitor and triage alerts"
+              },
+              {
+                "question": "SOC Manager ensures:",
+                "options": [
+                  "Security controls",
+                  "Operational oversight"
+                ],
+                "answer": "Operational oversight"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Proactive Security Measures",
+            "summary": "Threat intelligence and hunting involve identifying potential threats before they impact systems.\n\nThreat Intelligence Sources:\n\nOpen-source intelligence (OSINT)\n\nCommercial threat feeds\n\nInternal security logs\n\nThreat Hunting Techniques:\n\nHypothesis-driven analysis of unusual network traffic\n\nSearching for indicators of compromise (IoCs)\n\nLeveraging SIEM and UEBA tools\n\nExample Scenario:\n\nSOC analyst detects unusual outbound traffic from a workstation\n\nThreat hunting reveals malware attempting data exfiltration\n\nRemediation: isolate system, remove malware, patch vulnerabilities\n\nBenefits:\n\nReduces attack surface proactively\n\nImproves readiness for advanced persistent threats (APTs)\n\nEnhances incident response speed",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Threat hunting is:",
+                "options": [
+                  "Reactive only",
+                  "Proactive"
+                ],
+                "answer": "Proactive"
+              },
+              {
+                "question": "IoCs help identify:",
+                "options": [
+                  "Potential security threats",
+                  "Application bugs"
+                ],
+                "answer": "Potential security threats"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Centralized Monitoring and Analysis",
+            "summary": "Security Information and Event Management (SIEM) tools collect, analyze, and correlate logs from multiple sources to detect threats.\n\nKey Functions:\n\nLog aggregation from servers, firewalls, applications\n\nReal-time alerting for suspicious activity\n\nEvent correlation and incident prioritization\n\nExample Workflow:\n\nSIEM collects logs from endpoints and network devices\n\nCorrelates multiple failed login attempts across servers\n\nGenerates high-priority alert for SOC investigation\n\nPopular Tools:\n\nSplunk, ELK Stack, QRadar, ArcSight\n\nBenefits:\n\nCentralized visibility\n\nFaster detection of security events\n\nSupports regulatory compliance",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SIEM helps:",
+                "options": [
+                  "Collect, correlate, and alert on logs",
+                  "Only store logs"
+                ],
+                "answer": "Collect, correlate, and alert on logs"
+              },
+              {
+                "question": "Log correlation helps:",
+                "options": [
+                  "Reduce false positives",
+                  "Increase alert volume"
+                ],
+                "answer": "Reduce false positives"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Responding Effectively to Security Incidents",
+            "summary": "Incident response (IR) ensures quick and effective handling of security events.\n\nIR Phases (NIST framework):\n\nPreparation: Policies, playbooks, and tools ready\n\nIdentification: Detect and confirm security incident\n\nContainment: Limit impact (short-term and long-term)\n\nEradication: Remove threat and vulnerabilities\n\nRecovery: Restore systems to normal operation\n\nLessons Learned: Document and improve processes\n\nExample Scenario:\n\nMalware infection detected on multiple workstations\n\nContainment: isolate affected machines from network\n\nEradication: remove malware, patch vulnerabilities\n\nRecovery: restore systems from clean backups\n\nLessons learned: update endpoint protection rules\n\nBenefits:\n\nMinimizes business impact\n\nImproves team readiness\n\nReduces future risk",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Containment phase involves:",
+                "options": [
+                  "Restoring systems",
+                  "Limiting impact of incident"
+                ],
+                "answer": "Limiting impact of incident"
+              },
+              {
+                "question": "Lessons learned help:",
+                "options": [
+                  "Prevent recurrence",
+                  "Increase alert spam"
+                ],
+                "answer": "Prevent recurrence"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Detecting Sophisticated Threats",
+            "summary": "Advanced monitoring uses behavior analytics, anomaly detection, and AI-driven tools to identify threats.\n\nTechniques:\n\nUEBA: Detects unusual user/device behavior\n\nThreat intelligence integration: correlates global threat data\n\nAnomaly detection: identifies deviations from normal patterns\n\nExample Scenario:\n\nUser downloads large volumes of sensitive data at 2 AM\n\nUEBA flags behavior as abnormal → SOC investigates\n\nThreat blocked before exfiltration occurs\n\nBenefits:\n\nDetects sophisticated and insider threats\n\nReduces dwell time of attackers\n\nProvides actionable insights for SOC",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "UEBA detects:",
+                "options": [
+                  "Hardware failures",
+                  "Abnormal user/device behavior"
+                ],
+                "answer": "Abnormal user/device behavior"
+              },
+              {
+                "question": "AI in threat analytics helps:",
+                "options": [
+                  "Automate detection",
+                  "Replace SOC entirely"
+                ],
+                "answer": "Automate detection"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_8",
+        "title": "Network Automation & Advanced Scripting",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Why Network Automation Matters",
+            "summary": "Network automation leverages software, scripts, and APIs to configure, monitor, and manage network devices automatically.\n\nBenefits:\n\nReduces human errors\n\nSpeeds up deployments\n\nEnsures consistent configurations\n\nSupports large-scale networks that are difficult to manage manually\n\nExample Scenario:\n\nCompany manages 500 routers and switches\n\nPython scripts push VLAN configurations to all devices simultaneously\n\nResult: Zero misconfigurations and faster deployment\n\nKey Technologies:\n\nPython scripting\n\nREST APIs\n\nSDN controllers\n\nAnsible and automation frameworks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Network automation reduces:",
+                "options": [
+                  "Errors",
+                  "Hardware costs"
+                ],
+                "answer": "Errors"
+              },
+              {
+                "question": "Manual CLI is replaced by:",
+                "options": [
+                  "Scripts and automation"
+                ],
+                "answer": "Scripts and automation"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Automating Network Tasks with APIs",
+            "summary": "APIs allow software to communicate with network devices programmatically.\n\nTypes:\n\nREST APIs (most common)\n\nNETCONF/YANG APIs for device configuration\n\nExample Use Cases:\n\nQuery router interface status\n\nPush ACL configurations automatically\n\nIntegrate network monitoring with dashboards\n\nWorkflow Example:\n\nScript sends API request to switch\n\nRetrieves current VLAN configuration\n\nPushes updates based on predefined policy\n\nBenefits:\n\nReduces repetitive CLI tasks\n\nEnables central monitoring and control\n\nSupports multi-vendor networks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Most common API type in networking:",
+                "options": [
+                  "FTP",
+                  "REST"
+                ],
+                "answer": "REST"
+              },
+              {
+                "question": "APIs are used to:",
+                "options": [
+                  "Communicate between software and devices"
+                ],
+                "answer": "Communicate between software and devices"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Scripting Networks with Python",
+            "summary": "Python is widely used in network automation due to its simplicity, readability, and large library ecosystem.\n\nPopular Libraries:\n\nNetmiko: SSH connections to network devices\n\nParamiko: Low-level SSH automation\n\nNAPALM: Multi-vendor network automation\n\nPyATS / Genie: Testing and validation\n\nExample Python Script:\n\nfrom netmiko import ConnectHandler\n\ndevice = {\n\n'device_type': 'cisco_ios',\n\n'host': '10.0.0.1',\n\n'username': 'admin',\n\n'password': 'password',\n\n}\n\nconnection = ConnectHandler(**device)\n\noutput = connection.send_command(\"show ip interface brief\")\n\nprint(output)\n\nconnection.disconnect()\n\nUse Cases:\n\nAutomating VLAN or interface configuration\n\nCollecting device stats for monitoring\n\nIntegrating with monitoring dashboards",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Netmiko is used for:",
+                "options": [
+                  "Gaming",
+                  "Network automation"
+                ],
+                "answer": "Network automation"
+              },
+              {
+                "question": "Python scripts can:",
+                "options": [
+                  "Configure devices automatically",
+                  "Replace physical routers"
+                ],
+                "answer": "Configure devices automatically"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Software-Defined Networking for Automation",
+            "summary": "SDN separates the control plane (decision-making) from the data plane (traffic forwarding). A centralized controller manages the network, enabling automation and programmability.\n\nBenefits:\n\nCentralized network management\n\nDynamic policy enforcement\n\nEasier integration with automation tools\n\nExample Scenario:\n\nController automatically reroutes traffic when link congestion is detected\n\nFirewall rules dynamically applied across multiple switches\n\nKey Technologies:\n\nOpenFlow\n\nCisco ACI, VMware NSX\n\nSDN APIs",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SDN separates:",
+                "options": [
+                  "Hardware",
+                  "Control and data planes"
+                ],
+                "answer": "Control and data planes"
+              },
+              {
+                "question": "SDN allows:",
+                "options": [
+                  "Manual CLI",
+                  "Centralized automated control"
+                ],
+                "answer": "Centralized automated control"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Scaling Network Automation",
+            "summary": "Automation is essential in large, multi-vendor enterprise networks.\n\nUse Cases:\n\nBulk VLAN or interface configuration\n\nAutomated backup of device configurations\n\nDeploying new sites with standardized templates\n\nIntegrating monitoring, alerting, and remediation\n\nWorkflow Example:\n\nDefine network template in Ansible\n\nApply template across all switches and routers\n\nAutomatically verify configuration compliance\n\nTrigger alerts if any deviation occurs\n\nBenefits:\n\nTime savings\n\nReduced errors\n\nConsistent configuration across enterprise networks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Advanced network automation improves:",
+                "options": [
+                  "Deployment speed",
+                  "Manual work"
+                ],
+                "answer": "Deployment speed"
+              },
+              {
+                "question": "Ansible is used for:",
+                "options": [
+                  "Storage",
+                  "Automating device configuration"
+                ],
+                "answer": "Automating device configuration"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_9",
+        "title": "Advanced Threat Hunting & Cyber Defense",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Proactive Threat Detection",
+            "summary": "Threat hunting is the proactive search for threats or attackers in the network before they cause damage. Unlike reactive security, hunting identifies stealthy threats, such as advanced persistent threats (APTs).\n\nKey Principles:\n\nHypothesis-driven: Analysts form hypotheses based on known attack patterns\n\nData-driven: Logs, endpoints, network traffic, and alerts are analyzed\n\nContinuous: Hunting is not a one-time task; it’s ongoing\n\nExample Scenario:\n\nAnalyst suspects unusual lateral movement\n\nQueries endpoint logs and network flows\n\nDiscovers malware beaconing to an external C2 server\n\nBenefits:\n\nReduces dwell time of attackers\n\nPrevents large-scale incidents\n\nImproves SOC readiness",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Threat hunting is:",
+                "options": [
+                  "Proactive",
+                  "Reactive only"
+                ],
+                "answer": "Proactive"
+              },
+              {
+                "question": "APT stands for:",
+                "options": [
+                  "Advanced Persistent Threat",
+                  "Automatic Protection Tool"
+                ],
+                "answer": "Advanced Persistent Threat"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Using Intelligence to Hunt Threats",
+            "summary": "Threat intelligence helps prioritize threats and guide hunting activities.\n\nSources:\n\nOpen-source intelligence (OSINT)\n\nCommercial threat feeds\n\nInternal logs and past incidents\n\nExample Use Case:\n\nThreat feed reports new malware targeting financial systems\n\nAnalysts search for indicators of compromise (IoCs) in internal logs\n\nImmediate mitigation is applied to affected endpoints\n\nBenefits:\n\nSpeeds up detection\n\nReduces false positives\n\nProvides context for investigation",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Threat intelligence helps:",
+                "options": [
+                  "Guide threat hunting",
+                  "Only generate alerts"
+                ],
+                "answer": "Guide threat hunting"
+              },
+              {
+                "question": "IoCs can include:",
+                "options": [
+                  "IP addresses, domains, file hashes"
+                ],
+                "answer": "IP addresses, domains, file hashes"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Monitoring Endpoints for Advanced Threats",
+            "summary": "EDR tools provide real-time visibility and response capabilities for endpoints.\n\nKey Functions:\n\nMonitor processes and system activity\n\nDetect anomalies and suspicious behavior\n\nRespond by isolating or remediating threats\n\nExample Scenario:\n\nMalware attempts to escalate privileges on a workstation\n\nEDR detects unusual process creation and blocks it\n\nAlerts SOC for further investigation\n\nBenefits:\n\nRapid containment of threats\n\nDetailed forensic data for analysis\n\nIntegration with SIEM and SOC workflows",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "EDR provides:",
+                "options": [
+                  "Endpoint visibility and response",
+                  "Only firewall rules"
+                ],
+                "answer": "Endpoint visibility and response"
+              },
+              {
+                "question": "EDR helps detect:",
+                "options": [
+                  "Unusual behavior and malware"
+                ],
+                "answer": "Unusual behavior and malware"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Detecting Threats in Network Traffic",
+            "summary": "Network analytics helps identify malicious activity and anomalies in traffic patterns.\n\nTechniques:\n\nFlow analysis (NetFlow, sFlow)\n\nDeep packet inspection\n\nBehavioral modeling of normal traffic\n\nExample Scenario:\n\nSudden large data transfer from internal server to unknown IP\n\nNetwork analytics flags it as abnormal\n\nSOC isolates the traffic and investigates\n\nBenefits:\n\nEarly detection of exfiltration\n\nReduces impact of insider threats\n\nComplements endpoint and SIEM monitoring",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Network analytics can detect:",
+                "options": [
+                  "Insider threats and exfiltration",
+                  "Only phishing emails"
+                ],
+                "answer": "Insider threats and exfiltration"
+              },
+              {
+                "question": "NetFlow is used for:",
+                "options": [
+                  "Endpoint monitoring",
+                  "Network traffic analysis"
+                ],
+                "answer": "Network traffic analysis"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Simulating and Defending Against Attacks",
+            "summary": "Red Team: Simulates attackers to test defenses\n\nBlue Team: Defends and monitors systems\n\nPurple Team: Coordinates red and blue teams for continuous improvement\n\nExample Exercise:\n\nRed team performs simulated phishing attack\n\nBlue team detects and mitigates the attack\n\nLessons learned are documented to improve defenses\n\nBenefits:\n\nIdentifies weaknesses before attackers do\n\nImproves incident response\n\nEnhances security maturity",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Red Team simulates:",
+                "options": [
+                  "Attacks",
+                  "Defense only"
+                ],
+                "answer": "Attacks"
+              },
+              {
+                "question": "Purple Team:",
+                "options": [
+                  "Coordinates red and blue teams",
+                  "Monitors logs only"
+                ],
+                "answer": "Coordinates red and blue teams"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Effective Response to Detected Threats",
+            "summary": "Once threats are detected, mitigation and response are critical.\n\nTechniques:\n\nIsolate compromised systems\n\nApply patches and configuration fixes\n\nRevoke compromised credentials\n\nMonitor for recurrence\n\nExample Scenario:\n\nAnalyst identifies ransomware infection on workstation\n\nSystem is isolated, backups restored, threat eradicated\n\nSOC updates playbooks for faster future response\n\nBenefits:\n\nMinimizes operational impact\n\nPrevents propagation of threats\n\nStrengthens long-term security posture",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Immediate mitigation of threats includes:",
+                "options": [
+                  "Isolating affected systems",
+                  "Running backups only"
+                ],
+                "answer": "Isolating affected systems"
+              },
+              {
+                "question": "Updating playbooks improves:",
+                "options": [
+                  "Future response efficiency"
+                ],
+                "answer": "Future response efficiency"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_10",
+        "title": "Comprehensive CCIE-Level Troubleshooting & Lab Practices",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Structured Troubleshooting at Expert Level",
+            "summary": "At the CCIE level, troubleshooting requires a methodical approach, combining deep protocol knowledge, logical thinking, and hands-on lab skills.\n\nCore Steps:\n\nIdentify: Gather symptoms and affected systems\n\nHypothesize: Predict potential root causes\n\nTest: Use CLI commands, network tools, and simulations\n\nResolve: Implement fixes and verify outcomes\n\nDocument: Log steps for audit and repeatability\n\nExample Workflow:\n\nUsers report intermittent connectivity\n\nHypothesis: OSPF route flapping\n\nCLI check shows interface errors → correct interface configuration\n\nVerification: Ping tests and routing table stability\n\nBenefits:\n\nReduces troubleshooting time\n\nMinimizes configuration errors\n\nProvides repeatable procedures for complex networks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "First step in troubleshooting is:",
+                "options": [
+                  "Guessing the solution",
+                  "Identifying symptoms"
+                ],
+                "answer": "Identifying symptoms"
+              },
+              {
+                "question": "Documentation helps:",
+                "options": [
+                  "Repeatable troubleshooting",
+                  "Only hardware replacement"
+                ],
+                "answer": "Repeatable troubleshooting"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "CCIE-Level Routing and Switching",
+            "summary": "Expert-level troubleshooting requires protocol analysis and advanced tools.\n\nKey Areas:\n\nOSPF, EIGRP, BGP: Neighbor relationships, route propagation\n\nVLAN & STP: Loop detection, trunk verification\n\nLayer 2/3 Connectivity: Ping, traceroute, and packet capture\n\nCLI Commands:\n\nshow ip route, show running-config, show spanning-tree\n\nDebug commands (used carefully in production)\n\nExample Scenario:\n\nBGP neighbor not establishing\n\nCheck authentication, AS numbers, route policies\n\nIssue resolved by correcting MD5 password\n\nBenefits:\n\nQuick isolation of routing or switching issues\n\nAccurate resolution of multi-vendor network problems\n\nEssential for CCIE practical labs and real-world networks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "BGP neighbor issues often relate to:",
+                "options": [
+                  "Authentication or AS mismatch",
+                  "VLAN assignment"
+                ],
+                "answer": "Authentication or AS mismatch"
+              },
+              {
+                "question": "STP troubleshooting focuses on:",
+                "options": [
+                  "Loops and blocked ports",
+                  "Firewall rules"
+                ],
+                "answer": "Loops and blocked ports"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Wide Area Network Issue Resolution",
+            "summary": "WANs and MPLS networks require advanced techniques for performance and connectivity issues.\n\nKey Areas:\n\nMPLS LDP, VRF, and route leaking\n\nQoS policies and traffic shaping\n\nLatency, jitter, and packet loss analysis\n\nExample Workflow:\n\nCustomer reports slow VPN traffic\n\nCheck MPLS LSPs, QoS configuration, and congestion points\n\nAdjust QoS or re-route traffic for optimal performance\n\nBenefits:\n\nEnsures SLA compliance\n\nMaintains high-quality connectivity\n\nSupports enterprise-scale WAN troubleshooting",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "MPLS troubleshooting often checks:",
+                "options": [
+                  "LSPs and VRFs",
+                  "HTTP headers"
+                ],
+                "answer": "LSPs and VRFs"
+              },
+              {
+                "question": "QoS ensures:",
+                "options": [
+                  "Priority traffic delivery",
+                  "VLAN assignment"
+                ],
+                "answer": "Priority traffic delivery"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Security Incident Diagnosis",
+            "summary": "Expert troubleshooting includes identifying security-related network issues.\n\nKey Areas:\n\nFirewall ACLs, NAT, and VPN issues\n\nIntrusion detection alerts and logs\n\nAuthentication and access failures\n\nExample Scenario:\n\nUsers cannot access a corporate application\n\nCheck firewall ACLs and VPN logs\n\nMisconfigured ACL blocking traffic → corrected\n\nBenefits:\n\nMaintains secure and functional networks\n\nReduces downtime caused by misconfigurations\n\nEnhances incident response skills",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Firewall ACL misconfiguration can cause:",
+                "options": [
+                  "Access denial",
+                  "Faster routing"
+                ],
+                "answer": "Access denial"
+              },
+              {
+                "question": "VPN troubleshooting often checks:",
+                "options": [
+                  "Policies, certificates, and tunnels"
+                ],
+                "answer": "Policies, certificates, and tunnels"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Hands-On Expert Lab Practices",
+            "summary": "CCIE-level labs are simulated or real networks where learners practice troubleshooting in a controlled environment.\n\nKey Techniques:\n\nUse GNS3, EVE-NG, or physical lab racks\n\nSimulate multi-vendor networks\n\nApply scenarios with VLANs, BGP, MPLS, QoS, NAT, and security policies\n\nTime-bound exercises for efficiency\n\nExample Lab Scenario:\n\nConfigure MPLS VPN across three sites\n\nIntroduce a routing loop or misconfigured VLAN\n\nDiagnose and resolve issues within lab timer\n\nBenefits:\n\nBuilds confidence for real-world networks\n\nReinforces troubleshooting methodology\n\nEssential for CCIE exam preparation",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "CCIE labs focus on:",
+                "options": [
+                  "Simulated and real network scenarios",
+                  "Only theory"
+                ],
+                "answer": "Simulated and real network scenarios"
+              },
+              {
+                "question": "Lab practice helps:",
+                "options": [
+                  "Improve hands-on troubleshooting skills",
+                  "Memorize command references only"
+                ],
+                "answer": "Improve hands-on troubleshooting skills"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "End-to-End Problem Solving",
+            "summary": "Combining all skills learned:\n\nWorkflow:\n\nGather data from users and monitoring tools\n\nAnalyze routing, switching, security, and WAN logs\n\nApply troubleshooting methodology\n\nImplement fixes and validate resolution\n\nDocument findings for knowledge base\n\nExample Scenario:\n\nIntermittent connectivity in data center\n\nAnalyze switch STP logs, VLAN assignment, router routes, firewall logs\n\nIdentify misconfigured VLAN → correct and verify connectivity\n\nBenefits:\n\nHolistic approach to complex networks\n\nReduces time to resolution\n\nSupports enterprise and CCIE lab environments",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Final step in troubleshooting is:",
+                "options": [
+                  "Guessing",
+                  "Documenting findings"
+                ],
+                "answer": "Documenting findings"
+              },
+              {
+                "question": "A holistic approach helps:",
+                "options": [
+                  "Solve complex multi-layer issues"
+                ],
+                "answer": "Solve complex multi-layer issues"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_expert_final_module",
+        "title": "Course Final Quiz",
+        "lessons": [
+          {
+            "id": "it_expert_final_lesson",
+            "title": "IT Expert Course — Advanced Final Quiz",
+            "summary": "Final Course Quiz. Please complete the following questions to finish the course.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the primary benefit of cloud computing?",
+                "options": [
+                  "Fixed infrastructure costs",
+                  "On-demand scalable resources",
+                  "Dedicated hardware only",
+                  "Manual server maintenance"
+                ],
+                "answer": "On-demand scalable resources"
+              },
+              {
+                "question": "IaaS provides:",
+                "options": [
+                  "Virtualized computing resources",
+                  "Full application software",
+                  "User authentication only",
+                  "Network cabling"
+                ],
+                "answer": "Virtualized computing resources"
+              },
+              {
+                "question": "PaaS is mainly used for:",
+                "options": [
+                  "Managing physical servers",
+                  "Deploying applications without managing underlying hardware",
+                  "Database backup only",
+                  "Network automation"
+                ],
+                "answer": "Deploying applications without managing underlying hardware"
+              },
+              {
+                "question": "Virtualization allows:",
+                "options": [
+                  "Running multiple OS instances on a single physical server",
+                  "Dedicated hardware only",
+                  "Faster physical cabling",
+                  "Manual system management"
+                ],
+                "answer": "Running multiple OS instances on a single physical server"
+              },
+              {
+                "question": "Hypervisors are:",
+                "options": [
+                  "Software that manages virtual machines",
+                  "Network switches",
+                  "Cloud service providers",
+                  "Firewall devices"
+                ],
+                "answer": "Software that manages virtual machines"
+              },
+              {
+                "question": "Benefits of virtualization include:",
+                "options": [
+                  "Increased hardware cost",
+                  "Better resource utilization",
+                  "Only security enhancement",
+                  "Fixed bandwidth allocation"
+                ],
+                "answer": "Better resource utilization"
+              },
+              {
+                "question": "MFA stands for:",
+                "options": [
+                  "Multi-Factor Authentication",
+                  "Main Firewall Access",
+                  "Managed File Access",
+                  "Multi-Form Access"
+                ],
+                "answer": "Multi-Factor Authentication"
+              },
+              {
+                "question": "Least privilege access ensures:",
+                "options": [
+                  "Users have full system access",
+                  "Users have only necessary permissions",
+                  "Administrators lose rights",
+                  "Automatic user creation"
+                ],
+                "answer": "Users have only necessary permissions"
+              },
+              {
+                "question": "SSO allows:",
+                "options": [
+                  "Single login for multiple systems",
+                  "Multiple logins per system",
+                  "Password-free access without verification",
+                  "Only cloud authentication"
+                ],
+                "answer": "Single login for multiple systems"
+              },
+              {
+                "question": "Zero Trust assumes:",
+                "options": [
+                  "All internal users are trusted",
+                  "No user or device is trusted by default",
+                  "Only external users are verified",
+                  "Only devices on VLANs are trusted"
+                ],
+                "answer": "No user or device is trusted by default"
+              },
+              {
+                "question": "Microsegmentation helps:",
+                "options": [
+                  "Speed network traffic",
+                  "Limit lateral movement of attackers",
+                  "Reduce bandwidth usage",
+                  "Centralize authentication"
+                ],
+                "answer": "Limit lateral movement of attackers"
+              },
+              {
+                "question": "Continuous verification involves:",
+                "options": [
+                  "Checking users/devices only at login",
+                  "Verifying users/devices continuously",
+                  "Checking devices monthly",
+                  "Authentication once per VLAN"
+                ],
+                "answer": "Verifying users/devices continuously"
+              },
+              {
+                "question": "DevOps combines:",
+                "options": [
+                  "Development and Security",
+                  "Development and Operations",
+                  "Operations and Network Cabling",
+                  "Development and Networking"
+                ],
+                "answer": "Development and Operations"
+              },
+              {
+                "question": "IaC allows:",
+                "options": [
+                  "Manual server setup",
+                  "Provisioning infrastructure with code",
+                  "Only patch management",
+                  "Endpoint configuration manually"
+                ],
+                "answer": "Provisioning infrastructure with code"
+              },
+              {
+                "question": "CI/CD pipelines help:",
+                "options": [
+                  "Automate building, testing, and deployment",
+                  "Only monitor networks",
+                  "Only configure switches",
+                  "Manage VLANs"
+                ],
+                "answer": "Automate building, testing, and deployment"
+              },
+              {
+                "question": "SOC stands for:",
+                "options": [
+                  "Security Operations Center",
+                  "System Operations Control",
+                  "Security Orchestration Console",
+                  "Service Operations Committee"
+                ],
+                "answer": "Security Operations Center"
+              },
+              {
+                "question": "Tier 1 SOC analysts mainly:",
+                "options": [
+                  "Investigate deeply",
+                  "Monitor alerts and perform triage",
+                  "Develop malware",
+                  "Manage firewall policies only"
+                ],
+                "answer": "Monitor alerts and perform triage"
+              },
+              {
+                "question": "Threat hunting is:",
+                "options": [
+                  "Reactive",
+                  "Proactive",
+                  "Only for malware",
+                  "Logging events passively"
+                ],
+                "answer": "Proactive"
+              },
+              {
+                "question": "Python in networking is used for:",
+                "options": [
+                  "Cabling",
+                  "Automation and configuration",
+                  "Only monitoring",
+                  "Firewall rule deployment"
+                ],
+                "answer": "Automation and configuration"
+              },
+              {
+                "question": "Netmiko library allows:",
+                "options": [
+                  "Internet browsing",
+                  "SSH connections to devices",
+                  "Physical cable testing",
+                  "Cloud resource deployment"
+                ],
+                "answer": "SSH connections to devices"
+              },
+              {
+                "question": "SDN separates:",
+                "options": [
+                  "Hardware only",
+                  "Control and data planes",
+                  "VLANs from routing",
+                  "Switch ports"
+                ],
+                "answer": "Control and data planes"
+              },
+              {
+                "question": "Threat hunting is:",
+                "options": [
+                  "Proactive detection",
+                  "Passive logging",
+                  "Only alerts",
+                  "Antivirus scanning"
+                ],
+                "answer": "Proactive detection"
+              },
+              {
+                "question": "EDR helps detect:",
+                "options": [
+                  "Unusual endpoint behavior",
+                  "Network speed issues",
+                  "Only phishing emails",
+                  "Firewall misconfigurations"
+                ],
+                "answer": "Unusual endpoint behavior"
+              },
+              {
+                "question": "Purple team:",
+                "options": [
+                  "Only monitors alerts",
+                  "Coordinates red and blue teams",
+                  "Simulates attacks only",
+                  "Writes SIEM rules exclusively"
+                ],
+                "answer": "Coordinates red and blue teams"
+              },
+              {
+                "question": "Network automation reduces:",
+                "options": [
+                  "Errors",
+                  "Hardware costs",
+                  "Bandwidth",
+                  "Security risks"
+                ],
+                "answer": "Errors"
+              },
+              {
+                "question": "APIs in networking are used for:",
+                "options": [
+                  "CLI replacement and device communication",
+                  "Physical cabling",
+                  "Firmware updates only",
+                  "Switch installation"
+                ],
+                "answer": "CLI replacement and device communication"
+              },
+              {
+                "question": "SDN allows:",
+                "options": [
+                  "Only manual CLI configuration",
+                  "Centralized network automation",
+                  "Layer 1 troubleshooting",
+                  "VLAN tagging only"
+                ],
+                "answer": "Centralized network automation"
+              },
+              {
+                "question": "First step in expert troubleshooting is:",
+                "options": [
+                  "Guessing solution",
+                  "Identifying symptoms",
+                  "Rebooting devices",
+                  "Checking documentation later"
+                ],
+                "answer": "Identifying symptoms"
+              },
+              {
+                "question": "BGP neighbor issues often relate to:",
+                "options": [
+                  "VLANs",
+                  "Authentication or AS mismatch",
+                  "Physical cabling",
+                  "IP subnet mask only"
+                ],
+                "answer": "Authentication or AS mismatch"
+              },
+              {
+                "question": "CCIE lab practice improves:",
+                "options": [
+                  "Memorization only",
+                  "Hands-on troubleshooting skills",
+                  "Only theoretical knowledge",
+                  "Network design diagrams only"
+                ],
+                "answer": "Hands-on troubleshooting skills"
+              },
+              {
+                "question": "Final step in troubleshooting workflow:",
+                "options": [
+                  "Reset devices",
+                  "Documenting findings",
+                  "Ignore alerts",
+                  "Reconfigure unrelated devices"
+                ],
+                "answer": "Documenting findings"
+              },
+              {
+                "question": "Holistic troubleshooting approach helps:",
+                "options": [
+                  "Solve multi-layer complex network issues",
+                  "Only hardware problems",
+                  "Reduce software updates",
+                  "Focus on endpoint monitoring only"
+                ],
+                "answer": "Solve multi-layer complex network issues"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

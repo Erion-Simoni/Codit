@@ -1,0 +1,1284 @@
+[
+    {
+        "id": "rust_full_course",
+        "title": "Rust Full Course",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on Rust Full Course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction & Setup",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Rust?",
+                        "summary": "Rust is a modern systems programming language focused on safety, speed, and concurrency. It was created by Mozilla and is used for operating systems, game engines, web servers, and embedded programming.\n\nKey features:\n• Memory safety without garbage collector\n• High performance (similar to C++)\n• Ownership system prevents bugs\n• Concurrency safety\n\nRust is popular for backend services, game engines, and performance-critical software.",
+                        "quiz": [
+                            {
+                                "question": "Rust focuses heavily on:",
+                                "options": [
+                                    "Memory safety",
+                                    "Graphics only",
+                                    "Web design",
+                                    "Databases only"
+                                ],
+                                "answer": "Memory safety"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Installing Rust",
+                        "summary": "Install Rust using rustup:\n\nWindows/Mac/Linux:\n1. Go to https://rustup.rs\n2. Run installer\n3. Verify installation:\n\nrustc --version\ncargo --version\n\nRust tools:\nrustc → compiler\ncargo → build system and package manager",
+                        "quiz": [
+                            {
+                                "question": "Which tool manages Rust packages?",
+                                "options": [
+                                    "cargo",
+                                    "rustpkg",
+                                    "npm",
+                                    "pip"
+                                ],
+                                "answer": "cargo"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Hello World Program",
+                        "summary": "Basic Rust program:\n\n```rust\nfn main() {\n    println!(\"Hello, world!\");\n}\n```\n\nExplanation:\nfn → defines function\nmain → program entry point\nprintln! → macro to print text",
+                        "quiz": [
+                            {
+                                "question": "Which function starts execution?",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "run",
+                                    "init"
+                                ],
+                                "answer": "main"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Variables & Data Types",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Variables and Mutability",
+                        "summary": "Variables are immutable by default in Rust.\n\nExample:\n\n```rust\nlet x = 5;\n\nMutable variable:\nlet mut y = 10;\ny = 20;\n\nWhy immutability?\n• Prevent accidental changes\n• Improve safety\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which keyword allows variable change?",
+                                "options": [
+                                    "mut",
+                                    "var",
+                                    "let mut",
+                                    "change"
+                                ],
+                                "answer": "mut"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Primitive Data Types",
+                        "summary": "Common types:\n\nIntegers:\ni32 i64 u32\n\nFloating point:\nf32 f64\n\nBoolean:\nbool\n\nCharacter:\nchar\n\nExample:\n\n```rust\nlet age: i32 = 25;\nlet price: f64 = 99.99;\nlet active: bool = true;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which type stores decimal numbers?",
+                                "options": [
+                                    "f64",
+                                    "i32",
+                                    "bool",
+                                    "char"
+                                ],
+                                "answer": "f64"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Constants",
+                        "summary": "Constants cannot change and must have a type.\n\nExample:\n\n```rust\nconst PI: f64 = 3.14159;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Constants use keyword:",
+                                "options": [
+                                    "const",
+                                    "let",
+                                    "static",
+                                    "define"
+                                ],
+                                "answer": "const"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Control Flow",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "If Statements",
+                        "summary": "Conditional execution:\n\nlet number = 10;\n\nif number > 5 {\n\n```rust\nprintln!(\"Greater\");\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which keyword creates condition?",
+                                "options": [
+                                    "if",
+                                    "when",
+                                    "loop",
+                                    "cond"
+                                ],
+                                "answer": "if"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Loops",
+                        "summary": "Rust loops:\n\nloop → infinite loop\nwhile → condition loop\nfor → iterate collection\n\nExample:\n\n```rust\nfor i in 0..5 {\n println!(\"{}\", i);\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which loop iterates range?",
+                                "options": [
+                                    "for",
+                                    "loop",
+                                    "while",
+                                    "repeat"
+                                ],
+                                "answer": "for"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Match Expression",
+                        "summary": "match works like switch but more powerful.\n\nExample:\n\n```rust\nlet x = 2;\n\nmatch x {\n 1 => println!(\"one\"),\n 2 => println!(\"two\"),\n _ => println!(\"other\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Wildcard pattern symbol:",
+                                "options": [
+                                    "_",
+                                    "*",
+                                    "?",
+                                    "any"
+                                ],
+                                "answer": "_"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Ownership (Core Rust Concept)",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Ownership?",
+                        "summary": "Ownership is Rust’s most unique feature. It manages memory safely without needing a garbage collector.\n\nRules of ownership:\n1. Each value has one owner.\n2. Only one owner at a time.\n3. When owner goes out of scope, value is dropped.\n\nExample:\n\n```rust\n{\n let s = String::from(\"hello\");\n}\n\nMemory is automatically freed when variable leaves scope.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "How many owners can a value have at a time?",
+                                "options": [
+                                    "One",
+                                    "Many",
+                                    "Unlimited",
+                                    "Zero"
+                                ],
+                                "answer": "One"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Move Semantics",
+                        "summary": "When assigning a variable, ownership moves.\n\nExample:\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1;\n\ns1 is no longer valid.\n\nWhy?\nPrevents double memory freeing.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "After move, original variable becomes:",
+                                "options": [
+                                    "Invalid",
+                                    "Duplicated",
+                                    "Null",
+                                    "Static"
+                                ],
+                                "answer": "Invalid"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Borrowing",
+                        "summary": "Borrowing allows using data without taking ownership.\n\nExample:\n\n```rust\nfn print_str(s: &String) {\n println!(\"{}\", s);\n}\n\nlet s = String::from(\"hello\");\nprint_str(&s);\n\n&s creates reference.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which symbol creates reference?",
+                                "options": [
+                                    "&",
+                                    "*",
+                                    "#",
+                                    "@"
+                                ],
+                                "answer": "&"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Mutable References",
+                        "summary": "Mutable reference allows modifying borrowed value.\n\nExample:\n\n```rust\nfn change(s: &mut String){\n s.push_str(\" world\");\n}\n\nlet mut text = String::from(\"hello\");\nchange(&mut text);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Mutable reference keyword:",
+                                "options": [
+                                    "mut",
+                                    "change",
+                                    "modify",
+                                    "var"
+                                ],
+                                "answer": "mut"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Function Basics",
+                        "summary": "Functions define reusable code.\n\nExample:\n\n```rust\nfn greet(){\n println!(\"Hello\");\n}\n\ngreet();\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword used to define function:",
+                                "options": [
+                                    "fn",
+                                    "function",
+                                    "def",
+                                    "func"
+                                ],
+                                "answer": "fn"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Parameters and Return Values",
+                        "summary": "Functions can accept inputs and return outputs.\n\nExample:\n\n```rust\nfn add(a:i32,b:i32)->i32{\n a+b\n}\n\nprintln!(\"{}\",add(2,3));\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Arrow symbol in Rust:",
+                                "options": [
+                                    "->",
+                                    "=>",
+                                    "<-",
+                                    "==>"
+                                ],
+                                "answer": "->"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Expression vs Statement",
+                        "summary": "Rust distinguishes expressions and statements.\n\nExpression returns value:\nlet x = 5;\n\nFunction returning expression:\nfn square(x:i32)->i32{\n x*x\n}",
+                        "quiz": [
+                            {
+                                "question": "Expressions return:",
+                                "options": [
+                                    "Value",
+                                    "Nothing",
+                                    "Error",
+                                    "Reference"
+                                ],
+                                "answer": "Value"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Collections Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arrays",
+                        "summary": "Arrays store fixed-size values.\n\nExample:\n\n```rust\nlet numbers = [1,2,3,4];\nprintln!(\"{}\",numbers[0]);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Array size is:",
+                                "options": [
+                                    "Fixed",
+                                    "Dynamic",
+                                    "Unlimited",
+                                    "Resizable"
+                                ],
+                                "answer": "Fixed"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Tuples",
+                        "summary": "Tuples group multiple values of different types.\n\nExample:\n\n```rust\nlet person = (\"Alice\",25);\n\nAccess values:\nperson.0\nperson.1\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Tuple values accessed using:",
+                                "options": [
+                                    "dot index",
+                                    "brackets",
+                                    "parentheses",
+                                    "arrow"
+                                ],
+                                "answer": "dot index"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Vectors",
+                        "summary": "Vector is dynamic array.\n\nExample:\n\n```rust\nlet mut nums = Vec::new();\nnums.push(1);\nnums.push(2);\n\nprintln!(\"{:?}\",nums);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Vector allows size:",
+                                "options": [
+                                    "Dynamic",
+                                    "Fixed",
+                                    "Constant",
+                                    "Static"
+                                ],
+                                "answer": "Dynamic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Structs",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Defining Structs",
+                        "summary": "Structs store related data.\n\nExample:\n\n```rust\nstruct User{\n name:String,\n age:i32\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Struct groups:",
+                                "options": [
+                                    "Related data",
+                                    "Functions",
+                                    "Modules",
+                                    "Traits"
+                                ],
+                                "answer": "Related data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating Struct Instances",
+                        "summary": "Create struct object:\n\nlet user = User{\n name:String::from(\"Bob\"),\n age:30\n};",
+                        "quiz": [
+                            {
+                                "question": "Struct instance uses:",
+                                "options": [
+                                    "{}",
+                                    "[]",
+                                    "()",
+                                    "<>"
+                                ],
+                                "answer": "{}"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Struct Methods",
+                        "summary": "Methods defined using impl block.\n\nExample:\n\n```rust\nimpl User{\n fn greet(&self){\n println!(\"Hello {}\",self.name);\n }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Methods defined using keyword:",
+                                "options": [
+                                    "impl",
+                                    "fn",
+                                    "method",
+                                    "define"
+                                ],
+                                "answer": "impl"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Enums",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is an Enum?",
+                        "summary": "Enums (enumerations) allow defining a type that can be one of several possible values.\n\nExample:\n\n```rust\nenum Direction {\n Up,\n Down,\n Left,\n Right\n}\n\nEnums help represent states safely.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Enum represents:",
+                                "options": [
+                                    "Multiple possible values",
+                                    "Single number",
+                                    "Loop",
+                                    "Pointer"
+                                ],
+                                "answer": "Multiple possible values"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Enum with Data",
+                        "summary": "Enums can store values inside variants.\n\nExample:\n\n```rust\nenum Message {\n Text(String),\n Number(i32)\n}\n\nlet msg = Message::Text(String::from(\"hello\"));\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Enum variants can store:",
+                                "options": [
+                                    "Data",
+                                    "Loops",
+                                    "Functions only",
+                                    "Nothing"
+                                ],
+                                "answer": "Data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Option Enum",
+                        "summary": "Rust avoids null values using Option enum.\n\nExample:\n\n```rust\nlet some_number = Some(5);\nlet no_number: Option<i32> = None;\n\nPrevents null pointer errors.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Which enum replaces null?",
+                                "options": [
+                                    "Option",
+                                    "Null",
+                                    "Maybe",
+                                    "Empty"
+                                ],
+                                "answer": "Option"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Pattern Matching",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Match Deep Dive",
+                        "summary": "match allows comparing values with patterns.\n\nExample:\n\n```rust\nlet number = 3;\n\nmatch number {\n 1 => println!(\"one\"),\n 2 => println!(\"two\"),\n _ => println!(\"other\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "match keyword compares:",
+                                "options": [
+                                    "Patterns",
+                                    "Loops",
+                                    "Pointers",
+                                    "Traits"
+                                ],
+                                "answer": "Patterns"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Match with Enums",
+                        "summary": "match works perfectly with enums.\n\nExample:\n\n```rust\nmatch msg {\n Message::Text(t) => println!(\"{}\",t),\n Message::Number(n) => println!(\"{}\",n)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "match works well with:",
+                                "options": [
+                                    "Enums",
+                                    "Arrays only",
+                                    "Loops only",
+                                    "Pointers"
+                                ],
+                                "answer": "Enums"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "if let Syntax",
+                        "summary": "Simplifies match when checking one case.\n\nExample:\n\n```rust\nif let Some(x) = value {\n println!(\"{}\",x);\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "if let simplifies:",
+                                "options": [
+                                    "match",
+                                    "loops",
+                                    "functions",
+                                    "traits"
+                                ],
+                                "answer": "match"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Error Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Result Enum",
+                        "summary": "Result handles errors safely.\n\nExample:\n\n```rust\nlet file = File::open(\"test.txt\");\n\nResult has two values:\nOk → success\nErr → failure\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Result represents:",
+                                "options": [
+                                    "Success or error",
+                                    "Loop",
+                                    "Enum only",
+                                    "Pointer"
+                                ],
+                                "answer": "Success or error"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Handling Errors with match",
+                        "summary": "Example:\n\n```rust\nmatch File::open(\"data.txt\") {\n Ok(file) => println!(\"Opened\"),\n Err(error) => println!(\"Error\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "match handles:",
+                                "options": [
+                                    "Both success and failure",
+                                    "Only success",
+                                    "Only loops",
+                                    "Nothing"
+                                ],
+                                "answer": "Both success and failure"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "unwrap and expect",
+                        "summary": "unwrap returns value or crashes program.\n\nExample:\n\n```rust\nlet file = File::open(\"data.txt\").unwrap();\n\nexpect shows custom message.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "unwrap will crash if:",
+                                "options": [
+                                    "Error occurs",
+                                    "Loop ends",
+                                    "Value exists",
+                                    "Trait used"
+                                ],
+                                "answer": "Error occurs"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Modules & Packages",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Modules",
+                        "summary": "Modules organize code into sections.\n\nExample:\n\n```rust\nmod math {\n pub fn add(a:i32,b:i32)->i32{\n a+b\n }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Module keyword:",
+                                "options": [
+                                    "mod",
+                                    "module",
+                                    "package",
+                                    "use"
+                                ],
+                                "answer": "mod"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Using use keyword",
+                        "summary": "use imports module functions.\n\nExample:\n\n```rust\nuse math::add;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword to import module:",
+                                "options": [
+                                    "use",
+                                    "import",
+                                    "include",
+                                    "mod"
+                                ],
+                                "answer": "use"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Cargo Packages",
+                        "summary": "Cargo manages Rust projects.\n\nCreate project:\ncargo new my_project",
+                        "quiz": [
+                            {
+                                "question": "Create project command:",
+                                "options": [
+                                    "cargo new",
+                                    "cargo create",
+                                    "rust new",
+                                    "project new"
+                                ],
+                                "answer": "cargo new"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — HashMap",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating HashMap",
+                        "summary": "HashMap stores key-value pairs.\n\nExample:\n\n```rust\nuse std::collections::HashMap;\n\nlet mut scores = HashMap::new();\nscores.insert(\"Alice\",10);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "HashMap stores:",
+                                "options": [
+                                    "Key-value pairs",
+                                    "Numbers only",
+                                    "Strings only",
+                                    "Functions"
+                                ],
+                                "answer": "Key-value pairs"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Accessing Values",
+                        "summary": "Example:\n\n```rust\nlet score = scores.get(\"Alice\");\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "HashMap value accessed using:",
+                                "options": [
+                                    "get",
+                                    "find",
+                                    "access",
+                                    "search"
+                                ],
+                                "answer": "get"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Iterating HashMap",
+                        "summary": "Example:\n\n```rust\nfor (key,value) in &scores {\n println!(\"{} {}\",key,value);\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Loop through HashMap using:",
+                                "options": [
+                                    "for loop",
+                                    "while",
+                                    "match",
+                                    "if"
+                                ],
+                                "answer": "for loop"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Generics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What are Generics?",
+                        "summary": "Generics allow writing flexible and reusable code that works with different data types.\n\nExample:\n\n```rust\nfn largest<T>(list: &[T]) -> T {\n    // works with any type\n}\n\nGenerics reduce duplicate code.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Generics allow functions to work with:",
+                                "options": [
+                                    "Multiple types",
+                                    "Only integers",
+                                    "Only strings",
+                                    "Only arrays"
+                                ],
+                                "answer": "Multiple types"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Generic Structs",
+                        "summary": "Structs can also use generics.\n\nExample:\n\n```rust\nstruct Point<T> {\n x: T,\n y: T\n}\n\nlet p = Point { x: 5, y: 10 };\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Generic type placeholder commonly written as:",
+                                "options": [
+                                    "T",
+                                    "X",
+                                    "Type",
+                                    "Generic"
+                                ],
+                                "answer": "T"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Generic Functions",
+                        "summary": "Example:\n\n```rust\nfn print_value<T>(value:T){\n println!(\"Value printed\");\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Generic syntax uses:",
+                                "options": [
+                                    "<>",
+                                    "[]",
+                                    "()",
+                                    "{}"
+                                ],
+                                "answer": "<>"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Traits",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Trait?",
+                        "summary": "Traits define shared behavior. Similar to interfaces in other languages.\n\nExample:\n\n```rust\ntrait Speak {\n fn speak(&self);\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Trait defines:",
+                                "options": [
+                                    "Shared behavior",
+                                    "Variables",
+                                    "Loops",
+                                    "Ownership"
+                                ],
+                                "answer": "Shared behavior"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Implementing Traits",
+                        "summary": "Example:\n\n```rust\nstruct Dog;\n\nimpl Speak for Dog {\n fn speak(&self){\n println!(\"Bark\");\n }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Trait implementation keyword:",
+                                "options": [
+                                    "impl",
+                                    "trait",
+                                    "use",
+                                    "fn"
+                                ],
+                                "answer": "impl"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Trait Bounds",
+                        "summary": "Restrict generic types using traits.\n\nExample:\n\n```rust\nfn print<T: Speak>(item:T){\n item.speak();\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Trait bounds restrict:",
+                                "options": [
+                                    "Types",
+                                    "Loops",
+                                    "Functions",
+                                    "Ownership"
+                                ],
+                                "answer": "Types"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — Lifetimes",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Why Lifetimes Exist",
+                        "summary": "Lifetimes prevent dangling references.\n\nExample:\n\n```rust\nfn longest<'a>(x:&'a str,y:&'a str)->&'a str{\n if x.len()>y.len(){x}else{y}\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Lifetimes prevent:",
+                                "options": [
+                                    "Invalid references",
+                                    "Loops",
+                                    "Traits",
+                                    "Enums"
+                                ],
+                                "answer": "Invalid references"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Lifetime Syntax",
+                        "summary": "Lifetime annotations describe how long references live.\n\nExample:\n\n```rust\n<'a>\nmeans lifetime label.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Lifetime annotation symbol:",
+                                "options": [
+                                    "'",
+                                    "&",
+                                    "*",
+                                    "#"
+                                ],
+                                "answer": "' "
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Lifetime Elision",
+                        "summary": "Rust can infer lifetimes automatically in simple cases.\n\nExample:\n\n```rust\nfn first_word(s:&str)->&str\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Elision means:",
+                                "options": [
+                                    "Inference",
+                                    "Deletion",
+                                    "Loop",
+                                    "Trait"
+                                ],
+                                "answer": "Inference"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_16",
+                "title": "Module 16 — Smart Pointers",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Box Pointer",
+                        "summary": "Box stores data on heap.\n\nExample:\n\n```rust\nlet b = Box::new(5);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Box stores data on:",
+                                "options": [
+                                    "Heap",
+                                    "Stack",
+                                    "CPU",
+                                    "Disk"
+                                ],
+                                "answer": "Heap"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Rc Pointer",
+                        "summary": "Rc allows multiple ownership.\n\nExample:\n\n```rust\nuse std::rc::Rc;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Rc enables:",
+                                "options": [
+                                    "Shared ownership",
+                                    "Loops",
+                                    "Traits",
+                                    "Enums"
+                                ],
+                                "answer": "Shared ownership"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "RefCell",
+                        "summary": "Allows mutable borrowing at runtime.\n\nExample:\n\n```rust\nuse std::cell::RefCell;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "RefCell checks borrowing at:",
+                                "options": [
+                                    "Runtime",
+                                    "Compile time",
+                                    "Link time",
+                                    "Execution end"
+                                ],
+                                "answer": "Runtime"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_17",
+                "title": "Module 17 — Advanced Ownership Patterns",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Interior Mutability",
+                        "summary": "Allows changing data inside immutable structures using RefCell.",
+                        "quiz": [
+                            {
+                                "question": "Interior mutability allows:",
+                                "options": [
+                                    "Mutation inside immutable",
+                                    "Loop creation",
+                                    "Trait removal",
+                                    "Ownership deletion"
+                                ],
+                                "answer": "Mutation inside immutable"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Deref Trait",
+                        "summary": "Deref allows smart pointers to behave like references.",
+                        "quiz": [
+                            {
+                                "question": "Deref allows pointer to act like:",
+                                "options": [
+                                    "Reference",
+                                    "Loop",
+                                    "Enum",
+                                    "Trait"
+                                ],
+                                "answer": "Reference"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Drop Trait",
+                        "summary": "Drop defines cleanup behavior when value goes out of scope.\n\nExample:\n\n```rust\nimpl Drop for MyStruct\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Drop handles:",
+                                "options": [
+                                    "Cleanup",
+                                    "Looping",
+                                    "Matching",
+                                    "Borrowing"
+                                ],
+                                "answer": "Cleanup"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_18",
+                "title": "Module 18 — Introduction to Concurrency",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Concurrency?",
+                        "summary": "Concurrency allows a program to run multiple tasks at the same time.\n\nExample uses:\nDownloading files while displaying UI\nRunning calculations in background\nGame engines handling physics and rendering simultaneously",
+                        "quiz": [
+                            {
+                                "question": "Concurrency allows:",
+                                "options": [
+                                    "Multiple tasks simultaneously",
+                                    "Only one task",
+                                    "Faster typing",
+                                    "Loop creation"
+                                ],
+                                "answer": "Multiple tasks simultaneously"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Processes vs Threads",
+                        "summary": "Process = independent running program.\nThread = lightweight task inside process.\n\nRust mainly works with threads.",
+                        "quiz": [
+                            {
+                                "question": "Thread is:",
+                                "options": [
+                                    "Lightweight task",
+                                    "Full OS",
+                                    "CPU core",
+                                    "Variable"
+                                ],
+                                "answer": "Lightweight task"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Why Rust Concurrency is Safe",
+                        "summary": "Rust prevents race conditions using ownership rules.\n\nRace condition = multiple threads modifying data at same time causing unpredictable results.",
+                        "quiz": [
+                            {
+                                "question": "Rust prevents:",
+                                "options": [
+                                    "Race conditions",
+                                    "Loops",
+                                    "Enums",
+                                    "Traits"
+                                ],
+                                "answer": "Race conditions"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_19",
+                "title": "Module 19 — Threads",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating Threads",
+                        "summary": "Rust creates threads using std::thread.\n\nExample:\n\n```rust\nuse std::thread;\n\nthread::spawn(||{\n println!(\"Hello from thread\");\n});\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Thread module:",
+                                "options": [
+                                    "std::thread",
+                                    "std::loop",
+                                    "std::async",
+                                    "std::run"
+                                ],
+                                "answer": "std::thread"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Join Threads",
+                        "summary": "join waits for thread to finish.\n\nExample:\n\n```rust\nlet handle = thread::spawn(||{\n println!(\"Running\");\n});\n\nhandle.join().unwrap();\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "join does:",
+                                "options": [
+                                    "Waits for thread",
+                                    "Creates thread",
+                                    "Deletes thread",
+                                    "Copies thread"
+                                ],
+                                "answer": "Waits for thread"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Moving Data to Threads",
+                        "summary": "Use move keyword to transfer ownership.\n\nExample:\n\n```rust\nthread::spawn(move ||{\n println!(\"Thread owns data\");\n});\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "move keyword transfers:",
+                                "options": [
+                                    "Ownership",
+                                    "Loop",
+                                    "Trait",
+                                    "Pointer"
+                                ],
+                                "answer": "Ownership"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_20",
+                "title": "Module 20 — Shared State",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Mutex",
+                        "summary": "Mutex allows only one thread to access data at a time.\n\nExample:\n\n```rust\nuse std::sync::Mutex;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Mutex provides:",
+                                "options": [
+                                    "Mutual exclusion",
+                                    "Looping",
+                                    "Borrowing",
+                                    "Trait bounds"
+                                ],
+                                "answer": "Mutual exclusion"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Arc Smart Pointer",
+                        "summary": "Arc allows safe shared ownership across threads.\n\nExample:\n\n```rust\nuse std::sync::Arc;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Arc stands for:",
+                                "options": [
+                                    "Atomic reference counting",
+                                    "Async runtime control",
+                                    "Array container",
+                                    "Access rule checker"
+                                ],
+                                "answer": "Atomic reference counting"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Combining Arc and Mutex",
+                        "summary": "Example:\n\n```rust\nArc<Mutex<T>> allows shared mutable data across threads.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Arc<Mutex<T>> enables:",
+                                "options": [
+                                    "Thread-safe shared data",
+                                    "Loop creation",
+                                    "Trait deletion",
+                                    "Ownership removal"
+                                ],
+                                "answer": "Thread-safe shared data"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_21",
+                "title": "Module 21 — Message Passing",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Channels",
+                        "summary": "Channels allow threads to communicate.\n\nExample:\n\n```rust\nuse std::sync::mpsc;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Channels allow:",
+                                "options": [
+                                    "Thread communication",
+                                    "Loop execution",
+                                    "Trait creation",
+                                    "Borrowing"
+                                ],
+                                "answer": "Thread communication"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Sending Messages",
+                        "summary": "Example:\n\n```rust\ntx.send(value);\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "send() does:",
+                                "options": [
+                                    "Transmit data",
+                                    "Create loop",
+                                    "Borrow data",
+                                    "Delete thread"
+                                ],
+                                "answer": "Transmit data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Receiving Messages",
+                        "summary": "Example:\n\n```rust\nrx.recv();\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "recv() does:",
+                                "options": [
+                                    "Receive data",
+                                    "Create pointer",
+                                    "Call trait",
+                                    "Loop values"
+                                ],
+                                "answer": "Receive data"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_22",
+                "title": "Module 22 — Async Programming",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Async Concept",
+                        "summary": "Async allows non-blocking execution.\n\nProgram continues while waiting for result.",
+                        "quiz": [
+                            {
+                                "question": "Async is:",
+                                "options": [
+                                    "Non-blocking execution",
+                                    "Loop only",
+                                    "Trait system",
+                                    "Ownership model"
+                                ],
+                                "answer": "Non-blocking execution"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "async keyword",
+                        "summary": "Example:\n\n```rust\nasync fn fetch_data(){}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "async defines:",
+                                "options": [
+                                    "Asynchronous function",
+                                    "Loop",
+                                    "Trait",
+                                    "Pointer"
+                                ],
+                                "answer": "Asynchronous function"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "await keyword",
+                        "summary": "await waits for async result.\n\nExample:\n\n```rust\nfetch_data().await;\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "await waits for:",
+                                "options": [
+                                    "Async result",
+                                    "Loop finish",
+                                    "Trait bound",
+                                    "Ownership"
+                                ],
+                                "answer": "Async result"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

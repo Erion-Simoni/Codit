@@ -1,0 +1,686 @@
+[
+  {
+    "id": "php_full_course",
+    "title": "PHP Full Course",
+    "path": "PHP",
+    "level": "Beginner to Advanced",
+    "description": "Master PHP from absolute basics to full-stack mastery. Learn syntax, OOP, databases, APIs, security, and real-world web development.",
+    "imagePath": "assets/icons/PHP full course icon.png",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Introduction to PHP",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is PHP?",
+            "summary": "PHP (Hypertext Preprocessor) is a widely-used, open-source server-side scripting language designed specifically for web development. It powers over 75% of the web, including platforms like WordPress, Facebook (in its early days), and Wikipedia.\n\nKey Features:\n\n- Server-side: PHP code runs on the web server, not in the user's browser\n- Embedded in HTML: PHP can be written directly inside HTML files\n- Cross-platform: Runs on Windows, Linux, macOS\n- Database-friendly: Deep integration with MySQL, PostgreSQL, SQLite\n- Free & Open Source: Large community and ecosystem\n\nHow PHP Works:\n\n1. User requests a PHP page in their browser\n2. Web server (Apache/Nginx) processes the PHP file\n3. PHP engine executes the code\n4. Server sends the resulting HTML to the browser\n5. Browser renders the HTML — the user never sees PHP code\n\nExample:\n```php\n<?php\n  echo \"Hello, World!\";\n?>\n```\n\nThis outputs: Hello, World!\n\nKey Terms:\n\n- Server-side: Code executed on the server before being sent to client\n- Script: A file containing PHP instructions\n- Echo: PHP command to output text\n- PHP tags: <?php ... ?> wraps all PHP code",
+            "resources": [],
+            "quiz": [
+              {"question": "PHP stands for:", "options": ["Personal Home Page", "Hypertext Preprocessor", "Preprocessed Hypertext", "PHP: HTML Processor"], "answer": "Hypertext Preprocessor"},
+              {"question": "PHP runs on the:", "options": ["Browser", "Client machine", "Server", "Database"], "answer": "Server"},
+              {"question": "Which tag starts PHP code?", "options": ["<php>", "<?php", "<script>", "<?script"], "answer": "<?php"},
+              {"question": "Which command outputs text in PHP?", "options": ["print_line", "console.log", "echo", "output"], "answer": "echo"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Setting Up a PHP Environment",
+            "summary": "To run PHP locally, you need a web server, PHP interpreter, and optionally a database. The easiest way is to install a pre-packaged solution.\n\nRecommended Local Stacks:\n\n- XAMPP (Windows/Linux/Mac): Apache + MySQL + PHP + Perl\n- WAMP (Windows): Apache + MySQL + PHP\n- MAMP (Mac): Apache/Nginx + MySQL + PHP\n- Laragon (Windows): Lightweight, modern alternative\n\nInstalling XAMPP:\n\n1. Download from apachefriends.org\n2. Install and launch XAMPP Control Panel\n3. Start Apache and MySQL services\n4. Place PHP files in: C:/xampp/htdocs/ (Windows) or /Applications/XAMPP/htdocs/ (Mac)\n5. Open browser and go to: http://localhost/yourfile.php\n\nVerifying PHP:\n```php\n<?php\n  phpinfo();\n?>\n```\nSave as info.php and open in browser — shows full PHP configuration.\n\nChoosing an Editor:\n\n- VS Code: Free, excellent PHP extensions (PHP Intelephense)\n- PhpStorm: Professional PHP IDE by JetBrains\n- Sublime Text: Lightweight option\n\nKey Terms:\n\n- localhost: Your own computer acting as a server\n- htdocs: Default folder for serving web files in XAMPP\n- phpinfo(): Function that displays PHP server configuration\n- Apache: The web server software that processes PHP files",
+            "resources": [],
+            "quiz": [
+              {"question": "XAMPP includes which web server?", "options": ["Nginx", "Apache", "IIS", "Node"], "answer": "Apache"},
+              {"question": "Where should PHP files go in XAMPP?", "options": ["C:/xampp/bin", "C:/xampp/htdocs", "C:/xampp/php", "C:/xampp/www"], "answer": "C:/xampp/htdocs"},
+              {"question": "phpinfo() shows:", "options": ["PHP errors", "PHP configuration", "Database info", "Server logs"], "answer": "PHP configuration"},
+              {"question": "To test your PHP site locally, you visit:", "options": ["127.0.0.1:8080", "localhost", "php.local", "server.local"], "answer": "localhost"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "PHP Syntax and Structure",
+            "summary": "PHP has a clear and structured syntax. Understanding the rules ensures your code runs correctly.\n\nPHP File Structure:\n```php\n<?php\n  // Your PHP code here\n?>\n```\nThe closing ?> tag is optional at the end of a pure PHP file — omitting it avoids accidental whitespace issues.\n\nStatements and Semicolons:\nEvery PHP statement must end with a semicolon (;):\n```php\n<?php\n  $name = \"Alice\";\n  echo $name;\n?>\n```\n\nComments:\n```php\n<?php\n  // Single-line comment\n  # Also a single-line comment\n\n  /*\n    Multi-line comment\n    Spans multiple lines\n  */\n\n  echo \"Hello\"; // Inline comment\n?>\n```\n\nCase Sensitivity:\n- Variables ARE case-sensitive: $Name and $name are different\n- Functions and keywords are NOT case-sensitive: echo, Echo, ECHO all work\n\nWhitespace:\nPHP ignores extra whitespace and line breaks between statements. This does not affect execution.\n\nMixing PHP with HTML:\n```php\n<!DOCTYPE html>\n<html>\n<body>\n  <h1><?php echo \"Welcome!\"; ?></h1>\n  <p>Today is <?php echo date(\"Y-m-d\"); ?></p>\n</body>\n</html>\n```\n\nKey Terms:\n\n- Statement: A single instruction ending with ;\n- Comment: Text ignored by PHP, used for documentation\n- Case-sensitive: $Name ≠ $name\n- Whitespace: Spaces and newlines ignored between statements",
+            "resources": [],
+            "quiz": [
+              {"question": "PHP statements end with:", "options": [".", ";", ":", "!"], "answer": ";"},
+              {"question": "Are PHP variables case-sensitive?", "options": ["No", "Yes", "Only strings", "Only integers"], "answer": "Yes"},
+              {"question": "Which is a single-line comment in PHP?", "options": ["/* comment */", "<!-- comment -->", "// comment", "** comment"], "answer": "// comment"},
+              {"question": "Are PHP function names case-sensitive?", "options": ["Yes", "No", "Depends on OS", "Only built-in functions"], "answer": "No"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Variables and Data Types",
+            "summary": "PHP variables start with a dollar sign ($) and are dynamically typed — you don't declare the type explicitly.\n\nDeclaring Variables:\n```php\n<?php\n  $name    = \"Alice\";       // String\n  $age     = 25;            // Integer\n  $height  = 5.7;           // Float\n  $active  = true;          // Boolean\n  $nothing = null;          // Null\n?>\n```\n\nPHP Data Types:\n\n- String: Text enclosed in quotes — \"Hello\" or 'Hello'\n- Integer: Whole numbers — 42, -10, 0\n- Float (Double): Decimal numbers — 3.14, -0.5\n- Boolean: true or false\n- Null: Represents no value\n- Array: Collection of values\n- Object: Instance of a class\n- Resource: Reference to external resources (like DB connections)\n\nChecking Types:\n```php\n<?php\n  $x = 42;\n  echo gettype($x);     // integer\n  var_dump($x);          // int(42)\n  echo is_int($x);       // 1 (true)\n  echo is_string($x);    // (empty = false)\n?>\n```\n\nType Juggling:\nPHP automatically converts types when needed:\n```php\n<?php\n  $result = \"5\" + 3;   // 8 (string \"5\" converted to int)\n  echo $result;\n?>\n```\n\nKey Terms:\n\n- $ prefix: Required for all PHP variables\n- gettype(): Returns the data type of a variable\n- var_dump(): Shows type and value of a variable\n- Type juggling: Automatic type conversion by PHP",
+            "resources": [],
+            "quiz": [
+              {"question": "PHP variables start with:", "options": ["@", "#", "$", "&"], "answer": "$"},
+              {"question": "What is the type of 3.14 in PHP?", "options": ["Integer", "String", "Float", "Boolean"], "answer": "Float"},
+              {"question": "What does var_dump() show?", "options": ["Only type", "Only value", "Type and value", "Nothing"], "answer": "Type and value"},
+              {"question": "What does $x = null mean?", "options": ["$x is zero", "$x is empty string", "$x has no value", "$x is false"], "answer": "$x has no value"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Constants",
+            "summary": "Constants are identifiers whose values cannot change once defined. Unlike variables, they don't use a $ prefix.\n\nDefining Constants:\n\nUsing define():\n```php\n<?php\n  define(\"PI\", 3.14159);\n  define(\"SITE_NAME\", \"MyApp\");\n  echo PI;          // 3.14159\n  echo SITE_NAME;   // MyApp\n?>\n```\n\nUsing const (inside classes or global scope):\n```php\n<?php\n  const MAX_USERS = 100;\n  echo MAX_USERS;   // 100\n?>\n```\n\nMagic Constants:\nPHP provides built-in constants that change based on context:\n```php\n<?php\n  echo __LINE__;    // Current line number\n  echo __FILE__;    // Full path of current file\n  echo __DIR__;     // Directory of current file\n  echo __FUNCTION__;  // Current function name\n  echo __CLASS__;     // Current class name\n?>\n```\n\nDifferences — define() vs const:\n\n- define() can be used inside conditionals and functions\n- const is evaluated at compile time, cannot be used in conditionals\n- Both create global constants\n\nBest Practices:\n\n- Use UPPERCASE for constant names\n- Use constants for values that never change (e.g., database credentials, config)\n\nKey Terms:\n\n- Constant: An immutable named value\n- Magic constant: Built-in PHP constants that reflect runtime context\n- define(): Function to create a constant at runtime\n- const: Keyword to create a compile-time constant",
+            "resources": [],
+            "quiz": [
+              {"question": "Constants in PHP use:", "options": ["$ prefix", "No prefix", "@ prefix", "& prefix"], "answer": "No prefix"},
+              {"question": "Which defines a constant at runtime?", "options": ["const", "define()", "var", "let"], "answer": "define()"},
+              {"question": "__FILE__ gives you:", "options": ["Current line", "Current class", "Full file path", "Function name"], "answer": "Full file path"},
+              {"question": "Constants are conventionally written in:", "options": ["lowercase", "camelCase", "UPPERCASE", "PascalCase"], "answer": "UPPERCASE"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Operators",
+            "summary": "PHP supports a rich set of operators for calculations, comparisons, and logic.\n\nArithmetic Operators:\n```php\n<?php\n  $a = 10; $b = 3;\n  echo $a + $b;   // 13\n  echo $a - $b;   // 7\n  echo $a * $b;   // 30\n  echo $a / $b;   // 3.333...\n  echo $a % $b;   // 1  (modulo)\n  echo $a ** $b;  // 1000 (exponentiation)\n?>\n```\n\nAssignment Operators:\n```php\n<?php\n  $x = 5;\n  $x += 3;   // $x = 8\n  $x -= 2;   // $x = 6\n  $x *= 4;   // $x = 24\n  $x /= 6;   // $x = 4\n  $x %= 3;   // $x = 1\n?>\n```\n\nComparison Operators:\n```php\n<?php\n  $a = 5; $b = \"5\";\n  var_dump($a == $b);   // true  (loose: value only)\n  var_dump($a === $b);  // false (strict: value + type)\n  var_dump($a != $b);   // false\n  var_dump($a !== $b);  // true\n  var_dump($a > 3);     // true\n  var_dump($a <= 5);    // true\n?>\n```\n\nLogical Operators:\n```php\n<?php\n  $a = true; $b = false;\n  var_dump($a && $b);   // false\n  var_dump($a || $b);   // true\n  var_dump(!$a);        // false\n?>\n```\n\nString Operators:\n```php\n<?php\n  $first = \"Hello\";\n  $last  = \" World\";\n  echo $first . $last;    // Hello World (concatenation)\n  $first .= \" PHP\";       // Append\n  echo $first;            // Hello PHP\n?>\n```\n\nSpaceship Operator (PHP 7+):\n```php\n<?php\n  echo 1 <=> 2;   // -1 (left < right)\n  echo 2 <=> 2;   //  0 (equal)\n  echo 3 <=> 2;   //  1 (left > right)\n?>\n```\n\nKey Terms:\n\n- == (loose equality): Compares values only\n- === (strict equality): Compares values AND types\n- . (dot): String concatenation operator\n- Spaceship <=>: Returns -1, 0, or 1 for comparisons",
+            "resources": [],
+            "quiz": [
+              {"question": "10 % 3 equals:", "options": ["3", "1", "0", "2"], "answer": "1"},
+              {"question": "=== checks:", "options": ["Value only", "Type only", "Value and type", "Neither"], "answer": "Value and type"},
+              {"question": "String concatenation uses:", "options": ["+", ".", "&", "*"], "answer": "."},
+              {"question": "2 ** 3 equals:", "options": ["6", "9", "8", "5"], "answer": "8"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Output Functions",
+            "summary": "PHP provides several ways to send output to the browser.\n\necho vs print:\n```php\n<?php\n  echo \"Hello World\";        // No return value, faster\n  echo \"Hello\", \" World\";   // Multiple values allowed\n\n  print \"Hello World\";       // Returns 1, one argument only\n  $result = print \"Hi\";      // $result = 1\n?>\n```\n\nprint_r() and var_dump():\n```php\n<?php\n  $arr = [1, 2, 3];\n\n  print_r($arr);\n  // Array ( [0] => 1 [1] => 2 [2] => 3 )\n\n  var_dump($arr);\n  // array(3) { [0]=> int(1) [1]=> int(2) [2]=> int(3) }\n?>\n```\n\nvar_export():\n```php\n<?php\n  $data = [\"a\" => 1, \"b\" => 2];\n  var_export($data);\n  // array ( 'a' => 1, 'b' => 2, )\n?>\n```\n\nString Interpolation (inside double quotes):\n```php\n<?php\n  $name = \"Alice\";\n  echo \"Hello, $name!\";         // Hello, Alice!\n  echo \"Hello, {$name}!\";       // Also works\n  echo 'Hello, $name!';         // Hello, $name! (no interpolation in single quotes)\n?>\n```\n\nHeredoc and Nowdoc:\n```php\n<?php\n  // Heredoc (supports interpolation)\n  $name = \"Alice\";\n  echo <<<EOT\n  Hello, $name!\n  This is a heredoc string.\n  EOT;\n\n  // Nowdoc (no interpolation — like single quotes)\n  echo <<<'EOT'\n  Hello, $name!\n  No interpolation here.\n  EOT;\n?>\n```\n\nKey Terms:\n\n- echo: Output one or more strings; slightly faster than print\n- print: Output a string; returns 1\n- var_dump(): Detailed output including type\n- Interpolation: Embedding variables inside double-quoted strings\n- Heredoc: Multi-line string with variable interpolation",
+            "resources": [],
+            "quiz": [
+              {"question": "Which allows multiple arguments?", "options": ["print", "echo", "var_dump", "print_r"], "answer": "echo"},
+              {"question": "Single-quoted strings support variable interpolation?", "options": ["Yes", "No", "Only for integers", "Depends on PHP version"], "answer": "No"},
+              {"question": "var_dump() shows:", "options": ["Value only", "Type only", "Type and value", "Nothing"], "answer": "Type and value"},
+              {"question": "print returns:", "options": ["0", "1", "The string", "null"], "answer": "1"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "Control Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "If / Else / Elseif Statements",
+            "summary": "Conditional statements allow your program to make decisions and execute different blocks of code.\n\nBasic If Statement:\n```php\n<?php\n  $age = 20;\n\n  if ($age >= 18) {\n    echo \"You are an adult.\";\n  }\n?>\n```\n\nIf / Else:\n```php\n<?php\n  $score = 55;\n\n  if ($score >= 60) {\n    echo \"Pass\";\n  } else {\n    echo \"Fail\";\n  }\n?>\n```\n\nElseif Chain:\n```php\n<?php\n  $grade = 85;\n\n  if ($grade >= 90) {\n    echo \"A\";\n  } elseif ($grade >= 80) {\n    echo \"B\";\n  } elseif ($grade >= 70) {\n    echo \"C\";\n  } else {\n    echo \"D or below\";\n  }\n?>\n```\n\nTernary Operator (shorthand if/else):\n```php\n<?php\n  $age = 20;\n  $status = ($age >= 18) ? \"Adult\" : \"Minor\";\n  echo $status;  // Adult\n?>\n```\n\nNullish Coalescing Operator (?? — PHP 7+):\n```php\n<?php\n  $username = $_GET['user'] ?? 'Guest';\n  echo $username;  // Guest if 'user' is not set\n?>\n```\n\nKey Terms:\n\n- if: Executes block if condition is true\n- else: Executes block if condition is false\n- elseif: Additional conditions to check\n- Ternary: Shorthand conditional: condition ? true_val : false_val\n- ?? (null coalescing): Returns left side if set and not null, otherwise right side",
+            "resources": [],
+            "quiz": [
+              {"question": "What does elseif allow?", "options": ["Looping", "Multiple conditions", "Error handling", "Class definition"], "answer": "Multiple conditions"},
+              {"question": "The ternary operator symbol is:", "options": ["?:", "??", "!!", "::"], "answer": "?:"},
+              {"question": "?? returns the right side when:", "options": ["Left is false", "Left is null or not set", "Left is 0", "Left is string"], "answer": "Left is null or not set"},
+              {"question": "Which keyword handles default in if-elseif chains?", "options": ["default", "fallback", "else", "end"], "answer": "else"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Switch and Match Statements",
+            "summary": "Switch and match are alternatives to long if-elseif chains when comparing a single variable against multiple values.\n\nSwitch Statement:\n```php\n<?php\n  $day = \"Monday\";\n\n  switch ($day) {\n    case \"Monday\":\n      echo \"Start of work week\";\n      break;\n    case \"Friday\":\n      echo \"End of work week\";\n      break;\n    case \"Saturday\":\n    case \"Sunday\":\n      echo \"Weekend!\";\n      break;\n    default:\n      echo \"Midweek\";\n  }\n?>\n```\n\nImportant: Always use break to prevent fall-through to the next case.\n\nMatch Expression (PHP 8+):\nMatch is stricter, cleaner, and uses strict comparison (===):\n```php\n<?php\n  $status = 2;\n\n  $label = match($status) {\n    1 => \"Active\",\n    2 => \"Inactive\",\n    3 => \"Banned\",\n    default => \"Unknown\"\n  };\n\n  echo $label;   // Inactive\n?>\n```\n\nSwitch vs Match:\n\n- Switch uses loose comparison (==); match uses strict (===)\n- Switch requires break; match returns a value directly\n- Match throws UnhandledMatchError if no case matches and no default\n- Match is an expression (can be assigned to variable)\n\nKey Terms:\n\n- switch: Tests a variable against multiple cases\n- break: Stops execution and exits switch\n- fall-through: When break is omitted, execution continues to next case\n- match: PHP 8 expression — cleaner and strictly typed switch alternative",
+            "resources": [],
+            "quiz": [
+              {"question": "Switch uses which comparison?", "options": ["===", "==", "!=", "<=>"], "answer": "=="},
+              {"question": "Match uses which comparison?", "options": ["==", "===", "!=", "="], "answer": "==="},
+              {"question": "What prevents fall-through in switch?", "options": ["continue", "return", "break", "exit"], "answer": "break"},
+              {"question": "Match was introduced in PHP:", "options": ["5", "7", "8", "6"], "answer": "8"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Loops: for, while, do-while",
+            "summary": "Loops allow repeating blocks of code multiple times.\n\nfor Loop (when iterations are known):\n```php\n<?php\n  for ($i = 1; $i <= 5; $i++) {\n    echo \"Line $i\\n\";\n  }\n  // Line 1, Line 2, ... Line 5\n?>\n```\n\nwhile Loop (while condition is true):\n```php\n<?php\n  $count = 1;\n\n  while ($count <= 5) {\n    echo \"Count: $count\\n\";\n    $count++;\n  }\n?>\n```\n\ndo-while Loop (runs at least once):\n```php\n<?php\n  $n = 1;\n\n  do {\n    echo \"Number: $n\\n\";\n    $n++;\n  } while ($n <= 5);\n?>\n```\n\nLoop Control:\n```php\n<?php\n  for ($i = 1; $i <= 10; $i++) {\n    if ($i == 5) continue;  // Skip 5\n    if ($i == 8) break;     // Stop at 8\n    echo $i . \" \";\n  }\n  // 1 2 3 4 6 7\n?>\n```\n\nNested Loops:\n```php\n<?php\n  for ($row = 1; $row <= 3; $row++) {\n    for ($col = 1; $col <= 3; $col++) {\n      echo \"[$row,$col] \";\n    }\n    echo \"\\n\";\n  }\n?>\n```\n\nKey Terms:\n\n- for: Loop with an initializer, condition, and increment\n- while: Loop that runs while a condition is true\n- do-while: Runs at least once, checks condition after\n- break: Exits the loop immediately\n- continue: Skips current iteration, continues loop",
+            "resources": [],
+            "quiz": [
+              {"question": "do-while executes at least:", "options": ["0 times", "1 time", "2 times", "Infinite"], "answer": "1 time"},
+              {"question": "break inside a loop:", "options": ["Skips iteration", "Exits loop", "Restarts loop", "Pauses loop"], "answer": "Exits loop"},
+              {"question": "continue inside a loop:", "options": ["Exits loop", "Skips current iteration", "Breaks outer loop", "Stops program"], "answer": "Skips current iteration"},
+              {"question": "for ($i=0; $i<3; $i++) runs:", "options": ["2 times", "3 times", "4 times", "1 time"], "answer": "3 times"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "foreach Loop and Iterating Arrays",
+            "summary": "The foreach loop is designed specifically for iterating over arrays and objects in PHP.\n\nBasic foreach:\n```php\n<?php\n  $fruits = [\"Apple\", \"Banana\", \"Cherry\"];\n\n  foreach ($fruits as $fruit) {\n    echo $fruit . \"\\n\";\n  }\n  // Apple, Banana, Cherry\n?>\n```\n\nforeach with Key => Value:\n```php\n<?php\n  $person = [\n    \"name\"  => \"Alice\",\n    \"age\"   => 25,\n    \"city\"  => \"New York\"\n  ];\n\n  foreach ($person as $key => $value) {\n    echo \"$key: $value\\n\";\n  }\n  // name: Alice\n  // age: 25\n  // city: New York\n?>\n```\n\nModifying Array by Reference:\n```php\n<?php\n  $numbers = [1, 2, 3, 4, 5];\n\n  foreach ($numbers as &$num) {\n    $num *= 2;   // Double each value\n  }\n  unset($num);   // Important: unset reference after loop\n\n  print_r($numbers);\n  // [2, 4, 6, 8, 10]\n?>\n```\n\nNested foreach (for 2D arrays):\n```php\n<?php\n  $students = [\n    [\"name\" => \"Alice\", \"grade\" => \"A\"],\n    [\"name\" => \"Bob\",   \"grade\" => \"B\"],\n  ];\n\n  foreach ($students as $student) {\n    foreach ($student as $key => $val) {\n      echo \"$key: $val | \";\n    }\n    echo \"\\n\";\n  }\n?>\n```\n\nKey Terms:\n\n- foreach: Iterates over each element in an array\n- key => value: Access both index and value\n- &$value: Reference — modifies original array\n- unset(): Remove a reference after a by-reference loop",
+            "resources": [],
+            "quiz": [
+              {"question": "foreach is designed for:", "options": ["Counting numbers", "Iterating arrays", "Conditionals", "Functions"], "answer": "Iterating arrays"},
+              {"question": "To modify original array in foreach, use:", "options": ["$val", "&$val", "*$val", "@$val"], "answer": "&$val"},
+              {"question": "foreach ($arr as $k => $v) gives:", "options": ["Only values", "Only keys", "Both key and value", "Neither"], "answer": "Both key and value"},
+              {"question": "After a reference foreach, you should:", "options": ["Close the loop", "unset the reference", "Print the array", "Reassign the array"], "answer": "unset the reference"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_3",
+        "title": "Functions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Defining and Calling Functions",
+            "summary": "Functions are reusable blocks of code that perform a specific task. They help keep code DRY (Don't Repeat Yourself).\n\nBasic Function:\n```php\n<?php\n  function greet() {\n    echo \"Hello, World!\";\n  }\n\n  greet();  // Call the function\n?>\n```\n\nFunction with Parameters:\n```php\n<?php\n  function greetUser($name) {\n    echo \"Hello, $name!\";\n  }\n\n  greetUser(\"Alice\");   // Hello, Alice!\n  greetUser(\"Bob\");     // Hello, Bob!\n?>\n```\n\nDefault Parameter Values:\n```php\n<?php\n  function greetUser($name = \"Guest\") {\n    echo \"Hello, $name!\";\n  }\n\n  greetUser();          // Hello, Guest!\n  greetUser(\"Alice\");   // Hello, Alice!\n?>\n```\n\nReturn Values:\n```php\n<?php\n  function add($a, $b) {\n    return $a + $b;\n  }\n\n  $result = add(5, 3);\n  echo $result;   // 8\n?>\n```\n\nMultiple Return Values (using array):\n```php\n<?php\n  function getMinMax($arr) {\n    return [min($arr), max($arr)];\n  }\n\n  [$min, $max] = getMinMax([3, 1, 9, 5]);\n  echo \"Min: $min, Max: $max\";  // Min: 1, Max: 9\n?>\n```\n\nKey Terms:\n\n- function: Keyword to define a reusable block\n- Parameter: Variable defined in function signature\n- Argument: Actual value passed when calling function\n- return: Exits function and returns a value\n- Default value: Used when no argument is passed",
+            "resources": [],
+            "quiz": [
+              {"question": "PHP function keyword is:", "options": ["func", "def", "function", "fn"], "answer": "function"},
+              {"question": "Default parameters are used when:", "options": ["Value is wrong", "No argument passed", "Type mismatch", "Function fails"], "answer": "No argument passed"},
+              {"question": "return in a function:", "options": ["Pauses execution", "Exits and returns value", "Loops back", "Prints output"], "answer": "Exits and returns value"},
+              {"question": "Argument vs parameter:", "options": ["Same thing", "Argument passed; parameter defined", "Parameter passed; argument defined", "Both are variables"], "answer": "Argument passed; parameter defined"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Variable Scope and References",
+            "summary": "Scope defines where a variable is accessible. PHP has function scope — variables inside functions are not accessible outside.\n\nLocal vs Global Scope:\n```php\n<?php\n  $globalVar = \"I am global\";\n\n  function test() {\n    // $globalVar is NOT accessible here by default\n    echo $globalVar;  // Undefined variable\n  }\n\n  test();\n?>\n```\n\nUsing the global Keyword:\n```php\n<?php\n  $count = 0;\n\n  function increment() {\n    global $count;\n    $count++;\n  }\n\n  increment();\n  increment();\n  echo $count;   // 2\n?>\n```\n\nStatic Variables:\n```php\n<?php\n  function counter() {\n    static $count = 0;\n    $count++;\n    echo $count . \"\\n\";\n  }\n\n  counter();   // 1\n  counter();   // 2\n  counter();   // 3\n?>\n```\nStatic variables retain their value between function calls.\n\nPassing by Reference:\n```php\n<?php\n  function doubleValue(&$num) {\n    $num *= 2;\n  }\n\n  $x = 5;\n  doubleValue($x);\n  echo $x;   // 10\n?>\n```\n\nKey Terms:\n\n- Local scope: Variables exist only inside a function\n- Global scope: Variables declared outside all functions\n- global keyword: Imports a global variable into a function\n- static: Preserves variable value between calls\n- Pass by reference (&): Function modifies the original variable",
+            "resources": [],
+            "quiz": [
+              {"question": "Variables inside a function are:", "options": ["Global", "Local", "Static", "Shared"], "answer": "Local"},
+              {"question": "static variables:", "options": ["Reset each call", "Are global", "Persist between calls", "Are constants"], "answer": "Persist between calls"},
+              {"question": "To access a global variable inside a function:", "options": ["Use $global prefix", "Use the global keyword", "It's automatic", "Use static keyword"], "answer": "Use the global keyword"},
+              {"question": "& in function parameters means:", "options": ["Bitwise AND", "Pass by reference", "Global variable", "Required parameter"], "answer": "Pass by reference"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Anonymous Functions and Closures",
+            "summary": "Anonymous functions (closures) are functions without a name. They can be assigned to variables and passed as arguments.\n\nAnonymous Function:\n```php\n<?php\n  $greet = function($name) {\n    return \"Hello, $name!\";\n  };\n\n  echo $greet(\"Alice\");   // Hello, Alice!\n?>\n```\n\nUsing Closures as Callbacks:\n```php\n<?php\n  $numbers = [3, 1, 4, 1, 5, 9];\n\n  usort($numbers, function($a, $b) {\n    return $a - $b;   // Sort ascending\n  });\n\n  print_r($numbers);   // [1, 1, 3, 4, 5, 9]\n?>\n```\n\nCapturing Variables with use:\n```php\n<?php\n  $multiplier = 3;\n\n  $multiply = function($num) use ($multiplier) {\n    return $num * $multiplier;\n  };\n\n  echo $multiply(5);   // 15\n?>\n```\n\nArrow Functions (PHP 7.4+):\nShorter syntax, automatically captures outer variables:\n```php\n<?php\n  $multiplier = 3;\n  $multiply = fn($num) => $num * $multiplier;\n\n  echo $multiply(4);   // 12\n?>\n```\n\nKey Terms:\n\n- Anonymous function: A function without a name\n- Closure: Anonymous function that can capture external variables\n- use: Imports variables from outer scope into a closure\n- Arrow function (fn): Short closure syntax (PHP 7.4+)\n- Callback: A function passed as argument to another function",
+            "resources": [],
+            "quiz": [
+              {"question": "Anonymous functions can be assigned to:", "options": ["Constants", "Variables", "Classes only", "Arrays only"], "answer": "Variables"},
+              {"question": "use keyword in closures:", "options": ["Defines global var", "Imports outer variable", "Returns a value", "Loops over array"], "answer": "Imports outer variable"},
+              {"question": "Arrow functions use the syntax:", "options": ["function => ", "fn() =>", "arrow()", "fn $x"], "answer": "fn() =>"},
+              {"question": "Arrow functions automatically:", "options": ["Use global scope", "Capture outer variables", "Return null", "Need use keyword"], "answer": "Capture outer variables"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Built-in String Functions",
+            "summary": "PHP has a rich library of string manipulation functions.\n\nLength and Case:\n```php\n<?php\n  $str = \"Hello, PHP World!\";\n\n  echo strlen($str);         // 17\n  echo strtoupper($str);     // HELLO, PHP WORLD!\n  echo strtolower($str);     // hello, php world!\n  echo ucfirst(\"hello\");     // Hello\n  echo ucwords(\"hello world\"); // Hello World\n?>\n```\n\nSearching and Replacing:\n```php\n<?php\n  $str = \"The sky is blue\";\n\n  echo strpos($str, \"sky\");          // 4\n  echo str_replace(\"blue\", \"red\", $str); // The sky is red\n  echo str_contains($str, \"sky\");    // 1 (true) — PHP 8\n  echo str_starts_with($str, \"The\"); // 1 (true) — PHP 8\n  echo str_ends_with($str, \"blue\");  // 1 (true) — PHP 8\n?>\n```\n\nTrimming and Padding:\n```php\n<?php\n  $str = \"  Hello  \";\n  echo trim($str);          // \"Hello\"\n  echo ltrim($str);         // \"Hello  \"\n  echo rtrim($str);         // \"  Hello\"\n\n  echo str_pad(\"5\", 3, \"0\", STR_PAD_LEFT);  // \"005\"\n?>\n```\n\nSplitting and Joining:\n```php\n<?php\n  $csv = \"Alice,Bob,Charlie\";\n  $names = explode(\",\", $csv);   // Array\n  print_r($names);\n\n  $arr = [\"PHP\", \"MySQL\", \"HTML\"];\n  echo implode(\" | \", $arr);    // PHP | MySQL | HTML\n?>\n```\n\nSubstrings:\n```php\n<?php\n  $str = \"Hello World\";\n  echo substr($str, 0, 5);   // Hello\n  echo substr($str, -5);     // World\n?>\n```\n\nKey Terms:\n\n- strlen(): String length\n- strpos(): Position of first occurrence\n- str_replace(): Find and replace\n- explode(): Split string to array\n- implode(): Join array to string\n- trim(): Remove whitespace from both ends",
+            "resources": [],
+            "quiz": [
+              {"question": "strlen(\"Hello\") returns:", "options": ["4", "5", "6", "0"], "answer": "5"},
+              {"question": "explode() converts string to:", "options": ["Object", "Array", "Integer", "Boolean"], "answer": "Array"},
+              {"question": "implode() joins:", "options": ["Objects", "Array to string", "String to array", "Numbers"], "answer": "Array to string"},
+              {"question": "trim() removes:", "options": ["Letters", "Numbers", "Whitespace from ends", "Punctuation"], "answer": "Whitespace from ends"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Built-in Math and Date Functions",
+            "summary": "PHP provides powerful math and date/time functions.\n\nMath Functions:\n```php\n<?php\n  echo abs(-7);           // 7\n  echo ceil(4.2);         // 5\n  echo floor(4.9);        // 4\n  echo round(4.5);        // 5\n  echo round(4.567, 2);   // 4.57\n  echo sqrt(16);          // 4\n  echo pow(2, 10);        // 1024\n  echo max(3, 7, 2);      // 7\n  echo min(3, 7, 2);      // 2\n  echo rand(1, 100);      // Random number 1-100\n  echo pi();              // 3.14159...\n?>\n```\n\nDate and Time Functions:\n```php\n<?php\n  echo date(\"Y\");           // 2024 (year)\n  echo date(\"m\");           // 01-12 (month)\n  echo date(\"d\");           // 01-31 (day)\n  echo date(\"H:i:s\");       // 14:30:00 (time)\n  echo date(\"Y-m-d H:i:s\"); // 2024-01-15 14:30:00\n\n  echo time();              // Unix timestamp\n  echo mktime(0,0,0,12,25,2024); // Timestamp for Christmas 2024\n  echo strtotime(\"next Monday\"); // Timestamp\n?>\n```\n\nDate Formatting Reference:\n\n- Y: 4-digit year\n- m: 2-digit month (01–12)\n- d: 2-digit day (01–31)\n- H: 24-hour format hour\n- i: Minutes\n- s: Seconds\n- D: Short day name (Mon, Tue...)\n- l: Full day name\n- N: Day of week (1=Monday, 7=Sunday)\n\nDateTime Class (OOP approach):\n```php\n<?php\n  $dt = new DateTime();\n  echo $dt->format(\"Y-m-d\");\n\n  $dt->modify(\"+7 days\");\n  echo $dt->format(\"Y-m-d\");\n?>\n```\n\nKey Terms:\n\n- Unix timestamp: Seconds elapsed since Jan 1, 1970\n- date(): Format current time\n- strtotime(): Convert a text date to timestamp\n- DateTime: OOP class for date/time operations",
+            "resources": [],
+            "quiz": [
+              {"question": "ceil(4.1) returns:", "options": ["4", "5", "4.1", "4.2"], "answer": "5"},
+              {"question": "date(\"Y\") returns:", "options": ["Month", "Day", "4-digit year", "Timestamp"], "answer": "4-digit year"},
+              {"question": "time() returns:", "options": ["Current time as string", "Unix timestamp", "Formatted date", "Day number"], "answer": "Unix timestamp"},
+              {"question": "floor(4.9) returns:", "options": ["5", "4.9", "4", "3"], "answer": "4"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "Arrays",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Indexed and Associative Arrays",
+            "summary": "Arrays store multiple values in a single variable. PHP supports two main types.\n\nIndexed Arrays (numeric keys):\n```php\n<?php\n  $fruits = [\"Apple\", \"Banana\", \"Cherry\"];\n  echo $fruits[0];   // Apple\n  echo $fruits[2];   // Cherry\n\n  // Long syntax\n  $fruits = array(\"Apple\", \"Banana\", \"Cherry\");\n?>\n```\n\nAssociative Arrays (named keys):\n```php\n<?php\n  $person = [\n    \"name\" => \"Alice\",\n    \"age\"  => 25,\n    \"city\" => \"Paris\"\n  ];\n\n  echo $person[\"name\"];   // Alice\n  echo $person[\"age\"];    // 25\n?>\n```\n\nAdding and Removing Elements:\n```php\n<?php\n  $arr = [1, 2, 3];\n\n  $arr[] = 4;              // Add to end\n  array_push($arr, 5, 6); // Add multiple\n  array_pop($arr);         // Remove last\n  array_shift($arr);       // Remove first\n  array_unshift($arr, 0);  // Add to beginning\n\n  unset($arr[2]);          // Remove specific key\n?>\n```\n\nArray Info:\n```php\n<?php\n  $arr = [10, 20, 30];\n\n  echo count($arr);          // 3\n  echo in_array(20, $arr);   // 1 (true)\n  echo array_key_exists(\"name\", $person);  // 1\n  print_r(array_keys($person));    // Array of keys\n  print_r(array_values($person));  // Array of values\n?>\n```\n\nKey Terms:\n\n- Indexed array: Array with numeric keys starting at 0\n- Associative array: Array with custom string keys\n- count(): Number of elements\n- in_array(): Check if value exists\n- unset(): Remove a specific element",
+            "resources": [],
+            "quiz": [
+              {"question": "Associative arrays use:", "options": ["Numeric keys", "Named keys", "Boolean keys", "Object keys"], "answer": "Named keys"},
+              {"question": "$arr[] = 5 does what?", "options": ["Removes 5", "Adds 5 to beginning", "Adds 5 to end", "Replaces first element"], "answer": "Adds 5 to end"},
+              {"question": "count() returns:", "options": ["Sum of elements", "Number of elements", "Max element", "First element"], "answer": "Number of elements"},
+              {"question": "in_array() checks if:", "options": ["Key exists", "Array is empty", "Value exists", "Index exists"], "answer": "Value exists"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Multidimensional Arrays",
+            "summary": "Multidimensional arrays are arrays that contain other arrays — useful for tables, records, and complex data.\n\n2D Array (Matrix):\n```php\n<?php\n  $matrix = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9]\n  ];\n\n  echo $matrix[0][0];   // 1\n  echo $matrix[1][2];   // 6\n?>\n```\n\nArray of Associative Arrays (like a database table):\n```php\n<?php\n  $students = [\n    [\"name\" => \"Alice\", \"grade\" => 90],\n    [\"name\" => \"Bob\",   \"grade\" => 85],\n    [\"name\" => \"Carol\", \"grade\" => 92]\n  ];\n\n  foreach ($students as $student) {\n    echo $student[\"name\"] . \": \" . $student[\"grade\"] . \"\\n\";\n  }\n?>\n```\n\nAccessing Nested Data:\n```php\n<?php\n  $company = [\n    \"name\" => \"TechCorp\",\n    \"departments\" => [\n      \"dev\"     => [\"Alice\", \"Bob\"],\n      \"design\"  => [\"Carol\", \"Dave\"]\n    ]\n  ];\n\n  echo $company[\"departments\"][\"dev\"][0];  // Alice\n?>\n```\n\nAdding to Nested Arrays:\n```php\n<?php\n  $company[\"departments\"][\"dev\"][] = \"Eve\";\n  print_r($company[\"departments\"][\"dev\"]);\n  // [\"Alice\", \"Bob\", \"Eve\"]\n?>\n```\n\nKey Terms:\n\n- Multidimensional array: An array containing one or more arrays\n- Nested access: Using multiple [] to drill into data\n- 2D array: An array of arrays (like a table)\n- Dataset: A structured collection of records",
+            "resources": [],
+            "quiz": [
+              {"question": "$a[1][2] accesses:", "options": ["Row 2, Column 1", "Row 1, Column 2", "Row 2, Column 3", "Row 0, Column 0"], "answer": "Row 1, Column 2"},
+              {"question": "Multidimensional arrays are arrays that:", "options": ["Have many values", "Contain other arrays", "Have string keys", "Are infinite"], "answer": "Contain other arrays"},
+              {"question": "Which is best for table-like data?", "options": ["Indexed array", "String", "Array of associative arrays", "Object"], "answer": "Array of associative arrays"},
+              {"question": "How to add to nested array $a[\"x\"]?", "options": ["$a[] = val", "$a[\"x\"] = val", "$a[\"x\"][] = val", "$a->x = val"], "answer": "$a[\"x\"][] = val"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Array Functions",
+            "summary": "PHP has over 70 built-in array functions. Here are the most essential ones.\n\nSorting:\n```php\n<?php\n  $arr = [3, 1, 4, 1, 5, 9];\n\n  sort($arr);    // Ascending, reindexed\n  rsort($arr);   // Descending, reindexed\n\n  $assoc = [\"b\" => 2, \"a\" => 1, \"c\" => 3];\n  asort($assoc);   // Sort by value, keep keys\n  ksort($assoc);   // Sort by key\n?>\n```\n\nSearching and Filtering:\n```php\n<?php\n  $numbers = [1, 2, 3, 4, 5, 6];\n\n  $evens = array_filter($numbers, fn($n) => $n % 2 === 0);\n  print_r($evens);   // [2, 4, 6]\n\n  $key = array_search(3, $numbers);  // 2 (index)\n?>\n```\n\nTransforming:\n```php\n<?php\n  $numbers = [1, 2, 3, 4];\n\n  $doubled = array_map(fn($n) => $n * 2, $numbers);\n  print_r($doubled);   // [2, 4, 6, 8]\n\n  $sum = array_reduce($numbers, fn($carry, $n) => $carry + $n, 0);\n  echo $sum;   // 10\n?>\n```\n\nSlicing and Splicing:\n```php\n<?php\n  $arr = [\"a\", \"b\", \"c\", \"d\", \"e\"];\n\n  $slice = array_slice($arr, 1, 3);   // [b, c, d]\n\n  array_splice($arr, 1, 2, [\"x\", \"y\"]);\n  // $arr is now [a, x, y, d, e]\n?>\n```\n\nMerging and Combining:\n```php\n<?php\n  $a = [1, 2, 3];\n  $b = [4, 5, 6];\n  $merged = array_merge($a, $b);    // [1,2,3,4,5,6]\n\n  $keys   = [\"a\", \"b\", \"c\"];\n  $values = [1, 2, 3];\n  $combined = array_combine($keys, $values);\n  // [\"a\"=>1, \"b\"=>2, \"c\"=>3]\n\n  $unique = array_unique([1, 2, 2, 3, 3]);  // [1, 2, 3]\n?>\n```\n\nKey Terms:\n\n- array_filter(): Keep elements matching a condition\n- array_map(): Transform each element\n- array_reduce(): Reduce array to a single value\n- array_slice(): Extract a portion of an array\n- array_unique(): Remove duplicate values\n- usort(): Sort with a custom comparison function",
+            "resources": [],
+            "quiz": [
+              {"question": "array_filter() keeps elements that:", "options": ["Are unique", "Match a callback condition", "Are numeric", "Are strings"], "answer": "Match a callback condition"},
+              {"question": "array_map() applies a function to:", "options": ["One element", "Every element", "Only keys", "Only strings"], "answer": "Every element"},
+              {"question": "array_unique() removes:", "options": ["Null values", "Duplicate values", "Odd numbers", "Empty strings"], "answer": "Duplicate values"},
+              {"question": "array_merge() combines:", "options": ["Strings", "Two arrays", "Nested arrays", "Objects"], "answer": "Two arrays"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_5",
+        "title": "Forms and User Input",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "HTML Forms and GET vs POST",
+            "summary": "PHP can capture data submitted via HTML forms using the $_GET and $_POST superglobals.\n\nHTML Form (POST):\n```html\n<form action=\"process.php\" method=\"POST\">\n  <label>Name:</label>\n  <input type=\"text\" name=\"username\">\n\n  <label>Email:</label>\n  <input type=\"email\" name=\"email\">\n\n  <button type=\"submit\">Submit</button>\n</form>\n```\n\nProcessing in process.php:\n```php\n<?php\n  if ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $name  = $_POST[\"username\"];\n    $email = $_POST[\"email\"];\n\n    echo \"Name: $name, Email: $email\";\n  }\n?>\n```\n\nGET Method (data in URL):\n```html\n<form action=\"search.php\" method=\"GET\">\n  <input type=\"text\" name=\"q\">\n  <button type=\"submit\">Search</button>\n</form>\n```\n\n```php\n<?php\n  $query = $_GET[\"q\"] ?? \"\";\n  echo \"You searched for: $query\";\n?>\n```\n\nGET vs POST:\n\n- GET: Data visible in URL, suitable for search/filters, bookmarkable, limited data size\n- POST: Data hidden from URL, suitable for sensitive data (passwords, forms), larger data, not bookmarkable\n\nChecking if Form Was Submitted:\n```php\n<?php\n  if (isset($_POST[\"submit\"])) {\n    // Process form\n  }\n?>\n```\n\nKey Terms:\n\n- $_POST: Superglobal array holding POST data\n- $_GET: Superglobal array holding URL query string data\n- $_SERVER[\"REQUEST_METHOD\"]: Returns \"GET\" or \"POST\"\n- isset(): Check if a variable is set and not null\n- action: HTML attribute specifying which PHP file handles the form",
+            "resources": [],
+            "quiz": [
+              {"question": "POST data is:", "options": ["Visible in URL", "Hidden from URL", "Stored in cookies", "Encrypted automatically"], "answer": "Hidden from URL"},
+              {"question": "GET data is suitable for:", "options": ["Passwords", "Credit cards", "Search queries", "File uploads"], "answer": "Search queries"},
+              {"question": "$_POST holds:", "options": ["GET parameters", "POST form data", "Session data", "Cookie data"], "answer": "POST form data"},
+              {"question": "isset() checks if a variable is:", "options": ["True", "False", "Set and not null", "A string"], "answer": "Set and not null"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Form Validation and Sanitization",
+            "summary": "Never trust user input. Always validate (ensure data is correct) and sanitize (clean dangerous characters) before using it.\n\nBasic Validation:\n```php\n<?php\n  $errors = [];\n\n  $name  = trim($_POST[\"name\"] ?? \"\");\n  $email = trim($_POST[\"email\"] ?? \"\");\n  $age   = $_POST[\"age\"] ?? \"\";\n\n  if (empty($name)) {\n    $errors[] = \"Name is required\";\n  }\n\n  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {\n    $errors[] = \"Invalid email address\";\n  }\n\n  if (!is_numeric($age) || $age < 1 || $age > 120) {\n    $errors[] = \"Age must be between 1 and 120\";\n  }\n\n  if (empty($errors)) {\n    echo \"Form is valid!\";\n  } else {\n    foreach ($errors as $error) {\n      echo \"<p style='color:red'>$error</p>\";\n    }\n  }\n?>\n```\n\nSanitization with filter_var():\n```php\n<?php\n  $name  = filter_var($_POST[\"name\"], FILTER_SANITIZE_STRING);\n  $email = filter_var($_POST[\"email\"], FILTER_SANITIZE_EMAIL);\n  $url   = filter_var($_POST[\"url\"],   FILTER_SANITIZE_URL);\n  $age   = filter_var($_POST[\"age\"],   FILTER_SANITIZE_NUMBER_INT);\n?>\n```\n\nPreventing XSS (Cross-Site Scripting):\n```php\n<?php\n  // Always use htmlspecialchars() before outputting user data to HTML\n  $safe = htmlspecialchars($_POST[\"comment\"], ENT_QUOTES, \"UTF-8\");\n  echo $safe;\n?>\n```\n\nKey Terms:\n\n- Validation: Checking that data meets requirements\n- Sanitization: Removing/escaping dangerous characters\n- filter_var(): PHP function for validation and sanitization\n- htmlspecialchars(): Converts special HTML characters to entities\n- XSS: Cross-site scripting attack using injected HTML/JS",
+            "resources": [],
+            "quiz": [
+              {"question": "Validation ensures data is:", "options": ["Safe from SQL", "Correct and meets requirements", "Encrypted", "In a database"], "answer": "Correct and meets requirements"},
+              {"question": "htmlspecialchars() prevents:", "options": ["SQL injection", "XSS attacks", "CSRF attacks", "Brute force"], "answer": "XSS attacks"},
+              {"question": "FILTER_VALIDATE_EMAIL checks:", "options": ["If email is taken", "If email format is valid", "If email domain exists", "If email is whitelisted"], "answer": "If email format is valid"},
+              {"question": "Sanitization does what to dangerous input?", "options": ["Deletes it", "Removes or escapes it", "Logs it", "Encrypts it"], "answer": "Removes or escapes it"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "File Uploads",
+            "summary": "PHP can handle file uploads via HTML forms. Files are stored in a temporary location and must be moved to a permanent one.\n\nHTML Upload Form:\n```html\n<form action=\"upload.php\" method=\"POST\" enctype=\"multipart/form-data\">\n  <input type=\"file\" name=\"uploadedFile\">\n  <button type=\"submit\">Upload</button>\n</form>\n```\nNote: enctype=\"multipart/form-data\" is required for file uploads.\n\nHandling Upload in PHP:\n```php\n<?php\n  if (isset($_FILES[\"uploadedFile\"])) {\n    $file = $_FILES[\"uploadedFile\"];\n\n    echo $file[\"name\"];     // Original filename\n    echo $file[\"type\"];     // MIME type\n    echo $file[\"size\"];     // Size in bytes\n    echo $file[\"tmp_name\"]; // Temporary path\n    echo $file[\"error\"];    // 0 = no error\n  }\n?>\n```\n\nValidating and Moving the File:\n```php\n<?php\n  $allowedTypes = [\"image/jpeg\", \"image/png\", \"image/gif\"];\n  $maxSize = 2 * 1024 * 1024;  // 2MB\n\n  $file = $_FILES[\"uploadedFile\"];\n\n  if ($file[\"error\"] !== UPLOAD_ERR_OK) {\n    die(\"Upload failed.\");\n  }\n\n  if (!in_array($file[\"type\"], $allowedTypes)) {\n    die(\"Invalid file type.\");\n  }\n\n  if ($file[\"size\"] > $maxSize) {\n    die(\"File too large.\");\n  }\n\n  $destination = \"uploads/\" . basename($file[\"name\"]);\n  if (move_uploaded_file($file[\"tmp_name\"], $destination)) {\n    echo \"File uploaded successfully!\";\n  } else {\n    echo \"Move failed.\";\n  }\n?>\n```\n\nKey Terms:\n\n- $_FILES: Superglobal holding uploaded file data\n- enctype: HTML form encoding type for file uploads\n- tmp_name: Temporary location of uploaded file on server\n- move_uploaded_file(): Moves temp file to permanent destination\n- UPLOAD_ERR_OK: Constant (value 0) meaning upload succeeded",
+            "resources": [],
+            "quiz": [
+              {"question": "File upload forms require enctype:", "options": ["text/plain", "application/json", "multipart/form-data", "application/xml"], "answer": "multipart/form-data"},
+              {"question": "$_FILES[\"file\"][\"tmp_name\"] is:", "options": ["Final path", "Temp path", "Original name", "File size"], "answer": "Temp path"},
+              {"question": "move_uploaded_file() does what?", "options": ["Deletes temp file", "Copies to permanent location", "Validates MIME type", "Compresses file"], "answer": "Copies to permanent location"},
+              {"question": "UPLOAD_ERR_OK value is:", "options": ["1", "-1", "0", "null"], "answer": "0"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Sessions and Cookies",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Working with Sessions",
+            "summary": "HTTP is stateless — each request is independent. Sessions allow PHP to remember data across multiple pages for a user.\n\nHow Sessions Work:\n1. User visits your site\n2. PHP creates a unique session ID (stored in a cookie on user's browser)\n3. Session data is stored on the server\n4. On each request, PHP reads the session ID from the cookie and loads the session data\n\nStarting a Session:\n```php\n<?php\n  session_start();  // Must be FIRST line before any output\n\n  $_SESSION[\"username\"] = \"Alice\";\n  $_SESSION[\"role\"]     = \"admin\";\n?>\n```\n\nReading Session Data:\n```php\n<?php\n  session_start();\n\n  if (isset($_SESSION[\"username\"])) {\n    echo \"Welcome, \" . $_SESSION[\"username\"];\n  } else {\n    echo \"Please log in.\";\n  }\n?>\n```\n\nDestroying Sessions (Logout):\n```php\n<?php\n  session_start();\n\n  $_SESSION = [];            // Clear all session variables\n  session_destroy();         // Destroy session on server\n\n  // Optionally remove session cookie\n  if (ini_get(\"session.use_cookies\")) {\n    $params = session_get_cookie_params();\n    setcookie(session_name(), \"\", time() - 42000, $params[\"path\"]);\n  }\n\n  header(\"Location: login.php\");\n  exit();\n?>\n```\n\nPractical: Login Session Flow:\n```php\n<?php\n  session_start();\n\n  // login.php\n  if ($_POST[\"password\"] === \"secret123\") {\n    $_SESSION[\"logged_in\"] = true;\n    $_SESSION[\"user\"]      = \"Alice\";\n    header(\"Location: dashboard.php\");\n    exit();\n  }\n\n  // dashboard.php\n  session_start();\n  if (!isset($_SESSION[\"logged_in\"])) {\n    header(\"Location: login.php\");\n    exit();\n  }\n  echo \"Hello, \" . $_SESSION[\"user\"];\n?>\n```\n\nKey Terms:\n\n- session_start(): Initializes or resumes a session\n- $_SESSION: Superglobal array storing session data\n- session_destroy(): Deletes session data on server\n- Session ID: Unique identifier stored in a browser cookie",
+            "resources": [],
+            "quiz": [
+              {"question": "session_start() must be called:", "options": ["After output", "Before any output", "Inside functions only", "At end of file"], "answer": "Before any output"},
+              {"question": "Session data is stored:", "options": ["In browser", "In database", "On server", "In URL"], "answer": "On server"},
+              {"question": "session_destroy() does what?", "options": ["Clears $_SESSION array", "Deletes session on server", "Logs out user", "Removes cookie"], "answer": "Deletes session on server"},
+              {"question": "HTTP is:", "options": ["Stateful", "Stateless", "Persistent", "Session-aware"], "answer": "Stateless"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Working with Cookies",
+            "summary": "Cookies are small pieces of data stored in the user's browser. Unlike sessions, cookie data is sent with every HTTP request.\n\nSetting a Cookie:\n```php\n<?php\n  // setcookie(name, value, expiry, path, domain, secure, httponly)\n  setcookie(\"username\", \"Alice\", time() + 3600, \"/\");   // 1 hour\n  setcookie(\"theme\",    \"dark\",  time() + 86400, \"/\");   // 1 day\n?>\n```\n\nReading a Cookie:\n```php\n<?php\n  if (isset($_COOKIE[\"username\"])) {\n    echo \"Welcome back, \" . $_COOKIE[\"username\"];\n  } else {\n    echo \"No cookie found.\";\n  }\n?>\n```\n\nDeleting a Cookie:\n```php\n<?php\n  // Set expiry in the past\n  setcookie(\"username\", \"\", time() - 3600, \"/\");\n?>\n```\n\nSecure Cookie Best Practices:\n```php\n<?php\n  setcookie(\n    \"session_token\",\n    \"abc123\",\n    time() + 3600,\n    \"/\",\n    \"\",      // Domain\n    true,    // Secure: HTTPS only\n    true     // HttpOnly: Not accessible via JavaScript\n  );\n?>\n```\n\nSessions vs Cookies:\n\n- Sessions: Server-side, more secure, expire on browser close (or custom timeout)\n- Cookies: Client-side, less secure, persist until expiry date, browser-readable\n\nKey Terms:\n\n- setcookie(): Create or update a cookie\n- $_COOKIE: Superglobal holding all cookies\n- HttpOnly: Flag preventing JavaScript cookie access\n- Secure: Flag restricting cookie to HTTPS connections\n- Expiry: Unix timestamp when cookie expires",
+            "resources": [],
+            "quiz": [
+              {"question": "Cookies are stored:", "options": ["On server", "In database", "In user's browser", "In PHP memory"], "answer": "In user's browser"},
+              {"question": "To delete a cookie, set expiry to:", "options": ["0", "Future date", "Past date", "-1"], "answer": "Past date"},
+              {"question": "$_COOKIE holds:", "options": ["POST data", "Session data", "Browser cookies", "GET data"], "answer": "Browser cookies"},
+              {"question": "HttpOnly flag prevents:", "options": ["Sending cookie over HTTP", "JavaScript access", "Cookie expiry", "Secure transmission"], "answer": "JavaScript access"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "Object-Oriented PHP (OOP) — Part 1",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Classes and Objects",
+            "summary": "Object-Oriented Programming (OOP) organizes code into classes (blueprints) and objects (instances). It makes code modular, reusable, and maintainable.\n\nDefining a Class:\n```php\n<?php\n  class Car {\n    // Properties\n    public string $make;\n    public string $model;\n    public int    $year;\n\n    // Constructor\n    public function __construct(string $make, string $model, int $year) {\n      $this->make  = $make;\n      $this->model = $model;\n      $this->year  = $year;\n    }\n\n    // Method\n    public function describe(): string {\n      return \"{$this->year} {$this->make} {$this->model}\";\n    }\n  }\n?>\n```\n\nCreating Objects:\n```php\n<?php\n  $car1 = new Car(\"Toyota\", \"Corolla\", 2022);\n  $car2 = new Car(\"Honda\",  \"Civic\",   2023);\n\n  echo $car1->describe();   // 2022 Toyota Corolla\n  echo $car2->describe();   // 2023 Honda Civic\n\n  echo $car1->make;          // Toyota\n  $car1->year = 2020;        // Modify property\n?>\n```\n\nThe $this Keyword:\n$this refers to the current object instance inside a method:\n```php\n<?php\n  class Counter {\n    private int $count = 0;\n\n    public function increment(): void {\n      $this->count++;\n    }\n\n    public function getCount(): int {\n      return $this->count;\n    }\n  }\n\n  $c = new Counter();\n  $c->increment();\n  $c->increment();\n  echo $c->getCount();  // 2\n?>\n```\n\nKey Terms:\n\n- Class: A blueprint defining properties and methods\n- Object: An instance of a class created with new\n- Property: A variable belonging to a class\n- Method: A function belonging to a class\n- Constructor: Special method __construct() called when object is created\n- $this: Refers to the current object",
+            "resources": [],
+            "quiz": [
+              {"question": "A class is:", "options": ["An object", "A blueprint for objects", "A function", "A database"], "answer": "A blueprint for objects"},
+              {"question": "new Car() creates a:", "options": ["Class", "Function", "Object", "Array"], "answer": "Object"},
+              {"question": "$this refers to:", "options": ["The class", "The current object", "The parent class", "A static method"], "answer": "The current object"},
+              {"question": "__construct() is called:", "options": ["When class is defined", "When object is created", "When object is destroyed", "Manually"], "answer": "When object is created"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Access Modifiers: public, protected, private",
+            "summary": "Access modifiers control the visibility of class properties and methods.\n\nThe Three Modifiers:\n\n- public: Accessible everywhere (inside class, subclasses, outside)\n- protected: Accessible inside class and subclasses only\n- private: Accessible inside the class only\n\nExample:\n```php\n<?php\n  class BankAccount {\n    public    string $owner;\n    protected float  $balance;\n    private   string $pin;\n\n    public function __construct(string $owner, float $balance, string $pin) {\n      $this->owner   = $owner;\n      $this->balance = $balance;\n      $this->pin     = $pin;\n    }\n\n    public function getBalance(): float {\n      return $this->balance;\n    }\n\n    private function validatePin(string $pin): bool {\n      return $this->pin === $pin;\n    }\n\n    public function withdraw(float $amount, string $pin): string {\n      if (!$this->validatePin($pin)) {\n        return \"Invalid PIN\";\n      }\n      if ($amount > $this->balance) {\n        return \"Insufficient funds\";\n      }\n      $this->balance -= $amount;\n      return \"Withdrawn: $amount\";\n    }\n  }\n\n  $account = new BankAccount(\"Alice\", 1000.00, \"1234\");\n  echo $account->owner;         // Alice (public)\n  echo $account->getBalance();  // 1000\n  // $account->pin = \"0000\";    // ERROR: private\n?>\n```\n\nGetters and Setters:\n```php\n<?php\n  class Product {\n    private float $price;\n\n    public function getPrice(): float {\n      return $this->price;\n    }\n\n    public function setPrice(float $price): void {\n      if ($price < 0) throw new InvalidArgumentException(\"Price cannot be negative\");\n      $this->price = $price;\n    }\n  }\n?>\n```\n\nKey Terms:\n\n- public: No restriction on access\n- protected: Class and subclasses only\n- private: Current class only\n- Getter: Public method that reads a private/protected property\n- Setter: Public method that writes a private/protected property\n- Encapsulation: Protecting internal state with access modifiers",
+            "resources": [],
+            "quiz": [
+              {"question": "private properties are accessible:", "options": ["Everywhere", "In subclasses", "Only in current class", "Only in interfaces"], "answer": "Only in current class"},
+              {"question": "protected is accessible in:", "options": ["Class only", "Class and subclasses", "Everywhere", "Outside class only"], "answer": "Class and subclasses"},
+              {"question": "Encapsulation means:", "options": ["Inheriting code", "Protecting internal state", "Overriding methods", "Creating interfaces"], "answer": "Protecting internal state"},
+              {"question": "A setter method is used to:", "options": ["Read a property", "Delete a property", "Set a private property with validation", "Create objects"], "answer": "Set a private property with validation"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Inheritance",
+            "summary": "Inheritance allows a class to extend another class, reusing and extending its properties and methods.\n\nBasic Inheritance:\n```php\n<?php\n  class Animal {\n    public string $name;\n\n    public function __construct(string $name) {\n      $this->name = $name;\n    }\n\n    public function speak(): string {\n      return \"...\";\n    }\n  }\n\n  class Dog extends Animal {\n    public function speak(): string {\n      return \"{$this->name} says: Woof!\";\n    }\n  }\n\n  class Cat extends Animal {\n    public function speak(): string {\n      return \"{$this->name} says: Meow!\";\n    }\n  }\n\n  $dog = new Dog(\"Rex\");\n  $cat = new Cat(\"Whiskers\");\n\n  echo $dog->speak();   // Rex says: Woof!\n  echo $cat->speak();   // Whiskers says: Meow!\n?>\n```\n\nUsing parent::\n```php\n<?php\n  class Vehicle {\n    public function __construct(public string $brand) {}\n\n    public function describe(): string {\n      return \"Brand: {$this->brand}\";\n    }\n  }\n\n  class ElectricCar extends Vehicle {\n    public function __construct(string $brand, public int $range) {\n      parent::__construct($brand);  // Call parent constructor\n    }\n\n    public function describe(): string {\n      return parent::describe() . \" | Range: {$this->range}km\";\n    }\n  }\n\n  $tesla = new ElectricCar(\"Tesla\", 600);\n  echo $tesla->describe();   // Brand: Tesla | Range: 600km\n?>\n```\n\nPreventing Inheritance with final:\n```php\n<?php\n  final class Singleton {\n    // Cannot be extended\n  }\n?>\n```\n\nKey Terms:\n\n- extends: Keyword for inheritance\n- parent::: Access parent class methods/constructor\n- Method overriding: Redefining a parent method in a child class\n- final: Prevents a class from being extended or a method from being overridden",
+            "resources": [],
+            "quiz": [
+              {"question": "Inheritance uses the keyword:", "options": ["implements", "uses", "extends", "inherits"], "answer": "extends"},
+              {"question": "parent:: is used to:", "options": ["Create new object", "Access parent class methods", "Destroy parent", "Define interface"], "answer": "Access parent class methods"},
+              {"question": "Method overriding means:", "options": ["Calling parent method", "Redefining parent method in child", "Deleting a method", "Making method private"], "answer": "Redefining parent method in child"},
+              {"question": "final class cannot be:", "options": ["Instantiated", "Extended", "Used", "Imported"], "answer": "Extended"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Abstract Classes and Interfaces",
+            "summary": "Abstract classes and interfaces define contracts — blueprints that implementing classes must follow.\n\nAbstract Class:\nCannot be instantiated directly. Can have both abstract (unimplemented) and concrete (implemented) methods.\n```php\n<?php\n  abstract class Shape {\n    abstract public function area(): float;\n    abstract public function perimeter(): float;\n\n    public function describe(): string {\n      return \"Area: \" . $this->area() . \", Perimeter: \" . $this->perimeter();\n    }\n  }\n\n  class Circle extends Shape {\n    public function __construct(private float $radius) {}\n\n    public function area(): float {\n      return pi() * $this->radius ** 2;\n    }\n\n    public function perimeter(): float {\n      return 2 * pi() * $this->radius;\n    }\n  }\n\n  $c = new Circle(5);\n  echo $c->describe();\n?>\n```\n\nInterface:\nAll methods are abstract by default. A class can implement multiple interfaces.\n```php\n<?php\n  interface Printable {\n    public function print(): void;\n  }\n\n  interface Serializable {\n    public function serialize(): string;\n  }\n\n  class Document implements Printable, Serializable {\n    public function __construct(private string $content) {}\n\n    public function print(): void {\n      echo $this->content;\n    }\n\n    public function serialize(): string {\n      return base64_encode($this->content);\n    }\n  }\n?>\n```\n\nAbstract Class vs Interface:\n\n- Abstract class: Can have properties, concrete methods, access modifiers\n- Interface: No properties (except constants), all methods public, supports multiple implementation\n- Use abstract class for shared base behavior; use interface for contracts/capabilities\n\nKey Terms:\n\n- abstract: Marks a class or method as abstract\n- interface: Defines a contract; all methods must be implemented\n- implements: Keyword for implementing an interface\n- Contract: A guarantee that a class provides certain methods",
+            "resources": [],
+            "quiz": [
+              {"question": "Abstract classes can be:", "options": ["Instantiated directly", "Inherited but not instantiated", "Used as interfaces", "Final"], "answer": "Inherited but not instantiated"},
+              {"question": "A class can implement:", "options": ["One interface only", "Multiple interfaces", "One abstract class only", "No interfaces"], "answer": "Multiple interfaces"},
+              {"question": "interface methods are by default:", "options": ["private", "protected", "public", "abstract and public"], "answer": "abstract and public"},
+              {"question": "implements keyword is for:", "options": ["Extending a class", "Using traits", "Implementing interfaces", "Calling parent"], "answer": "Implementing interfaces"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Traits, Static Members, and Magic Methods",
+            "summary": "Traits, static members, and magic methods are advanced OOP tools in PHP.\n\nTraits (Code Reuse without Inheritance):\n```php\n<?php\n  trait Loggable {\n    public function log(string $msg): void {\n      echo \"[LOG] \" . date(\"H:i:s\") . \" - $msg\\n\";\n    }\n  }\n\n  trait Timestampable {\n    public function getTimestamp(): string {\n      return date(\"Y-m-d H:i:s\");\n    }\n  }\n\n  class User {\n    use Loggable, Timestampable;\n\n    public function __construct(public string $name) {}\n  }\n\n  $user = new User(\"Alice\");\n  $user->log(\"User created\");    // [LOG] 14:30:00 - User created\n  echo $user->getTimestamp();    // 2024-01-15 14:30:00\n?>\n```\n\nStatic Properties and Methods:\n```php\n<?php\n  class Counter {\n    private static int $count = 0;\n\n    public static function increment(): void {\n      self::$count++;\n    }\n\n    public static function getCount(): int {\n      return self::$count;\n    }\n  }\n\n  Counter::increment();\n  Counter::increment();\n  echo Counter::getCount();   // 2\n?>\n```\n\nMagic Methods:\n```php\n<?php\n  class MagicDemo {\n    private array $data = [];\n\n    public function __set(string $name, $value): void {\n      $this->data[$name] = $value;\n    }\n\n    public function __get(string $name) {\n      return $this->data[$name] ?? null;\n    }\n\n    public function __isset(string $name): bool {\n      return isset($this->data[$name]);\n    }\n\n    public function __toString(): string {\n      return json_encode($this->data);\n    }\n  }\n\n  $obj = new MagicDemo();\n  $obj->name = \"Alice\";      // calls __set\n  echo $obj->name;           // calls __get\n  echo $obj;                 // calls __toString\n?>\n```\n\nCommon Magic Methods:\n\n- __construct(): Called on object creation\n- __destruct(): Called when object is destroyed\n- __toString(): Called when object used as string\n- __get() / __set(): Property access interceptors\n- __call(): Called when invoking undefined methods\n- __clone(): Called when object is cloned\n\nKey Terms:\n\n- Trait: Reusable code block injected into classes\n- static: Property or method shared across all instances\n- self::: Access static members inside the class\n- Magic methods: Special double-underscore methods called by PHP automatically",
+            "resources": [],
+            "quiz": [
+              {"question": "Traits allow:", "options": ["Multiple inheritance", "Code reuse without inheritance", "Interface implementation", "Static methods only"], "answer": "Code reuse without inheritance"},
+              {"question": "Static methods are called with:", "options": ["$this->", "parent::", "ClassName::", "self->"], "answer": "ClassName::"},
+              {"question": "__toString() is called when:", "options": ["Object created", "Object deleted", "Object used as string", "Method missing"], "answer": "Object used as string"},
+              {"question": "use keyword in a class body is for:", "options": ["Namespace", "Trait", "Interface", "Abstract class"], "answer": "Trait"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_8",
+        "title": "PHP and MySQL — Database Integration",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Connecting to MySQL with PDO",
+            "summary": "PDO (PHP Data Objects) is the recommended way to connect PHP to databases. It's secure, flexible, and supports multiple database systems.\n\nCreating a PDO Connection:\n```php\n<?php\n  $host    = \"localhost\";\n  $dbName  = \"myapp\";\n  $user    = \"root\";\n  $pass    = \"\";\n  $charset = \"utf8mb4\";\n\n  $dsn = \"mysql:host=$host;dbname=$dbName;charset=$charset\";\n\n  $options = [\n    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,\n    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,\n    PDO::ATTR_EMULATE_PREPARES   => false,\n  ];\n\n  try {\n    $pdo = new PDO($dsn, $user, $pass, $options);\n    echo \"Connected successfully!\";\n  } catch (PDOException $e) {\n    die(\"Connection failed: \" . $e->getMessage());\n  }\n?>\n```\n\nDatabase Config File (Best Practice):\nCreate db.php:\n```php\n<?php\n  function getDB(): PDO {\n    static $pdo = null;\n    if ($pdo === null) {\n      $pdo = new PDO(\n        \"mysql:host=localhost;dbname=myapp;charset=utf8mb4\",\n        \"root\", \"\",\n        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,\n         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]\n      );\n    }\n    return $pdo;\n  }\n?>\n```\n\nKey Terms:\n\n- PDO: PHP Data Objects — database abstraction layer\n- DSN: Data Source Name — connection string with host, db, charset\n- PDOException: Exception thrown on database errors\n- ATTR_ERRMODE: PDO error handling mode\n- FETCH_ASSOC: Return rows as associative arrays",
+            "resources": [],
+            "quiz": [
+              {"question": "PDO stands for:", "options": ["PHP Database Object", "PHP Data Objects", "PHP Dynamic Object", "PHP Direct Object"], "answer": "PHP Data Objects"},
+              {"question": "DSN contains:", "options": ["SQL query", "Connection details", "Table names", "User data"], "answer": "Connection details"},
+              {"question": "PDO::ERRMODE_EXCEPTION means:", "options": ["Ignore errors", "Show warnings", "Throw exceptions on errors", "Log errors only"], "answer": "Throw exceptions on errors"},
+              {"question": "FETCH_ASSOC returns rows as:", "options": ["Indexed array", "Associative array", "Object", "JSON"], "answer": "Associative array"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "CRUD Operations with PDO",
+            "summary": "CRUD stands for Create, Read, Update, Delete — the four fundamental database operations.\n\nCreate (INSERT):\n```php\n<?php\n  $pdo = getDB();\n\n  $sql  = \"INSERT INTO users (name, email, age) VALUES (:name, :email, :age)\";\n  $stmt = $pdo->prepare($sql);\n\n  $stmt->execute([\n    \":name\"  => \"Alice\",\n    \":email\" => \"alice@example.com\",\n    \":age\"   => 25\n  ]);\n\n  echo \"New user ID: \" . $pdo->lastInsertId();\n?>\n```\n\nRead (SELECT):\n```php\n<?php\n  $pdo = getDB();\n\n  // Fetch all\n  $stmt = $pdo->query(\"SELECT * FROM users\");\n  $users = $stmt->fetchAll();\n  foreach ($users as $user) {\n    echo $user[\"name\"] . \" - \" . $user[\"email\"] . \"\\n\";\n  }\n\n  // Fetch one with parameter\n  $stmt = $pdo->prepare(\"SELECT * FROM users WHERE id = :id\");\n  $stmt->execute([\":id\" => 1]);\n  $user = $stmt->fetch();\n  echo $user[\"name\"];\n?>\n```\n\nUpdate (UPDATE):\n```php\n<?php\n  $stmt = $pdo->prepare(\n    \"UPDATE users SET name = :name, age = :age WHERE id = :id\"\n  );\n  $stmt->execute([\n    \":name\" => \"Alice Updated\",\n    \":age\"  => 26,\n    \":id\"   => 1\n  ]);\n  echo $stmt->rowCount() . \" row(s) updated\";\n?>\n```\n\nDelete (DELETE):\n```php\n<?php\n  $stmt = $pdo->prepare(\"DELETE FROM users WHERE id = :id\");\n  $stmt->execute([\":id\" => 1]);\n  echo $stmt->rowCount() . \" row(s) deleted\";\n?>\n```\n\nKey Terms:\n\n- CRUD: Create, Read, Update, Delete\n- prepare(): Creates a prepared statement (prevents SQL injection)\n- execute(): Runs the prepared statement with bound values\n- fetch(): Returns a single row\n- fetchAll(): Returns all matching rows\n- lastInsertId(): ID of the last inserted row\n- rowCount(): Number of affected rows",
+            "resources": [],
+            "quiz": [
+              {"question": "CRUD stands for:", "options": ["Create, Run, Update, Delete", "Create, Read, Update, Delete", "Copy, Read, Use, Delete", "Create, Read, Use, Drop"], "answer": "Create, Read, Update, Delete"},
+              {"question": "prepare() prevents:", "options": ["XSS attacks", "SQL injection", "CSRF attacks", "Brute force"], "answer": "SQL injection"},
+              {"question": "fetchAll() returns:", "options": ["Single row", "First row", "All matching rows", "Count of rows"], "answer": "All matching rows"},
+              {"question": "lastInsertId() gives:", "options": ["Last updated ID", "Last deleted ID", "ID of last inserted row", "Table row count"], "answer": "ID of last inserted row"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Prepared Statements and SQL Injection Prevention",
+            "summary": "SQL Injection is one of the most dangerous web vulnerabilities. Prepared statements with bound parameters are the primary defense.\n\nWhat is SQL Injection?\nAn attacker manipulates a SQL query by injecting malicious input:\n```sql\n-- Vulnerable query (NEVER do this)\n$id = $_GET['id'];  // Attacker sends: 1 OR 1=1\n$sql = \"SELECT * FROM users WHERE id = $id\";\n// Becomes: SELECT * FROM users WHERE id = 1 OR 1=1\n// Returns ALL users!\n```\n\nSafe: Positional Parameters:\n```php\n<?php\n  $pdo = getDB();\n\n  $stmt = $pdo->prepare(\"SELECT * FROM users WHERE id = ?\");\n  $stmt->execute([1]);\n  $user = $stmt->fetch();\n?>\n```\n\nSafe: Named Parameters:\n```php\n<?php\n  $stmt = $pdo->prepare(\"SELECT * FROM users WHERE email = :email AND active = :active\");\n  $stmt->execute([\n    \":email\"  => $email,\n    \":active\" => 1\n  ]);\n  $user = $stmt->fetch();\n?>\n```\n\nBindParam vs BindValue:\n```php\n<?php\n  $stmt = $pdo->prepare(\"SELECT * FROM products WHERE price < :max AND category = :cat\");\n\n  // bindValue: Binds a value immediately\n  $stmt->bindValue(\":max\", 100.00, PDO::PARAM_STR);\n\n  // bindParam: Binds a variable reference\n  $cat = \"electronics\";\n  $stmt->bindParam(\":cat\", $cat, PDO::PARAM_STR);\n\n  $stmt->execute();\n?>\n```\n\nKey Terms:\n\n- SQL Injection: Attack where malicious SQL is inserted into a query\n- Prepared statement: SQL template with placeholders instead of values\n- Bound parameters: Values safely substituted into placeholders\n- bindValue(): Binds a specific value\n- bindParam(): Binds a variable reference\n- PDO::PARAM_STR / PDO::PARAM_INT: Type constants for binding",
+            "resources": [],
+            "quiz": [
+              {"question": "SQL injection exploits:", "options": ["Server speed", "Unparameterized queries", "Session data", "Cookie values"], "answer": "Unparameterized queries"},
+              {"question": "Prepared statements use placeholders:", "options": ["# and @", "? and :name", "{ } and [ ]", "* and %"], "answer": "? and :name"},
+              {"question": "bindValue() binds:", "options": ["A variable reference", "A specific value", "An array", "A function"], "answer": "A specific value"},
+              {"question": "The safest way to build queries with user input is:", "options": ["String concatenation", "Prepared statements", "Stored procedures only", "Escaping only"], "answer": "Prepared statements"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Database Design and Relationships",
+            "summary": "Good database design using relationships is the foundation of scalable PHP applications.\n\nCreating Tables in MySQL:\n```sql\nCREATE TABLE users (\n  id       INT AUTO_INCREMENT PRIMARY KEY,\n  name     VARCHAR(100) NOT NULL,\n  email    VARCHAR(150) UNIQUE NOT NULL,\n  password VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE posts (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  user_id    INT NOT NULL,\n  title      VARCHAR(255) NOT NULL,\n  content    TEXT,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);\n```\n\nRelationship Types:\n\n- One-to-One: One user has one profile\n- One-to-Many: One user has many posts\n- Many-to-Many: Many students can enroll in many courses (via pivot table)\n\nJOIN Queries in PHP:\n```php\n<?php\n  $pdo = getDB();\n\n  $stmt = $pdo->prepare(\"\n    SELECT posts.title, posts.content, users.name AS author\n    FROM posts\n    INNER JOIN users ON posts.user_id = users.id\n    WHERE users.id = :uid\n    ORDER BY posts.created_at DESC\n  \");\n  $stmt->execute([\":uid\" => 1]);\n  $posts = $stmt->fetchAll();\n\n  foreach ($posts as $post) {\n    echo $post[\"author\"] . \": \" . $post[\"title\"] . \"\\n\";\n  }\n?>\n```\n\nMany-to-Many (Pivot Table):\n```sql\nCREATE TABLE student_course (\n  student_id INT,\n  course_id  INT,\n  PRIMARY KEY (student_id, course_id),\n  FOREIGN KEY (student_id) REFERENCES students(id),\n  FOREIGN KEY (course_id)  REFERENCES courses(id)\n);\n```\n\nKey Terms:\n\n- Primary key: Unique identifier for each row\n- Foreign key: Reference to primary key in another table\n- JOIN: Combine rows from multiple tables\n- CASCADE: Automatically delete related rows when parent is deleted\n- Pivot table: Junction table for many-to-many relationships",
+            "resources": [],
+            "quiz": [
+              {"question": "A foreign key references:", "options": ["Any column", "Primary key in another table", "A session variable", "An index"], "answer": "Primary key in another table"},
+              {"question": "One user with many posts is:", "options": ["One-to-One", "Many-to-Many", "One-to-Many", "Self-referential"], "answer": "One-to-Many"},
+              {"question": "JOIN combines:", "options": ["PHP arrays", "Tables", "Sessions", "Cookies"], "answer": "Tables"},
+              {"question": "CASCADE on DELETE:", "options": ["Prevents deletion", "Deletes related rows", "Logs deletion", "Creates backup"], "answer": "Deletes related rows"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "PHP File System and Error Handling",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Reading and Writing Files",
+            "summary": "PHP can read, write, and manipulate files on the server filesystem.\n\nWriting to a File:\n```php\n<?php\n  // file_put_contents: Simple write\n  file_put_contents(\"data.txt\", \"Hello, World!\\n\");\n\n  // Append mode\n  file_put_contents(\"log.txt\", date(\"Y-m-d\") . \" - Event\\n\", FILE_APPEND);\n\n  // Using fopen/fwrite for more control\n  $handle = fopen(\"output.txt\", \"w\");\n  fwrite($handle, \"Line 1\\n\");\n  fwrite($handle, \"Line 2\\n\");\n  fclose($handle);\n?>\n```\n\nReading from a File:\n```php\n<?php\n  // Read entire file as string\n  $content = file_get_contents(\"data.txt\");\n  echo $content;\n\n  // Read file into array of lines\n  $lines = file(\"data.txt\", FILE_IGNORE_NEW_LINES);\n  foreach ($lines as $line) {\n    echo $line . \"\\n\";\n  }\n\n  // Line by line with fgets\n  $handle = fopen(\"data.txt\", \"r\");\n  while (!feof($handle)) {\n    echo fgets($handle);\n  }\n  fclose($handle);\n?>\n```\n\nFile Modes:\n\n- r: Read only\n- w: Write (overwrite or create)\n- a: Append\n- r+: Read/Write\n- w+: Read/Write (overwrite)\n- x: Create new file (error if exists)\n\nFile Operations:\n```php\n<?php\n  echo file_exists(\"data.txt\");       // 1 or \"\"\n  echo filesize(\"data.txt\");          // Size in bytes\n  echo filemtime(\"data.txt\");         // Last modified timestamp\n  rename(\"old.txt\", \"new.txt\");       // Rename file\n  copy(\"data.txt\", \"backup.txt\");     // Copy file\n  unlink(\"backup.txt\");               // Delete file\n\n  mkdir(\"uploads\", 0755);             // Create directory\n  rmdir(\"uploads\");                   // Remove empty directory\n?>\n```\n\nKey Terms:\n\n- file_get_contents(): Read file as string\n- file_put_contents(): Write string to file\n- fopen() / fclose(): Open/close file handle\n- FILE_APPEND: Flag to append instead of overwrite\n- unlink(): Delete a file\n- file_exists(): Check if file exists",
+            "resources": [],
+            "quiz": [
+              {"question": "FILE_APPEND flag:", "options": ["Deletes old content", "Reads file", "Adds to end of file", "Creates new file"], "answer": "Adds to end of file"},
+              {"question": "unlink() does what?", "options": ["Renames file", "Deletes file", "Opens file", "Reads file"], "answer": "Deletes file"},
+              {"question": "feof() checks if:", "options": ["File is empty", "End of file reached", "File is open", "File has errors"], "answer": "End of file reached"},
+              {"question": "file() returns:", "options": ["File contents as string", "Array of lines", "File size", "File type"], "answer": "Array of lines"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Exception Handling and Error Management",
+            "summary": "PHP has two error systems: classic errors and exceptions. Modern PHP uses exceptions for structured error handling.\n\nBasic Try/Catch:\n```php\n<?php\n  try {\n    $result = 10 / 0;  // This won't throw by default\n\n    if (!file_exists(\"data.txt\")) {\n      throw new RuntimeException(\"File not found: data.txt\");\n    }\n\n    $content = file_get_contents(\"data.txt\");\n\n  } catch (RuntimeException $e) {\n    echo \"Runtime Error: \" . $e->getMessage();\n\n  } catch (Exception $e) {\n    echo \"General Error: \" . $e->getMessage();\n\n  } finally {\n    echo \"\\nThis always runs.\";\n  }\n?>\n```\n\nCustom Exceptions:\n```php\n<?php\n  class ValidationException extends RuntimeException {\n    public function __construct(private array $errors) {\n      parent::__construct(\"Validation failed\");\n    }\n\n    public function getErrors(): array {\n      return $this->errors;\n    }\n  }\n\n  function validateAge(int $age): void {\n    if ($age < 0 || $age > 150) {\n      throw new ValidationException([\"age\" => \"Invalid age: $age\"]);\n    }\n  }\n\n  try {\n    validateAge(-5);\n  } catch (ValidationException $e) {\n    print_r($e->getErrors());\n  }\n?>\n```\n\nError Levels and Reporting:\n```php\n<?php\n  // Show all errors (development)\n  error_reporting(E_ALL);\n  ini_set(\"display_errors\", \"1\");\n\n  // Log errors (production)\n  error_reporting(E_ALL);\n  ini_set(\"display_errors\", \"0\");\n  ini_set(\"log_errors\", \"1\");\n  ini_set(\"error_log\", \"/var/log/php_errors.log\");\n?>\n```\n\nKey Terms:\n\n- try: Block where exceptions may be thrown\n- catch: Block that handles a specific exception type\n- finally: Block that always runs regardless of exception\n- throw: Manually trigger an exception\n- Exception: Base PHP exception class\n- Custom exception: User-defined exception class extending Exception",
+            "resources": [],
+            "quiz": [
+              {"question": "finally block runs:", "options": ["Only on error", "Only on success", "Always", "Never"], "answer": "Always"},
+              {"question": "throw keyword:", "options": ["Catches an exception", "Manually triggers exception", "Ignores an error", "Logs an error"], "answer": "Manually triggers exception"},
+              {"question": "Custom exceptions extend:", "options": ["Error", "RuntimeError", "Exception", "Throwable"], "answer": "Exception"},
+              {"question": "In production, display_errors should be:", "options": ["1", "true", "0", "all"], "answer": "0"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_10",
+        "title": "PHP Security",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Password Hashing and Authentication",
+            "summary": "Storing passwords in plain text is a critical vulnerability. PHP provides built-in secure password hashing.\n\nHashing a Password:\n```php\n<?php\n  $password = \"mysecretpassword\";\n  $hash = password_hash($password, PASSWORD_BCRYPT);\n\n  echo $hash;\n  // $2y$10$... (bcrypt hash, different each time)\n?>\n```\n\nVerifying a Password:\n```php\n<?php\n  $stored_hash = \"$2y$10$...\";\n  $input       = \"mysecretpassword\";\n\n  if (password_verify($input, $stored_hash)) {\n    echo \"Password correct!\";\n  } else {\n    echo \"Wrong password.\";\n  }\n?>\n```\n\nRegistration Flow:\n```php\n<?php\n  $pdo = getDB();\n\n  $name     = trim($_POST[\"name\"]);\n  $email    = filter_var(trim($_POST[\"email\"]), FILTER_VALIDATE_EMAIL);\n  $password = $_POST[\"password\"];\n\n  if (!$email) die(\"Invalid email\");\n  if (strlen($password) < 8) die(\"Password too short\");\n\n  $hash = password_hash($password, PASSWORD_BCRYPT);\n\n  $stmt = $pdo->prepare(\"INSERT INTO users (name, email, password) VALUES (?, ?, ?)\");\n  $stmt->execute([$name, $email, $hash]);\n  echo \"Registered!\";\n?>\n```\n\nLogin Flow:\n```php\n<?php\n  session_start();\n  $pdo = getDB();\n\n  $email    = trim($_POST[\"email\"]);\n  $password = $_POST[\"password\"];\n\n  $stmt = $pdo->prepare(\"SELECT * FROM users WHERE email = ?\");\n  $stmt->execute([$email]);\n  $user = $stmt->fetch();\n\n  if ($user && password_verify($password, $user[\"password\"])) {\n    session_regenerate_id(true);  // Prevent session fixation\n    $_SESSION[\"user_id\"] = $user[\"id\"];\n    $_SESSION[\"name\"]    = $user[\"name\"];\n    header(\"Location: dashboard.php\");\n    exit();\n  } else {\n    echo \"Invalid credentials\";\n  }\n?>\n```\n\nKey Terms:\n\n- password_hash(): Creates a secure bcrypt hash\n- password_verify(): Verifies password against stored hash\n- bcrypt: Adaptive hashing algorithm designed to be slow (brute-force resistant)\n- session_regenerate_id(): Issues new session ID on login (prevents session fixation)\n- Salt: Random data added to passwords before hashing (automatic in PHP's password_hash)",
+            "resources": [],
+            "quiz": [
+              {"question": "password_hash() uses which algorithm by default?", "options": ["MD5", "SHA1", "BCRYPT", "AES"], "answer": "BCRYPT"},
+              {"question": "password_verify() compares:", "options": ["Two hashes", "Plain password against hash", "Hash against hash", "Two plain passwords"], "answer": "Plain password against hash"},
+              {"question": "session_regenerate_id() prevents:", "options": ["SQL injection", "XSS", "Session fixation", "CSRF"], "answer": "Session fixation"},
+              {"question": "Why is bcrypt preferred?", "options": ["It's fast", "It's slow and brute-force resistant", "It's reversible", "It's shorter"], "answer": "It's slow and brute-force resistant"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "CSRF Protection and Security Headers",
+            "summary": "CSRF (Cross-Site Request Forgery) tricks a logged-in user into executing unintended actions. CSRF tokens prevent this.\n\nCSRF Token Implementation:\n```php\n<?php\n  session_start();\n\n  // Generate token (once per session or per form)\n  if (empty($_SESSION[\"csrf_token\"])) {\n    $_SESSION[\"csrf_token\"] = bin2hex(random_bytes(32));\n  }\n?>\n\n<!-- Include in form -->\n<form method=\"POST\" action=\"delete.php\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"<?= $_SESSION['csrf_token'] ?>\">\n  <button type=\"submit\">Delete Account</button>\n</form>\n```\n\nValidating CSRF Token:\n```php\n<?php\n  session_start();\n\n  function validateCsrf(): void {\n    if (!isset($_POST[\"csrf_token\"]) ||\n        !hash_equals($_SESSION[\"csrf_token\"], $_POST[\"csrf_token\"])) {\n      http_response_code(403);\n      die(\"CSRF token mismatch. Request denied.\");\n    }\n  }\n\n  validateCsrf();\n  // Process form...\n?>\n```\n\nSecurity Headers:\n```php\n<?php\n  // Prevent clickjacking\n  header(\"X-Frame-Options: DENY\");\n\n  // Prevent MIME sniffing\n  header(\"X-Content-Type-Options: nosniff\");\n\n  // XSS protection (legacy browsers)\n  header(\"X-XSS-Protection: 1; mode=block\");\n\n  // Content Security Policy\n  header(\"Content-Security-Policy: default-src 'self'\");\n\n  // Force HTTPS\n  header(\"Strict-Transport-Security: max-age=31536000; includeSubDomains\");\n?>\n```\n\nKey Terms:\n\n- CSRF: Cross-Site Request Forgery — forged authenticated requests from external sites\n- CSRF token: Random secret value embedded in forms and validated server-side\n- hash_equals(): Timing-safe string comparison (prevents timing attacks)\n- Content-Security-Policy: HTTP header restricting resource sources\n- X-Frame-Options: Prevents your page from being embedded in iframes",
+            "resources": [],
+            "quiz": [
+              {"question": "CSRF attacks exploit:", "options": ["SQL queries", "Authenticated user sessions", "File uploads", "Cookie theft"], "answer": "Authenticated user sessions"},
+              {"question": "CSRF tokens are:", "options": ["User passwords", "Random secret values in forms", "Session IDs", "API keys"], "answer": "Random secret values in forms"},
+              {"question": "hash_equals() prevents:", "options": ["SQL injection", "XSS", "Timing attacks", "CSRF"], "answer": "Timing attacks"},
+              {"question": "X-Frame-Options: DENY prevents:", "options": ["XSS", "Clickjacking", "SQL injection", "CSRF"], "answer": "Clickjacking"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_11",
+        "title": "Working with APIs and JSON",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Consuming External APIs with cURL",
+            "summary": "PHP can make HTTP requests to external APIs using cURL or file_get_contents.\n\nUsing file_get_contents (Simple GET):\n```php\n<?php\n  $url      = \"https://jsonplaceholder.typicode.com/users/1\";\n  $response = file_get_contents($url);\n  $data     = json_decode($response, true);\n\n  echo $data[\"name\"];    // Leanne Graham\n  echo $data[\"email\"];   // Sincere@april.biz\n?>\n```\n\nUsing cURL (More Control):\n```php\n<?php\n  function httpGet(string $url, array $headers = []): array {\n    $ch = curl_init();\n\n    curl_setopt_array($ch, [\n      CURLOPT_URL            => $url,\n      CURLOPT_RETURNTRANSFER => true,\n      CURLOPT_HTTPHEADER     => $headers,\n      CURLOPT_TIMEOUT        => 30,\n      CURLOPT_SSL_VERIFYPEER => true,\n    ]);\n\n    $response = curl_exec($ch);\n    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);\n    curl_close($ch);\n\n    return [\"status\" => $httpCode, \"body\" => $response];\n  }\n\n  $result = httpGet(\"https://api.github.com/users/torvalds\", [\n    \"User-Agent: MyPHPApp\"\n  ]);\n\n  $user = json_decode($result[\"body\"], true);\n  echo $user[\"name\"] . \" - Repos: \" . $user[\"public_repos\"];\n?>\n```\n\nPOST Request with cURL:\n```php\n<?php\n  $ch = curl_init(\"https://httpbin.org/post\");\n\n  curl_setopt_array($ch, [\n    CURLOPT_POST           => true,\n    CURLOPT_POSTFIELDS     => json_encode([\"name\" => \"Alice\", \"age\" => 25]),\n    CURLOPT_HTTPHEADER     => [\"Content-Type: application/json\"],\n    CURLOPT_RETURNTRANSFER => true,\n  ]);\n\n  $response = curl_exec($ch);\n  curl_close($ch);\n\n  $data = json_decode($response, true);\n  print_r($data[\"json\"]);\n?>\n```\n\nKey Terms:\n\n- cURL: Client URL library for making HTTP requests\n- curl_init(): Initialize a cURL session\n- CURLOPT_RETURNTRANSFER: Return response as string instead of printing\n- json_decode(): Parse JSON string into PHP array/object\n- json_encode(): Convert PHP array/object to JSON string",
+            "resources": [],
+            "quiz": [
+              {"question": "json_decode() converts JSON to:", "options": ["XML", "PHP array/object", "HTML", "CSV"], "answer": "PHP array/object"},
+              {"question": "CURLOPT_RETURNTRANSFER prevents:", "options": ["Errors", "Output to browser", "Timeouts", "Redirects"], "answer": "Output to browser"},
+              {"question": "json_encode() converts:", "options": ["JSON to PHP", "PHP to JSON", "XML to PHP", "PHP to XML"], "answer": "PHP to JSON"},
+              {"question": "cURL is used for:", "options": ["Database queries", "HTTP requests", "File writing", "Session management"], "answer": "HTTP requests"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Building a REST API with PHP",
+            "summary": "PHP can serve as a REST API backend, returning JSON responses for frontend apps or mobile clients.\n\nBasic REST API Structure:\n```php\n<?php\n  // api.php\n  header(\"Content-Type: application/json\");\n  header(\"Access-Control-Allow-Origin: *\");  // CORS\n\n  $method = $_SERVER[\"REQUEST_METHOD\"];\n  $path   = parse_url($_SERVER[\"REQUEST_URI\"], PHP_URL_PATH);\n\n  function sendJson($data, int $code = 200): void {\n    http_response_code($code);\n    echo json_encode($data);\n    exit();\n  }\n\n  // Route: GET /api/users\n  if ($method === \"GET\" && $path === \"/api/users\") {\n    $pdo   = getDB();\n    $users = $pdo->query(\"SELECT id, name, email FROM users\")->fetchAll();\n    sendJson([\"success\" => true, \"data\" => $users]);\n  }\n\n  // Route: POST /api/users\n  if ($method === \"POST\" && $path === \"/api/users\") {\n    $body = json_decode(file_get_contents(\"php://input\"), true);\n\n    $pdo  = getDB();\n    $stmt = $pdo->prepare(\"INSERT INTO users (name, email) VALUES (?, ?)\");\n    $stmt->execute([$body[\"name\"], $body[\"email\"]]);\n\n    sendJson([\"success\" => true, \"id\" => $pdo->lastInsertId()], 201);\n  }\n\n  sendJson([\"error\" => \"Not Found\"], 404);\n?>\n```\n\nHTTP Status Codes:\n\n- 200 OK: Success\n- 201 Created: Resource created\n- 400 Bad Request: Invalid input\n- 401 Unauthorized: Authentication required\n- 403 Forbidden: No permission\n- 404 Not Found: Resource doesn't exist\n- 500 Internal Server Error: Server-side failure\n\nReading JSON Request Body:\n```php\n<?php\n  $body = json_decode(file_get_contents(\"php://input\"), true);\n  $name = $body[\"name\"] ?? null;\n?>\n```\n\nKey Terms:\n\n- REST API: Representational State Transfer — HTTP-based API architecture\n- Content-Type: application/json: Header indicating JSON response\n- php://input: Stream to read raw request body\n- http_response_code(): Set HTTP status code\n- CORS: Cross-Origin Resource Sharing — allows cross-domain API access",
+            "resources": [],
+            "quiz": [
+              {"question": "REST APIs typically return:", "options": ["HTML", "XML only", "JSON", "Plain text"], "answer": "JSON"},
+              {"question": "HTTP 201 means:", "options": ["OK", "Not Found", "Resource Created", "Server Error"], "answer": "Resource Created"},
+              {"question": "php://input reads:", "options": ["GET params", "Session data", "Raw request body", "File uploads"], "answer": "Raw request body"},
+              {"question": "CORS allows:", "options": ["Database access", "Cross-domain API access", "File uploads", "Session sharing"], "answer": "Cross-domain API access"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_12",
+        "title": "Advanced PHP Concepts",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Namespaces and Autoloading",
+            "summary": "Namespaces organize code into logical groups and prevent naming conflicts. Autoloading automatically loads class files.\n\nNamespaces:\n```php\n<?php\n  // src/Models/User.php\n  namespace App\\Models;\n\n  class User {\n    public function __construct(\n      public string $name,\n      public string $email\n    ) {}\n  }\n```\n\n```php\n<?php\n  // src/Services/UserService.php\n  namespace App\\Services;\n\n  use App\\Models\\User;\n\n  class UserService {\n    public function createUser(string $name, string $email): User {\n      return new User($name, $email);\n    }\n  }\n```\n\n```php\n<?php\n  // index.php\n  use App\\Services\\UserService;\n\n  $service = new UserService();\n  $user    = $service->createUser(\"Alice\", \"alice@example.com\");\n  echo $user->name;   // Alice\n?>\n```\n\nPSR-4 Autoloading with Composer:\ncomposer.json:\n```json\n{\n  \"autoload\": {\n    \"psr-4\": {\n      \"App\\\\\": \"src/\"\n    }\n  }\n}\n```\n\n```php\n<?php\n  require 'vendor/autoload.php';\n\n  use App\\Models\\User;\n  $user = new User(\"Bob\", \"bob@example.com\");\n?>\n```\n\nManual Autoloading (without Composer):\n```php\n<?php\n  spl_autoload_register(function(string $class): void {\n    $path = __DIR__ . \"/src/\" . str_replace(\"\\\\\", \"/\", $class) . \".php\";\n    if (file_exists($path)) require $path;\n  });\n?>\n```\n\nKey Terms:\n\n- Namespace: Logical grouping of classes to avoid name conflicts\n- use: Import a namespace or class alias\n- PSR-4: PHP autoloading standard mapping namespace to directory\n- Composer: PHP dependency manager that handles autoloading\n- spl_autoload_register(): Register a custom autoloader function",
+            "resources": [],
+            "quiz": [
+              {"question": "Namespaces prevent:", "options": ["Memory leaks", "Name conflicts", "SQL injection", "Type errors"], "answer": "Name conflicts"},
+              {"question": "use keyword imports:", "options": ["A file", "A namespace or class", "A database", "A trait only"], "answer": "A namespace or class"},
+              {"question": "Composer autoloading follows standard:", "options": ["PSR-1", "PSR-2", "PSR-4", "PSR-12"], "answer": "PSR-4"},
+              {"question": "vendor/autoload.php is generated by:", "options": ["PHP", "Apache", "Composer", "MySQL"], "answer": "Composer"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Composer and Dependency Management",
+            "summary": "Composer is PHP's dependency manager. It downloads, installs, and manages third-party libraries.\n\nInstalling Composer:\n```bash\n# macOS/Linux\ncurl -sS https://getcomposer.org/installer | php\nmv composer.phar /usr/local/bin/composer\n\n# Verify\ncomposer --version\n```\n\nCreating a Project:\n```bash\ncomposer init              # Interactive setup\ncomposer require guzzlehttp/guzzle    # Install a package\ncomposer require --dev phpunit/phpunit  # Dev dependency\n```\n\ncomposer.json Example:\n```json\n{\n  \"name\": \"myapp/myapp\",\n  \"require\": {\n    \"guzzlehttp/guzzle\": \"^7.0\",\n    \"vlucas/phpdotenv\": \"^5.0\"\n  },\n  \"require-dev\": {\n    \"phpunit/phpunit\": \"^10.0\"\n  },\n  \"autoload\": {\n    \"psr-4\": { \"App\\\\\": \"src/\" }\n  }\n}\n```\n\nUsing Installed Packages:\n```php\n<?php\n  require 'vendor/autoload.php';\n\n  use GuzzleHttp\\Client;\n\n  $client   = new Client();\n  $response = $client->get(\"https://api.github.com/users/torvalds\");\n  $data     = json_decode($response->getBody(), true);\n  echo $data[\"public_repos\"];\n?>\n```\n\nEnvironment Variables with phpdotenv:\n```php\n<?php\n  require 'vendor/autoload.php';\n\n  $dotenv = Dotenv\\Dotenv::createImmutable(__DIR__);\n  $dotenv->load();\n\n  echo $_ENV[\"DB_HOST\"];   // From .env file\n?>\n```\n\n.env file:\n```\nDB_HOST=localhost\nDB_NAME=myapp\nDB_USER=root\nDB_PASS=secret\n```\n\nKey Terms:\n\n- Composer: PHP package manager\n- composer.json: Project configuration and dependencies\n- composer.lock: Exact installed versions (commit to version control)\n- vendor/: Directory where packages are installed\n- require vs require-dev: Production vs development dependencies\n- .env: Environment configuration file (never commit to Git)",
+            "resources": [],
+            "quiz": [
+              {"question": "Composer manages:", "options": ["Databases", "Server configs", "PHP packages/dependencies", "Sessions"], "answer": "PHP packages/dependencies"},
+              {"question": "composer.lock stores:", "options": ["Code", "Exact installed versions", "Environment variables", "Routes"], "answer": "Exact installed versions"},
+              {"question": ".env file should be:", "options": ["Committed to Git", "Never committed to Git", "Public", "In vendor/"], "answer": "Never committed to Git"},
+              {"question": "require-dev installs packages for:", "options": ["Production", "Development only", "Database use", "Testing and production"], "answer": "Development only"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "PHP 8 Features: Union Types, Enums, Fibers",
+            "summary": "PHP 8.x introduced powerful new language features that improve code clarity and expressiveness.\n\nUnion Types (PHP 8.0):\n```php\n<?php\n  function processInput(int|string $input): string {\n    if (is_int($input)) {\n      return \"Integer: $input\";\n    }\n    return \"String: $input\";\n  }\n\n  echo processInput(42);       // Integer: 42\n  echo processInput(\"hello\");  // String: hello\n?>\n```\n\nNullable Types:\n```php\n<?php\n  function findUser(?int $id): ?string {\n    if ($id === null) return null;\n    return \"User #$id\";\n  }\n?>\n```\n\nNamed Arguments (PHP 8.0):\n```php\n<?php\n  function makeTag(string $tag, string $content, string $class = \"\"): string {\n    return \"<$tag class='$class'>$content</$tag>\";\n  }\n\n  echo makeTag(content: \"Hello\", tag: \"h1\", class: \"title\");\n?>\n```\n\nEnums (PHP 8.1):\n```php\n<?php\n  enum Status: string {\n    case Active   = \"active\";\n    case Inactive = \"inactive\";\n    case Banned   = \"banned\";\n\n    public function label(): string {\n      return match($this) {\n        Status::Active   => \"✅ Active\",\n        Status::Inactive => \"⏸ Inactive\",\n        Status::Banned   => \"🚫 Banned\",\n      };\n    }\n  }\n\n  $status = Status::Active;\n  echo $status->value;    // active\n  echo $status->label();  // ✅ Active\n?>\n```\n\nReadonly Properties (PHP 8.1):\n```php\n<?php\n  class User {\n    public function __construct(\n      public readonly int    $id,\n      public readonly string $email\n    ) {}\n  }\n\n  $user = new User(1, \"alice@example.com\");\n  echo $user->email;     // alice@example.com\n  // $user->email = \"x\"; // ERROR: readonly\n?>\n```\n\nFibers (PHP 8.1 — Cooperative Multitasking):\n```php\n<?php\n  $fiber = new Fiber(function(): void {\n    $value = Fiber::suspend(\"first\");\n    echo \"Got: $value\\n\";\n    Fiber::suspend(\"second\");\n  });\n\n  $val1 = $fiber->start();\n  echo \"Suspended with: $val1\\n\";   // first\n  $val2 = $fiber->resume(\"hello\");\n  echo \"Suspended with: $val2\\n\";   // second\n?>\n```\n\nKey Terms:\n\n- Union type: Parameter accepting multiple types (int|string)\n- Nullable type: ?type means the value can also be null\n- Named arguments: Pass arguments by name regardless of order\n- Enum: Type-safe set of named constants\n- Readonly: Property that can only be set once (in constructor)\n- Fiber: Lightweight concurrent execution unit (cooperative multitasking)",
+            "resources": [],
+            "quiz": [
+              {"question": "int|string is a:", "options": ["Nullable type", "Union type", "Cast", "Interface"], "answer": "Union type"},
+              {"question": "Enums were introduced in PHP:", "options": ["7.4", "8.0", "8.1", "8.2"], "answer": "8.1"},
+              {"question": "readonly property can be set:", "options": ["Anytime", "Only in constructor", "Only in methods", "Never"], "answer": "Only in constructor"},
+              {"question": "Named arguments allow:", "options": ["Skipping types", "Passing by name in any order", "Overloading", "Multiple return values"], "answer": "Passing by name in any order"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Design Patterns in PHP",
+            "summary": "Design patterns are proven solutions to common software design problems. Here are four essential PHP patterns.\n\nSingleton (One instance only):\n```php\n<?php\n  class Database {\n    private static ?Database $instance = null;\n    private PDO $pdo;\n\n    private function __construct() {\n      $this->pdo = new PDO(\"mysql:host=localhost;dbname=app\", \"root\", \"\");\n    }\n\n    public static function getInstance(): Database {\n      if (self::$instance === null) {\n        self::$instance = new Database();\n      }\n      return self::$instance;\n    }\n\n    public function getPdo(): PDO {\n      return $this->pdo;\n    }\n  }\n\n  $db = Database::getInstance();\n?>\n```\n\nFactory (Create objects without specifying class):\n```php\n<?php\n  interface Logger {\n    public function log(string $msg): void;\n  }\n\n  class FileLogger implements Logger {\n    public function log(string $msg): void {\n      file_put_contents(\"app.log\", $msg . \"\\n\", FILE_APPEND);\n    }\n  }\n\n  class ConsoleLogger implements Logger {\n    public function log(string $msg): void {\n      echo \"[LOG] $msg\\n\";\n    }\n  }\n\n  class LoggerFactory {\n    public static function create(string $type): Logger {\n      return match($type) {\n        \"file\"    => new FileLogger(),\n        \"console\" => new ConsoleLogger(),\n        default   => throw new InvalidArgumentException(\"Unknown logger: $type\")\n      };\n    }\n  }\n\n  $logger = LoggerFactory::create(\"console\");\n  $logger->log(\"Application started\");\n?>\n```\n\nObserver (Event system):\n```php\n<?php\n  interface Observer {\n    public function update(string $event, $data): void;\n  }\n\n  class EventEmitter {\n    private array $listeners = [];\n\n    public function on(string $event, Observer $observer): void {\n      $this->listeners[$event][] = $observer;\n    }\n\n    public function emit(string $event, $data = null): void {\n      foreach ($this->listeners[$event] ?? [] as $observer) {\n        $observer->update($event, $data);\n      }\n    }\n  }\n?>\n```\n\nRepository (Data access abstraction):\n```php\n<?php\n  interface UserRepository {\n    public function findById(int $id): ?array;\n    public function findAll(): array;\n    public function save(array $data): int;\n    public function delete(int $id): bool;\n  }\n\n  class PdoUserRepository implements UserRepository {\n    public function __construct(private PDO $pdo) {}\n\n    public function findById(int $id): ?array {\n      $stmt = $this->pdo->prepare(\"SELECT * FROM users WHERE id = ?\");\n      $stmt->execute([$id]);\n      return $stmt->fetch() ?: null;\n    }\n\n    public function findAll(): array {\n      return $this->pdo->query(\"SELECT * FROM users\")->fetchAll();\n    }\n\n    public function save(array $data): int {\n      $stmt = $this->pdo->prepare(\"INSERT INTO users (name, email) VALUES (?, ?)\");\n      $stmt->execute([$data[\"name\"], $data[\"email\"]]);\n      return (int) $this->pdo->lastInsertId();\n    }\n\n    public function delete(int $id): bool {\n      $stmt = $this->pdo->prepare(\"DELETE FROM users WHERE id = ?\");\n      $stmt->execute([$id]);\n      return $stmt->rowCount() > 0;\n    }\n  }\n?>\n```\n\nKey Terms:\n\n- Singleton: Ensures only one instance of a class exists\n- Factory: Creates objects without exposing instantiation logic\n- Observer: Event-driven communication between objects\n- Repository: Abstracts data access logic from business logic\n- Design pattern: Reusable solution to a recurring design problem",
+            "resources": [],
+            "quiz": [
+              {"question": "Singleton ensures:", "options": ["Multiple instances", "Exactly one instance", "No instances", "Two instances"], "answer": "Exactly one instance"},
+              {"question": "Factory pattern:", "options": ["Destroys objects", "Creates objects without specifying class", "Observes events", "Manages databases"], "answer": "Creates objects without specifying class"},
+              {"question": "Observer pattern implements:", "options": ["Data access", "Object creation", "Event-driven communication", "Singleton logic"], "answer": "Event-driven communication"},
+              {"question": "Repository pattern abstracts:", "options": ["HTML templates", "Data access logic", "User interfaces", "HTTP requests"], "answer": "Data access logic"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Testing PHP with PHPUnit",
+            "summary": "PHPUnit is the standard testing framework for PHP. Writing tests ensures your code works correctly and prevents regressions.\n\nInstalling PHPUnit:\n```bash\ncomposer require --dev phpunit/phpunit\n```\n\nWriting a Test:\n```php\n<?php\n  // src/Calculator.php\n  namespace App;\n\n  class Calculator {\n    public function add(float $a, float $b): float {\n      return $a + $b;\n    }\n\n    public function divide(float $a, float $b): float {\n      if ($b === 0.0) {\n        throw new \\InvalidArgumentException(\"Cannot divide by zero\");\n      }\n      return $a / $b;\n    }\n  }\n```\n\n```php\n<?php\n  // tests/CalculatorTest.php\n  use PHPUnit\\Framework\\TestCase;\n  use App\\Calculator;\n\n  class CalculatorTest extends TestCase {\n\n    private Calculator $calc;\n\n    protected function setUp(): void {\n      $this->calc = new Calculator();\n    }\n\n    public function testAdd(): void {\n      $this->assertEquals(5.0, $this->calc->add(2, 3));\n      $this->assertEquals(0.0, $this->calc->add(-1, 1));\n    }\n\n    public function testDivide(): void {\n      $this->assertEquals(2.0, $this->calc->divide(10, 5));\n    }\n\n    public function testDivideByZeroThrows(): void {\n      $this->expectException(\\InvalidArgumentException::class);\n      $this->calc->divide(10, 0);\n    }\n  }\n```\n\nRunning Tests:\n```bash\n./vendor/bin/phpunit tests/\n```\n\nCommon Assertions:\n\n- assertEquals($expected, $actual): Check equality\n- assertTrue($condition): Check if true\n- assertFalse($condition): Check if false\n- assertNull($val): Check if null\n- assertCount($n, $arr): Check array size\n- expectException($class): Expect a thrown exception\n\nKey Terms:\n\n- PHPUnit: PHP testing framework\n- TestCase: Base class all test classes extend\n- setUp(): Runs before each test method\n- Assertion: A check that must pass for a test to succeed\n- TDD (Test-Driven Development): Write tests before code\n- Regression: A bug reintroduced after being fixed",
+            "resources": [],
+            "quiz": [
+              {"question": "PHPUnit test classes extend:", "options": ["TestSuite", "TestCase", "Testable", "UnitTest"], "answer": "TestCase"},
+              {"question": "setUp() runs:", "options": ["Once per suite", "Before each test", "After each test", "On failure"], "answer": "Before each test"},
+              {"question": "assertEquals() checks:", "options": ["Strict type equality", "Value equality", "Object identity", "Array size"], "answer": "Value equality"},
+              {"question": "TDD means:", "options": ["Test-Driven Development", "Type-Declared Development", "Testing Done Daily", "Tool-Driven Design"], "answer": "Test-Driven Development"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_13",
+        "title": "MVC Architecture and Building a Full App",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding MVC Pattern",
+            "summary": "MVC (Model-View-Controller) is the most widely used architectural pattern for PHP web applications. It separates concerns for maintainability.\n\nMVC Components:\n\n- Model: Data layer — handles database queries and business logic\n- View: Presentation layer — HTML templates displayed to user\n- Controller: Logic layer — receives requests, uses models, renders views\n\nDirectory Structure:\n```\nmyapp/\n├── app/\n│   ├── Controllers/\n│   │   ├── HomeController.php\n│   │   └── UserController.php\n│   ├── Models/\n│   │   └── UserModel.php\n│   └── Views/\n│       ├── home.php\n│       └── users/\n│           ├── index.php\n│           └── show.php\n├── public/\n│   ├── index.php   (entry point)\n│   └── .htaccess\n├── config/\n│   └── database.php\n└── vendor/\n```\n\nSimple Router (index.php):\n```php\n<?php\n  require '../vendor/autoload.php';\n\n  $uri    = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);\n  $method = $_SERVER['REQUEST_METHOD'];\n\n  match ([$method, $uri]) {\n    ['GET',  '/']           => (new HomeController)->index(),\n    ['GET',  '/users']      => (new UserController)->index(),\n    ['POST', '/users']      => (new UserController)->store(),\n    default                  => http_response_code(404)\n  };\n?>\n```\n\nModel Example:\n```php\n<?php\n  namespace App\\Models;\n\n  class UserModel {\n    public function __construct(private \\PDO $pdo) {}\n\n    public function getAll(): array {\n      return $this->pdo->query(\"SELECT * FROM users\")->fetchAll();\n    }\n\n    public function findById(int $id): ?array {\n      $stmt = $this->pdo->prepare(\"SELECT * FROM users WHERE id = ?\");\n      $stmt->execute([$id]);\n      return $stmt->fetch() ?: null;\n    }\n  }\n?>\n```\n\nController Example:\n```php\n<?php\n  namespace App\\Controllers;\n\n  use App\\Models\\UserModel;\n\n  class UserController {\n    private UserModel $model;\n\n    public function __construct() {\n      $this->model = new UserModel(getDB());\n    }\n\n    public function index(): void {\n      $users = $this->model->getAll();\n      require '../app/Views/users/index.php';\n    }\n  }\n?>\n```\n\nView Example (users/index.php):\n```php\n<!DOCTYPE html>\n<html>\n<body>\n  <h1>Users</h1>\n  <?php foreach ($users as $user): ?>\n    <p><?= htmlspecialchars($user['name']) ?> — <?= htmlspecialchars($user['email']) ?></p>\n  <?php endforeach; ?>\n</body>\n</html>\n```\n\nKey Terms:\n\n- MVC: Model-View-Controller design pattern\n- Model: Database/business logic layer\n- View: HTML template layer\n- Controller: Request handler that connects Model and View\n- Router: Maps URLs to controller methods\n- Entry point: Single index.php that all requests pass through",
+            "resources": [],
+            "quiz": [
+              {"question": "MVC stands for:", "options": ["Modular View Controller", "Model View Controller", "Multi-Variable Class", "Managed View Cache"], "answer": "Model View Controller"},
+              {"question": "The Model handles:", "options": ["HTML output", "URL routing", "Data and business logic", "Session cookies"], "answer": "Data and business logic"},
+              {"question": "The View is responsible for:", "options": ["Database queries", "HTML presentation", "Business logic", "URL routing"], "answer": "HTML presentation"},
+              {"question": "The Controller:", "options": ["Stores data", "Renders HTML", "Connects Model and View", "Manages database"], "answer": "Connects Model and View"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Capstone Project: Build a Task Manager App",
+            "summary": "Apply everything learned by building a full CRUD Task Manager application with sessions, database, MVC, and security.\n\nFeatures:\n- User registration and login (with bcrypt passwords)\n- Create, read, update, delete tasks\n- Mark tasks as complete\n- Only see your own tasks (authorization)\n- CSRF protection on all forms\n\nDatabase Schema:\n```sql\nCREATE TABLE users (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(100) NOT NULL,\n  email      VARCHAR(150) UNIQUE NOT NULL,\n  password   VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE tasks (\n  id          INT AUTO_INCREMENT PRIMARY KEY,\n  user_id     INT NOT NULL,\n  title       VARCHAR(255) NOT NULL,\n  description TEXT,\n  is_complete TINYINT(1) DEFAULT 0,\n  due_date    DATE,\n  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);\n```\n\nTask Model:\n```php\n<?php\n  class TaskModel {\n    public function __construct(private PDO $pdo) {}\n\n    public function getByUser(int $userId): array {\n      $stmt = $this->pdo->prepare(\n        \"SELECT * FROM tasks WHERE user_id = ? ORDER BY created_at DESC\"\n      );\n      $stmt->execute([$userId]);\n      return $stmt->fetchAll();\n    }\n\n    public function create(int $userId, string $title, string $desc, string $due): int {\n      $stmt = $this->pdo->prepare(\n        \"INSERT INTO tasks (user_id, title, description, due_date) VALUES (?, ?, ?, ?)\"\n      );\n      $stmt->execute([$userId, $title, $desc, $due]);\n      return (int) $this->pdo->lastInsertId();\n    }\n\n    public function complete(int $id, int $userId): void {\n      $stmt = $this->pdo->prepare(\n        \"UPDATE tasks SET is_complete = 1 WHERE id = ? AND user_id = ?\"\n      );\n      $stmt->execute([$id, $userId]);\n    }\n\n    public function delete(int $id, int $userId): void {\n      $stmt = $this->pdo->prepare(\n        \"DELETE FROM tasks WHERE id = ? AND user_id = ?\"\n      );\n      $stmt->execute([$id, $userId]);\n    }\n  }\n?>\n```\n\nTask Controller:\n```php\n<?php\n  class TaskController {\n    private TaskModel $model;\n\n    public function __construct() {\n      session_start();\n      if (!isset($_SESSION['user_id'])) {\n        header('Location: /login');\n        exit();\n      }\n      $this->model = new TaskModel(getDB());\n    }\n\n    public function index(): void {\n      $tasks = $this->model->getByUser($_SESSION['user_id']);\n      require 'views/tasks/index.php';\n    }\n\n    public function store(): void {\n      validateCsrf();\n      $title = trim($_POST['title'] ?? '');\n      $desc  = trim($_POST['description'] ?? '');\n      $due   = $_POST['due_date'] ?? date('Y-m-d');\n\n      if (empty($title)) {\n        $_SESSION['error'] = 'Title is required';\n        header('Location: /tasks');\n        exit();\n      }\n\n      $this->model->create($_SESSION['user_id'], $title, $desc, $due);\n      header('Location: /tasks');\n      exit();\n    }\n  }\n?>\n```\n\nKey Learnings from this Project:\n\n- Authentication guards with session checks in controllers\n- User-scoped queries (always filter by user_id to prevent data leaks)\n- CSRF tokens on every POST form\n- htmlspecialchars() on all output to prevent XSS\n- Prepared statements on all database queries\n- Redirect after POST (PRG pattern) to prevent form resubmission\n\nKey Terms:\n\n- PRG Pattern: Post-Redirect-Get — redirect after form submission to prevent double-submit\n- Authorization: Verifying a user has permission for a specific resource\n- User-scoped query: Always include user_id in WHERE clause for security\n- Guard: Code that checks authentication/authorization before proceeding",
+            "resources": [],
+            "quiz": [
+              {"question": "PRG pattern stands for:", "options": ["PHP-Route-Generate", "Post-Redirect-Get", "Process-Return-Guard", "PHP-Request-Guard"], "answer": "Post-Redirect-Get"},
+              {"question": "User-scoped queries always include:", "options": ["ORDER BY", "user_id in WHERE", "LIMIT clause", "INNER JOIN"], "answer": "user_id in WHERE"},
+              {"question": "After creating a task (POST), you should:", "options": ["Show a blank form", "Render the view directly", "Redirect to task list", "Refresh the page"], "answer": "Redirect to task list"},
+              {"question": "Authorization checks if:", "options": ["User is logged in", "User has permission for a resource", "Password is correct", "Token is valid"], "answer": "User has permission for a resource"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "php_full_course_final_quiz",
+        "title": "Final Course Exam",
+        "lessons": [
+          {
+            "id": "final_quiz_lesson",
+            "title": "PHP Full Course — Final Exam (30 Questions)",
+            "summary": "Complete this comprehensive final exam to earn your PHP Full Course certificate. This exam covers all 13 modules: Introduction to PHP, Control Flow, Functions, Arrays, Forms and User Input, Sessions and Cookies, Object-Oriented PHP, MySQL Database Integration, File System and Error Handling, Security, APIs and JSON, Advanced PHP Concepts, and MVC Architecture.",
+            "resources": [],
+            "quiz": [
+              {"question": "PHP runs on the:", "options": ["Browser", "Server", "Client machine", "Router"], "answer": "Server"},
+              {"question": "PHP variables start with:", "options": ["@", "#", "$", "&"], "answer": "$"},
+              {"question": "=== checks:", "options": ["Value only", "Type only", "Value and type", "Neither"], "answer": "Value and type"},
+              {"question": "The string concatenation operator is:", "options": ["+", ".", "&", "*"], "answer": "."},
+              {"question": "do-while runs:", "options": ["0 times if false", "At least once", "Infinite times", "Exactly twice"], "answer": "At least once"},
+              {"question": "foreach is designed for:", "options": ["Counting", "Iterating arrays", "Conditionals", "Classes"], "answer": "Iterating arrays"},
+              {"question": "Default function parameters are used when:", "options": ["Wrong type passed", "No argument passed", "Null is passed", "Zero is passed"], "answer": "No argument passed"},
+              {"question": "static variables:", "options": ["Reset on each call", "Persist between calls", "Are global", "Are constants"], "answer": "Persist between calls"},
+              {"question": "array_map() applies a function to:", "options": ["First element", "Last element", "All elements", "Odd-indexed elements"], "answer": "All elements"},
+              {"question": "POST data is:", "options": ["Visible in URL", "Hidden from URL", "Stored in session", "Encrypted"], "answer": "Hidden from URL"},
+              {"question": "htmlspecialchars() prevents:", "options": ["SQL injection", "XSS attacks", "CSRF", "File injection"], "answer": "XSS attacks"},
+              {"question": "session_start() must be before:", "options": ["Functions", "Classes", "Any HTML output", "Database calls"], "answer": "Any HTML output"},
+              {"question": "Cookies are stored in:", "options": ["Server memory", "Database", "User's browser", "Session file"], "answer": "User's browser"},
+              {"question": "A class in OOP is:", "options": ["An object", "A blueprint for objects", "A function", "A database"], "answer": "A blueprint for objects"},
+              {"question": "private is accessible:", "options": ["Everywhere", "In subclasses", "Only in current class", "In interfaces"], "answer": "Only in current class"},
+              {"question": "Traits allow:", "options": ["Multiple inheritance", "Code reuse without inheritance", "Interface implementation", "Abstract methods only"], "answer": "Code reuse without inheritance"},
+              {"question": "PDO stands for:", "options": ["PHP Database Object", "PHP Data Objects", "PHP Dynamic Object", "PHP Direct Object"], "answer": "PHP Data Objects"},
+              {"question": "Prepared statements prevent:", "options": ["XSS", "SQL injection", "CSRF", "Brute force"], "answer": "SQL injection"},
+              {"question": "password_hash() uses algorithm:", "options": ["MD5", "SHA256", "BCRYPT", "AES128"], "answer": "BCRYPT"},
+              {"question": "CSRF tokens prevent:", "options": ["SQL injection", "XSS", "Forged authenticated requests", "File upload attacks"], "answer": "Forged authenticated requests"},
+              {"question": "json_decode() converts:", "options": ["PHP to JSON", "JSON to PHP array/object", "XML to PHP", "HTML to array"], "answer": "JSON to PHP array/object"},
+              {"question": "Namespaces prevent:", "options": ["Errors", "Name conflicts", "Memory leaks", "Slow queries"], "answer": "Name conflicts"},
+              {"question": "Composer manages:", "options": ["Database tables", "PHP dependencies", "Server config", "Sessions"], "answer": "PHP dependencies"},
+              {"question": "Union types use syntax:", "options": ["int & string", "int | string", "int : string", "int + string"], "answer": "int | string"},
+              {"question": "Enums provide:", "options": ["Loops", "Type-safe named constants", "Dynamic variables", "Anonymous functions"], "answer": "Type-safe named constants"},
+              {"question": "PHPUnit test classes extend:", "options": ["TestSuite", "TestCase", "UnitTest", "PHPTest"], "answer": "TestCase"},
+              {"question": "MVC stands for:", "options": ["Multi-Variable Class", "Model-View-Controller", "Modular View Cache", "Managed View Component"], "answer": "Model-View-Controller"},
+              {"question": "The Controller in MVC:", "options": ["Stores data", "Renders HTML", "Connects Model and View", "Manages database"], "answer": "Connects Model and View"},
+              {"question": "PRG pattern prevents:", "options": ["SQL injection", "Duplicate form submissions", "Session hijacking", "XSS"], "answer": "Duplicate form submissions"},
+              {"question": "Authorization verifies:", "options": ["User is logged in", "Password is correct", "User has permission for a resource", "Token is valid"], "answer": "User has permission for a resource"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

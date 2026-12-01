@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_c_shell",
+  "title": "Build a Custom Linux Shell in C",
+  "description": "Create your own command-line interpreter (shell) from scratch. Learn how operating systems manage processes, handle input/output redirection, and execute programs. This is a rite of passage for systems programmers.",
+  "category": "Systems & Languages",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 120,
+  "xpReward": 250,
+  "prerequisiteCourseId": "c_full_course",
+  "prerequisiteModuleIndex": 6,
+  "iconPath": "assets/icons/c courses icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "The Read-Eval-Print Loop (REPL)",
+      "objective": "Set up the basic loop that keeps your shell running and waiting for input.",
+      "why": "A shell is basically a never-ending loop: it prints a prompt, reads what you typed, executes it, and starts over. This is called a REPL. Understanding this loop is the first step in building any interactive command-line tool.",
+      "instruction": "Create `myshell.c`. Write a `while(1)` loop that prints a prompt (like `mysh> `), reads a line of input using `fgets`, and prints it back to the screen.",
+      "codeSnippet": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    char line[1024];\n    while (1) {\n        printf(\"mysh> \");\n        if (!fgets(line, sizeof(line), stdin)) break;\n        \n        // Remove newline\n        line[strcspn(line, \"\\n\")] = 0;\n        \n        if (strcmp(line, \"exit\") == 0) break;\n        \n        printf(\"You typed: %s\\n\", line);\n    }\n    return 0;\n}",
+      "expectedOutput": "mysh> hello\nYou typed: hello\nmysh> exit",
+      "hint": "fgets() is safer than the old gets() because it prevents 'buffer overflow' by ensuring you never read more characters than your variable can hold.",
+      "conceptsTaught": ["REPL architecture", "Standard I/O", "String manipulation in C", "Infinite loops and exit conditions"]
+    },
+    {
+      "id": "step_2",
+      "title": "Parsing Commands and Arguments",
+      "objective": "Split the input string into a command and its arguments using tokens.",
+      "why": "When you type `ls -l /home`, the shell needs to know that `ls` is the program name, and `-l` and `/home` are the arguments. This process is called 'tokenization'. In C, we use `strtok` to chop a string into pieces based on spaces.",
+      "instruction": "Write a function that takes the input line and returns an array of strings (char pointers). Use `strtok` to separate the words.",
+      "codeSnippet": "char **parse_command(char *line) {\n    char **args = malloc(64 * sizeof(char *));\n    char *token = strtok(line, \" \");\n    int i = 0;\n    \n    while (token != NULL) {\n        args[i++] = token;\n        token = strtok(NULL, \" \");\n    }\n    args[i] = NULL;\n    return args;\n}",
+      "expectedOutput": "The string 'ls -l' becomes the array ['ls', '-l', NULL].",
+      "hint": "Always end your argument list with a NULL pointer — this is a requirement for the `exec` family of functions we'll use in the next step.",
+      "conceptsTaught": ["Tokenization", "Dynamic memory allocation (malloc)", "Pointers and arrays", "C string library (strtok)"]
+    },
+    {
+      "id": "step_3",
+      "title": "Executing Programs with Fork/Exec",
+      "objective": "Use the fork() and execvp() system calls to run real programs.",
+      "why": "Operating systems don't just 'run' code. They create a 'child process' using `fork()` (a perfect clone of the shell) and then the child replaces itself with the new program using `execvp()`. This 'fork-and-exec' model is the foundation of how Linux and macOS manage every application you run.",
+      "instruction": "Update your loop. For each command, `fork()` a new process. In the child, call `execvp()`. In the parent, use `wait()` to wait for the child to finish.",
+      "codeSnippet": "#include <unistd.h>\n#include <sys/wait.h>\n\nvoid execute_command(char **args) {\n    pid_t pid = fork();\n    if (pid == 0) {\n        // Child process\n        if (execvp(args[0], args) == -1) {\n            perror(\"mysh\");\n        }\n        exit(EXIT_FAILURE);\n    } else if (pid < 0) {\n        perror(\"mysh\");\n    } else {\n        // Parent process\n        wait(NULL);\n    }\n}",
+      "expectedOutput": "mysh> ls\n(outputs real file list)\nmysh> date\n(outputs current date)",
+      "hint": "perror() is a helpful C function that prints a human-readable description of why a system call failed (like 'File not found').",
+      "conceptsTaught": ["Process management", "fork() system call", "execvp() system call", "Parent/Child relationship", "Process waiting"]
+    },
+    {
+      "id": "step_4",
+      "title": "Built-in Commands: cd",
+      "objective": "Implement the 'cd' command manually using the chdir() system call.",
+      "why": "Not all commands can be run in a child process. If you run `cd` in a child, only the child changes directory, then it dies, and the shell is right back where it started. Commands that change the shell's own state (like `cd` or `exit`) must be built-in directly to the shell program.",
+      "instruction": "Add a check before forking. If the command is `cd`, use the `chdir()` system call to change the current directory of the shell itself.",
+      "codeSnippet": "if (strcmp(args[0], \"cd\") == 0) {\n    if (args[1] == NULL) {\n        fprintf(stderr, \"mysh: expected argument to \\\"cd\\\"\\n\");\n    } else {\n        if (chdir(args[1]) != 0) {\n            perror(\"mysh\");\n        }\n    }\n    continue;\n}",
+      "expectedOutput": "mysh> cd /tmp\nmysh> pwd\n/tmp",
+      "hint": "This is why `cd` is a 'shell builtin' and not a separate program like `ls` or `mkdir` on your computer.",
+      "conceptsTaught": ["Shell builtins", "Directory management", "chdir() system call", "State persistence"]
+    }
+  ],
+  "completionSummary": "You've built a functioning operating system component! You mastered the 'fork-and-exec' model, learned about process management, and understood why some commands must be 'built-in' to the shell. This is a deep dive into the heart of how computers work.",
+  "skillsLearned": [
+    "Systems programming in C",
+    "Process creation and management (fork/wait)",
+    "Executing external programs (execvp)",
+    "String tokenization and parsing",
+    "Implementing shell built-in commands"
+  ],
+  "nextProjectSuggestion": "proj_sys_python_sniffer"
+}

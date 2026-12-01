@@ -1,0 +1,54 @@
+name: codit
+version: 1.0.0
+publish_to: none
+description: Cross-platform IT learning app
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.0.0
+  firebase_auth: ^5.0.0
+  cloud_firestore: ^5.0.0
+  provider: ^6.0.0
+  js: ^0.7.2
+  url_launcher: ^6.3.0
+  flutter_highlight: ^0.7.0
+  flutter_inappwebview: ^6.0.0
+  app_settings: ^7.0.0
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+  shared_preferences: ^2.5.5
+  video_player: ^2.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/Codit_app_logo.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: JetBrains Mono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/JetBrainsMono-Italic.ttf
+          style: italic
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/courses/
+    - assets/videos/
+    - assets/projects/
+    - assets/projects/previews/

@@ -1,0 +1,1983 @@
+[
+  {
+    "id": "csharp_full_course",
+    "title": "C# Full Course",
+    "path": "C#",
+    "level": "Expert",
+    "description": "Complete C# Full Course course with final assessment.",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Introduction to C# and .NET",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is C#",
+            "summary": "C# (C-Sharp) is a modern, object-oriented programming language developed by Microsoft. It is widely used for building desktop applications, web applications, cloud services, enterprise software, mobile apps, and games.\n\nC# is strongly typed, meaning every variable must have a defined type. It supports structured programming, object-oriented programming, and functional programming concepts.\n\nC# is part of the .NET ecosystem which provides libraries, runtime, and tools for software development.\n\nKey features:\n\nType safety\nAutomatic memory management\nObject-oriented design\nCross-platform support\nLarge ecosystem\nHigh performance\n\nC# is commonly used with:\n\n.NET\nUnity game engine\nASP.NET web framework\nWindows applications",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "C# is primarily developed by:",
+                "options": [
+                  "Microsoft",
+                  "Google",
+                  "Apple",
+                  "IBM"
+                ],
+                "answer": "Microsoft"
+              },
+              {
+                "question": "C# is considered:",
+                "options": [
+                  "strongly typed language",
+                  "markup language",
+                  "assembly only language",
+                  "hardware description language"
+                ],
+                "answer": "strongly typed language"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": ".NET Ecosystem",
+            "summary": ".NET is a development platform created by Microsoft. It includes tools, libraries, and runtime for building applications.\n\nComponents:\n\nCLR (Common Language Runtime)\nBase Class Library\n.NET SDK\n.NET Runtime\nASP.NET\nEntity Framework\n\n.NET supports multiple languages:\n\nC#\nF#\nVB.NET\n\nCross-platform support allows programs to run on Windows, Linux, and macOS.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": ".NET provides:",
+                "options": [
+                  "runtime and libraries",
+                  "only text editor",
+                  "only compiler",
+                  "only database"
+                ],
+                "answer": "runtime and libraries"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "CLR Common Language Runtime",
+            "summary": "CLR is the virtual machine that executes .NET programs.\n\nResponsibilities:\n\nmemory management\nsecurity enforcement\nexception handling\nthread management\njust-in-time compilation\n\nCLR converts Intermediate Language into machine code during execution.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "CLR performs:",
+                "options": [
+                  "execution of .NET programs",
+                  "image editing",
+                  "disk formatting",
+                  "network routing"
+                ],
+                "answer": "execution of .NET programs"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Intermediate Language and JIT",
+            "summary": "C# code is compiled into Intermediate Language (IL).\n\nIL is platform-independent code.\n\nJIT compiler converts IL into machine code at runtime.\n\nAdvantages:\n\nportability\noptimization at runtime\nhardware compatibility",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IL stands for:",
+                "options": [
+                  "Intermediate Language",
+                  "Internal Logic",
+                  "Instruction Layer",
+                  "Interface Library"
+                ],
+                "answer": "Intermediate Language"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Installing .NET SDK",
+            "summary": "Steps:\n\nDownload .NET SDK from Microsoft website.\nInstall SDK.\nVerify installation using command:\n\ndotnet --version\n\nSDK includes compiler and runtime tools.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which command checks installation?",
+                "options": [
+                  "dotnet --version",
+                  "dotnet --delete",
+                  "dotnet --format",
+                  "dotnet --compile-only"
+                ],
+                "answer": "dotnet --version"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "First C# Program",
+            "summary": "Example program:\n\nusing System;\n\nclass Program\n{\n static void Main()\n {\n Console.WriteLine(\"Hello World\");\n }\n}\n\nProgram structure:\n\nusing imports libraries\nclass defines structure\nMain method is entry point\nConsole.WriteLine outputs text",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Entry point of C# program:",
+                "options": [
+                  "Main method",
+                  "Start method",
+                  "Run method",
+                  "Init method"
+                ],
+                "answer": "Main method"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "Variables and Data Types",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Variables",
+            "summary": "Variables store data in memory.\n\nDeclaration syntax:\n\ntype variableName = value;\n\nExample:\n\nint age = 25;\n\nRules:\n\nmust declare type\ncannot use reserved keywords\ncase sensitive",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Variable stores:",
+                "options": [
+                  "data",
+                  "monitor",
+                  "keyboard",
+                  "compiler"
+                ],
+                "answer": "data"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Primitive Data Types",
+            "summary": "Common primitive types:\n\nint whole numbers\nfloat decimal numbers\ndouble high precision decimal\nbool true or false\nchar single character\nstring text sequence\n\nExample:\n\nint x = 10;\ndouble price = 5.99;\nbool active = true;",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which type stores true or false?",
+                "options": [
+                  "bool",
+                  "int",
+                  "double",
+                  "char"
+                ],
+                "answer": "bool"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "var Keyword",
+            "summary": "var allows compiler to infer type automatically.\n\nExample:\n\nvar number = 10;\nvar name = \"john\";\n\nType still strongly enforced after inference.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "var determines type:",
+                "options": [
+                  "automatically",
+                  "randomly",
+                  "never",
+                  "only runtime"
+                ],
+                "answer": "automatically"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Constants",
+            "summary": "Constants cannot change value.\n\nExample:\n\nconst double PI = 3.14;\n\nreadonly variables assigned once.\n\nDifference:\n\nconst fixed at compile time\nreadonly assigned at runtime",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "const variable value:",
+                "options": [
+                  "cannot change",
+                  "always changes",
+                  "random",
+                  "null always"
+                ],
+                "answer": "cannot change"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Type Conversion",
+            "summary": "Implicit conversion automatic:\n\nint to double\n\nExplicit conversion requires cast:\n\n(double)intValue\n\nExample:\n\nint a = 5;\ndouble b = (double)a;",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Explicit conversion requires:",
+                "options": [
+                  "casting",
+                  "loop",
+                  "interface",
+                  "inheritance"
+                ],
+                "answer": "casting"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Checked vs Unchecked",
+            "summary": "checked keyword detects overflow errors.\n\nunchecked ignores overflow.\n\nExample:\n\nchecked\n{\n int x = int.MaxValue;\n x++;\n}\n\nUsed for safe arithmetic operations.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "checked keyword detects:",
+                "options": [
+                  "overflow",
+                  "syntax error",
+                  "network error",
+                  "logic bug"
+                ],
+                "answer": "overflow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_3",
+        "title": "Operators and Expressions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Arithmetic Operators",
+            "summary": "Arithmetic operators perform mathematical calculations.\n\nOperators:\n\n+ addition\n- subtraction\n* multiplication\n/ division\n% modulus (remainder)\n\nExamples:\n\nint a = 10 + 5;\nint b = 10 - 5;\nint c = 10 * 5;\nint d = 10 / 5;\nint e = 10 % 3;\n\nImportant behavior:\n\ninteger division removes decimal portion\nmodulus returns remainder\noperator precedence applies\n\nOperator precedence determines execution order:\n\nmultiplication before addition\nparentheses override precedence\n\nExample:\n\nint result = 10 + 5 * 2; // 20\nint result2 = (10 + 5) * 2; // 30\n\nArithmetic overflow can occur when exceeding type limits.\n\nExample:\n\nint x = int.MaxValue;\nx++;",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which operator returns remainder?",
+                "options": [
+                  "%",
+                  "/",
+                  "+",
+                  "*"
+                ],
+                "answer": "%"
+              },
+              {
+                "question": "10 + 5 * 2 equals:",
+                "options": [
+                  "20",
+                  "30",
+                  "25",
+                  "15"
+                ],
+                "answer": "20"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Comparison Operators",
+            "summary": "Comparison operators evaluate relationships between values.\n\nOperators:\n\n== equal to\n!= not equal to\n> greater than\n< less than\n>= greater or equal\n<= less or equal\n\nExamples:\n\nint a = 10;\nbool result1 = a == 10;\nbool result2 = a != 5;\nbool result3 = a > 3;\n\nComparison operators return boolean values.\n\nCommon usage:\n\nif statements\nloops\nfilters\nvalidation logic",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which operator checks equality?",
+                "options": [
+                  "==",
+                  "=",
+                  "!=",
+                  "<>"
+                ],
+                "answer": "=="
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Logical Operators",
+            "summary": "Logical operators combine boolean values.\n\nOperators:\n\n&& AND\n|| OR\n! NOT\n\nTruth table examples:\n\ntrue && true = true\ntrue && false = false\nfalse || true = true\n!true = false\n\nShort circuit evaluation:\n\nfalse && expression stops evaluation\ntrue || expression stops evaluation\n\nExample:\n\nbool result = (5 > 3) && (10 > 2);\n\nLogical operators used in:\n\nconditions\nsecurity checks\nvalidation",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "AND operator symbol:",
+                "options": [
+                  "&&",
+                  "||",
+                  "!",
+                  "=="
+                ],
+                "answer": "&&"
+              },
+              {
+                "question": "!true equals:",
+                "options": [
+                  "false",
+                  "true",
+                  "null",
+                  "error"
+                ],
+                "answer": "false"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Assignment Operators",
+            "summary": "Assignment operators assign values to variables.\n\nBasic assignment:\n\nint x = 10;\n\nCompound assignment:\n\n+= addition assignment\n-= subtraction assignment\n*= multiplication assignment\n/= division assignment\n%= modulus assignment\n\nExamples:\n\nx += 5;\nx -= 2;\nx *= 3;\n\nEquivalent expressions:\n\nx = x + 5\nx = x * 3",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "x += 5 is equivalent to:",
+                "options": [
+                  "x = x + 5",
+                  "x = 5 + 5",
+                  "x = 5",
+                  "x = x - 5"
+                ],
+                "answer": "x = x + 5"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Ternary Operator",
+            "summary": "Ternary operator is shorthand for conditional statements.\n\nSyntax:\n\ncondition ? value_if_true : value_if_false\n\nExample:\n\nint age = 20;\nstring result = age >= 18 ? \"adult\" : \"minor\";\n\nBenefits:\n\nshorter code\nreadable simple conditions\n\nAvoid complex nested ternary operations.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Ternary operator requires:",
+                "options": [
+                  "condition and two results",
+                  "loop only",
+                  "class definition",
+                  "interface"
+                ],
+                "answer": "condition and two results"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Null Coalescing Operator",
+            "summary": "Null coalescing operator handles null values.\n\nOperator:\n\n??\n\nExample:\n\nstring name = null;\nstring display = name ?? \"default\";\n\nIf left side null, right side used.\n\nUseful for:\n\ndefault values\noptional parameters\nconfiguration values",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "?? operator checks:",
+                "options": [
+                  "null values",
+                  "loop count",
+                  "string length",
+                  "type casting"
+                ],
+                "answer": "null values"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Pattern Matching Basics",
+            "summary": "Pattern matching allows checking type and value patterns.\n\nExample:\n\nif(obj is int number)\n{\n Console.WriteLine(number);\n}\n\nBenefits:\n\nsafe casting\nsimplified conditions\nmodern syntax",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Pattern matching helps:",
+                "options": [
+                  "check types safely",
+                  "increase ram",
+                  "change cpu speed",
+                  "compile faster always"
+                ],
+                "answer": "check types safely"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_4",
+        "title": "Control Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "If Statements",
+            "summary": "If statements execute code conditionally.\n\nSyntax:\n\nif(condition)\n{\n code\n}\n\nExample:\n\nint age = 18;\n\nif(age >= 18)\n{\n Console.WriteLine(\"adult\");\n}\n\nElse statement handles alternative path.\n\nif(condition)\n{\n}\nelse\n{\n}\n\nNested conditions possible.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "if statement executes when condition is:",
+                "options": [
+                  "true",
+                  "false",
+                  "null",
+                  "zero only"
+                ],
+                "answer": "true"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Switch Statements",
+            "summary": "Switch executes different code depending on value.\n\nExample:\n\nint day = 1;\n\nswitch(day)\n{\n case 1:\n Console.WriteLine(\"Monday\");\n break;\n\n case 2:\n Console.WriteLine(\"Tuesday\");\n break;\n}\n\nbreak prevents fallthrough.\n\ndefault handles unmatched values.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "switch evaluates:",
+                "options": [
+                  "value equality",
+                  "loop count",
+                  "file size",
+                  "cpu speed"
+                ],
+                "answer": "value equality"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Pattern Matching Switch",
+            "summary": "Modern switch supports type patterns.\n\nExample:\n\nswitch(obj)\n{\n case int x:\n Console.WriteLine(x);\n break;\n\n case string s:\n Console.WriteLine(s);\n break;\n}\n\nImproves flexibility.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Pattern switch can match:",
+                "options": [
+                  "types",
+                  "disk sectors",
+                  "gpu threads",
+                  "ip packets"
+                ],
+                "answer": "types"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "For Loop",
+            "summary": "For loop repeats fixed number of times.\n\nSyntax:\n\nfor(initialization; condition; iteration)\n{\n code\n}\n\nExample:\n\nfor(int i = 0; i < 5; i++)\n{\n Console.WriteLine(i);\n}\n\nLoop components:\n\ninitialization\ncondition\nincrement",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "for loop repeats while condition is:",
+                "options": [
+                  "true",
+                  "false",
+                  "null",
+                  "undefined"
+                ],
+                "answer": "true"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "While Loop",
+            "summary": "While loop repeats while condition true.\n\nExample:\n\nint i = 0;\n\nwhile(i < 5)\n{\n i++;\n}\n\nRisk:\n\ninfinite loops if condition never false.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "while loop stops when condition becomes:",
+                "options": [
+                  "false",
+                  "true",
+                  "null",
+                  "string"
+                ],
+                "answer": "false"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Do While Loop",
+            "summary": "Do while executes at least once.\n\nSyntax:\n\ndo\n{\n code\n}\nwhile(condition);\n\nUseful when loop must run once minimum.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "do while executes minimum:",
+                "options": [
+                  "once",
+                  "zero times",
+                  "infinite times",
+                  "twice always"
+                ],
+                "answer": "once"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Break and Continue",
+            "summary": "Break exits loop early.\n\nContinue skips iteration.\n\nExample:\n\nfor(int i=0;i<5;i++)\n{\n if(i==2)\n continue;\n}\n\nUsed to control loop flow.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "break statement:",
+                "options": [
+                  "exits loop",
+                  "restarts loop",
+                  "pauses program",
+                  "creates variable"
+                ],
+                "answer": "exits loop"
+              }
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Goto Statement",
+            "summary": "Goto jumps execution to labeled statement.\n\nExample:\n\ngoto label;\n\nlabel:\nConsole.WriteLine(\"jumped\");\n\nRarely recommended due to readability issues.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "goto changes:",
+                "options": [
+                  "execution flow",
+                  "variable type",
+                  "memory size",
+                  "compiler version"
+                ],
+                "answer": "execution flow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Methods and Parameters",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Method Structure",
+            "summary": "Methods define reusable blocks of code.\n\nStructure:\n\naccess_modifier return_type method_name(parameters)\n{\n code\n}\n\nExample:\n\npublic int Add(int a, int b)\n{\n return a + b;\n}\n\nComponents:\n\nreturn type specifies output type\nmethod name identifies functionality\nparameters accept input\nbody contains instructions\n\nBenefits:\n\ncode reuse\norganization\nmodularity\nreadability",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Method return type specifies:",
+                "options": [
+                  "output type",
+                  "input type only",
+                  "loop count",
+                  "variable name"
+                ],
+                "answer": "output type"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Parameters and Arguments",
+            "summary": "Parameters define input variables.\n\nArguments are actual values passed.\n\nExample:\n\nint Multiply(int x, int y)\n{\n return x * y;\n}\n\nMultiply(3,4);\n\nx and y are parameters.\n3 and 4 are arguments.\n\nMultiple parameters allowed.\n\nParameter types must match argument types.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Arguments are:",
+                "options": [
+                  "values passed to method",
+                  "method names",
+                  "return types",
+                  "variables only global"
+                ],
+                "answer": "values passed to method"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Return Values",
+            "summary": "Return sends value back to caller.\n\nExample:\n\nint Square(int n)\n{\n return n*n;\n}\n\nvoid methods return no value.\n\nExample:\n\nvoid PrintMessage()\n{\n Console.WriteLine(\"hello\");\n}",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "void means:",
+                "options": [
+                  "no return value",
+                  "return integer",
+                  "return string",
+                  "return object"
+                ],
+                "answer": "no return value"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Optional Parameters",
+            "summary": "Optional parameters have default values.\n\nExample:\n\nint Power(int baseNum, int exponent = 2)\n{\n return (int)Math.Pow(baseNum, exponent);\n}\n\nPower(3) returns 9.\n\nUseful for simplifying calls.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Optional parameter has:",
+                "options": [
+                  "default value",
+                  "random value",
+                  "no type",
+                  "global scope"
+                ],
+                "answer": "default value"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Named Parameters",
+            "summary": "Named parameters allow specifying argument names.\n\nExample:\n\nPrintOrder(orderId:5, quantity:10);\n\nAdvantages:\n\nclear readability\nflexible argument order",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Named parameters improve:",
+                "options": [
+                  "readability",
+                  "memory usage only",
+                  "cpu speed only",
+                  "file size only"
+                ],
+                "answer": "readability"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Method Overloading",
+            "summary": "Method overloading allows multiple methods with same name but different parameters.\n\nExample:\n\nint Add(int a,int b)\nint Add(int a,int b,int c)\n\nCompiler selects correct version.\n\nBenefits:\n\nflexibility\nclean naming",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Method overloading requires:",
+                "options": [
+                  "different parameters",
+                  "different variable names only",
+                  "different files",
+                  "different namespace only"
+                ],
+                "answer": "different parameters"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Recursion",
+            "summary": "Recursion occurs when method calls itself.\n\nExample factorial:\n\nint Factorial(int n)\n{\n if(n==1)\n return 1;\n\n return n*Factorial(n-1);\n}\n\nRequires base case to prevent infinite recursion.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Recursion requires:",
+                "options": [
+                  "base case",
+                  "loop only",
+                  "interface",
+                  "namespace"
+                ],
+                "answer": "base case"
+              }
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "ref out and in Parameters",
+            "summary": "ref passes variable by reference.\n\nChanges affect original variable.\n\nExample:\n\nvoid Increment(ref int x)\n{\n x++;\n}\n\nout parameters must be assigned inside method.\n\nin parameters pass by reference but read-only.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "ref parameter passes:",
+                "options": [
+                  "reference",
+                  "copy",
+                  "string only",
+                  "array only"
+                ],
+                "answer": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_6",
+        "title": "Memory Management and Types",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Stack vs Heap",
+            "summary": "Memory divided into stack and heap.\n\nStack:\n\nstores value types\nstores method calls\nfast allocation\nLIFO structure\n\nHeap:\n\nstores objects\nreference types\nmanaged by garbage collector\n\nExample:\n\nint x = 5; stored in stack\nPerson p = new Person(); object in heap",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Objects are stored in:",
+                "options": [
+                  "heap",
+                  "stack only",
+                  "register only",
+                  "disk"
+                ],
+                "answer": "heap"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Value Types",
+            "summary": "Value types store actual data.\n\nExamples:\n\nint\ndouble\nbool\nstruct\n\nStored in stack usually.\n\nCopy creates new value.\n\nExample:\n\nint a = 5;\nint b = a;\nb = 10;\n\na remains 5.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Value types store:",
+                "options": [
+                  "actual value",
+                  "reference only",
+                  "memory address only",
+                  "null always"
+                ],
+                "answer": "actual value"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Reference Types",
+            "summary": "Reference types store memory address of object.\n\nExamples:\n\nclass\nstring\narray\nobject\n\nMultiple variables can reference same object.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Reference type stores:",
+                "options": [
+                  "memory address",
+                  "cpu register",
+                  "disk sector",
+                  "constant value"
+                ],
+                "answer": "memory address"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Struct vs Class",
+            "summary": "Struct is value type.\n\nClass is reference type.\n\nStruct characteristics:\n\nstored in stack\nlighter\ncannot inherit from class\n\nClass characteristics:\n\nstored in heap\nsupports inheritance\nmore flexible",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "struct is:",
+                "options": [
+                  "value type",
+                  "reference type",
+                  "interface",
+                  "namespace"
+                ],
+                "answer": "value type"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Boxing and Unboxing",
+            "summary": "Boxing converts value type to object.\n\nUnboxing extracts value type.\n\nExample:\n\nint x = 5;\nobject obj = x; boxing\n\nint y = (int)obj; unboxing\n\nBoxing adds performance cost.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Boxing converts value type to:",
+                "options": [
+                  "object",
+                  "int",
+                  "string",
+                  "array"
+                ],
+                "answer": "object"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Garbage Collector",
+            "summary": "Garbage collector automatically frees unused memory.\n\nBenefits:\n\nprevents memory leaks\nreduces manual management\nimproves safety\n\nGC identifies objects not referenced anymore.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Garbage collector manages:",
+                "options": [
+                  "memory cleanup",
+                  "cpu speed",
+                  "keyboard input",
+                  "monitor brightness"
+                ],
+                "answer": "memory cleanup"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "IDisposable Interface",
+            "summary": "IDisposable releases unmanaged resources.\n\nExample:\n\nusing(FileStream file = new FileStream(...))\n{\n}\n\nDispose method cleans resources.\n\nUsed for:\n\nfile handles\nnetwork connections\ndatabase connections",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IDisposable used for:",
+                "options": [
+                  "resource cleanup",
+                  "loop control",
+                  "memory allocation only",
+                  "variable naming"
+                ],
+                "answer": "resource cleanup"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_7",
+        "title": "Arrays and Collections",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Arrays",
+            "summary": "Arrays store multiple values of the same type in a single variable.\n\nSyntax:\n\ntype[] arrayName = new type[size];\n\nExample:\n\nint[] numbers = new int[5];\n\nAssign values:\n\nnumbers[0] = 10;\nnumbers[1] = 20;\n\nInitialize directly:\n\nint[] nums = {1,2,3,4};\n\nArray characteristics:\n\nfixed size\nindex starts at 0\nsame data type only\nstored in contiguous memory\n\nCommon operations:\n\naccess by index\niterate with loops\nmodify values",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Array index starts at:",
+                "options": [
+                  "0",
+                  "1",
+                  "-1",
+                  "depends on OS"
+                ],
+                "answer": "0"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Multidimensional Arrays",
+            "summary": "Multidimensional arrays represent matrix-like structures.\n\nExample 2D array:\n\nint[,] matrix = new int[2,3];\n\nAssign values:\n\nmatrix[0,0] = 1;\nmatrix[0,1] = 2;\n\nAccess values using row and column index.\n\nUsed in:\n\nmathematics\ngame boards\nimage processing",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "2D array uses:",
+                "options": [
+                  "two indexes",
+                  "one index",
+                  "three indexes always",
+                  "no indexes"
+                ],
+                "answer": "two indexes"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Jagged Arrays",
+            "summary": "Jagged array is array of arrays.\n\nExample:\n\nint[][] jagged = new int[2][];\n\njagged[0] = new int[3];\njagged[1] = new int[5];\n\nEach inner array can have different size.\n\nUseful for irregular data structures.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Jagged array allows:",
+                "options": [
+                  "different inner sizes",
+                  "only fixed matrix",
+                  "single value only",
+                  "string only"
+                ],
+                "answer": "different inner sizes"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "List Collection",
+            "summary": "List<T> is dynamic array that can grow.\n\nExample:\n\nList<int> numbers = new List<int>();\n\nnumbers.Add(10);\nnumbers.Add(20);\n\nAdvantages:\n\nautomatic resizing\nmany helper methods\nflexible usage",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "List size is:",
+                "options": [
+                  "dynamic",
+                  "fixed",
+                  "constant",
+                  "zero always"
+                ],
+                "answer": "dynamic"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Dictionary Collection",
+            "summary": "Dictionary stores key-value pairs.\n\nExample:\n\nDictionary<string,int> ages = new Dictionary<string,int>();\n\nages.Add(\"john\",25);\n\nAccess using key:\n\nages[\"john\"];\n\nFast lookup performance.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Dictionary stores:",
+                "options": [
+                  "key value pairs",
+                  "only numbers",
+                  "only arrays",
+                  "only objects"
+                ],
+                "answer": "key value pairs"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Queue Collection",
+            "summary": "Queue follows FIFO principle (First In First Out).\n\nExample:\n\nQueue<int> q = new Queue<int>();\n\nq.Enqueue(1);\nq.Enqueue(2);\n\nq.Dequeue();\n\nUsed in scheduling systems.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Queue order:",
+                "options": [
+                  "FIFO",
+                  "LIFO",
+                  "random",
+                  "sorted always"
+                ],
+                "answer": "FIFO"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Stack Collection",
+            "summary": "Stack follows LIFO principle (Last In First Out).\n\nExample:\n\nStack<int> s = new Stack<int>();\n\ns.Push(1);\ns.Push(2);\n\ns.Pop();\n\nUsed in:\n\nfunction calls\nundo operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Stack order:",
+                "options": [
+                  "LIFO",
+                  "FIFO",
+                  "random",
+                  "ascending only"
+                ],
+                "answer": "LIFO"
+              }
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "HashSet Collection",
+            "summary": "HashSet stores unique values.\n\nExample:\n\nHashSet<int> numbers = new HashSet<int>();\n\nnumbers.Add(1);\nnumbers.Add(1);\n\nDuplicate ignored.\n\nFast membership checks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "HashSet allows duplicates:",
+                "options": [
+                  "no",
+                  "yes",
+                  "sometimes",
+                  "only strings"
+                ],
+                "answer": "no"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_8",
+        "title": "Classes and Objects",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Class Basics",
+            "summary": "Class defines blueprint for objects.\n\nExample:\n\nclass Person\n{\n public string name;\n public int age;\n}\n\nObject created from class.\n\nPerson p = new Person();",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Class is:",
+                "options": [
+                  "blueprint",
+                  "variable",
+                  "loop",
+                  "operator"
+                ],
+                "answer": "blueprint"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Objects",
+            "summary": "Object is instance of class.\n\nExample:\n\nPerson p = new Person();\n\np.name = \"John\";\np.age = 30;\n\nObjects store data and behavior.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Object is instance of:",
+                "options": [
+                  "class",
+                  "loop",
+                  "array",
+                  "operator"
+                ],
+                "answer": "class"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Fields",
+            "summary": "Fields store data inside class.\n\nExample:\n\nclass Car\n{\n public string model;\n public int speed;\n}\n\nFields represent object state.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Fields store:",
+                "options": [
+                  "object data",
+                  "loop count",
+                  "cpu cycles",
+                  "file permissions"
+                ],
+                "answer": "object data"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Properties",
+            "summary": "Properties provide controlled access to fields.\n\nExample:\n\npublic string Name { get; set; }\n\nBenefits:\n\nencapsulation\nvalidation\nflexibility",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Properties provide:",
+                "options": [
+                  "controlled access",
+                  "random access",
+                  "no access",
+                  "network access"
+                ],
+                "answer": "controlled access"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Constructors",
+            "summary": "Constructor initializes object.\n\nExample:\n\nclass Person\n{\n public string name;\n\n public Person(string n)\n {\n name = n;\n }\n}\n\nCalled automatically when object created.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Constructor runs when:",
+                "options": [
+                  "object created",
+                  "loop starts",
+                  "file deleted",
+                  "variable null"
+                ],
+                "answer": "object created"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Encapsulation",
+            "summary": "Encapsulation hides internal details.\n\nUses access modifiers.\n\nImproves security and maintainability.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Encapsulation improves:",
+                "options": [
+                  "security",
+                  "disk speed",
+                  "screen brightness",
+                  "cpu temperature"
+                ],
+                "answer": "security"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Access Modifiers",
+            "summary": "Access modifiers control visibility.\n\npublic accessible anywhere\nprivate only inside class\nprotected accessible in derived classes\ninternal accessible in same assembly\n\nExample:\n\nprivate int age;",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "private means accessible:",
+                "options": [
+                  "inside class only",
+                  "everywhere",
+                  "internet only",
+                  "database only"
+                ],
+                "answer": "inside class only"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_9",
+        "title": "Inheritance and Polymorphism",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Inheritance Basics",
+            "summary": "Inheritance allows a class (derived) to acquire properties and methods of another class (base).\n\nSyntax:\n\nclass BaseClass { }\nclass DerivedClass : BaseClass { }\n\nBenefits:\n\nCode reuse\nLogical hierarchy\nExtensibility\n\nExample:\n\nclass Animal { public void Eat() { } }\nclass Dog : Animal { public void Bark() { } }\n\nDog can Eat() and Bark()",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Inheritance allows:",
+                "options": [
+                  "reuse of code",
+                  "only loops",
+                  "only arrays",
+                  "only interfaces"
+                ],
+                "answer": "reuse of code"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Types of Inheritance",
+            "summary": "C# supports:\n\nSingle inheritance \u2013 one base class\nMultilevel inheritance \u2013 derived from another derived\nHierarchical inheritance \u2013 multiple derived from same base\n\nC# does not support multiple class inheritance directly (use interfaces).\n\nExample:\n\nclass A { }\nclass B : A { }\nclass C : B { } // multilevel",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "C# multiple class inheritance is:",
+                "options": [
+                  "not allowed",
+                  "fully allowed",
+                  "only for structs",
+                  "only for arrays"
+                ],
+                "answer": "not allowed"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Polymorphism Overview",
+            "summary": "Polymorphism means \"many forms\".\n\nAllows objects to be treated as base class type.\n\nTypes:\n\nCompile-time (method overloading, operator overloading)\nRuntime (method overriding using virtual/override)\n\nExample:\n\nclass Animal { public virtual void Sound() { Console.WriteLine(\"Animal sound\"); } }\nclass Dog : Animal { public override void Sound() { Console.WriteLine(\"Bark\"); } }",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Polymorphism allows:",
+                "options": [
+                  "many forms of an object",
+                  "one form only",
+                  "array manipulation",
+                  "string concatenation"
+                ],
+                "answer": "many forms of an object"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Method Overloading",
+            "summary": "Method overloading = same method name, different parameters.\n\nExample:\n\nvoid Add(int a, int b) {}\nvoid Add(int a, int b, int c) {}\n\nCompiler determines which method to call based on arguments.\n\nBenefits:\n\nImproves readability\nOrganizes similar operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Method overloading occurs:",
+                "options": [
+                  "compile-time",
+                  "runtime",
+                  "never",
+                  "only in structs"
+                ],
+                "answer": "compile-time"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Method Overriding",
+            "summary": "Method overriding = derived class provides new implementation.\n\nUse virtual keyword in base, override in derived.\n\nExample:\n\nclass Base { public virtual void Display() {} }\nclass Derived : Base { public override void Display() {} }\n\nEnables runtime polymorphism",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Method overriding uses:",
+                "options": [
+                  "runtime polymorphism",
+                  "compile-time only",
+                  "only private methods",
+                  "only static methods"
+                ],
+                "answer": "runtime polymorphism"
+              }
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Abstract Classes",
+            "summary": "Abstract class cannot be instantiated.\n\nCan contain abstract methods (no body) and concrete methods.\n\nExample:\n\nabstract class Shape { public abstract void Draw(); }\nclass Circle : Shape { public override void Draw() { Console.WriteLine(\"Circle\"); } }\n\nForces derived classes to implement abstract methods.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Abstract class can be instantiated:",
+                "options": [
+                  "no",
+                  "yes",
+                  "sometimes",
+                  "depends on compiler"
+                ],
+                "answer": "no"
+              }
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Interfaces",
+            "summary": "Interfaces define a contract without implementation.\n\nA class can implement multiple interfaces.\n\nExample:\n\ninterface IPrintable { void Print(); }\nclass Document : IPrintable { public void Print() { } }\n\nInterfaces are key for multiple inheritance of behavior.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Interface defines:",
+                "options": [
+                  "methods without implementation",
+                  "variables only",
+                  "fields only",
+                  "static methods only"
+                ],
+                "answer": "methods without implementation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_10",
+        "title": "Exception Handling",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Exceptions Overview",
+            "summary": "Exceptions are runtime errors.\n\nTypes:\n\nSystem exceptions \u2013 prebuilt in .NET\nCustom exceptions \u2013 user-defined\n\nBenefits of handling exceptions:\n\nPrevents program crash\nImproves reliability\nProvides debugging info",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Exceptions occur at:",
+                "options": [
+                  "runtime",
+                  "compile-time",
+                  "design-time",
+                  "never"
+                ],
+                "answer": "runtime"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Try-Catch Block",
+            "summary": "Syntax:\n\ntry {\n // risky code\n} catch(Exception ex) {\n // handle error\n}\n\nMultiple catch blocks can handle different exceptions.\n\nExample:\n\ntry { int x = 0; int y = 5/x; } catch(DivideByZeroException e) { Console.WriteLine(e.Message); }",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Catch block executes when:",
+                "options": [
+                  "exception occurs",
+                  "always",
+                  "never",
+                  "after program ends"
+                ],
+                "answer": "exception occurs"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Finally Block",
+            "summary": "Finally executes whether exception occurs or not.\n\nUsed for cleanup, closing resources.\n\nExample:\n\ntry { /* code */ } catch(Exception e) { } finally { /* cleanup */ }",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Finally block runs:",
+                "options": [
+                  "always",
+                  "only if exception",
+                  "never",
+                  "only in debug mode"
+                ],
+                "answer": "always"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Throwing Exceptions",
+            "summary": "Use throw keyword to raise exception manually.\n\nExample:\n\nif(age<0) throw new ArgumentException(\"Age cannot be negative\");\n\nCustom exception example:\n\nclass MyException : Exception { }",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Throw keyword is used to:",
+                "options": [
+                  "raise exceptions",
+                  "catch exceptions",
+                  "ignore exceptions",
+                  "compile code"
+                ],
+                "answer": "raise exceptions"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Custom Exceptions",
+            "summary": "Custom exceptions inherit from Exception class.\n\nHelps define application-specific errors.\n\nExample:\n\nclass InvalidUserException : Exception { public InvalidUserException(string message) : base(message) { } }",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Custom exceptions inherit from:",
+                "options": [
+                  "Exception class",
+                  "Object class",
+                  "String",
+                  "Array"
+                ],
+                "answer": "Exception class"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_11",
+        "title": "Delegates and Events",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Delegates Overview",
+            "summary": "A delegate is a type-safe function pointer.\n\nIt allows methods to be passed as parameters.\n\nSyntax:\n\ndelegate void MyDelegate(string message);\n\nclass Program {\n static void SayHello(string msg) { Console.WriteLine(msg); }\n static void Main() {\n MyDelegate del = SayHello;\n del(\"Hello\");\n }\n}\n\nBenefits:\n\nDecouples method caller from implementation\nSupports callbacks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Delegates are:",
+                "options": [
+                  "type-safe function pointers",
+                  "variables",
+                  "classes",
+                  "interfaces"
+                ],
+                "answer": "type-safe function pointers"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Multicast Delegates",
+            "summary": "Multicast delegates point to multiple methods.\n\nSyntax:\n\nMyDelegate del = Method1;\ndel += Method2;\ndel(\"Hi\"); // calls Method1 and Method2\n\nUse Cases:\n\nEvent handling\nBatch operations",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Multicast delegates can call:",
+                "options": [
+                  "multiple methods",
+                  "one method",
+                  "only static methods",
+                  "only private methods"
+                ],
+                "answer": "multiple methods"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Events Overview",
+            "summary": "Events are notifications triggered by delegates.\n\nThey allow subscribers to respond to actions.\n\nExample:\n\nclass Button {\n public delegate void ClickHandler();\n public event ClickHandler Click;\n public void OnClick() { Click?.Invoke(); }\n}\n\nclass Program {\n static void ButtonClicked() { Console.WriteLine(\"Button clicked\"); }\n static void Main() {\n Button btn = new Button();\n btn.Click += ButtonClicked;\n btn.OnClick();\n }\n}",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Events are built on:",
+                "options": [
+                  "delegates",
+                  "interfaces",
+                  "arrays",
+                  "threads"
+                ],
+                "answer": "delegates"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Event Handling Patterns",
+            "summary": "Common pattern: publisher-subscriber.\n\nPublisher raises event, subscriber handles it.\n\nExample:\n\nclass Publisher { public event EventHandler MyEvent; }\nclass Subscriber { void HandleEvent(object s, EventArgs e) { } }\n\nAdvantages:\n\nLoose coupling\nSupports multiple subscribers",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Publisher-subscriber pattern is used for:",
+                "options": [
+                  "events",
+                  "loops",
+                  "arrays",
+                  "inheritance"
+                ],
+                "answer": "events"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_12",
+        "title": "File I/O and Streams",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "File Operations Basics",
+            "summary": "C# supports reading/writing files using System.IO.\n\nClasses: File, FileInfo, StreamReader, StreamWriter.\n\nExample:\n\nusing(System.IO.StreamWriter sw = new StreamWriter(\"file.txt\")) {\n sw.WriteLine(\"Hello World\");\n}\n\nReading:\n\nusing(System.IO.StreamReader sr = new StreamReader(\"file.txt\")) {\n string line = sr.ReadLine();\n}\n\nKey Points:\n\nAlways close streams or use 'using'\nException handling recommended",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which class is used to read text files?",
+                "options": [
+                  "StreamReader",
+                  "StreamWriter",
+                  "FileInfo",
+                  "Console"
+                ],
+                "answer": "StreamReader"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Binary File I/O",
+            "summary": "Binary files store data in bytes.\n\nUse BinaryReader and BinaryWriter.\n\nExample:\n\nusing(BinaryWriter bw = new BinaryWriter(File.Open(\"data.bin\", FileMode.Create))) {\n bw.Write(100); // integer\n bw.Write(\"Hello\");\n}\n\nReading:\n\nusing(BinaryReader br = new BinaryReader(File.Open(\"data.bin\", FileMode.Open))) {\n int n = br.ReadInt32();\n string s = br.ReadString();\n}",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "BinaryWriter writes:",
+                "options": [
+                  "bytes and primitives",
+                  "strings only",
+                  "text only",
+                  "objects automatically"
+                ],
+                "answer": "bytes and primitives"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "File and Directory Management",
+            "summary": "System.IO provides:\n\nDirectory \u2013 create/delete directories\nFile \u2013 check existence, delete, copy, move\nFileInfo/DirectoryInfo \u2013 object-oriented alternative\n\nExample:\n\nDirectory.CreateDirectory(\"C:\\Data\");\nif(File.Exists(\"file.txt\")) File.Delete(\"file.txt\");\n\nBest Practices:\n\nCheck paths exist\nHandle exceptions for permissions",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which class creates directories?",
+                "options": [
+                  "Directory",
+                  "File",
+                  "StreamReader",
+                  "Path"
+                ],
+                "answer": "Directory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_13",
+        "title": "LINQ and Collections",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Collections Overview",
+            "summary": "C# collections store multiple items.\n\nTypes:\n\nArrayList \u2013 dynamic array (non-generic)\nList<T> \u2013 generic list\nDictionary<TKey,TValue> \u2013 key-value pairs\nQueue<T>, Stack<T>\n\nAdvantages:\n\nFlexibility\nStrong typing with generics\nPerformance improvements over arrays",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "List<T> is:",
+                "options": [
+                  "generic list",
+                  "array only",
+                  "dictionary",
+                  "stack"
+                ],
+                "answer": "generic list"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "LINQ Basics",
+            "summary": "LINQ = Language Integrated Query.\n\nAllows querying collections in SQL-like syntax.\n\nExample:\n\nint[] numbers = {1,2,3,4,5};\nvar evens = from n in numbers where n%2==0 select n;\n\nBenefits:\n\nReadable queries\nCompile-time checking\nWorks with arrays, lists, XML, databases",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "LINQ is used for:",
+                "options": [
+                  "querying collections",
+                  "looping only",
+                  "printing",
+                  "delegates"
+                ],
+                "answer": "querying collections"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "LINQ Methods and Lambdas",
+            "summary": "Common LINQ methods:\n\nWhere, Select, OrderBy, GroupBy, Join\n\nLambda expressions simplify syntax:\n\nvar evens = numbers.Where(n => n%2==0);\n\nCombines functional programming with C#",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Lambda in LINQ uses:",
+                "options": [
+                  "=>",
+                  "->",
+                  "=>>",
+                  "<="
+                ],
+                "answer": "=>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_14",
+        "title": "Asynchronous Programming and Advanced Topics",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Async and Await",
+            "summary": "Asynchronous programming allows non-blocking operations.\n\nKeywords: async, await\n\nExample:\n\nasync Task DownloadAsync() {\n var data = await httpClient.GetStringAsync(url);\n}\n\nBenefits:\n\nUI remains responsive\nBetter performance with I/O-bound tasks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Await keyword is used to:",
+                "options": [
+                  "pause until Task completes",
+                  "compile code",
+                  "throw exception",
+                  "define variable"
+                ],
+                "answer": "pause until Task completes"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Task Parallel Library",
+            "summary": "TPL simplifies multithreading.\n\nTask.Run() executes code on thread pool.\n\nExample:\n\nTask t = Task.Run(()=>Compute());\nt.Wait(); // wait for completion\n\nSupports:\n\nParallel.For/ForEach\nTask continuations\nCancellation tokens",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Task.Run executes code on:",
+                "options": [
+                  "thread pool",
+                  "main thread only",
+                  "UI thread",
+                  "console only"
+                ],
+                "answer": "thread pool"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Reflection and Attributes",
+            "summary": "Reflection inspects metadata at runtime.\n\nUse cases:\n\nDynamic object creation\nInspect assemblies, types, methods\n\nAttributes annotate classes/methods for metadata\n\nExample:\n\n[Obsolete(\"Use NewMethod\")]\nvoid OldMethod() {}\n\nType t = typeof(MyClass);\nvar methods = t.GetMethods();",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Reflection allows:",
+                "options": [
+                  "runtime inspection",
+                  "compile-time only",
+                  "UI design",
+                  "file I/O"
+                ],
+                "answer": "runtime inspection"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Advanced C# Features",
+            "summary": "Includes:\n\nNullable types: int? x = null;\nTuples: var t = (1,\"a\");\nPattern matching: if(obj is MyClass mc)\nRecord types: immutable objects\n\nBenefits:\n\nCleaner code\nModern C# features\nBetter type safety",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Tuples allow:",
+                "options": [
+                  "multiple values in one object",
+                  "single variable only",
+                  "arrays only",
+                  "interfaces only"
+                ],
+                "answer": "multiple values in one object"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "final_assessment_module",
+        "title": "Final Assessment",
+        "lessons": [
+          {
+            "id": "final_exam",
+            "title": "Course Final Quiz",
+            "summary": "This is a comprehensive assessment covering all major topics explored in this course.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which keyword defines a type-safe function pointer in C#?",
+                "options": [
+                  "delegate",
+                  "event",
+                  "lambda",
+                  "interface"
+                ],
+                "answer": "delegate"
+              },
+              {
+                "question": "What is the purpose of 'event' in C#?",
+                "options": [
+                  "Trigger notifications using delegates",
+                  "Create threads",
+                  "Handle exceptions",
+                  "Serialize objects"
+                ],
+                "answer": "Trigger notifications using delegates"
+              },
+              {
+                "question": "Which class is used to read text from a file line by line?",
+                "options": [
+                  "StreamReader",
+                  "StreamWriter",
+                  "FileInfo",
+                  "BinaryReader"
+                ],
+                "answer": "StreamReader"
+              },
+              {
+                "question": "BinaryWriter writes data in which format?",
+                "options": [
+                  "Binary bytes",
+                  "Text only",
+                  "Objects automatically",
+                  "UTF8 strings only"
+                ],
+                "answer": "Binary bytes"
+              },
+              {
+                "question": "Which collection is a key-value pair structure?",
+                "options": [
+                  "Dictionary<TKey,TValue>",
+                  "List<T>",
+                  "Stack<T>",
+                  "ArrayList"
+                ],
+                "answer": "Dictionary<TKey,TValue>"
+              },
+              {
+                "question": "Which keyword is used to define an asynchronous method?",
+                "options": [
+                  "async",
+                  "await",
+                  "thread",
+                  "task"
+                ],
+                "answer": "async"
+              },
+              {
+                "question": "What does 'await' do?",
+                "options": [
+                  "Pauses until Task completes",
+                  "Starts a new thread",
+                  "Throws exception",
+                  "Declares a variable"
+                ],
+                "answer": "Pauses until Task completes"
+              },
+              {
+                "question": "Which method starts code execution on the thread pool?",
+                "options": [
+                  "Task.Run",
+                  "Thread.Start",
+                  "Console.WriteLine",
+                  "Process.Start"
+                ],
+                "answer": "Task.Run"
+              },
+              {
+                "question": "Which syntax defines a lambda expression?",
+                "options": [
+                  "=>",
+                  "->",
+                  "<-",
+                  "::"
+                ],
+                "answer": "=>"
+              },
+              {
+                "question": "Which LINQ method filters a collection based on a condition?",
+                "options": [
+                  "Where",
+                  "Select",
+                  "OrderBy",
+                  "GroupBy"
+                ],
+                "answer": "Where"
+              },
+              {
+                "question": "Which C# feature allows storing multiple values in a single object without creating a class?",
+                "options": [
+                  "Tuples",
+                  "Arrays",
+                  "Lists",
+                  "Dictionary"
+                ],
+                "answer": "Tuples"
+              },
+              {
+                "question": "What is the primary benefit of reflection?",
+                "options": [
+                  "Runtime type inspection",
+                  "Compile-time optimization",
+                  "Faster I/O",
+                  "Thread synchronization"
+                ],
+                "answer": "Runtime type inspection"
+              },
+              {
+                "question": "Which operator checks an object type in pattern matching?",
+                "options": [
+                  "is",
+                  "as",
+                  "instanceof",
+                  "typeof"
+                ],
+                "answer": "is"
+              },
+              {
+                "question": "Record types are:",
+                "options": [
+                  "Immutable objects",
+                  "Mutable structs",
+                  "Delegates",
+                  "Interfaces"
+                ],
+                "answer": "Immutable objects"
+              },
+              {
+                "question": "Which of these is NOT a generic collection in C#?",
+                "options": [
+                  "ArrayList",
+                  "List<T>",
+                  "Dictionary<TKey,TValue>",
+                  "Queue<T>"
+                ],
+                "answer": "ArrayList"
+              },
+              {
+                "question": "What does '?.' operator do?",
+                "options": [
+                  "Null-conditional access",
+                  "Thread synchronization",
+                  "Lambda creation",
+                  "Event invocation"
+                ],
+                "answer": "Null-conditional access"
+              },
+              {
+                "question": "Which keyword restricts the number of subscribers to an event?",
+                "options": [
+                  "None",
+                  "delegate",
+                  "event",
+                  "const"
+                ],
+                "answer": "event"
+              },
+              {
+                "question": "Which statement is correct about multicast delegates?",
+                "options": [
+                  "They can invoke multiple methods",
+                  "They can invoke one method only",
+                  "They replace events",
+                  "They are abstract classes"
+                ],
+                "answer": "They can invoke multiple methods"
+              },
+              {
+                "question": "What is the inverse subnet mask of 255.255.255.0?",
+                "options": [
+                  "0.0.0.255",
+                  "255.255.255.0",
+                  "0.0.255.255",
+                  "255.0.0.0"
+                ],
+                "answer": "0.0.0.255"
+              },
+              {
+                "question": "Which C# feature allows a method to accept another method as a parameter?",
+                "options": [
+                  "Delegates",
+                  "Events",
+                  "Interfaces",
+                  "Generics"
+                ],
+                "answer": "Delegates"
+              },
+              {
+                "question": "Which class provides object-oriented file access with properties and methods?",
+                "options": [
+                  "FileInfo",
+                  "File",
+                  "StreamWriter",
+                  "StreamReader"
+                ],
+                "answer": "FileInfo"
+              },
+              {
+                "question": "Which keyword defines a nullable type?",
+                "options": [
+                  "?",
+                  "null",
+                  "optional",
+                  "var"
+                ],
+                "answer": "?"
+              },
+              {
+                "question": "Which LINQ method is used for sorting?",
+                "options": [
+                  "OrderBy",
+                  "Select",
+                  "Where",
+                  "GroupBy"
+                ],
+                "answer": "OrderBy"
+              },
+              {
+                "question": "Which method combines multiple physical links logically in networking analogy for C# async tasks?",
+                "options": [
+                  "Task.WhenAll",
+                  "Task.Run",
+                  "Thread.Start",
+                  "Task.WaitAll"
+                ],
+                "answer": "Task.WhenAll"
+              },
+              {
+                "question": "What does the '?' after a type mean?",
+                "options": [
+                  "Nullable",
+                  "Pointer",
+                  "Constant",
+                  "Array"
+                ],
+                "answer": "Nullable"
+              },
+              {
+                "question": "Which keyword is used for constants?",
+                "options": [
+                  "const",
+                  "readonly",
+                  "static",
+                  "var"
+                ],
+                "answer": "const"
+              },
+              {
+                "question": "Which of these is NOT a valid event access modifier?",
+                "options": [
+                  "public",
+                  "private",
+                  "protected",
+                  "virtual"
+                ],
+                "answer": "virtual"
+              },
+              {
+                "question": "Which operator safely invokes a delegate?",
+                "options": [
+                  "?.Invoke()",
+                  ".Invoke()",
+                  "->",
+                  "::"
+                ],
+                "answer": "?.Invoke()"
+              },
+              {
+                "question": "Which method retrieves metadata about a type at runtime?",
+                "options": [
+                  "GetType()",
+                  "typeof()",
+                  "ToString()",
+                  "Parse()"
+                ],
+                "answer": "GetType()"
+              },
+              {
+                "question": "Which feature allows annotating methods/classes with extra metadata?",
+                "options": [
+                  "Attributes",
+                  "Delegates",
+                  "Events",
+                  "Generics"
+                ],
+                "answer": "Attributes"
+              },
+              {
+                "question": "Which of these ensures thread-safe parallel operations in C#?",
+                "options": [
+                  "Task Parallel Library",
+                  "Thread.Sleep",
+                  "Console.WriteLine",
+                  "StreamReader"
+                ],
+                "answer": "Task Parallel Library"
+              },
+              {
+                "question": "What is the difference between List<T> and ArrayList?",
+                "options": [
+                  "List<T> is generic and type-safe, ArrayList is not",
+                  "ArrayList is generic, List<T> is not",
+                  "Both are same",
+                  "List<T> cannot store objects"
+                ],
+                "answer": "List<T> is generic and type-safe, ArrayList is not"
+              },
+              {
+                "question": "Which keyword creates an immutable tuple?",
+                "options": [
+                  "var t = (1,\"a\")",
+                  "Tuple.Create(1,\"a\")",
+                  "Both",
+                  "None"
+                ],
+                "answer": "Both"
+              },
+              {
+                "question": "Which of these is correct about async methods?",
+                "options": [
+                  "They return Task or Task<T>",
+                  "They return void only",
+                  "They block the thread",
+                  "They cannot have parameters"
+                ],
+                "answer": "They return Task or Task<T>"
+              },
+              {
+                "question": "Which LINQ clause selects specific fields or transforms data?",
+                "options": [
+                  "Select",
+                  "Where",
+                  "OrderBy",
+                  "GroupBy"
+                ],
+                "answer": "Select"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

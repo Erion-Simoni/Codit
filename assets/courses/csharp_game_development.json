@@ -1,0 +1,923 @@
+[
+  {
+    "id": "csharp_game_course",
+    "title": "C# for Game Development",
+    "path": "C#",
+    "level": "Specialized",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Introduction to Game Development with C#",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Overview of Game Development",
+            "summary": "Game development is the process of designing, coding, testing, and releasing games for computers, consoles, and mobile devices. With C#, most game development is done using Unity Engine, which allows for rapid development with a powerful editor and C# scripting.\n\nKey Components of Game Development:\n\n1. Game Design: Planning gameplay mechanics, story, and rules.\n2. Programming: Implementing logic, mechanics, and AI using C#.\n3. Graphics: 2D or 3D assets created externally or inside game engine.\n4. Audio: Sound effects and music.\n5. Testing: Ensuring functionality, performance, and bug fixing.\n\nImportant Terms:\n\n- Game Loop: Core loop updating the game state every frame.\n- Frame Rate (FPS): How many frames are rendered per second.\n- Game Object: Fundamental object in Unity to which components are attached.",
+            "quiz": [
+              {
+                "question": "Which language is primarily used for Unity scripting?",
+                "options": [
+                  "Java",
+                  "C#",
+                  "C++",
+                  "Python"
+                ],
+                "answer": "C#"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Setting Up Unity and C# Environment",
+            "summary": "To begin C# game development, you need:\n\n1. Unity Hub: Manages multiple Unity installations.\n2. Unity Editor: Where scenes, assets, and scripts are created.\n3. Visual Studio or VS Code: IDE for writing C# scripts.\n\nSteps:\n- Install Unity Hub.\n- Install latest LTS Unity version.\n- Create a new 2D or 3D project.\n- Open Visual Studio from Unity for C# scripting.\n\nKey Concepts:\n\n- Scene: A level or stage of your game.\n- Hierarchy: Organizes all game objects in a scene.\n- Inspector: Shows properties of selected objects.",
+            "quiz": [
+              {
+                "question": "Which tool is used to write C# scripts for Unity?",
+                "options": [
+                  "Notepad",
+                  "Visual Studio",
+                  "Photoshop",
+                  "Blender"
+                ],
+                "answer": "Visual Studio"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Unity Editor Basics",
+            "summary": "The Unity Editor is divided into several panels:\n\n- Scene View: Visualizes game objects in the scene.\n- Game View: Shows the game as players see it.\n- Hierarchy: Lists all game objects.\n- Inspector: Modify object properties.\n- Project Window: Manage assets like scripts, textures, audio.\n- Console: Shows logs, warnings, and errors.\n\nImportant Terms:\n\n- Prefab: Reusable template of a game object.\n- Component: Modular pieces of functionality attached to objects.\n- Transform: Defines position, rotation, and scale of objects.",
+            "quiz": [
+              {
+                "question": "What is a Prefab in Unity?",
+                "options": [
+                  "An AI system",
+                  "Reusable game object template",
+                  "A sound file",
+                  "Physics material"
+                ],
+                "answer": "Reusable game object template"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Introduction to Game Objects and Components",
+            "summary": "GameObjects are the core entities in Unity. They are empty by default but become functional when components are attached.\n\nCommon Components:\n- Transform: Position, rotation, scale.\n- Rigidbody: Physics properties like gravity, velocity.\n- Collider: Detect collisions.\n- Mesh Renderer: Displays 3D models.\n- Script Component: Attach C# script for behavior.\n\nKey Concept:\n- Every GameObject must have a Transform.\n- Components add functionality.",
+            "quiz": [
+              {
+                "question": "Which component is required on every GameObject?",
+                "options": [
+                  "Rigidbody",
+                  "Collider",
+                  "Transform",
+                  "Mesh Renderer"
+                ],
+                "answer": "Transform"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Understanding the Game Loop",
+            "summary": "The Game Loop is the core of all games. Unity automatically manages the loop, calling functions every frame.\n\nImportant Functions:\n- Awake(): Called when the script instance is loaded.\n- Start(): Called before the first frame update.\n- Update(): Called once per frame, used for game logic.\n- FixedUpdate(): Called at fixed intervals, used for physics.\n- LateUpdate(): Called after Update(), used for camera updates.\n\nKey Concept:\n- Update(): Ideal for input handling and real-time changes.\n- FixedUpdate(): Ideal for physics calculations.",
+            "quiz": [
+              {
+                "question": "Which function is called every frame for game logic?",
+                "options": [
+                  "Start()",
+                  "Awake()",
+                  "Update()",
+                  "FixedUpdate()"
+                ],
+                "answer": "Update()"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "C# Scripting Fundamentals for Games",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Variables and Data Types in Unity",
+            "summary": "Variables store data that can be used in your game. In Unity, C# is strongly typed, meaning each variable must have a defined type.\n\nCommon Data Types:\n- int: Integer numbers, e.g., 5, -10.\n- float: Decimal numbers, e.g., 5.5f.\n- double: More precise decimals.\n- bool: True/false.\n- string: Text data.\n- Vector2/Vector3: Coordinates for 2D/3D positions.\n\nExample:\nint health = 100;\nfloat speed = 5.5f;\nbool isAlive = true;\nstring playerName = \"Hero\";\nVector3 position = new Vector3(0,0,0);\n\nScope:\n- Local Variables: Defined inside a function.\n- Global Variables (Fields): Defined at class level.",
+            "quiz": [
+              {
+                "question": "Which data type stores true/false values?",
+                "options": [
+                  "int",
+                  "bool",
+                  "string",
+                  "float"
+                ],
+                "answer": "bool"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Operators and Expressions",
+            "summary": "Operators allow you to perform calculations and make decisions.\n\nArithmetic Operators: +, -, *, /, %\nComparison Operators: ==, !=, >, <, >=, <=\nLogical Operators: && (AND), || (OR), ! (NOT)\nAssignment Operators: =, +=, -=, *=, /=\n\nExample:\nint x = 5;\nint y = 10;\nbool result = x < y && y > 0; // true",
+            "quiz": [
+              {
+                "question": "What does '&&' operator do?",
+                "options": [
+                  "OR",
+                  "AND",
+                  "NOT",
+                  "XOR"
+                ],
+                "answer": "AND"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Control Flow: If, Else, Switch",
+            "summary": "Control flow statements allow the game to make decisions.\n\nif (condition) { } else { }\n\nswitch(variable) {\n case value1:\n  // code\n  break;\n default:\n  // code\n}\n\nExample:\nif (health <= 0) {\n  Debug.Log(\"Game Over\");\n} else {\n  Debug.Log(\"Keep Playing\");\n}\n\nKey Concepts:\n- Conditions must evaluate to bool.\n- Switch statements are useful for multiple discrete values.",
+            "quiz": [
+              {
+                "question": "Which statement is used for multiple discrete options?",
+                "options": [
+                  "if",
+                  "for",
+                  "while",
+                  "switch"
+                ],
+                "answer": "switch"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Loops in C#",
+            "summary": "Loops allow you to repeat actions efficiently.\n\nTypes:\n- for: Executes a known number of times.\n- while: Executes while a condition is true.\n- do-while: Executes at least once, then checks condition.\n- foreach: Iterates through collections.\n\nExample:\nfor(int i=0; i<10; i++) {\n  Debug.Log(i);\n}\n\nwhile(isAlive) {\n  // keep running\n}\n\nforeach(GameObject enemy in enemies) {\n  // interact with enemy\n}\n\nKey Concept:\n- Avoid infinite loops.\n- Useful in gameplay updates, enemy AI, and spawning.",
+            "quiz": [
+              {
+                "question": "Which loop executes at least once even if the condition is false?",
+                "options": [
+                  "for",
+                  "while",
+                  "do-while",
+                  "foreach"
+                ],
+                "answer": "do-while"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Functions and Methods",
+            "summary": "Functions (methods in C#) are reusable blocks of code.\n\nSyntax:\nreturnType FunctionName(parameters) {\n  // code\n}\n\nExample:\nvoid TakeDamage(int damage) {\n  health -= damage;\n  if(health <= 0) Die();\n}\n\nKey Concept:\n- Functions help organize code.\n- Parameters pass information.\n- Return type defines what function outputs.",
+            "quiz": [
+              {
+                "question": "What keyword defines a method that does not return a value?",
+                "options": [
+                  "void",
+                  "int",
+                  "bool",
+                  "return"
+                ],
+                "answer": "void"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_3",
+        "title": "Object-Oriented Programming for Games",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Classes and Objects",
+            "summary": "C# is an Object-Oriented Programming language.\n\n- Class: Blueprint for creating objects.\n- Object: Instance of a class.\n\nExample:\nclass Player {\n  public int health;\n  public string name;\n  public void Move() {\n    // move logic\n  }\n}\n\nPlayer player1 = new Player();\nplayer1.health = 100;\nplayer1.name = \"Hero\";\n\nKey Concept:\n- Use classes to encapsulate behavior and properties.\n- Objects can interact in the game world.",
+            "quiz": [
+              {
+                "question": "What is an instance of a class called?",
+                "options": [
+                  "Method",
+                  "Object",
+                  "Function",
+                  "Variable"
+                ],
+                "answer": "Object"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Encapsulation and Access Modifiers",
+            "summary": "Encapsulation hides internal state and provides controlled access.\n\nAccess Modifiers:\n- public: accessible everywhere\n- private: accessible only inside the class\n- protected: accessible in class and derived classes\n\nExample:\nprivate int health;\npublic void TakeDamage(int damage) {\n  health -= damage;\n}\n\nKey Concept:\n- Encapsulation improves maintainability and prevents direct tampering.",
+            "quiz": [
+              {
+                "question": "Which access modifier restricts access to the class itself?",
+                "options": [
+                  "public",
+                  "private",
+                  "protected",
+                  "internal"
+                ],
+                "answer": "private"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Inheritance and Polymorphism",
+            "summary": "Inheritance allows one class to extend another.\n\nclass Enemy : Character {\n  // Enemy inherits health, move, attack from Character\n}\n\nPolymorphism allows methods to behave differently:\n- Overriding: change behavior in derived class\n- Overloading: same method name, different parameters\n\nExample:\nclass Boss : Enemy {\n  public override void Attack() {\n    // stronger attack\n  }\n}",
+            "quiz": [
+              {
+                "question": "What OOP concept allows a class to extend another?",
+                "options": [
+                  "Encapsulation",
+                  "Polymorphism",
+                  "Inheritance",
+                  "Abstraction"
+                ],
+                "answer": "Inheritance"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Interfaces and Abstract Classes",
+            "summary": "Interfaces define contracts without implementation.\nAbstract classes provide partial implementation.\n\nExample:\ninterface IDamageable {\n  void TakeDamage(int amount);\n}\n\nabstract class Character {\n  public int health;\n  public abstract void Attack();\n}\n\nKey Concept:\n- Use interfaces to ensure certain methods exist.\n- Use abstract classes for shared functionality with required overrides.",
+            "quiz": [
+              {
+                "question": "Which OOP feature defines a contract without implementation?",
+                "options": [
+                  "Class",
+                  "Interface",
+                  "Abstract class",
+                  "Method"
+                ],
+                "answer": "Interface"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_4",
+        "title": "Unity Scripting: Gameplay Mechanics",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Handling Player Input",
+            "summary": "Player input is essential for interactive games. Unity provides Input class to capture keyboard, mouse, and controller actions.\n\nExample:\nif (Input.GetKey(KeyCode.W)) {\n  player.Move(Vector3.forward);\n}\n\nMouse Input:\nfloat mouseX = Input.GetAxis(\"Mouse X\");\nfloat mouseY = Input.GetAxis(\"Mouse Y\");\n\nController Input:\nInput.GetButton(\"Jump\");\n\nKey Concepts:\n- Use FixedUpdate() for physics-related movement.\n- Input can be customized in Unity's Input Manager.",
+            "quiz": [
+              {
+                "question": "Which method is recommended for physics-based movement?",
+                "options": [
+                  "Update()",
+                  "FixedUpdate()",
+                  "Start()",
+                  "Awake()"
+                ],
+                "answer": "FixedUpdate()"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Coroutines and Timing",
+            "summary": "Coroutines allow you to pause execution without blocking the main thread.\n\nExample:\nIEnumerator SpawnEnemies() {\n  while(true) {\n    Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);\n    yield return new WaitForSeconds(5f);\n  }\n}\n\nKey Concepts:\n- Start coroutines with StartCoroutine(methodName).\n- Useful for timed events, cooldowns, and animations.\n- Do not use while(true) without yield to avoid freezing.",
+            "quiz": [
+              {
+                "question": "Which keyword pauses execution in a coroutine?",
+                "options": [
+                  "return",
+                  "yield",
+                  "wait",
+                  "pause"
+                ],
+                "answer": "yield"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Physics and Collisions",
+            "summary": "Unity physics allows realistic interactions.\n\nKey Components:\n- Rigidbody: enables physics simulation\n- Collider: defines shape for collision detection\n\nCollision Events:\nvoid OnCollisionEnter(Collision collision) {\n  // code\n}\n\nvoid OnTriggerEnter(Collider other) {\n  // code\n}\n\nPhysics Tips:\n- Use Rigidbody.MovePosition() for smooth movement.\n- Adjust collision layers to optimize performance.",
+            "quiz": [
+              {
+                "question": "Which component enables physics simulation?",
+                "options": [
+                  "Collider",
+                  "Rigidbody",
+                  "Transform",
+                  "Script"
+                ],
+                "answer": "Rigidbody"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Animation with C#",
+            "summary": "Animations bring characters to life. Unity Animator component can be controlled via scripts.\n\nExample:\nAnimator animator = GetComponent<Animator>();\nanimator.SetBool(\"isRunning\", true);\n\nKey Concepts:\n- Use parameters (bool, int, float, trigger) in Animator.\n- Control transitions between animation states.\n- Can trigger animations based on game events.",
+            "quiz": [
+              {
+                "question": "Which component controls animations in Unity?",
+                "options": [
+                  "Rigidbody",
+                  "Animator",
+                  "Collider",
+                  "Script"
+                ],
+                "answer": "Animator"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Events and Delegates",
+            "summary": "Events allow decoupled communication between scripts.\n\nSyntax:\npublic delegate void PlayerDied();\npublic static event PlayerDied OnPlayerDeath;\n\nTrigger Event:\nif (health <= 0) OnPlayerDeath?.Invoke();\n\nSubscribers:\nOnPlayerDeath += SomeMethod;\n\nKey Concept:\n- Use events to notify multiple systems (UI, audio, game manager) without tight coupling.",
+            "quiz": [
+              {
+                "question": "Which C# feature allows decoupled event handling?",
+                "options": [
+                  "Delegate",
+                  "Coroutine",
+                  "Interface",
+                  "Loop"
+                ],
+                "answer": "Delegate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Advanced Game Systems",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Inventory and Item Systems",
+            "summary": "Inventory systems manage player items.\n\nApproaches:\n- Array/List: simple, suitable for small inventories\n- ScriptableObject: ideal for reusable item data\n\nExample using List:\nList<Item> inventory = new List<Item>();\ninventory.Add(sword);\n\nKey Concept:\n- ScriptableObjects allow designers to create items without coding.\n- Inventory interacts with UI for visual representation.",
+            "quiz": [
+              {
+                "question": "Which Unity feature allows designers to create reusable items without coding?",
+                "options": [
+                  "Prefab",
+                  "ScriptableObject",
+                  "MonoBehaviour",
+                  "Collider"
+                ],
+                "answer": "ScriptableObject"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Health and Damage Systems",
+            "summary": "Core gameplay mechanic: players and enemies have health.\n\nExample:\npublic int health = 100;\npublic void TakeDamage(int damage) {\n  health -= damage;\n  if(health <= 0) Die();\n}\n\nKey Concepts:\n- Separating health system allows easier re-use.\n- Can integrate with UI, audio, and visual feedback.\n- Use events to notify other systems on damage.",
+            "quiz": [
+              {
+                "question": "What should happen when health reaches 0?",
+                "options": [
+                  "Nothing",
+                  "Die method",
+                  "Increase health",
+                  "Pause game"
+                ],
+                "answer": "Die method"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Enemy AI Basics",
+            "summary": "Enemies need behavior to challenge players.\n\nSimple AI Components:\n- Patrol: move along waypoints\n- Chase: follow player\n- Attack: deal damage\n\nExample:\nvoid Update() {\n  if(Vector3.Distance(player.position, transform.position) < detectionRange) {\n    ChasePlayer();\n  } else {\n    Patrol();\n  }\n}\n\nKey Concept:\n- Use finite state machines (FSM) for predictable behavior.\n- Separate AI logic from physics and animation.",
+            "quiz": [
+              {
+                "question": "Which AI pattern is common for game enemies?",
+                "options": [
+                  "Linked List",
+                  "FSM",
+                  "Coroutine",
+                  "Delegate"
+                ],
+                "answer": "FSM"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Camera Control",
+            "summary": "Camera scripting is crucial for player perspective.\n\nExample: Follow Player\npublic Transform player;\npublic Vector3 offset;\nvoid LateUpdate() {\n  transform.position = player.position + offset;\n}\n\nAdvanced Concepts:\n- Cinemachine package for smooth camera transitions\n- Camera shake and effects for impact feedback",
+            "quiz": [
+              {
+                "question": "Which Unity method is ideal for camera updates after movement?",
+                "options": [
+                  "Update",
+                  "LateUpdate",
+                  "FixedUpdate",
+                  "Start"
+                ],
+                "answer": "LateUpdate"
+              }
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Saving and Loading Game Data",
+            "summary": "Persistent data allows players to continue progress.\n\nMethods:\n- PlayerPrefs: simple key-value storage\n- JSON: flexible for complex data\n- Binary Serialization: compact storage for large data\n\nExample using JSON:\nstring json = JsonUtility.ToJson(playerData);\nFile.WriteAllText(path, json);\n\nKey Concepts:\n- Save important state: health, position, inventory\n- Ensure data validation to prevent corruption\n- Use asynchronous operations for smooth gameplay",
+            "quiz": [
+              {
+                "question": "Which Unity class is used for simple key-value storage?",
+                "options": [
+                  "PlayerPrefs",
+                  "JsonUtility",
+                  "BinaryFormatter",
+                  "File"
+                ],
+                "answer": "PlayerPrefs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_6",
+        "title": "UI & HUD Systems",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Creating UI Elements",
+            "summary": "Unity's UI system allows creating menus, buttons, and HUD elements.\n\nKey Components:\n- Canvas: root object for all UI\n- Text, Image, Button, Slider: standard elements\n\nExample:\nButton btn = GetComponent<Button>();\nbtn.onClick.AddListener(StartGame);\n\nTips:\n- Use anchors for responsive design\n- Keep UI elements in separate layers to prevent occlusion\n- Use prefab for repeated elements",
+            "quiz": [
+              {
+                "question": "Which component is the root of all UI elements?",
+                "options": [
+                  "Canvas",
+                  "Panel",
+                  "Button",
+                  "Text"
+                ],
+                "answer": "Canvas"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "HUD for Health and Score",
+            "summary": "HUD (Heads-Up Display) shows vital player info.\n\nImplementation:\n- Health Bar: update slider value\n- Score Text: update Text component\n\nExample:\nhealthSlider.value = player.health / maxHealth;\nscoreText.text = \"Score: \" + score;\n\nTips:\n- Keep UI responsive to resolution changes\n- Update only when values change to optimize performance",
+            "quiz": [
+              {
+                "question": "What UI element is ideal for health bars?",
+                "options": [
+                  "Text",
+                  "Slider",
+                  "Image",
+                  "Button"
+                ],
+                "answer": "Slider"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Menus and Scene Management",
+            "summary": "Menus allow navigation between scenes.\n\nUnity Scene Management:\nusing UnityEngine.SceneManagement;\nSceneManager.LoadScene(\"MainMenu\");\n\nTips:\n- Use Additive scenes for complex UI overlays\n- Pause game with Time.timeScale = 0\n- Always provide escape or back buttons",
+            "quiz": [
+              {
+                "question": "Which class handles scene transitions?",
+                "options": [
+                  "SceneManager",
+                  "Canvas",
+                  "Animator",
+                  "Input"
+                ],
+                "answer": "SceneManager"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_7",
+        "title": "Audio, Advanced Physics & Networking Basics",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Sound Effects and Music",
+            "summary": "Audio enhances immersion. Unity uses AudioSource and AudioClip.\n\nExample:\nAudioSource audio = GetComponent<AudioSource>();\naudio.PlayOneShot(jumpSound);\n\nTips:\n- Use multiple AudioSources for simultaneous sounds\n- Use 3D sound settings for spatial effects\n- Pool frequently used sound objects for optimization",
+            "quiz": [
+              {
+                "question": "Which component plays audio clips in Unity?",
+                "options": [
+                  "AudioClip",
+                  "AudioSource",
+                  "SoundManager",
+                  "Listener"
+                ],
+                "answer": "AudioSource"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Advanced Physics: Forces and Rigidbody",
+            "summary": "Advanced physics includes forces, torque, and joints.\n\nExample:\nRigidbody rb = GetComponent<Rigidbody>();\nrb.AddForce(Vector3.forward * speed);\n\nKey Concepts:\n- AddForce vs velocity change\n- Torque for rotation\n- Rigidbody constraints to lock axes\n- Joints: HingeJoint, FixedJoint, SpringJoint\n\nTips:\n- Use FixedUpdate() for physics calculations\n- Avoid heavy physics calculations on multiple objects per frame",
+            "quiz": [
+              {
+                "question": "Which Unity method is ideal for physics updates?",
+                "options": [
+                  "Update",
+                  "FixedUpdate",
+                  "LateUpdate",
+                  "Start"
+                ],
+                "answer": "FixedUpdate"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Networking Basics for Multiplayer",
+            "summary": "Unity offers multiple networking solutions (Mirror, MLAPI/Netcode).\n\nKey Concepts:\n- Client-server model\n- Networked objects and synchronization\n- RPC (Remote Procedure Calls)\n- Authority: who controls object state\n\nExample (Mirror):\n[Command] void CmdMove(Vector3 pos) {\n  transform.position = pos;\n}\n\nTips:\n- Use interpolation for smooth movement\n- Minimize data sent per frame\n- Test with multiple clients to avoid desync",
+            "quiz": [
+              {
+                "question": "Which method allows clients to request server actions in Mirror?",
+                "options": [
+                  "Command",
+                  "RPC",
+                  "Invoke",
+                  "Update"
+                ],
+                "answer": "Command"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Optimization and Best Practices",
+            "summary": "Optimizing a game ensures smooth performance.\n\nTips:\n- Pool objects instead of instantiating/destroying repeatedly\n- Reduce physics checks and collision layers\n- Use Profiler to identify bottlenecks\n- Batch rendering and combine meshes\n- Keep scripts modular and reusable",
+            "quiz": [
+              {
+                "question": "Which Unity tool helps identify performance bottlenecks?",
+                "options": [
+                  "Profiler",
+                  "Animator",
+                  "Inspector",
+                  "Hierarchy"
+                ],
+                "answer": "Profiler"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "final_assessment_module",
+        "title": "Final Assessment",
+        "lessons": [
+          {
+            "id": "final_exam",
+            "title": "Course Final Quiz",
+            "summary": "Comprehensive assessment of all modules.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which component is the root of all UI elements in Unity?",
+                "options": [
+                  "Canvas",
+                  "Panel",
+                  "Button",
+                  "Text"
+                ],
+                "answer": "Canvas"
+              },
+              {
+                "question": "What UI element is ideal for showing player health?",
+                "options": [
+                  "Text",
+                  "Slider",
+                  "Image",
+                  "Button"
+                ],
+                "answer": "Slider"
+              },
+              {
+                "question": "Which Unity class handles scene transitions?",
+                "options": [
+                  "SceneManager",
+                  "Canvas",
+                  "Animator",
+                  "Input"
+                ],
+                "answer": "SceneManager"
+              },
+              {
+                "question": "Which method is ideal for physics updates in Unity?",
+                "options": [
+                  "Update",
+                  "FixedUpdate",
+                  "LateUpdate",
+                  "Start"
+                ],
+                "answer": "FixedUpdate"
+              },
+              {
+                "question": "What Unity component plays audio clips?",
+                "options": [
+                  "AudioClip",
+                  "AudioSource",
+                  "SoundManager",
+                  "Listener"
+                ],
+                "answer": "AudioSource"
+              },
+              {
+                "question": "In Mirror networking, which attribute allows clients to request server actions?",
+                "options": [
+                  "Command",
+                  "RPC",
+                  "Invoke",
+                  "Update"
+                ],
+                "answer": "Command"
+              },
+              {
+                "question": "Which technique improves performance by reusing objects instead of creating/destroying them repeatedly?",
+                "options": [
+                  "Object Pooling",
+                  "Garbage Collection",
+                  "Prefab Instantiation",
+                  "Singleton Pattern"
+                ],
+                "answer": "Object Pooling"
+              },
+              {
+                "question": "What does Rigidbody.AddForce(Vector3.forward * speed) do?",
+                "options": [
+                  "Changes object color",
+                  "Moves object forward with physics",
+                  "Rotates object",
+                  "Spawns new object"
+                ],
+                "answer": "Moves object forward with physics"
+              },
+              {
+                "question": "Which Unity component is used to trigger events when a button is clicked?",
+                "options": [
+                  "EventSystem",
+                  "Animator",
+                  "Button",
+                  "Collider"
+                ],
+                "answer": "Button"
+              },
+              {
+                "question": "What is the purpose of anchors in Unity UI?",
+                "options": [
+                  "Improve physics calculations",
+                  "Enable responsive UI for different screen sizes",
+                  "Handle audio playback",
+                  "Control scene lighting"
+                ],
+                "answer": "Enable responsive UI for different screen sizes"
+              },
+              {
+                "question": "Which method is used to load a new scene in Unity?",
+                "options": [
+                  "SceneManager.LoadScene",
+                  "Application.OpenScene",
+                  "Canvas.Load",
+                  "Scene.LoadSceneAsync"
+                ],
+                "answer": "SceneManager.LoadScene"
+              },
+              {
+                "question": "In Unity networking, what is the purpose of RPC?",
+                "options": [
+                  "Change object color",
+                  "Call a function on all clients",
+                  "Update physics",
+                  "Load scenes asynchronously"
+                ],
+                "answer": "Call a function on all clients"
+              },
+              {
+                "question": "Which joint allows two objects to rotate around a single axis?",
+                "options": [
+                  "FixedJoint",
+                  "SpringJoint",
+                  "HingeJoint",
+                  "ConfigurableJoint"
+                ],
+                "answer": "HingeJoint"
+              },
+              {
+                "question": "What does Time.timeScale = 0 do?",
+                "options": [
+                  "Pauses the game",
+                  "Speeds up the game",
+                  "Changes gravity",
+                  "Resets the scene"
+                ],
+                "answer": "Pauses the game"
+              },
+              {
+                "question": "Which Unity object is used to combine multiple meshes for optimization?",
+                "options": [
+                  "MeshFilter",
+                  "MeshRenderer",
+                  "CombineMeshes",
+                  "Prefab"
+                ],
+                "answer": "CombineMeshes"
+              },
+              {
+                "question": "What is the recommended way to update UI elements like score and health efficiently?",
+                "options": [
+                  "Every frame in Update()",
+                  "Only when values change",
+                  "Only at Start()",
+                  "Every physics frame"
+                ],
+                "answer": "Only when values change"
+              },
+              {
+                "question": "Which Unity component determines 3D sound spatialization?",
+                "options": [
+                  "AudioSource",
+                  "AudioClip",
+                  "AudioListener",
+                  "SoundManager"
+                ],
+                "answer": "AudioSource"
+              },
+              {
+                "question": "What is the primary benefit of using Canvas in Screen Space - Overlay mode?",
+                "options": [
+                  "3D physics interaction",
+                  "UI stays on top of all objects",
+                  "Networking sync",
+                  "Automatic sound management"
+                ],
+                "answer": "UI stays on top of all objects"
+              },
+              {
+                "question": "Which method ensures smooth object movement over networked clients?",
+                "options": [
+                  "Interpolation",
+                  "AddForce",
+                  "InvokeRepeating",
+                  "Instantiate"
+                ],
+                "answer": "Interpolation"
+              },
+              {
+                "question": "What is the difference between AddForce and directly setting Rigidbody velocity?",
+                "options": [
+                  "AddForce uses physics simulation; velocity sets instant speed",
+                  "No difference",
+                  "AddForce changes rotation; velocity changes scale",
+                  "Velocity uses physics simulation; AddForce ignores physics"
+                ],
+                "answer": "AddForce uses physics simulation; velocity sets instant speed"
+              },
+              {
+                "question": "Which of the following is a best practice for physics calculations?",
+                "options": [
+                  "Use Update()",
+                  "Use FixedUpdate()",
+                  "Disable Rigidbody",
+                  "Use LateUpdate()"
+                ],
+                "answer": "Use FixedUpdate()"
+              },
+              {
+                "question": "In multiplayer networking, what does 'authority' mean?",
+                "options": [
+                  "Which client owns and controls an object state",
+                  "The server only",
+                  "The camera controller",
+                  "Input handler"
+                ],
+                "answer": "Which client owns and controls an object state"
+              },
+              {
+                "question": "Which Unity UI element should be used for volume sliders?",
+                "options": [
+                  "Text",
+                  "Slider",
+                  "Button",
+                  "Image"
+                ],
+                "answer": "Slider"
+              },
+              {
+                "question": "Which Unity tool helps identify performance bottlenecks in-game?",
+                "options": [
+                  "Profiler",
+                  "Hierarchy",
+                  "Inspector",
+                  "Console"
+                ],
+                "answer": "Profiler"
+              },
+              {
+                "question": "Which method is preferred for pausing the game while showing menus?",
+                "options": [
+                  "Time.timeScale = 1",
+                  "Time.timeScale = 0",
+                  "Destroy all objects",
+                  "Disable Canvas"
+                ],
+                "answer": "Time.timeScale = 0"
+              },
+              {
+                "question": "What is the correct way to update score text in Unity?",
+                "options": [
+                  "scoreText = score;",
+                  "scoreText.text = score.ToString();",
+                  "scoreText.text = \"Score: \" + score;",
+                  "scoreText.value = score;"
+                ],
+                "answer": "scoreText.text = \"Score: \" + score;"
+              },
+              {
+                "question": "Which Unity component must exist for any UI button to work?",
+                "options": [
+                  "EventSystem",
+                  "Canvas",
+                  "Button",
+                  "Text"
+                ],
+                "answer": "EventSystem"
+              },
+              {
+                "question": "Which physics property locks rotation axes in Rigidbody?",
+                "options": [
+                  "Constraints",
+                  "Mass",
+                  "Drag",
+                  "Collider"
+                ],
+                "answer": "Constraints"
+              },
+              {
+                "question": "What is the recommended approach to reduce Draw Calls for UI?",
+                "options": [
+                  "Use multiple Canvases",
+                  "Combine meshes",
+                  "Disable UI",
+                  "Use multiple Cameras"
+                ],
+                "answer": "Combine meshes"
+              },
+              {
+                "question": "Which AudioSource setting allows a sound to play once at a specific moment without looping?",
+                "options": [
+                  "PlayOneShot",
+                  "Play",
+                  "Loop",
+                  "Stop"
+                ],
+                "answer": "PlayOneShot"
+              },
+              {
+                "question": "What is the purpose of using prefabs for UI and game objects?",
+                "options": [
+                  "Easier reuse and instantiation",
+                  "Increase physics accuracy",
+                  "Improve audio quality",
+                  "Change screen resolution"
+                ],
+                "answer": "Easier reuse and instantiation"
+              },
+              {
+                "question": "In Unity multiplayer, which system is responsible for synchronizing object states?",
+                "options": [
+                  "Network Transform",
+                  "Rigidbody",
+                  "Animator",
+                  "Canvas"
+                ],
+                "answer": "Network Transform"
+              },
+              {
+                "question": "Which Unity feature is recommended for smooth animation interpolation over network?",
+                "options": [
+                  "Lerp",
+                  "Slerp",
+                  "Interpolation",
+                  "Extrapolation"
+                ],
+                "answer": "Interpolation"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

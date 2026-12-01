@@ -1,0 +1,1697 @@
+[
+  {
+    "id": "course_assembly",
+    "title": "Assembly Language Programming",
+    "path": "assembly",
+    "level": "Advanced",
+    "description": "A comprehensive journey from zero to full mastery in x86/x86-64 Assembly language. Learn how computers truly work at the lowest level — from binary and memory to system calls, optimization, and reverse engineering.",
+    "imagePath": "assets/images/assembly.png",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Introduction to Assembly & Computer Architecture",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Assembly Language?",
+            "summary": "Assembly language is the lowest-level human-readable programming language, sitting just above raw machine code (binary).\n\nEvery high-level language (C, Python, Java) ultimately compiles or interprets down to machine instructions. Assembly gives you direct access to those instructions.\n\nWhy Learn Assembly?\n\n- Understand how computers truly execute code\n- Write extremely performance-critical routines\n- Perform reverse engineering and vulnerability research\n- Develop operating systems, firmware, and bootloaders\n- Debug at the deepest level\n- Understand compiler output\n\nAssembly vs. Machine Code:\n\nMachine Code:  10110000 01100001  (raw binary/hex CPU understands)\nAssembly:      MOV AL, 61h       (human-readable mnemonic)\n\nThe assembler (like NASM or GAS) translates assembly mnemonics into machine code bytes.\n\nKey Concept — One-to-One Mapping:\n\nUnlike C where one line compiles to many instructions, in Assembly each mnemonic (like MOV, ADD, JMP) corresponds to exactly one machine instruction.\n\nDifferent Assembly Flavors:\n\n- x86 / x86-64: Intel/AMD processors (most common on desktops/servers)\n- ARM: Mobile devices, Raspberry Pi, Apple Silicon\n- MIPS: Historically common in routers and education\n- RISC-V: Modern open-source architecture\n\nThis course focuses on x86-64 (64-bit Intel/AMD), the architecture running on virtually all modern PCs and servers.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Assembly language is:",
+                "options": [
+                  "A high-level language like Python",
+                  "The lowest human-readable language, just above machine code",
+                  "Identical to machine code",
+                  "A scripting language"
+                ],
+                "answer": "The lowest human-readable language, just above machine code"
+              },
+              {
+                "question": "What tool converts Assembly mnemonics into machine code?",
+                "options": [
+                  "Compiler",
+                  "Interpreter",
+                  "Assembler",
+                  "Linker"
+                ],
+                "answer": "Assembler"
+              },
+              {
+                "question": "Which architecture does this course primarily focus on?",
+                "options": [
+                  "ARM",
+                  "MIPS",
+                  "x86-64",
+                  "RISC-V"
+                ],
+                "answer": "x86-64"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "How Computers Work: CPU, Memory & the Von Neumann Model",
+            "summary": "To write Assembly, you must understand the hardware you're programming.\n\nThe Von Neumann Architecture:\n\nAlmost every modern computer follows this model:\n- CPU (Central Processing Unit): fetches, decodes, and executes instructions\n- Memory (RAM): stores both program instructions and data\n- I/O Devices: keyboard, screen, disk, network\n- Bus: wires connecting everything\n\nThe Fetch-Decode-Execute Cycle:\n\nThe CPU continuously:\n1. FETCH: Reads the next instruction from memory (pointed to by the Instruction Pointer)\n2. DECODE: Figures out what the instruction means\n3. EXECUTE: Carries out the operation (add, move data, compare, jump, etc.)\n4. UPDATE: Moves the Instruction Pointer to the next instruction\n\nRegisters:\n\nRegisters are tiny, ultra-fast storage locations inside the CPU itself. They are much faster than RAM because they are physically part of the processor chip.\n\nIn x86-64, the CPU has:\n- 16 general-purpose registers (RAX, RBX, RCX, RDX, RSI, RDI, RSP, RBP, R8–R15)\n- Instruction Pointer register (RIP) — points to the next instruction\n- Flags register (RFLAGS) — stores status bits after operations\n- Segment registers (CS, DS, SS, ES, FS, GS) — mostly legacy today\n\nMemory Hierarchy (fastest to slowest):\n\nRegisters → L1 Cache → L2 Cache → L3 Cache → RAM → SSD/HDD\n\nAssembly programmers work directly with registers and RAM, which is what makes it so powerful and fast.\n\nBus Width:\n\nA 64-bit CPU means its registers and memory buses are 64 bits wide — it can handle numbers up to 2^64 - 1 in a single instruction.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The fetch-decode-execute cycle describes:",
+                "options": [
+                  "How RAM stores data",
+                  "How the CPU processes instructions",
+                  "How the assembler works",
+                  "How the OS boots"
+                ],
+                "answer": "How the CPU processes instructions"
+              },
+              {
+                "question": "Registers are:",
+                "options": [
+                  "Slow storage on the hard drive",
+                  "Sections of RAM",
+                  "Ultra-fast storage locations inside the CPU",
+                  "Part of the assembler"
+                ],
+                "answer": "Ultra-fast storage locations inside the CPU"
+              },
+              {
+                "question": "What does the RIP register hold?",
+                "options": [
+                  "The current stack pointer",
+                  "The address of the next instruction to execute",
+                  "The result of the last arithmetic operation",
+                  "The base pointer"
+                ],
+                "answer": "The address of the next instruction to execute"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Number Systems: Binary, Hexadecimal & Data Representation",
+            "summary": "Assembly programmers must be fluent in binary, hexadecimal, and how data is represented in memory.\n\nBinary (Base 2):\n\nComputers use binary because transistors have two states: ON (1) and OFF (0).\n\nCounting in binary:\n0, 1, 10, 11, 100, 101, 110, 111, 1000 ...\n\nConverting Binary to Decimal:\n1101 = (1×8) + (1×4) + (0×2) + (1×1) = 13\n\nHexadecimal (Base 16):\n\nHex uses digits 0–9 and letters A–F:\n0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F\n\nHex is a shorthand for binary — each hex digit represents exactly 4 binary bits:\n0xF = 1111\n0xA3 = 10100011\n\nIn Assembly, hex values are written with 0x prefix (NASM) or h suffix:\n0x41 or 41h = 65 decimal = 01000001 binary = ASCII 'A'\n\nData Sizes:\n\n- Bit: 1 binary digit (0 or 1)\n- Nibble: 4 bits\n- Byte: 8 bits (values 0–255)\n- Word: 16 bits (2 bytes)\n- Dword: 32 bits (4 bytes)\n- Qword: 64 bits (8 bytes)\n\nSigned vs Unsigned:\n\nUnsigned: all bits represent magnitude. A byte holds 0–255.\nSigned (Two's Complement): the MSB (most significant bit) is the sign bit.\n  - Positive: MSB = 0\n  - Negative: MSB = 1\n  - A signed byte holds -128 to +127\n\nTwo's Complement to negate a number:\n1. Flip all bits (one's complement)\n2. Add 1\n\nExample: -5 in 8-bit two's complement\n+5  = 00000101\nFlip = 11111010\n+1  = 11111011  → this is -5\n\nASCII Encoding:\nCharacters are stored as numbers. 'A' = 0x41 = 65, 'a' = 0x61 = 97, '0' = 0x30 = 48.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is 0xFF in decimal?",
+                "options": [
+                  "15",
+                  "255",
+                  "256",
+                  "128"
+                ],
+                "answer": "255"
+              },
+              {
+                "question": "A Qword is how many bytes?",
+                "options": [
+                  "2",
+                  "4",
+                  "8",
+                  "16"
+                ],
+                "answer": "8"
+              },
+              {
+                "question": "In two's complement, how do you negate a number?",
+                "options": [
+                  "Subtract 1 then flip bits",
+                  "Flip all bits then add 1",
+                  "Add the sign bit",
+                  "Divide by 2"
+                ],
+                "answer": "Flip all bits then add 1"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Setting Up Your Environment: NASM, GDB & Linux",
+            "summary": "We will use NASM (Netwide Assembler) on Linux (Ubuntu/Debian) for this course.\n\nInstalling Tools:\n\n  sudo apt update\n  sudo apt install nasm gdb binutils gcc\n\n- NASM: our assembler (converts .asm to object file)\n- GDB: GNU Debugger (step through instructions, inspect registers)\n- binutils: includes ld (linker), objdump, readelf\n- gcc: useful for linking C standard library\n\nHello World Program:\n\nCreate hello.asm:\n\n  section .data\n      msg db 'Hello, World!', 0x0A  ; string + newline\n      len equ $ - msg               ; length\n\n  section .text\n      global _start\n\n  _start:\n      mov rax, 1        ; syscall: sys_write\n      mov rdi, 1        ; file descriptor: stdout\n      mov rsi, msg      ; pointer to string\n      mov rdx, len      ; length\n      syscall\n\n      mov rax, 60       ; syscall: sys_exit\n      xor rdi, rdi      ; exit code 0\n      syscall\n\nAssemble, Link, and Run:\n\n  nasm -f elf64 hello.asm -o hello.o   ; assemble\n  ld hello.o -o hello                   ; link\n  ./hello                               ; run\n\nDisassemble to see machine code:\n\n  objdump -d hello\n\nUseful NASM Syntax Rules:\n\n- Comments start with ;\n- Sections: .data (initialized data), .bss (uninitialized), .text (code)\n- Labels end with :\n- equ is a compile-time constant\n- db = define byte, dw = define word, dd = define dword, dq = define qword",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What command assembles a NASM file into an ELF64 object file?",
+                "options": [
+                  "gcc -o hello hello.asm",
+                  "nasm -f elf64 hello.asm -o hello.o",
+                  "ld hello.asm -o hello",
+                  "as hello.asm -o hello.o"
+                ],
+                "answer": "nasm -f elf64 hello.asm -o hello.o"
+              },
+              {
+                "question": "The .data section is used for:",
+                "options": [
+                  "Executable code",
+                  "Uninitialized variables",
+                  "Initialized data like strings and constants",
+                  "Stack operations"
+                ],
+                "answer": "Initialized data like strings and constants"
+              },
+              {
+                "question": "In NASM syntax, comments begin with:",
+                "options": [
+                  "//",
+                  "#",
+                  ";",
+                  "--"
+                ],
+                "answer": ";"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "x86-64 Registers & Memory Model",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "General-Purpose Registers In Depth",
+            "summary": "x86-64 has 16 general-purpose registers, each 64 bits wide. Understanding their naming, aliases, and conventions is essential.\n\nRegister Naming Convention:\n\nEach register has multiple aliases for accessing sub-portions:\n\n  RAX (64-bit) → EAX (lower 32-bit) → AX (lower 16-bit) → AH/AL (high/low 8 bits)\n\nAll 16 Registers:\n\n| 64-bit | 32-bit | 16-bit | 8-bit  | Primary Use (by convention)\n|--------|--------|--------|--------|-------------------------------\n| RAX    | EAX    | AX     | AH/AL  | Accumulator, return value\n| RBX    | EBX    | BX     | BH/BL  | Base register (callee-saved)\n| RCX    | ECX    | CX     | CH/CL  | Counter (loops), 4th argument\n| RDX    | EDX    | DX     | DH/DL  | Data, 3rd argument\n| RSI    | ESI    | SI     | SIL    | Source index, 2nd argument\n| RDI    | EDI    | DI     | DIL    | Dest index, 1st argument\n| RSP    | ESP    | SP     | SPL    | Stack pointer\n| RBP    | EBP    | BP     | BPL    | Base pointer (frame pointer)\n| R8     | R8D    | R8W    | R8B    | 5th argument\n| R9     | R9D    | R9W    | R9B    | 6th argument\n| R10    | R10D   | R10W   | R10B   | Scratch register\n| R11    | R11D   | R11W   | R11B   | Scratch register\n| R12    | R12D   | R12W   | R12B   | Callee-saved\n| R13    | R13D   | R13W   | R13B   | Callee-saved\n| R14    | R14D   | R14W   | R14B   | Callee-saved\n| R15    | R15D   | R15W   | R15B   | Callee-saved\n\nImportant Behavior — Writing 32-bit registers:\n\nWriting to a 32-bit register (e.g., EAX) ZERO-EXTENDS to 64-bit (RAX).\nWriting to a 16-bit or 8-bit register does NOT affect the upper bits.\n\nExample:\n  mov rax, 0xFFFFFFFFFFFFFFFF  ; RAX = all F's\n  mov eax, 1                   ; RAX is now 0x0000000000000001 (zero-extended!)\n  mov ax, 1                    ; RAX upper 48 bits preserved",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "RAX's 8-bit low byte alias is:",
+                "options": [
+                  "AH",
+                  "AL",
+                  "AX",
+                  "EAX"
+                ],
+                "answer": "AL"
+              },
+              {
+                "question": "Writing to EAX (32-bit) will:",
+                "options": [
+                  "Only modify the lower 32 bits, preserving the upper 32 bits",
+                  "Zero-extend to 64 bits in RAX",
+                  "Cause an error",
+                  "Only affect AX"
+                ],
+                "answer": "Zero-extend to 64 bits in RAX"
+              },
+              {
+                "question": "Which register is the first argument in the x86-64 Linux calling convention?",
+                "options": [
+                  "RAX",
+                  "RCX",
+                  "RDI",
+                  "RSI"
+                ],
+                "answer": "RDI"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "The Flags Register (RFLAGS) & Status Bits",
+            "summary": "The RFLAGS register is a 64-bit register where each bit is a flag (boolean status indicator) set automatically by the CPU after arithmetic and logical operations.\n\nKey Flags:\n\n- ZF (Zero Flag): Set to 1 when the result of an operation is zero.\n  Example: SUB RAX, RAX → result is 0 → ZF = 1\n\n- SF (Sign Flag): Set to 1 when the result is negative (MSB = 1).\n\n- CF (Carry Flag): Set when an unsigned overflow or borrow occurs.\n  Example: Adding 0xFF + 0x01 in 8-bit → result wraps around, CF = 1\n\n- OF (Overflow Flag): Set when a signed overflow occurs.\n  Example: 127 + 1 in signed 8-bit → -128, that's a signed overflow → OF = 1\n\n- PF (Parity Flag): Set when the low byte of the result has an even number of 1 bits.\n\n- AF (Auxiliary Carry Flag): Used for BCD arithmetic.\n\n- DF (Direction Flag): Controls direction of string operations (cleared = forward, set = backward).\n\n- IF (Interrupt Flag): When set, the CPU accepts hardware interrupts.\n\nHow Flags Are Used:\n\nConditional jumps (JE, JNE, JG, JL, etc.) read these flags to decide whether to jump.\n\nExample:\n  cmp rax, rbx    ; subtracts rbx from rax but only sets flags\n  je  equal_label ; jump if ZF=1 (rax was equal to rbx)\n  jg  greater     ; jump if rax > rbx (signed)\n\nViewing Flags in GDB:\n  (gdb) info registers eflags",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The Zero Flag (ZF) is set when:",
+                "options": [
+                  "An overflow occurs",
+                  "The result of an operation is zero",
+                  "The carry bit is set",
+                  "The sign is negative"
+                ],
+                "answer": "The result of an operation is zero"
+              },
+              {
+                "question": "The CMP instruction works by:",
+                "options": [
+                  "Storing the result in RCX",
+                  "Subtracting without storing the result, only setting flags",
+                  "XORing two registers",
+                  "Jumping to a label"
+                ],
+                "answer": "Subtracting without storing the result, only setting flags"
+              },
+              {
+                "question": "The Overflow Flag (OF) is used for:",
+                "options": [
+                  "Unsigned overflow detection",
+                  "Signed overflow detection",
+                  "Detecting zero results",
+                  "String direction"
+                ],
+                "answer": "Signed overflow detection"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Memory Layout: Stack, Heap, Code & Data Segments",
+            "summary": "A process in memory is organized into distinct regions:\n\nVirtual Memory Layout (Linux x86-64, high address at top):\n\n  0xFFFFFFFFFFFFFFFF  ← kernel space (inaccessible to user)\n  ──────────────────\n       Stack          ← grows DOWNWARD (toward lower addresses)\n       ↓\n       ...\n       ↑\n       Heap           ← grows UPWARD (toward higher addresses)\n       BSS            ← uninitialized global variables\n       Data           ← initialized global variables\n       Text           ← executable code (read-only)\n  0x0000000000400000  ← typical base address\n\nThe Stack:\n\n- LIFO (Last In, First Out) structure\n- Grows from high → low addresses when you PUSH\n- RSP (Stack Pointer) always points to the TOP of the stack (lowest address in use)\n- Used for local variables, function call frames, return addresses\n\nPUSH operation:\n  RSP -= 8  (move SP down by 8 bytes for 64-bit value)\n  store value at [RSP]\n\nPOP operation:\n  load value from [RSP]\n  RSP += 8\n\nThe Heap:\n\n- Dynamic memory allocated at runtime via syscalls (brk, mmap) or library calls (malloc)\n- Managed manually in Assembly\n\nMemory Addressing Modes:\n\n  mov rax, 5          ; immediate: load constant 5\n  mov rax, rbx        ; register: copy RBX into RAX\n  mov rax, [rbx]      ; memory (indirect): load value FROM address in RBX\n  mov rax, [rbx+8]    ; base + displacement\n  mov rax, [rbx+rcx*4]; base + index*scale\n  mov rax, [rbx+rcx*4+8] ; base + index*scale + displacement",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The stack grows in which direction?",
+                "options": [
+                  "Upward (toward higher addresses)",
+                  "Downward (toward lower addresses)",
+                  "It doesn't grow",
+                  "Randomly"
+                ],
+                "answer": "Downward (toward lower addresses)"
+              },
+              {
+                "question": "After PUSH rax, what happens to RSP?",
+                "options": [
+                  "RSP increases by 8",
+                  "RSP decreases by 8",
+                  "RSP is unchanged",
+                  "RSP is set to 0"
+                ],
+                "answer": "RSP decreases by 8"
+              },
+              {
+                "question": "The instruction mov rax, [rbx+8] uses what addressing mode?",
+                "options": [
+                  "Immediate",
+                  "Register direct",
+                  "Base + displacement memory addressing",
+                  "Indexed"
+                ],
+                "answer": "Base + displacement memory addressing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_3",
+        "title": "Core Instructions: Data Movement & Arithmetic",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "MOV, LEA & Data Transfer Instructions",
+            "summary": "Data movement is the most fundamental category of Assembly instructions.\n\nMOV — Move Data:\n\nSyntax: mov destination, source\n\n  mov rax, 42         ; RAX = 42 (immediate)\n  mov rbx, rax        ; RBX = RAX\n  mov [0x601000], rax ; store RAX at memory address\n  mov rax, [rbx]      ; load from memory address in RBX into RAX\n\nRules:\n- Cannot MOV directly memory-to-memory. Use a register as intermediary.\n- Operand sizes must match (use BYTE PTR, WORD PTR, DWORD PTR, QWORD PTR for clarity)\n\n  mov byte [rbx], al   ; store 1 byte\n  mov dword [rbx], eax ; store 4 bytes\n\nMOVZX — Move with Zero Extension:\nUsed when loading a smaller value into a larger register without sign extension:\n  movzx rax, byte [rbx]  ; load byte, zero-fill upper bits\n\nMOVSX — Move with Sign Extension:\n  movsx rax, byte [rbx]  ; load byte, sign-extend to 64-bit\n\nLEA — Load Effective Address:\n\nLEA computes an address (or arithmetic expression) and stores it in a register WITHOUT accessing memory:\n\n  lea rax, [rbx + rcx*4 + 8]  ; RAX = rbx + rcx*4 + 8 (no memory access!)\n  lea rsi, [msg]               ; RSI = address of msg\n\nLEA trick — fast arithmetic:\n  lea rax, [rax + rax*2]  ; RAX = RAX * 3  (faster than multiply)\n\nXCHG — Exchange:\n  xchg rax, rbx  ; swap the values in RAX and RBX\n\nCMOV — Conditional Move:\nMoves only if a flag condition is met:\n  cmovz  rax, rbx  ; move if ZF=1\n  cmovg  rax, rbx  ; move if greater (signed)\n  cmovl  rax, rbx  ; move if less (signed)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does LEA do differently from MOV with a memory operand?",
+                "options": [
+                  "They are identical",
+                  "LEA computes the address without accessing memory; MOV actually reads from memory",
+                  "LEA is slower",
+                  "LEA cannot use registers"
+                ],
+                "answer": "LEA computes the address without accessing memory; MOV actually reads from memory"
+              },
+              {
+                "question": "MOVSX differs from MOVZX in that MOVSX:",
+                "options": [
+                  "Fills upper bits with zeros",
+                  "Sign-extends the value",
+                  "Does not affect any register",
+                  "Works only with 64-bit values"
+                ],
+                "answer": "Sign-extends the value"
+              },
+              {
+                "question": "Which instruction CANNOT be done directly in x86-64 Assembly?",
+                "options": [
+                  "Registerto-register MOV",
+                  "Immediateto-register MOV",
+                  "Memorytomemory MOV",
+                  "Registerto-memory MOV"
+                ],
+                "answer": "Memorytomemory MOV"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Arithmetic Instructions: ADD, SUB, MUL, DIV, INC, DEC",
+            "summary": "Arithmetic instructions form the backbone of computation in Assembly.\n\nADD & SUB:\n\n  add rax, rbx    ; RAX = RAX + RBX\n  add rax, 10     ; RAX = RAX + 10\n  sub rax, rbx    ; RAX = RAX - RBX\n\nBoth set ZF, SF, CF, OF flags.\n\nINC & DEC (single-operand):\n\n  inc rax   ; RAX++  (sets ZF, SF, OF but NOT CF — careful!)\n  dec rbx   ; RBX--\n\nIMUL — Signed Multiplication:\n\nTwo-operand (most common):\n  imul rax, rbx       ; RAX = RAX * RBX (lower 64 bits)\n  imul rax, rbx, 5    ; RAX = RBX * 5\n\nOne-operand (produces 128-bit result in RDX:RAX):\n  imul rbx            ; RDX:RAX = RAX * RBX\n\nMUL — Unsigned Multiplication:\n  mul rbx             ; RDX:RAX = RAX * RBX (unsigned)\n\nIDIV — Signed Division:\n\nDivides RDX:RAX by the operand:\n  cqo           ; sign-extend RAX into RDX (for 64-bit division)\n  idiv rbx      ; RAX = quotient, RDX = remainder\n\nDIV — Unsigned Division:\n  xor rdx, rdx  ; zero out RDX (important!)\n  div rbx       ; RAX = quotient, RDX = remainder\n\nNEG — Negate (two's complement):\n  neg rax   ; RAX = -RAX\n\nADC — Add with Carry (for multi-precision arithmetic):\n  adc rax, rbx  ; RAX = RAX + RBX + CF\n\nSBB — Subtract with Borrow:\n  sbb rax, rbx  ; RAX = RAX - RBX - CF\n\nCommon Pitfall: Always clear RDX before DIV/IDIV to avoid division exceptions.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "After idiv rbx, where is the quotient stored?",
+                "options": [
+                  "RBX",
+                  "RDX",
+                  "RAX",
+                  "RCX"
+                ],
+                "answer": "RAX"
+              },
+              {
+                "question": "Why must RDX be cleared before a 64-bit DIV?",
+                "options": [
+                  "It's optional",
+                  "DIV uses RDX:RAX as a 128-bit dividend; garbage in RDX causes wrong results",
+                  "RDX holds the divisor",
+                  "It prevents overflow in RAX"
+                ],
+                "answer": "DIV uses RDX:RAX as a 128-bit dividend; garbage in RDX causes wrong results"
+              },
+              {
+                "question": "What does NEG do to a register?",
+                "options": [
+                  "Sets it to zero",
+                  "Doubles the value",
+                  "Computes two's complement negation",
+                  "Flips only the sign bit"
+                ],
+                "answer": "Computes two's complement negation"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Bitwise Operations: AND, OR, XOR, NOT, Shifts & Rotates",
+            "summary": "Bitwise operations work on individual bits and are fundamental to low-level programming.\n\nLogical Operations:\n\n  and rax, rbx   ; RAX = RAX & RBX  (bit-AND)\n  or  rax, rbx   ; RAX = RAX | RBX  (bit-OR)\n  xor rax, rbx   ; RAX = RAX ^ RBX  (bit-XOR)\n  not rax        ; RAX = ~RAX        (bit-NOT, flip all bits)\n\nXOR Idiom — Fast Zero:\n  xor rax, rax   ; RAX = 0 (smaller encoding than MOV RAX, 0)\n\nBit Masking:\n  and rax, 0xFF      ; keep only the lowest byte of RAX\n  or  rax, 0x01      ; set bit 0\n  xor rax, 0x01      ; toggle bit 0\n  and rax, ~0x01     ; clear bit 0 (test uses NOT in assembler)\n\nShift Instructions:\n\nSHL/SAL — Shift Left (multiply by power of 2):\n  shl rax, 3    ; RAX = RAX * 8 (shift 3 bits left)\n\nSHR — Logical Shift Right (divide unsigned by power of 2):\n  shr rax, 2    ; RAX = RAX / 4 (zero-fills from left)\n\nSAR — Arithmetic Shift Right (divide signed, preserves sign bit):\n  sar rax, 1    ; RAX = RAX / 2 (sign-fills from left)\n\nROL / ROR — Rotate Left / Right:\n  rol rax, 1    ; rotate bits left (MSB wraps to LSB)\n  ror rax, 1    ; rotate bits right\n\nRCL / RCR — Rotate through Carry:\n  rcl rax, 1    ; rotate left through carry flag\n\nBSF / BSR — Bit Scan Forward/Reverse (find position of first set bit):\n  bsf rax, rbx  ; RAX = index of lowest set bit in RBX\n  bsr rax, rbx  ; RAX = index of highest set bit\n\nPOPCNT — Count number of set bits:\n  popcnt rax, rbx  ; RAX = number of 1 bits in RBX",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "xor rax, rax is commonly used to:",
+                "options": [
+                  "Toggle all bits",
+                  "Zero out RAX efficiently",
+                  "Multiply RAX by 2",
+                  "Compare RAX to itself"
+                ],
+                "answer": "Zero out RAX efficiently"
+              },
+              {
+                "question": "SAR (Arithmetic Shift Right) differs from SHR in that SAR:",
+                "options": [
+                  "Shifts faster",
+                  "Fills with zeros from the left",
+                  "Preserves the sign bit by sign-filling from the left",
+                  "Only works on unsigned numbers"
+                ],
+                "answer": "Preserves the sign bit by sign-filling from the left"
+              },
+              {
+                "question": "shl rax, 4 is equivalent to:",
+                "options": [
+                  "RAX = RAX + 4",
+                  "RAX = RAX * 16",
+                  "RAX = RAX / 16",
+                  "RAX = RAX + 16"
+                ],
+                "answer": "RAX = RAX * 16"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "Control Flow: Jumps, Loops & Conditionals",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Unconditional & Conditional Jumps",
+            "summary": "Control flow in Assembly is controlled entirely through jump instructions that modify RIP.\n\nUnconditional Jump:\n\n  jmp label        ; always jump\n  jmp rax          ; jump to address in RAX (indirect)\n  jmp [rbx]        ; jump to address stored at memory location in RBX\n\nLabels:\n\nA label is simply a name for a memory address:\n  my_function:\n      mov rax, 1\n      ret\n\n  start:\n      jmp start    ; infinite loop\n\nConditional Jumps (based on flags):\n\nAfter a CMP or arithmetic instruction:\n\n| Instruction | Meaning                  | Flags checked     |\n|-------------|--------------------------|-------------------|\n| JE / JZ     | Jump if equal / zero     | ZF = 1            |\n| JNE / JNZ   | Jump if not equal/zero   | ZF = 0            |\n| JG / JNLE   | Jump if greater (signed) | ZF=0 & SF=OF      |\n| JGE / JNL   | Jump if >= (signed)      | SF = OF           |\n| JL / JNGE   | Jump if less (signed)    | SF ≠ OF           |\n| JLE / JNG   | Jump if <= (signed)      | ZF=1 or SF≠OF     |\n| JA / JNBE   | Jump if above (unsigned) | CF=0 & ZF=0       |\n| JAE / JNB   | Jump if above or equal   | CF = 0            |\n| JB / JNAE   | Jump if below (unsigned) | CF = 1            |\n| JBE / JNA   | Jump if below or equal   | CF=1 or ZF=1      |\n| JS          | Jump if negative         | SF = 1            |\n| JNS         | Jump if positive         | SF = 0            |\n| JO          | Jump if overflow         | OF = 1            |\n| JP / JPE    | Jump if parity even      | PF = 1            |\n\nExample — if (rax == 5) goto equal:\n  cmp rax, 5\n  je  equal\n  ; else branch here\n  jmp done\nequal:\n  ; rax was 5\ndone:",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "JE jumps when:",
+                "options": [
+                  "CF = 1",
+                  "OF = 1",
+                  "ZF = 1",
+                  "SF = 1"
+                ],
+                "answer": "ZF = 1"
+              },
+              {
+                "question": "For unsigned comparisons you should use:",
+                "options": [
+                  "JG and JL",
+                  "JA and JB",
+                  "JGE and JLE",
+                  "JE and JNE"
+                ],
+                "answer": "JA and JB"
+              },
+              {
+                "question": "What is the difference between JMP and a conditional jump like JE?",
+                "options": [
+                  "JMP is slower",
+                  "JMP always jumps; JE only jumps based on a flag condition",
+                  "They are the same",
+                  "JMP reads from memory"
+                ],
+                "answer": "JMP always jumps; JE only jumps based on a flag condition"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Loops: LOOP, LOOPE, LOOPNE & Manual Loops",
+            "summary": "Assembly offers the LOOP family of instructions and also manual looping patterns.\n\nLOOP Instruction:\n\nLOOP uses RCX as a counter. It decrements RCX then jumps if RCX ≠ 0:\n\n  mov rcx, 10       ; loop 10 times\nloop_start:\n  ; body\n  loop loop_start   ; dec RCX; jmp if RCX != 0\n\nLOOPE / LOOPZ — Loop while equal (ZF=1 and RCX≠0)\nLOOPNE / LOOPNZ — Loop while not equal (ZF=0 and RCX≠0)\n\nManual Loop Pattern (more flexible and usually preferred):\n\n  xor rcx, rcx      ; counter = 0\nloop_start:\n  cmp rcx, 10\n  jge loop_end      ; exit if rcx >= 10\n  ; --- loop body ---\n  inc rcx\n  jmp loop_start\nloop_end:\n\nCounting Down Loop (very common optimization):\n\n  mov rcx, 10\nloop_start:\n  ; body using rcx\n  dec rcx\n  jnz loop_start    ; jump if rcx != 0\n\nNested Loops:\n\nSince LOOP uses RCX, save it for nested loops:\n\n  mov rcx, 3       ; outer loop count\nouter:\n  push rcx         ; save outer counter\n  mov rcx, 4       ; inner loop count\ninner:\n  ; inner body\n  loop inner\n  pop rcx          ; restore outer counter\n  loop outer\n\nREP Prefix (for string/memory operations — covered later):\n  rep movsb        ; repeat MOVSB instruction RCX times",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The LOOP instruction uses which register as the counter?",
+                "options": [
+                  "RAX",
+                  "RBX",
+                  "RCX",
+                  "RDX"
+                ],
+                "answer": "RCX"
+              },
+              {
+                "question": "LOOP decrements RCX and jumps when:",
+                "options": [
+                  "RCX = 0",
+                  "RCX != 0",
+                  "CF = 1",
+                  "ZF = 1"
+                ],
+                "answer": "RCX != 0"
+              },
+              {
+                "question": "Why might a manual loop (DEC + JNZ) be preferred over LOOP?",
+                "options": [
+                  "LOOP is invalid in 64-bit mode",
+                  "Manual loops free RCX for other uses and are more flexible",
+                  "LOOP cannot count below 10",
+                  "JNZ is faster than LOOP on all CPUs"
+                ],
+                "answer": "Manual loops free RCX for other uses and are more flexible"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Implementing If-Else, Switch & Complex Control Structures",
+            "summary": "Translating high-level control structures into Assembly is a critical skill.\n\nIf Statement:\n\nC code:  if (rax > 10) { rax = 0; }\n\nAssembly:\n  cmp rax, 10\n  jle not_greater   ; jump over body if rax <= 10\n  xor rax, rax      ; rax = 0\nnot_greater:\n\nIf-Else:\n\nC code:\n  if (rax == rbx) { result = 1; } else { result = 0; }\n\nAssembly:\n  cmp rax, rbx\n  jne else_branch\n  mov rcx, 1        ; true case\n  jmp done\nelse_branch:\n  xor rcx, rcx      ; false case\ndone:\n\nSwitch Statement (Jump Table):\n\nA switch with cases 0, 1, 2, 3 can use a jump table for O(1) dispatch:\n\nsection .data\n  jump_table dq case0, case1, case2, case3\n\nsection .text\n  cmp rax, 3\n  ja  default_case          ; out of range\n  jmp [jump_table + rax*8]  ; indirect jump through table\ncase0:\n  ; ...\n  jmp end_switch\ncase1:\n  ; ...\n  jmp end_switch\ncase2:\n  ; ...\n  jmp end_switch\ncase3:\n  ; ...\n  jmp end_switch\ndefault_case:\nend_switch:\n\nWhy compilers generate jump tables: O(1) dispatch vs O(n) chain of JE instructions for large switch blocks.\n\nTERNARY OPERATOR using CMOV:\n\nC code: result = (a > b) ? a : b;\n\nAssembly:\n  cmp rax, rbx\n  mov rcx, rax      ; assume rax wins\n  cmovle rcx, rbx   ; if rax <= rbx, use rbx instead",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A jump table provides what performance characteristic for switch dispatch?",
+                "options": [
+                  "O(n) — linear in number of cases",
+                  "O(log n) — binary search",
+                  "O(1) — constant time regardless of number of cases",
+                  "O(n^2)"
+                ],
+                "answer": "O(1) — constant time regardless of number of cases"
+              },
+              {
+                "question": "CMOV instructions are useful because they:",
+                "options": [
+                  "Are faster than MOV always",
+                  "Avoid branches, reducing branch misprediction penalties",
+                  "Can only be used in loops",
+                  "Replace CMP instructions"
+                ],
+                "answer": "Avoid branches, reducing branch misprediction penalties"
+              },
+              {
+                "question": "When translating if (x == y) to Assembly, which instruction is typically used first?",
+                "options": [
+                  "MOV",
+                  "CMP",
+                  "JMP",
+                  "INC"
+                ],
+                "answer": "CMP"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_5",
+        "title": "Functions, The Stack & Calling Conventions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "CALL, RET & The Call Stack",
+            "summary": "Functions in Assembly are implemented using CALL and RET combined with the stack.\n\nCALL Instruction:\n\nCALL pushes the return address (next instruction after CALL) onto the stack, then jumps to the function:\n\n  call my_function\n  ; execution resumes here after RET\n\nEquivalent to:\n  push rip_next_instruction\n  jmp my_function\n\nRET Instruction:\n\nRET pops the return address from the stack into RIP:\n  pop rip\n\nA simple function:\n\n  my_function:\n      push rbp          ; save caller's base pointer\n      mov  rbp, rsp     ; set up new stack frame\n      ; function body\n      pop  rbp          ; restore caller's base pointer\n      ret\n\nStack Frame:\n\nWhen a function is called, a stack frame is created:\n\nHigh address:\n  [previous frame's data]\n  [return address]    ← pushed by CALL\n  [saved RBP]         ← pushed by PUSH RBP\n  [local variables]   ← allocated by SUB RSP, N\nRSP → (top of stack, lowest address)\n\nThe Prologue (function entry):\n  push rbp\n  mov  rbp, rsp\n  sub  rsp, 32        ; allocate 32 bytes for local vars\n\nThe Epilogue (function exit):\n  mov  rsp, rbp       ; or: leave  (equivalent)\n  pop  rbp\n  ret\n\nLeave Instruction — shorthand for epilogue:\n  leave  ; equivalent to: mov rsp, rbp / pop rbp",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does the CALL instruction push onto the stack?",
+                "options": [
+                  "The current stack pointer",
+                  "The base pointer",
+                  "The return address (address of next instruction)",
+                  "All register values"
+                ],
+                "answer": "The return address (address of next instruction)"
+              },
+              {
+                "question": "After the function prologue (push rbp / mov rbp, rsp), RBP points to:",
+                "options": [
+                  "The top of the stack",
+                  "The saved RBP value",
+                  "The return address",
+                  "Local variable area"
+                ],
+                "answer": "The saved RBP value"
+              },
+              {
+                "question": "LEAVE is equivalent to:",
+                "options": [
+                  "pop rbp / ret",
+                  "mov rsp, rbp / pop rbp",
+                  "ret only",
+                  "push rbp / mov rbp, rsp"
+                ],
+                "answer": "mov rsp, rbp / pop rbp"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "The System V AMD64 ABI Calling Convention",
+            "summary": "The calling convention defines the rules for how functions communicate: which registers hold arguments, which registers must be preserved, and where the return value goes.\n\nSystem V AMD64 ABI (Linux standard for x86-64):\n\nArgument Passing (registers, in order):\n  1st argument: RDI\n  2nd argument: RSI\n  3rd argument: RDX\n  4th argument: RCX\n  5th argument: R8\n  6th argument: R9\n  7th+ arguments: pushed on the stack (right to left)\n\nReturn Values:\n  Integer/pointer: RAX\n  64-bit integer or pointer pair: RAX + RDX\n  Floating-point: XMM0\n\nCallee-Saved Registers (function MUST preserve these):\n  RBX, RBP, R12, R13, R14, R15\n\nCaller-Saved (scratch) Registers (can be freely used/destroyed):\n  RAX, RCX, RDX, RSI, RDI, R8, R9, R10, R11\n\nStack Alignment:\n\nBefore a CALL, RSP must be 16-byte aligned.\nAfter CALL pushes return address (8 bytes), RSP is 8-byte aligned in the callee's prologue — hence SUB RSP, 8 or padding.\n\nExample — calling C's printf:\n\n  extern printf\n  section .data\n      fmt db 'Value: %d', 0x0A, 0\n  section .text\n      lea  rdi, [fmt]     ; 1st arg: format string\n      mov  rsi, 42        ; 2nd arg: integer to print\n      xor  rax, rax       ; RAX = 0 (0 float args in XMM)\n      call printf",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In the System V AMD64 ABI, the first integer argument to a function goes in:",
+                "options": [
+                  "RAX",
+                  "RCX",
+                  "RDI",
+                  "RSI"
+                ],
+                "answer": "RDI"
+              },
+              {
+                "question": "Which registers are callee-saved (the function must preserve them)?",
+                "options": [
+                  "RAX, RCX, RDX",
+                  "RDI, RSI, RDX",
+                  "RBX, RBP, R12, R13, R14, R15",
+                  "R8, R9, R10, R11"
+                ],
+                "answer": "RBX, RBP, R12, R13, R14, R15"
+              },
+              {
+                "question": "Integer return values are stored in:",
+                "options": [
+                  "RDI",
+                  "RSP",
+                  "RAX",
+                  "RBP"
+                ],
+                "answer": "RAX"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Local Variables, Parameters & Stack Frames In Practice",
+            "summary": "This lesson shows how to write complete functions with local variables and parameters.\n\nAccessing Local Variables via RBP:\n\nLocals are at negative offsets from RBP:\n  [rbp - 8]   ; first local variable (8 bytes)\n  [rbp - 16]  ; second local variable\n\nFunction Arguments passed on stack (for 7th+) are at positive offsets:\n  [rbp + 16]  ; first stack argument\n  [rbp + 24]  ; second stack argument\n\nFull Example — multiply(a, b) function:\n\nC equivalent: int64_t multiply(int64_t a, int64_t b) { return a * b; }\n\nmultiply:\n    push rbp\n    mov  rbp, rsp\n    ; RDI = a, RSI = b (per calling convention)\n    mov  rax, rdi       ; RAX = a\n    imul rax, rsi       ; RAX = a * b\n    pop  rbp\n    ret\n\nCalling it:\n    mov rdi, 6          ; a = 6\n    mov rsi, 7          ; b = 7\n    call multiply       ; RAX = 42 after call\n\nRecursive Function — Factorial:\n\nfactorial:              ; rdi = n\n    push rbp\n    mov  rbp, rsp\n    push rbx            ; save callee-saved register\n    mov  rbx, rdi       ; save n\n    cmp  rdi, 1\n    jle  base_case      ; if n <= 1, return 1\n    dec  rdi            ; n-1\n    call factorial      ; recursive call\n    imul rax, rbx       ; n * factorial(n-1)\n    jmp  done\nbase_case:\n    mov rax, 1\ndone:\n    pop  rbx\n    pop  rbp\n    ret\n\nRed Zone (Linux x86-64 optimization):\nThe 128 bytes below RSP are the 'red zone' — leaf functions (no further calls) can use this scratch space without adjusting RSP.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In a standard stack frame, local variables are accessed at:",
+                "options": [
+                  "Positive offsets from RBP",
+                  "Negative offsets from RBP",
+                  "Positive offsets from RSP",
+                  "Fixed absolute addresses"
+                ],
+                "answer": "Negative offsets from RBP"
+              },
+              {
+                "question": "In a recursive function, why must RBX be saved and restored?",
+                "options": [
+                  "RBX is the return value",
+                  "RBX is a callee-saved register that must be preserved across calls",
+                  "CALL automatically clears RBX",
+                  "RBX is the stack pointer"
+                ],
+                "answer": "RBX is a callee-saved register that must be preserved across calls"
+              },
+              {
+                "question": "The red zone in x86-64 Linux is:",
+                "options": [
+                  "A protected kernel memory region",
+                  "128 bytes below RSP that leaf functions may use without adjusting the stack",
+                  "The first 128 bytes of the data segment",
+                  "A flag in the RFLAGS register"
+                ],
+                "answer": "128 bytes below RSP that leaf functions may use without adjusting the stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Memory, Pointers & Arrays",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Pointers, Addresses & Indirection",
+            "summary": "In Assembly, pointers are just numbers — memory addresses. Indirection (dereferencing) means reading/writing the memory at that address.\n\nPointer Basics:\n\n  section .data\n      value dq 42\n  section .text\n      lea rax, [value]    ; RAX = address of 'value' (pointer)\n      mov rbx, [rax]      ; RBX = 42  (dereference: read value at that address)\n      mov qword [rax], 99 ; store 99 at that address (write through pointer)\n\nPointer Arithmetic:\n\nMoving a pointer by N bytes:\n  add rax, 8      ; advance pointer by 8 bytes (one qword)\n\nPointer to pointer (double indirection):\n  mov rax, [ptr]      ; load pointer value\n  mov rbx, [rax]      ; dereference it\n\nNULL Pointer:\n0 (zero) is the null pointer. Dereferencing it causes a segfault:\n  mov rax, 0\n  mov rbx, [rax]    ; SEGFAULT — illegal memory access\n\nSize Directives:\n\nAlways match the size of your access to the data:\n  mov al,   byte  [rbx]   ; 1 byte\n  mov ax,   word  [rbx]   ; 2 bytes\n  mov eax,  dword [rbx]   ; 4 bytes\n  mov rax,  qword [rbx]   ; 8 bytes (default for 64-bit registers)\n\nEndianness:\n\nx86 is LITTLE-ENDIAN: the least significant byte is stored first.\n  Value 0x12345678 stored at address 0x100:\n    [0x100] = 0x78  (LSB first)\n    [0x101] = 0x56\n    [0x102] = 0x34\n    [0x103] = 0x12  (MSB last)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In x86-64, what does [rax] mean in an instruction?",
+                "options": [
+                  "The value of RAX itself",
+                  "The memory contents at the address stored in RAX",
+                  "An immediate value",
+                  "A label"
+                ],
+                "answer": "The memory contents at the address stored in RAX"
+              },
+              {
+                "question": "x86 uses which byte ordering?",
+                "options": [
+                  "Big-endian (MSB first)",
+                  "Little-endian (LSB first)",
+                  "Mixed-endian",
+                  "Network byte order"
+                ],
+                "answer": "Little-endian (LSB first)"
+              },
+              {
+                "question": "What happens if you dereference a null pointer (address 0) in user space?",
+                "options": [
+                  "Returns zero",
+                  "Returns garbage",
+                  "Causes a segmentation fault",
+                  "Wraps to max address"
+                ],
+                "answer": "Causes a segmentation fault"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Arrays, Structs & Multi-Dimensional Data",
+            "summary": "Arrays in Assembly are simply contiguous blocks of memory.\n\nDefining Arrays in .data Section:\n\n  int_array  dq 10, 20, 30, 40, 50  ; array of 5 qwords (64-bit integers)\n  byte_array db 1, 2, 3, 4, 5       ; array of 5 bytes\n\nAccessing Array Elements:\n\nElement i of a qword array (each element is 8 bytes):\n  lea  rbx, [int_array]       ; RBX = base address\n  mov  rcx, 2                 ; index = 2\n  mov  rax, [rbx + rcx*8]    ; RAX = int_array[2] = 30\n\nGeneral formula:\n  address = base + index * element_size\n\nIterating Over an Array:\n\n  lea  rbx, [int_array]\n  xor  rcx, rcx               ; index = 0\narray_loop:\n  cmp  rcx, 5\n  jge  array_done\n  mov  rax, [rbx + rcx*8]    ; load element\n  ; process rax\n  inc  rcx\n  jmp  array_loop\narray_done:\n\nStructs:\n\nStructs are laid out as sequential fields in memory:\n\nC struct:\n  struct Point { int64_t x; int64_t y; int64_t z; };\n  // Size: 24 bytes\n\nAssembly layout (assume base address in RBX):\n  [rbx]      = x  (offset 0)\n  [rbx + 8]  = y  (offset 8)\n  [rbx + 16] = z  (offset 16)\n\nUsing EQU for struct offsets (cleaner code):\n  POINT_X equ 0\n  POINT_Y equ 8\n  POINT_Z equ 16\n\n  mov rax, [rbx + POINT_Y]  ; access .y field\n\nAlignment:\n\nCPUs access memory fastest when values are aligned to their size:\n- 8-byte values should be at addresses divisible by 8\n- Compilers (and you) must insert padding bytes to achieve alignment",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "To access element 3 of a qword array (8 bytes each) with base in RBX:",
+                "options": [
+                  "[rbx + 3]",
+                  "[rbx + 3*8]",
+                  "[rbx + 24]",
+                  "Both B and C are correct"
+                ],
+                "answer": "Both B and C are correct"
+              },
+              {
+                "question": "In a struct { int64_t a; int64_t b; }, field b is at what offset?",
+                "options": [
+                  "0",
+                  "4",
+                  "8",
+                  "16"
+                ],
+                "answer": "8"
+              },
+              {
+                "question": "Why is memory alignment important?",
+                "options": [
+                  "It is required by all Assembly programs",
+                  "Misaligned accesses can cause performance penalties or hardware exceptions",
+                  "It only matters on ARM, not x86",
+                  "It only affects floating-point values"
+                ],
+                "answer": "Misaligned accesses can cause performance penalties or hardware exceptions"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "String Operations: MOVS, CMPS, SCAS, STOS & REP Prefix",
+            "summary": "x86 has dedicated string instructions that operate on sequences of bytes in memory.\n\nString Instruction Conventions:\n\n- Source: RSI (source index)\n- Destination: RDI (destination index)\n- Count: RCX\n- DF (Direction Flag): 0 = forward (CLD), 1 = backward (STD)\n\nAlways clear DF before string ops:\n  cld   ; clear direction flag (forward)\n\nMOVSB/MOVSW/MOVSD/MOVSQ — Copy memory:\n  cld\n  lea  rsi, [source]\n  lea  rdi, [dest]\n  mov  rcx, 16        ; copy 16 bytes\n  rep  movsb          ; repeat MOVSB, decrementing RCX until 0\n\nSTOSB/STOSW/STOSD/STOSQ — Fill memory:\n  cld\n  mov  al, 0          ; fill with zeros\n  lea  rdi, [buffer]\n  mov  rcx, 64\n  rep  stosb           ; memset(buffer, 0, 64)\n\nLODSB/LODSW/LODSD/LODSQ — Load from string into accumulator:\n  cld\n  lea  rsi, [string]\n  lodsb               ; AL = byte at [RSI], RSI++\n\nCMPSB/CMPSW/CMPSD/CMPSQ — Compare strings:\n  cld\n  lea  rsi, [str1]\n  lea  rdi, [str2]\n  mov  rcx, length\n  repe cmpsb          ; repeat while equal, decrement RCX\n  je   strings_equal  ; if RCX exhausted without mismatch\n\nSCASB/SCASW/SCASD/SCASQ — Scan string for value:\n  cld\n  mov  al, 0          ; search for null byte\n  lea  rdi, [string]\n  mov  rcx, 256\n  repne scasb         ; repeat while NOT equal\n  ; RDI points one past the found byte",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The REP prefix repeats an instruction until:",
+                "options": [
+                  "ZF = 0",
+                  "RCX = 0",
+                  "RSI > RDI",
+                  "The carry flag is set"
+                ],
+                "answer": "RCX = 0"
+              },
+              {
+                "question": "rep stosb with AL = 0 is equivalent to the C function:",
+                "options": [
+                  "strcpy",
+                  "strlen",
+                  "memset with 0",
+                  "strcat"
+                ],
+                "answer": "memset with 0"
+              },
+              {
+                "question": "The CLD instruction is used to:",
+                "options": [
+                  "Clear the carry flag",
+                  "Set the direction flag to backward",
+                  "Clear the direction flag so string ops move forward",
+                  "Disable interrupts"
+                ],
+                "answer": "Clear the direction flag so string ops move forward"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "Linux System Calls & I/O",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "System Calls: The Interface to the OS",
+            "summary": "System calls are the mechanism through which user programs request services from the Linux kernel.\n\nHow Syscalls Work:\n\n1. Load the syscall number into RAX\n2. Load arguments into RDI, RSI, RDX, R10, R8, R9\n3. Execute the SYSCALL instruction\n4. The kernel handles the request\n5. Return value is in RAX (negative value = error)\n\nSYSCALL instruction preserves RBX, RBP, R12-R15. It destroys RCX and R11.\n\nCommon Linux x86-64 Syscall Numbers:\n\n| Number | Name       | Purpose                          |\n|--------|------------|----------------------------------|\n| 0      | read       | Read from file descriptor        |\n| 1      | write      | Write to file descriptor         |\n| 2      | open       | Open a file                      |\n| 3      | close      | Close a file descriptor          |\n| 9      | mmap       | Map memory                       |\n| 11     | munmap     | Unmap memory                     |\n| 12     | brk        | Change data segment size         |\n| 39     | getpid     | Get process ID                   |\n| 57     | fork       | Create a child process           |\n| 59     | execve     | Execute a program                |\n| 60     | exit       | Terminate process                |\n| 231    | exit_group | Exit all threads                 |\n\nReading from stdin (fd=0):\n\n  section .bss\n      buffer resb 128\n  section .text\n      mov rax, 0          ; sys_read\n      mov rdi, 0          ; stdin\n      lea rsi, [buffer]\n      mov rdx, 128\n      syscall\n      ; RAX = bytes read\n\nError Handling:\n\n  syscall\n  test rax, rax     ; check if rax < 0\n  js error          ; jump if negative (error occurred)\n\nFull reference: Linux syscall table at https://syscalls.kernelgrok.com",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which register holds the syscall number?",
+                "options": [
+                  "RDI",
+                  "RSI",
+                  "RAX",
+                  "R10"
+                ],
+                "answer": "RAX"
+              },
+              {
+                "question": "The syscall number for sys_write on Linux x86-64 is:",
+                "options": [
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "answer": "1"
+              },
+              {
+                "question": "After a syscall, how do you detect an error?",
+                "options": [
+                  "Check if ZF = 1",
+                  "Check if RAX is negative",
+                  "Check if RDI is zero",
+                  "Syscalls never fail"
+                ],
+                "answer": "Check if RAX is negative"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "File I/O: Open, Read, Write & Close",
+            "summary": "Working with files in Assembly using Linux syscalls.\n\nFile Descriptors:\n\nLinux represents every open file as an integer (file descriptor):\n- 0: stdin\n- 1: stdout\n- 2: stderr\n- 3+: opened files\n\nOpening a File:\n\n  section .data\n      filename db 'test.txt', 0    ; null-terminated\n  section .text\n      mov rax, 2          ; sys_open\n      lea rdi, [filename]\n      mov rsi, 0          ; O_RDONLY = 0, O_WRONLY = 1, O_RDWR = 2\n      mov rdx, 0          ; mode (only for O_CREAT)\n      syscall\n      ; RAX = file descriptor or negative error code\n      mov rbx, rax        ; save fd\n\nOpen Flags (can be OR'd together):\n  O_RDONLY = 0\n  O_WRONLY = 1\n  O_RDWR   = 2\n  O_CREAT  = 64    (0x40)\n  O_TRUNC  = 512   (0x200)\n  O_APPEND = 1024  (0x400)\n\nReading from File:\n\n  section .bss\n      buf resb 1024\n  section .text\n      mov rax, 0          ; sys_read\n      mov rdi, rbx        ; fd from open\n      lea rsi, [buf]\n      mov rdx, 1024\n      syscall\n      ; RAX = bytes read (0 = EOF)\n\nWriting to File:\n\n  mov rax, 1          ; sys_write\n  mov rdi, rbx        ; fd\n  lea rsi, [buf]\n  mov rdx, rax        ; bytes from last read\n  syscall\n\nClosing a File:\n\n  mov rax, 3          ; sys_close\n  mov rdi, rbx        ; fd\n  syscall\n\nCreating and Writing a New File:\n\n  mov rax, 2\n  lea rdi, [outfile]\n  mov rsi, 65         ; O_WRONLY | O_CREAT | O_TRUNC\n  mov rdx, 0644o      ; permissions (octal)\n  syscall",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which syscall number is used to open a file on Linux x86-64?",
+                "options": [
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "answer": "2"
+              },
+              {
+                "question": "A return value of 0 from sys_read means:",
+                "options": [
+                  "Error occurred",
+                  "End of file was reached",
+                  "The file doesn't exist",
+                  "No file descriptor was provided"
+                ],
+                "answer": "End of file was reached"
+              },
+              {
+                "question": "What does O_CREAT flag do when used with sys_open?",
+                "options": [
+                  "Creates a directory",
+                  "Creates the file if it does not exist",
+                  "Clears the file contents",
+                  "Opens for reading only"
+                ],
+                "answer": "Creates the file if it does not exist"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Building a Mini Standard Library in Assembly",
+            "summary": "Writing utility functions in pure Assembly teaches fundamental patterns.\n\nprint_string — print null-terminated string:\n\nprint_string:           ; rdi = pointer to string\n    push rbx\n    mov  rbx, rdi       ; save pointer\n    xor  rcx, rcx       ; length = 0\n.count_loop:\n    cmp  byte [rbx + rcx], 0\n    je   .found_len\n    inc  rcx\n    jmp  .count_loop\n.found_len:\n    mov  rax, 1         ; sys_write\n    mov  rdi, 1         ; stdout\n    mov  rsi, rbx       ; string pointer\n    mov  rdx, rcx       ; length\n    syscall\n    pop  rbx\n    ret\n\nprint_int — print integer (decimal):\n\nprint_int:              ; rdi = 64-bit integer to print\n    push rbx\n    push r12\n    mov  rax, rdi\n    lea  rbx, [digit_buf + 20]  ; work from end of buffer\n    mov  byte [rbx], 0x0A       ; newline\n    dec  rbx\n    test rax, rax\n    jns  .positive\n    neg  rax\n.positive:\n    mov  r12, 10\n.digit_loop:\n    xor  rdx, rdx\n    div  r12\n    add  dl, '0'\n    mov  [rbx], dl\n    dec  rbx\n    test rax, rax\n    jnz  .digit_loop\n    ; write from rbx+1 to digit_buf+21\n    inc  rbx\n    lea  rsi, [rbx]\n    ; calculate length and syscall write\n    pop  r12\n    pop  rbx\n    ret\n\nstring_compare — strcmp:\n\nstrcmp:                 ; rdi=str1, rsi=str2 → RAX: 0 if equal\n    xor  rcx, rcx\n.loop:\n    mov  al, [rdi + rcx]\n    mov  bl, [rsi + rcx]\n    cmp  al, bl\n    jne  .not_equal\n    test al, al         ; check for null terminator\n    jz   .equal\n    inc  rcx\n    jmp  .loop\n.equal:\n    xor  rax, rax\n    ret\n.not_equal:\n    movsx rax, al\n    movsx rbx, bl\n    sub  rax, rbx\n    ret",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "To print a null-terminated string, you must first:",
+                "options": [
+                  "Allocate heap memory",
+                  "Calculate the string length by scanning for the null byte",
+                  "Convert it to wide characters",
+                  "Call printf"
+                ],
+                "answer": "Calculate the string length by scanning for the null byte"
+              },
+              {
+                "question": "When printing an integer in decimal, you get digits by:",
+                "options": [
+                  "Shifting bits",
+                  "Dividing by 10 repeatedly and collecting remainders",
+                  "XOR with ASCII '0'",
+                  "Using the XLAT instruction"
+                ],
+                "answer": "Dividing by 10 repeatedly and collecting remainders"
+              },
+              {
+                "question": "A strcmp implementation returns 0 when:",
+                "options": [
+                  "The first string is longer",
+                  "Both strings are identical",
+                  "A difference is found at byte 0",
+                  "Both strings are empty"
+                ],
+                "answer": "Both strings are identical"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_8",
+        "title": "Floating-Point & SIMD with SSE/AVX",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Floating-Point Fundamentals: IEEE 754",
+            "summary": "Floating-point numbers are represented in IEEE 754 format on all modern CPUs.\n\nIEEE 754 Single Precision (32-bit float):\n\n  Bit 31:    sign bit (0=positive, 1=negative)\n  Bits 30-23: exponent (8 bits, biased by 127)\n  Bits 22-0:  mantissa/fraction (23 bits, implicit leading 1)\n\n  Value = (-1)^sign × 1.mantissa × 2^(exponent - 127)\n\nIEEE 754 Double Precision (64-bit double):\n\n  sign: 1 bit, exponent: 11 bits (bias 1023), mantissa: 52 bits\n\nSpecial Values:\n  +Infinity: exponent all 1s, mantissa 0\n  -Infinity: sign=1, exponent all 1s, mantissa 0\n  NaN:       exponent all 1s, mantissa nonzero\n  +0 and -0: exponent all 0s, mantissa 0 (differ in sign bit)\n\nSSE Registers:\n\nx86-64 has 16 XMM registers (XMM0–XMM15), each 128 bits wide.\n\nThey can hold:\n  4 × single-precision floats (4 × 32-bit)\n  2 × double-precision floats (2 × 64-bit)\n  16 × bytes (for integer SIMD)\n  8 × 16-bit integers\n  4 × 32-bit integers\n  2 × 64-bit integers\n\nAVX extends this with 256-bit YMM registers (YMM0–YMM15) and AVX-512 adds 512-bit ZMM registers.\n\nScalar SSE Floating-Point Instructions:\n\n  movss xmm0, [mem]       ; load single float\n  movsd xmm0, [mem]       ; load double float\n  addss xmm0, xmm1        ; xmm0 += xmm1 (single)\n  addsd xmm0, xmm1        ; double\n  subss xmm0, xmm1\n  mulss xmm0, xmm1\n  divss xmm0, xmm1\n  sqrtss xmm0, xmm1       ; square root\n  ucomiss xmm0, xmm1      ; compare floats (sets flags)\n  cvtsi2ss xmm0, rax      ; convert int to float\n  cvtss2si rax, xmm0      ; convert float to int",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In IEEE 754 single precision, the exponent is biased by:",
+                "options": [
+                  "256",
+                  "127",
+                  "128",
+                  "1023"
+                ],
+                "answer": "127"
+              },
+              {
+                "question": "XMM registers are how many bits wide?",
+                "options": [
+                  "64",
+                  "128",
+                  "256",
+                  "512"
+                ],
+                "answer": "128"
+              },
+              {
+                "question": "MOVSS is used to load a:",
+                "options": [
+                  "64-bit double",
+                  "32-bit single-precision float",
+                  "128-bit vector",
+                  "Integer"
+                ],
+                "answer": "32-bit single-precision float"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "SIMD Programming: Operating on Multiple Values in Parallel",
+            "summary": "SIMD (Single Instruction Multiple Data) allows one instruction to operate on multiple data elements simultaneously, dramatically increasing throughput.\n\nPacked vs Scalar:\n\n- Scalar (SS/SD): operates on one element, others ignored\n- Packed (PS/PD): operates on ALL elements in the register simultaneously\n\nPacked Single-Precision Example (4 floats at once):\n\n  ; XMM0 = [a0, a1, a2, a3]\n  ; XMM1 = [b0, b1, b2, b3]\n  addps xmm0, xmm1\n  ; XMM0 = [a0+b0, a1+b1, a2+b2, a3+b3]\n\nLoading Packed Data:\n  movaps xmm0, [aligned_data]    ; 16-byte aligned load\n  movups xmm0, [unaligned_data]  ; unaligned load (slower)\n\nCommon Packed Instructions:\n  addps / addpd   ; packed add (float/double)\n  subps / subpd   ; packed subtract\n  mulps / mulpd   ; packed multiply\n  divps / divpd   ; packed divide\n  sqrtps          ; packed sqrt\n  maxps / minps   ; packed min/max\n  andps / orps / xorps  ; bitwise on float registers\n  cmpps           ; packed compare\n\nShuffle and Permute:\n\n  shufps xmm0, xmm1, 0b11001001  ; rearrange elements by mask\n  pshufd xmm0, xmm1, 0x39        ; shuffle 32-bit ints\n\nHorizontal Operations:\n\n  haddps xmm0, xmm1  ; horizontal add: adjacent elements\n\nAVX (256-bit, 8 floats at once):\n\n  vmovaps ymm0, [data]\n  vaddps  ymm0, ymm1, ymm2   ; ymm0 = ymm1 + ymm2 (8 floats)\n\nSIMD Performance Example — dot product of 4-element float vector:\n  movaps xmm0, [vec_a]\n  movaps xmm1, [vec_b]\n  mulps  xmm0, xmm1          ; pairwise multiply\n  haddps xmm0, xmm0          ; sum pairs\n  haddps xmm0, xmm0          ; sum again → scalar result in xmm0[0]",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "ADDPS operates on how many single-precision floats simultaneously in an XMM register?",
+                "options": [
+                  "1",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "answer": "4"
+              },
+              {
+                "question": "MOVAPS requires memory to be:",
+                "options": [
+                  "4-byte aligned",
+                  "8-byte aligned",
+                  "16-byte aligned",
+                  "Any alignment"
+                ],
+                "answer": "16-byte aligned"
+              },
+              {
+                "question": "What does SIMD stand for?",
+                "options": [
+                  "Single Integer Multiple Digits",
+                  "Single Instruction Multiple Data",
+                  "Sequential Integer Memory Division",
+                  "Simultaneous Instruction Mode Dispatch"
+                ],
+                "answer": "Single Instruction Multiple Data"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "Macros, Procedures & Modular Assembly",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "NASM Macros: %define, %macro & Conditional Assembly",
+            "summary": "Macros allow you to create reusable code templates and constants in NASM.\n\n%define — Simple Text Substitution:\n\n  %define STDOUT 1\n  %define SYS_WRITE 1\n  %define SYS_EXIT 60\n\n  mov rax, SYS_WRITE    ; expands to: mov rax, 1\n  mov rdi, STDOUT\n\n%macro — Multi-Line Parameterized Macro:\n\nSyntax: %macro name num_args\n\n  %macro print_msg 2    ; 2 arguments: msg, len\n      mov rax, 1\n      mov rdi, 1\n      mov rsi, %1        ; first argument\n      mov rdx, %2        ; second argument\n      syscall\n  %endmacro\n\nUsage:\n  print_msg my_string, my_string_len\n\nMacro with Local Labels:\n\n  %macro infinite_loop 0\n  %%top:                ; %% creates a unique local label\n      jmp %%top\n  %endmacro\n\n%rep — Repeat Code Block:\n\n  %rep 4\n      nop\n  %endrep           ; generates 4 NOP instructions\n\nConditional Assembly:\n\n  %define DEBUG 1\n\n  %if DEBUG\n      ; include debug code\n  %else\n      ; production code\n  %endif\n\n%ifdef / %ifndef:\n\n  %ifdef WINDOWS\n      ; Windows-specific code\n  %else\n      ; Linux-specific code\n  %endif\n\nStruc Macro (NASM built-in for struct definitions):\n\n  struc Point\n      .x: resq 1\n      .y: resq 1\n  endstruc\n  ; Point.x = 0, Point.y = 8\n  ; Point_size = 16",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In a NASM macro, %1 refers to:",
+                "options": [
+                  "The first instruction in the macro",
+                  "The first argument passed to the macro",
+                  "A local label",
+                  "The macro name"
+                ],
+                "answer": "The first argument passed to the macro"
+              },
+              {
+                "question": "Local labels inside NASM macros use the prefix:",
+                "options": [
+                  ".",
+                  "@",
+                  "%%",
+                  "$"
+                ],
+                "answer": "%%"
+              },
+              {
+                "question": "What does %define do in NASM?",
+                "options": [
+                  "Defines a function",
+                  "Defines a simple text substitution constant",
+                  "Allocates memory",
+                  "Creates a struct"
+                ],
+                "answer": "Defines a simple text substitution constant"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Multi-File Assembly & Linking with C",
+            "summary": "Real-world Assembly programs consist of multiple files linked together.\n\nExporting Symbols from Assembly:\n\nUse global to export symbols that other files can reference:\n\n  global my_function\n  global my_variable\n\n  section .data\n      my_variable dq 42\n\n  section .text\n  my_function:\n      mov rax, [my_variable]\n      ret\n\nImporting Symbols from Other Files:\n\n  extern printf\n  extern malloc\n  extern my_asm_function\n\nAssembling Multiple Files:\n\n  nasm -f elf64 math.asm -o math.o\n  nasm -f elf64 main.asm -o main.o\n  ld math.o main.o -o program\n\nLinking Assembly with C:\n\nYou can call C functions from Assembly and vice versa.\n\nCalling C's malloc from Assembly:\n\n  extern malloc\n  extern free\n\n  mov rdi, 64       ; allocate 64 bytes\n  call malloc\n  ; RAX = pointer to allocated memory (or NULL on failure)\n  test rax, rax\n  jz allocation_failed\n  ; use the memory via RAX\n  mov rdi, rax\n  call free\n\nCalling Assembly from C:\n\nasm_add.asm:\n  global asm_add\n  asm_add:             ; int64_t asm_add(int64_t a, int64_t b)\n      mov rax, rdi\n      add rax, rsi\n      ret\n\nmain.c:\n  extern long asm_add(long a, long b);\n  int main() {\n      printf(\"%ld\\n\", asm_add(10, 32));\n  }\n\nCompile & Link:\n  nasm -f elf64 asm_add.asm -o asm_add.o\n  gcc main.c asm_add.o -o program",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "To make an Assembly function visible to other files, you use:",
+                "options": [
+                  "extern",
+                  "global",
+                  "public",
+                  "export"
+                ],
+                "answer": "global"
+              },
+              {
+                "question": "To reference a function defined in another file (like C's printf), you use:",
+                "options": [
+                  "global",
+                  "include",
+                  "extern",
+                  "import"
+                ],
+                "answer": "extern"
+              },
+              {
+                "question": "When calling malloc from Assembly, its return value (the pointer) is in:",
+                "options": [
+                  "RDI",
+                  "RCX",
+                  "RAX",
+                  "RSI"
+                ],
+                "answer": "RAX"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_10",
+        "title": "Debugging, Profiling & Optimization",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "GDB Mastery for Assembly Debugging",
+            "summary": "GDB (GNU Debugger) is the primary tool for debugging Assembly programs.\n\nCompiling with Debug Info:\n\n  nasm -f elf64 -g -F dwarf program.asm -o program.o\n  ld program.o -o program\n\nBasic GDB Commands:\n\n  gdb ./program        ; start GDB\n  (gdb) break _start   ; set breakpoint at label\n  (gdb) break *0x401000; breakpoint at address\n  (gdb) run            ; start program\n  (gdb) stepi          ; step one instruction (si)\n  (gdb) nexti          ; step over calls (ni)\n  (gdb) continue       ; continue to next breakpoint (c)\n  (gdb) quit           ; exit\n\nInspecting State:\n\n  (gdb) info registers          ; all registers\n  (gdb) info registers rax rbx  ; specific registers\n  (gdb) print $rax              ; print RAX in decimal\n  (gdb) print/x $rax            ; print in hex\n  (gdb) x/8xb 0x601000          ; examine 8 hex bytes at address\n  (gdb) x/4xg $rsp              ; examine 4 qwords on stack\n  (gdb) x/s $rdi                ; examine as string\n  (gdb) disas _start            ; disassemble from label\n  (gdb) disas $rip, +40         ; 40 bytes around RIP\n\nLayout Mode (TUI):\n\n  (gdb) layout regs     ; split window showing registers + code\n  (gdb) layout asm      ; asm view only\n  Ctrl+L                ; refresh TUI\n\nConditional Breakpoints:\n\n  (gdb) break *0x401050 if $rax == 5\n\nWatchpoints (break when memory changes):\n\n  (gdb) watch *0x601000   ; break when that address is modified\n\nPrinting Memory in Various Formats:\n\n  x/[count][format][size] address\n  Formats: x=hex, d=decimal, s=string, i=instruction\n  Sizes: b=byte, h=halfword, w=word, g=giant(qword)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "The GDB command stepi (si) will:",
+                "options": [
+                  "Step over function calls",
+                  "Step into the next single machine instruction",
+                  "Continue to next breakpoint",
+                  "Step backward"
+                ],
+                "answer": "Step into the next single machine instruction"
+              },
+              {
+                "question": "To examine 4 qwords on the stack in hex in GDB, you type:",
+                "options": [
+                  "print/x rsp",
+                  "x/4xg $rsp",
+                  "info registers rsp",
+                  "disas $rsp"
+                ],
+                "answer": "x/4xg $rsp"
+              },
+              {
+                "question": "A watchpoint in GDB triggers when:",
+                "options": [
+                  "A function is called",
+                  "A specific instruction is reached",
+                  "A memory location is read or written",
+                  "A register changes"
+                ],
+                "answer": "A memory location is read or written"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Performance Optimization: CPU Pipelines, Cache & Best Practices",
+            "summary": "Understanding modern CPU microarchitecture is key to writing fast Assembly.\n\nCPU Pipeline Stages:\n\nModern CPUs execute instructions in multiple overlapping stages:\n  Fetch → Decode → Issue → Execute → Write-back\n\nOut-of-Order Execution:\nModern CPUs reorder instructions dynamically to keep execution units busy. Your code may not execute in the written order!\n\nBranch Prediction:\n\nThe CPU predicts which path a branch will take. A misprediction costs ~15-20 clock cycles.\n\nOptimization: Avoid unpredictable branches in hot loops.\n  ; Instead of branching:\n  cmp rax, 0\n  jle skip\n  add rbx, rax\nskip:\n  ; Branchless version using CMOV:\n  test rax, rax\n  cmovg rcx, rax     ; only add if positive, branchless\n\nInstruction Throughput vs Latency:\n\n| Instruction  | Latency | Throughput |\n|--------------|---------|------------|\n| ADD, SUB     | 1       | 4/cycle    |\n| IMUL (64-bit)| 3       | 1/cycle    |\n| IDIV (64-bit)| 20-90   | 1/20 cycle |\n| LEA (simple) | 1       | 4/cycle    |\n| MOV (reg)    | 0       | 4/cycle    |\n\nCache Efficiency:\n\n- L1 cache: ~4 cycles, ~32KB\n- L2 cache: ~12 cycles, ~256KB\n- L3 cache: ~40 cycles, ~8MB\n- RAM: ~200 cycles\n\nOptimize for cache:\n- Access memory sequentially (spatial locality)\n- Reuse data before eviction (temporal locality)\n- Avoid false sharing in multi-threaded code\n\nOther Key Optimizations:\n\n- Replace MUL by constant with shifts: mul by 8 → shl 3\n- Replace DIV by power-of-2 with shift: div 4 → shr 2\n- Use XOR to zero registers: xor rax, rax instead of mov rax, 0\n- Avoid partial register writes (prefer 32-bit writes to avoid dependencies)\n- Unroll loops to reduce branch overhead\n- Align code and data to 16/32/64-byte boundaries (align 16)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the approximate cost of a branch misprediction on modern CPUs?",
+                "options": [
+                  "1 cycle",
+                  "5 cycles",
+                  "15-20 cycles",
+                  "100 cycles"
+                ],
+                "answer": "15-20 cycles"
+              },
+              {
+                "question": "Dividing by a power of 2 is best done with:",
+                "options": [
+                  "IDIV instruction",
+                  "SAR or SHR instruction",
+                  "IMUL with reciprocal",
+                  "MOD instruction"
+                ],
+                "answer": "SAR or SHR instruction"
+              },
+              {
+                "question": "Accessing array elements sequentially in memory is faster because of:",
+                "options": [
+                  "Branch prediction",
+                  "Spatial locality and cache line prefetching",
+                  "Aligned SIMD operations",
+                  "Register renaming"
+                ],
+                "answer": "Spatial locality and cache line prefetching"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Using objdump & Analyzing Compiler Output",
+            "summary": "Understanding tools to analyze binaries and compare Assembly to compiler output.\n\nobjdump — Disassemble Binaries:\n\n  objdump -d program           ; disassemble all code sections\n  objdump -d -M intel program  ; Intel syntax (not AT&T)\n  objdump -s program           ; show all section contents\n  objdump -t program           ; symbol table\n  objdump -r program.o         ; relocation entries\n\nReadelf — ELF File Analysis:\n\n  readelf -h program      ; ELF header\n  readelf -S program      ; section headers\n  readelf -l program      ; program headers (segments)\n  readelf -s program      ; symbol table\n  readelf --hex-dump=.data program  ; hex dump of .data\n\nAnalyzing Compiler Output:\n\nTo see what C code compiles to:\n\n  gcc -O2 -S -masm=intel program.c -o program.s\n  ; -S: output assembly, -masm=intel: use Intel syntax\n\nGodbolt Compiler Explorer (godbolt.org):\nWeb tool — paste C code and see the Assembly output from any compiler at any optimization level, in real-time.\n\nAT&T vs Intel Syntax:\n\nAT&T (GAS default):    Intel (NASM/objdump -M intel):\n  movq $5, %rax       →  mov rax, 5\n  addq %rbx, %rax     →  add rax, rbx\n  movq (%rbx), %rax   →  mov rax, [rbx]\n\nIn AT&T: source comes FIRST, destination LAST (opposite of Intel!)\n\nstrace — Trace System Calls:\n\n  strace ./program         ; print every syscall\n  strace -e write ./prog   ; trace only write syscalls\n\nperf — Performance Profiling:\n\n  perf stat ./program      ; high-level CPU stats\n  perf record ./program    ; record profiling data\n  perf report              ; interactive report",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "To disassemble a binary in Intel syntax using objdump:",
+                "options": [
+                  "objdump -d program",
+                  "objdump -d -M intel program",
+                  "objdump -S program",
+                  "objdump --intel program"
+                ],
+                "answer": "objdump -d -M intel program"
+              },
+              {
+                "question": "In AT&T syntax, the source operand is:",
+                "options": [
+                  "On the right",
+                  "On the left",
+                  "In brackets",
+                  "Prefixed with %"
+                ],
+                "answer": "On the left"
+              },
+              {
+                "question": "The strace tool is used to:",
+                "options": [
+                  "Disassemble binaries",
+                  "Profile CPU performance",
+                  "Trace and display all system calls made by a program",
+                  "Check memory leaks"
+                ],
+                "answer": "Trace and display all system calls made by a program"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_11",
+        "title": "Advanced Topics: Interrupts, OS Internals & Bootloaders",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Hardware Interrupts, Software Interrupts & the IDT",
+            "summary": "Interrupts are signals that cause the CPU to pause its current task and jump to a handler.\n\nTypes of Interrupts:\n\n1. Hardware Interrupts (IRQs): From devices (keyboard, timer, NIC)\n2. Software Interrupts (INT n): Triggered by INT instruction (old-style syscalls on x86-32)\n3. Exceptions: CPU-generated on errors (Division by zero, Page fault, etc.)\n\nInterrupt Descriptor Table (IDT):\n\nThe CPU looks up the interrupt handler through the IDT:\n- Array of 256 gate descriptors\n- IDTR register points to the IDT base address and limit\n- LIDT instruction loads the IDTR\n\nExceptions Table (x86-64):\n\n| Vector | Name                  | Cause\n|--------|-----------------------|-----------------------------\n| 0      | #DE Divide Error      | DIV or IDIV by zero\n| 1      | #DB Debug             | Breakpoint, trap\n| 3      | #BP Breakpoint        | INT3 instruction\n| 6      | #UD Invalid Opcode    | Undefined instruction\n| 8      | #DF Double Fault      | Exception while handling exception\n| 13     | #GP General Protection| Privilege violation\n| 14     | #PF Page Fault        | Virtual memory access violation\n\nINT3 — Software Breakpoint:\n\nINT3 is a single-byte opcode (0xCC) used by debuggers to set breakpoints:\n  int3   ; trigger breakpoint exception\n\nWhen GDB sets a breakpoint, it writes 0xCC over the first byte of the instruction. When the CPU hits it, it triggers INT3, and GDB handles the exception.\n\nSYSCALL vs INT 0x80:\n\n  ; Old 32-bit method (still works on 64-bit)\n  int 0x80\n\n  ; Modern 64-bit method (faster, preferred)\n  syscall\n\nSYSCALL is faster because it uses MSR (Model Specific Register) to find the handler without IDT lookup.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A page fault (vector 14) is triggered when:",
+                "options": [
+                  "A page is successfully read",
+                  "An invalid or unmapped memory access occurs",
+                  "The IDT is loaded",
+                  "The stack overflows only"
+                ],
+                "answer": "An invalid or unmapped memory access occurs"
+              },
+              {
+                "question": "INT3 (opcode 0xCC) is used by debuggers to:",
+                "options": [
+                  "Trigger a kernel panic",
+                  "Implement breakpoints by replacing instruction bytes",
+                  "Load the IDT",
+                  "Execute a system call"
+                ],
+                "answer": "Implement breakpoints by replacing instruction bytes"
+              },
+              {
+                "question": "SYSCALL is preferred over INT 0x80 on 64-bit systems because:",
+                "options": [
+                  "It can pass more arguments",
+                  "It's faster — uses MSR lookup instead of IDT",
+                  "INT 0x80 is disabled in Linux",
+                  "SYSCALL supports floating-point arguments"
+                ],
+                "answer": "It's faster — uses MSR lookup instead of IDT"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Memory Protection, Privilege Rings & Virtual Memory",
+            "summary": "Modern CPUs implement protection mechanisms that Assembly programmers must understand.\n\nPrivilege Rings:\n\n  Ring 0: Kernel (most privileged) — can execute ANY instruction\n  Ring 1: Rarely used by modern OS\n  Ring 2: Rarely used by modern OS\n  Ring 3: User space (least privileged) — restricted\n\nThe Current Privilege Level (CPL) is stored in the lower 2 bits of CS register.\n\nUser space (Ring 3) restrictions:\n- Cannot execute IN/OUT port instructions\n- Cannot load segment registers arbitrarily\n- Cannot disable interrupts (CLI/STI)\n- Cannot access kernel memory\n\nVirtual Memory & Paging:\n\nThe CPU uses page tables to translate virtual addresses → physical addresses:\n\n  Virtual Address = Page Directory Index | Page Table Index | Offset\n  64-bit canonical form: bits 63-48 must be copies of bit 47\n\n4-level paging (x86-64 standard):\n  CR3 → PML4 → PDPT → PD → PT → physical page\n\nPage permissions:\n- Present bit: page is mapped\n- Write bit: page is writable\n- User/Supervisor: ring 3 accessible or kernel-only\n- Execute-Disable (NX/XD): page not executable\n\nNX Bit (No-Execute): Prevents code execution from data pages, defeating classic shellcode injection.\n\nADDR Space Layout Randomization (ASLR):\n\nThe OS randomizes base addresses of stack, heap, and libraries each time a program runs, making memory-based exploits harder.\n\nSegmentation (largely legacy on x86-64):\n\nModern 64-bit Linux mostly ignores segmentation. FS and GS are still used for Thread-Local Storage (TLS):\n  mov rax, fs:[0]    ; read from TLS base (used by glibc, thread stacks)",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which CPU privilege ring does the OS kernel run in?",
+                "options": [
+                  "Ring 3",
+                  "Ring 1",
+                  "Ring 0",
+                  "Ring 2"
+                ],
+                "answer": "Ring 0"
+              },
+              {
+                "question": "The NX (No-Execute) bit prevents:",
+                "options": [
+                  "Stack overflow",
+                  "Executing code from pages marked as data-only",
+                  "Writing to code pages",
+                  "Context switching"
+                ],
+                "answer": "Executing code from pages marked as data-only"
+              },
+              {
+                "question": "Virtual address translation on x86-64 uses how many levels of page tables by default?",
+                "options": [
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "answer": "4"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Writing a Basic x86 Bootloader",
+            "summary": "A bootloader is the first code that runs when a computer powers on, written in pure Assembly.\n\nBIOS Boot Process:\n\n1. CPU powers on, starts executing at 0xFFFF0 (BIOS ROM)\n2. BIOS performs POST (Power-On Self Test)\n3. BIOS loads first 512 bytes (sector) from boot device into RAM at address 0x7C00\n4. If bytes 511-512 are 0x55AA (boot signature), BIOS jumps to 0x7C00\n5. Your bootloader code runs!\n\nReal Mode (16-bit):\n\nAt boot, the CPU starts in Real Mode:\n- 16-bit registers (AX, BX, etc.)\n- 20-bit addressing (segment:offset)\n- Up to 1MB memory\n- No protection, no virtual memory\n\nMinimal Bootloader (NASM, outputs 512-byte sector):\n\n  BITS 16\n  ORG 0x7C00\n\n  start:\n      ; Set up segments\n      xor ax, ax\n      mov ds, ax\n      mov es, ax\n      mov ss, ax\n      mov sp, 0x7C00\n\n      ; Print message using BIOS INT 10h\n      mov si, hello_msg\n  print_loop:\n      lodsb               ; AL = byte from [SI++]\n      test al, al\n      jz hang             ; null terminator\n      mov ah, 0x0E        ; BIOS teletype function\n      int 0x10            ; BIOS video interrupt\n      jmp print_loop\n  hang:\n      jmp hang\n\n  hello_msg db 'Hello from Assembly Bootloader!', 0\n\n  times 510-($-$$) db 0   ; pad to 510 bytes\n  dw 0xAA55               ; boot signature\n\nBuild and Test with QEMU:\n\n  nasm -f bin bootloader.asm -o bootloader.bin\n  qemu-system-x86_64 -drive format=raw,file=bootloader.bin",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "BIOS loads the bootloader to which memory address?",
+                "options": [
+                  "0x0000",
+                  "0x1000",
+                  "0x7C00",
+                  "0xFFFF0"
+                ],
+                "answer": "0x7C00"
+              },
+              {
+                "question": "What is the boot signature that tells BIOS a sector is bootable?",
+                "options": [
+                  "0x00FF",
+                  "0x55AA",
+                  "0xDEAD",
+                  "0xBEEF"
+                ],
+                "answer": "0x55AA"
+              },
+              {
+                "question": "At boot, the CPU starts in Real Mode which supports:",
+                "options": [
+                  "64-bit registers and virtual memory",
+                  "32-bit registers and page tables",
+                  "16-bit registers and up to 1MB of memory",
+                  "Full protected mode with privilege rings"
+                ],
+                "answer": "16-bit registers and up to 1MB of memory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_12",
+        "title": "Reverse Engineering & Security Applications",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Introduction to Reverse Engineering",
+            "summary": "Reverse engineering means analyzing binary programs without source code — a skill built entirely on Assembly knowledge.\n\nCommon Use Cases:\n\n- Malware analysis\n- Vulnerability research and CVE discovery\n- CTF (Capture The Flag) competitions\n- Legacy software understanding\n- License protection analysis\n- Compatibility layer development\n\nTools of the Trade:\n\n- objdump / readelf: basic binary inspection\n- GDB: dynamic analysis (debugger)\n- Ghidra (NSA, free): full decompiler + disassembler\n- IDA Pro (commercial): industry standard disassembler\n- Radare2 / Cutter (free): powerful command-line RE framework\n- Binary Ninja (commercial): modern RE platform\n- strace / ltrace: trace syscalls and library calls\n- strings: extract printable strings from binary\n- file: identify file type\n- xxd / hexdump: raw hex view\n\nBasic Static Analysis Workflow:\n\n  file target_binary\n  strings target_binary | grep -i pass  ; look for passwords\n  objdump -d -M intel target_binary | less\n  readelf -s target_binary               ; symbol table\n  ltrace ./target_binary                 ; library call trace\n\nIdentifying Common Patterns in Disassembly:\n\n- Function prologue: push rbp / mov rbp, rsp\n- Function epilogue: pop rbp / ret (or leave / ret)\n- strcmp result check: cmp eax, 0 / je success\n- Loop: dec/jnz or cmp/jl pattern\n- Switch table: lea + indirect jmp through jump table\n- xor rax, rax: zeroing a register\n\nAnti-Reverse Engineering Tricks:\n\n- Obfuscation (junk code insertion)\n- Self-modifying code\n- Anti-debugger checks (detect INT3, timing attacks)\n- Packed/encrypted binaries (UPX packer)\n\nCTF Example — crackme challenge:\n\nTypical crackme validates input. In disassembly:\n1. Find where input is read (read or fgets syscall)\n2. Find comparison (strcmp, CMP, TEST)\n3. Identify what it compares against\n4. That's your password or key",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which free NSA-developed tool provides decompilation and disassembly for reverse engineering?",
+                "options": [
+                  "GDB",
+                  "Ghidra",
+                  "objdump",
+                  "Radare2"
+                ],
+                "answer": "Ghidra"
+              },
+              {
+                "question": "In a crackme, a successful key validation usually ends with:",
+                "options": [
+                  "A division instruction",
+                  "A comparison (CMP) followed by a conditional jump",
+                  "An infinite loop",
+                  "A syscall to the kernel"
+                ],
+                "answer": "A comparison (CMP) followed by a conditional jump"
+              },
+              {
+                "question": "The strings command is useful in reverse engineering because:",
+                "options": [
+                  "It decompiles the binary",
+                  "It extracts printable ASCII/Unicode strings which may reveal passwords, URLs, or function names",
+                  "It traces system calls",
+                  "It identifies CPU architecture"
+                ],
+                "answer": "It extracts printable ASCII/Unicode strings which may reveal passwords, URLs, or function names"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Buffer Overflows & Stack Exploitation Fundamentals",
+            "summary": "Understanding stack-based buffer overflows is essential for security researchers — and for writing safe Assembly code.\n\nHow Buffer Overflows Work:\n\nA buffer overflow occurs when more data is written to a buffer than it can hold, corrupting adjacent memory.\n\nStack Memory Layout during a function:\n\n  High address:\n  [arg 2]          ← stack arguments (if any)\n  [arg 1]\n  [return address] ← pushed by CALL — THIS IS THE TARGET\n  [saved RBP]\n  [local buffer]   ← if too much is written here...\n  RSP (low address)\n\nOverwriting the return address allows an attacker to redirect execution.\n\nVulnerable C code (equivalent ASM behavior):\n  char buf[64];\n  read(0, buf, 256);  // reads up to 256 bytes into 64-byte buffer!\n\nExploit Technique (classic — mitigated on modern systems):\n\n1. Overflow the buffer to reach saved RBP and return address\n2. Overwrite return address with address of attacker's shellcode\n3. When the function returns (RET), execution jumps to shellcode\n\nModern Mitigations:\n\n- Stack Canary: A random value placed between locals and return address. Checked on function exit — overflow detected.\n- NX/DEP: Stack/heap memory is non-executable\n- ASLR: Stack address randomized each run\n- PIE: Code itself at random address\n- SafeStack: Separate stack for return addresses\n\nReturn-Oriented Programming (ROP):\n\nModern exploit technique that bypasses NX/DEP by chaining existing code snippets ('gadgets') ending in RET instructions, without injecting new code.\n\nEthical Note:\nThis knowledge is for DEFENSIVE security — understanding how attacks work to build better defenses, do legitimate penetration testing, or compete in CTF challenges. Never use these techniques against systems you do not have explicit permission to test.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A stack buffer overflow that overwrites the return address allows an attacker to:",
+                "options": [
+                  "Read arbitrary files",
+                  "Redirect execution to arbitrary code",
+                  "Bypass authentication only",
+                  "Crash the kernel"
+                ],
+                "answer": "Redirect execution to arbitrary code"
+              },
+              {
+                "question": "Stack canaries help detect overflows by:",
+                "options": [
+                  "Randomizing the stack layout",
+                  "Marking the stack as non-executable",
+                  "Placing a random value near the return address and verifying it on return",
+                  "Encrypting stack memory"
+                ],
+                "answer": "Placing a random value near the return address and verifying it on return"
+              },
+              {
+                "question": "Return-Oriented Programming (ROP) bypasses NX by:",
+                "options": [
+                  "Injecting shellcode into the heap",
+                  "Disabling ASLR",
+                  "Chaining small existing code snippets (gadgets) ending in RET",
+                  "Overwriting the GOT"
+                ],
+                "answer": "Chaining small existing code snippets (gadgets) ending in RET"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_13",
+        "title": "Capstone Project & Final Exam",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Capstone Project: Build a Complete Assembly Program",
+            "summary": "Apply everything you have learned to build a substantial Assembly program from scratch.\n\nProject: Command-Line Calculator with File Logging\n\nRequirements:\n\n1. User Input: Read a mathematical expression from stdin (e.g., '42 + 17')\n2. Parsing: Parse the two operands and the operator (+, -, *, /)\n3. Arithmetic: Perform the calculation using appropriate Assembly instructions\n4. Output: Print the result to stdout with a formatted message\n5. File Logging: Append each calculation to a log file 'calc.log'\n6. Error Handling: Handle division by zero and invalid input gracefully\n7. Loop: Continue accepting input until the user types 'quit'\n\nTechnical Requirements:\n\n- No C standard library (libc) — pure Assembly, Linux syscalls only\n- Implement your own: print_int, print_string, atoi (string to int), itoa (int to string)\n- Proper stack frame for each function (push rbp / mov rbp, rsp)\n- Obey the System V AMD64 calling convention\n- Correct register preservation (save/restore callee-saved registers)\n\nBonus Challenges:\n- Support parentheses in expressions\n- Add support for floating-point using SSE instructions\n- Implement a small history buffer (circular array) using mmap\n- Add multiplication of large numbers using multi-precision arithmetic (ADC, IMUL 128-bit)\n\nProject Deliverables:\n- calculator.asm — main source file\n- functions.asm — utility functions (linked separately)\n- Makefile — automate build steps\n\nMakefile Example:\n\n  all: calculator\n  calculator: main.o functions.o\n      ld main.o functions.o -o calculator\n  main.o: main.asm\n      nasm -f elf64 -g main.asm -o main.o\n  functions.o: functions.asm\n      nasm -f elf64 -g functions.asm -o functions.o\n  clean:\n      rm -f *.o calculator calc.log",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Final Course Exam (30 Questions)",
+            "summary": "Complete this comprehensive final exam to demonstrate mastery of x86-64 Assembly language programming.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the purpose of an assembler?",
+                "options": [
+                  "Execute Assembly code directly",
+                  "Convert Assembly mnemonics into machine code object files",
+                  "Link multiple object files together",
+                  "Manage memory allocation"
+                ],
+                "answer": "Convert Assembly mnemonics into machine code object files"
+              },
+              {
+                "question": "In x86-64, how many general-purpose registers are there?",
+                "options": [
+                  "8",
+                  "12",
+                  "16",
+                  "32"
+                ],
+                "answer": "16"
+              },
+              {
+                "question": "Writing to EAX (32-bit) automatically does what to the upper 32 bits of RAX?",
+                "options": [
+                  "Preserves them",
+                  "Sets them to 0xFFFFFFFF",
+                  "Zero-extends them to 0",
+                  "Causes an exception"
+                ],
+                "answer": "Zero-extends them to 0"
+              },
+              {
+                "question": "The RFLAGS Zero Flag (ZF) is set when:",
+                "options": [
+                  "CF = 1",
+                  "An arithmetic result is zero",
+                  "OF = 1",
+                  "RIP = 0"
+                ],
+                "answer": "An arithmetic result is zero"
+              },
+              {
+                "question": "0xFF in decimal equals:",
+                "options": [
+                  "127",
+                  "128",
+                  "255",
+                  "256"
+                ],
+                "answer": "255"
+              },
+              {
+                "question": "The stack grows in which direction on x86-64 Linux?",
+                "options": [
+                  "Toward higher addresses",
+                  "Toward lower addresses",
+                  "It depends on the OS",
+                  "It doesn't grow — it's fixed"
+                ],
+                "answer": "Toward lower addresses"
+              },
+              {
+                "question": "What does the PUSH instruction do to RSP?",
+                "options": [
+                  "Increases RSP by 8",
+                  "Decreases RSP by 8",
+                  "Sets RSP to 0",
+                  "Leaves RSP unchanged"
+                ],
+                "answer": "Decreases RSP by 8"
+              },
+              {
+                "question": "LEA rax, [rbx + rcx*4 + 8] computes:",
+                "options": [
+                  "The value at that memory address",
+                  "The memory address itself, without accessing memory",
+                  "RBX shifted left by 4",
+                  "The sum of RBX and RCX"
+                ],
+                "answer": "The memory address itself, without accessing memory"
+              },
+              {
+                "question": "After idiv rbx, the remainder is stored in:",
+                "options": [
+                  "RAX",
+                  "RBX",
+                  "RDX",
+                  "RCX"
+                ],
+                "answer": "RDX"
+              },
+              {
+                "question": "xor rax, rax efficiently performs:",
+                "options": [
+                  "RAX = 1",
+                  "RAX = -1",
+                  "Toggle all bits",
+                  "RAX = 0"
+                ],
+                "answer": "RAX = 0"
+              },
+              {
+                "question": "shr rax, 3 divides RAX by:",
+                "options": [
+                  "3",
+                  "6",
+                  "8",
+                  "16"
+                ],
+                "answer": "8"
+              },
+              {
+                "question": "JA (Jump if Above) is for:",
+                "options": [
+                  "Signed comparison: greater",
+                  "Unsigned comparison: higher value",
+                  "Checking the overflow flag",
+                  "Checking the sign flag"
+                ],
+                "answer": "Unsigned comparison: higher value"
+              },
+              {
+                "question": "The LOOP instruction uses which register and jumps when it's nonzero?",
+                "options": [
+                  "RAX",
+                  "RBX",
+                  "RCX",
+                  "RDX"
+                ],
+                "answer": "RCX"
+              },
+              {
+                "question": "The CALL instruction pushes onto the stack:",
+                "options": [
+                  "All register values",
+                  "The return address",
+                  "The base pointer",
+                  "The function arguments"
+                ],
+                "answer": "The return address"
+              },
+              {
+                "question": "In the System V AMD64 ABI, which register holds the 2nd function argument?",
+                "options": [
+                  "RDI",
+                  "RSI",
+                  "RDX",
+                  "RCX"
+                ],
+                "answer": "RSI"
+              },
+              {
+                "question": "Which registers must a function preserve (callee-saved) in System V AMD64 ABI?",
+                "options": [
+                  "RAX, RCX, RDX",
+                  "RDI, RSI",
+                  "RBX, RBP, R12–R15",
+                  "R8, R9, R10"
+                ],
+                "answer": "RBX, RBP, R12–R15"
+              },
+              {
+                "question": "Which Linux syscall number performs sys_write?",
+                "options": [
+                  "0",
+                  "1",
+                  "2",
+                  "60"
+                ],
+                "answer": "1"
+              },
+              {
+                "question": "After a SYSCALL, a negative value in RAX indicates:",
+                "options": [
+                  "Success",
+                  "The return value is zero",
+                  "An error occurred",
+                  "The syscall number was invalid but handled"
+                ],
+                "answer": "An error occurred"
+              },
+              {
+                "question": "REP MOVSB copies RCX bytes from:",
+                "options": [
+                  "RBX to RCX",
+                  "RSI to RDI",
+                  "RDX to RAX",
+                  "The stack to the heap"
+                ],
+                "answer": "RSI to RDI"
+              },
+              {
+                "question": "IEEE 754 single precision uses how many bits for the mantissa?",
+                "options": [
+                  "8",
+                  "16",
+                  "23",
+                  "52"
+                ],
+                "answer": "23"
+              },
+              {
+                "question": "ADDPS operates on how many floats at once in an XMM register?",
+                "options": [
+                  "1",
+                  "2",
+                  "4",
+                  "8"
+                ],
+                "answer": "4"
+              },
+              {
+                "question": "The NASM directive to export a symbol to other files is:",
+                "options": [
+                  "extern",
+                  "global",
+                  "public",
+                  "export"
+                ],
+                "answer": "global"
+              },
+              {
+                "question": "GDB command to step exactly ONE machine instruction (including into calls) is:",
+                "options": [
+                  "next",
+                  "step",
+                  "stepi",
+                  "nexti"
+                ],
+                "answer": "stepi"
+              },
+              {
+                "question": "A branch misprediction on modern CPUs costs approximately:",
+                "options": [
+                  "1-2 cycles",
+                  "5-7 cycles",
+                  "15-20 cycles",
+                  "100+ cycles"
+                ],
+                "answer": "15-20 cycles"
+              },
+              {
+                "question": "The NX/XD bit in page table entries prevents:",
+                "options": [
+                  "Writing to that page",
+                  "Reading from that page",
+                  "Executing code from that page",
+                  "Mapping that page"
+                ],
+                "answer": "Executing code from that page"
+              },
+              {
+                "question": "The bootloader is loaded by BIOS to what address?",
+                "options": [
+                  "0x0000",
+                  "0x7C00",
+                  "0xFFFF0",
+                  "0x1000"
+                ],
+                "answer": "0x7C00"
+              },
+              {
+                "question": "The x86-64 boot signature that marks a sector as bootable is:",
+                "options": [
+                  "0x55AA at bytes 511-512",
+                  "0xDEAD at bytes 0-1",
+                  "0xBEEF at byte 0",
+                  "0x00FF at the end"
+                ],
+                "answer": "0x55AA at bytes 511-512"
+              },
+              {
+                "question": "Ghidra is used for:",
+                "options": [
+                  "Assembling NASM source files",
+                  "Dynamic program profiling",
+                  "Reverse engineering and decompiling binaries",
+                  "Compiling C to Assembly"
+                ],
+                "answer": "Reverse engineering and decompiling binaries"
+              },
+              {
+                "question": "A stack canary is placed:",
+                "options": [
+                  "At the top of the stack",
+                  "Between local variables and the return address to detect overflows",
+                  "In the BSS segment",
+                  "Inside the heap"
+                ],
+                "answer": "Between local variables and the return address to detect overflows"
+              },
+              {
+                "question": "Return-Oriented Programming (ROP) works by:",
+                "options": [
+                  "Injecting new shellcode into the stack",
+                  "Disabling ASLR via a syscall",
+                  "Chaining existing code gadgets (ending in RET) to build malicious logic",
+                  "Overwriting the instruction pointer directly with shellcode address"
+                ],
+                "answer": "Chaining existing code gadgets (ending in RET) to build malicious logic"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,3073 @@
+Cybersecurity expert
+
+📦 Cyber Expert: Module 1 — Advanced Threat Intelligence & Threat Hunting
+
+🧩 LESSON 1 — Introduction to Threat Intelligence
+📘 Content
+
+Title: What is Threat Intelligence?
+
+Body:
+Threat intelligence (TI) is the practice of collecting, analyzing, and understanding information about potential or ongoing cyber threats. It helps organizations anticipate attacks before they happen.
+
+Key Points:
+
+Threat intelligence is proactive, unlike incident response which is reactive.
+
+It involves analyzing attacker tactics, techniques, and procedures (TTPs).
+
+TI can be strategic, operational, or technical:
+
+Strategic: High-level trends, like geopolitical risks
+
+Operational: Upcoming campaigns or attacks on specific targets
+
+Technical: Malware signatures, IP addresses, phishing URLs
+
+Example:
+
+Monitoring forums for leaked credentials
+
+Tracking new ransomware variants
+
+Key Terms:
+
+APT (Advanced Persistent Threat): A highly skilled attacker or group targeting specific organizations over long periods
+
+IOC (Indicator of Compromise): Evidence of a security breach, e.g., suspicious IP, domain, or file hash
+
+❓ Quiz
+
+Q1: Threat Intelligence is:
+A. A reactive measure after attacks
+B. Proactive analysis to anticipate attacks ✅
+C. Only malware scanning
+D. A type of firewall
+
+Q2: Which is an example of an IOC?
+A. A company logo
+B. Suspicious IP address ✅
+C. Router model
+D. Encryption algorithm
+
+🧩 LESSON 2 — Threat Hunting Fundamentals
+📘 Content
+
+Title: How to Hunt Cyber Threats
+
+Body:
+Threat hunting is the active search for cyber threats inside a network before they cause damage.
+
+Key Concepts:
+
+Unlike automated detection, hunting is manual and hypothesis-driven.
+
+Requires understanding normal network behavior to spot anomalies.
+
+Can leverage tools like SIEM, endpoint detection & response (EDR), and log analysis.
+
+Steps:
+
+Form a hypothesis (e.g., “An insider may be exfiltrating data”)
+
+Collect data from logs, endpoints, and network traffic
+
+Analyze anomalies for suspicious behavior
+
+Respond or escalate
+
+Example:
+
+Reviewing unusual login times
+
+Detecting lateral movement across servers
+
+Key Terms:
+
+SIEM: Security Information and Event Management, collects and analyzes logs
+
+EDR: Endpoint Detection & Response, monitors endpoint devices for threats
+
+❓ Quiz
+
+Q1: Threat hunting is:
+A. Waiting for alerts
+B. Active search for threats ✅
+C. Installing antivirus only
+D. A type of VPN
+
+Q2: A tool commonly used for threat hunting is:
+A. SIEM ✅
+B. Excel
+C. Word processor
+D. Paint
+
+🧩 LESSON 3 — Attack Lifecycle & Kill Chain
+📘 Content
+
+Title: Understanding How Attacks Progress
+
+Body:
+The attack lifecycle (or Kill Chain) is the sequence attackers follow to breach and exploit a network. Understanding it helps defenders anticipate next moves.
+
+Stages (simplified Lockheed Martin Kill Chain):
+
+Reconnaissance: Attacker gathers information
+
+Weaponization: Prepares malicious tools
+
+Delivery: Sends phishing email, malware, etc.
+
+Exploitation: Takes advantage of vulnerabilities
+
+Installation: Deploys malware or backdoors
+
+Command & Control (C2): Maintains remote control
+
+Actions on Objectives: Steals data, disrupts services
+
+Example:
+
+An attacker sends a spear-phishing email → installs malware → steals sensitive files
+
+Key Terms:
+
+C2 Server: Command & Control server used by attackers to manage compromised systems
+
+Lateral Movement: Attackers move across the network to access other systems
+
+❓ Quiz
+
+Q1: The stage where attackers send phishing emails is:
+A. Reconnaissance
+B. Delivery ✅
+C. Installation
+D. Exploitation
+
+Q2: Lateral movement means:
+A. Deleting files
+B. Moving across network to other systems ✅
+C. Encrypting the hard drive
+D. Logging out users
+
+🧩 LESSON 4 — Threat Intelligence Sources
+📘 Content
+
+Title: Where to Find Threat Intelligence
+
+Body:
+Threat intelligence comes from open-source, commercial, and internal sources.
+
+Sources:
+
+OSINT (Open-Source Intelligence): Publicly available data like forums, blogs, social media
+
+Closed/Commercial Feeds: Paid services providing updated IOCs, malware reports
+
+Internal Logs: SIEM, firewall logs, endpoint logs
+
+Dark Web Monitoring: Detect leaked credentials, malware campaigns
+
+Example:
+
+Detecting new ransomware targeting financial organizations via OSINT feed
+
+Key Terms:
+
+OSINT: Open-source intelligence
+
+Dark Web: Part of the internet not indexed by search engines, often used for illegal activity
+
+❓ Quiz
+
+Q1: OSINT is:
+A. Paid threat feed
+B. Publicly available intelligence ✅
+C. Antivirus software
+D. Cloud storage
+
+Q2: Dark web monitoring is useful for:
+A. Detecting malware campaigns ✅
+B. Installing firewalls
+C. Backing up data
+D. Configuring VPN
+
+🧩 LESSON 5 — Threat Intelligence Platforms (TIPs)
+📘 Content
+
+Title: Managing Threat Data Efficiently
+
+Body:
+TIPs (Threat Intelligence Platforms) collect, correlate, and analyze intelligence from multiple sources.
+
+Key Features:
+
+Aggregates multiple feeds and internal logs
+
+Correlates IOCs for actionable insights
+
+Automates alerting and integration with SIEM/EDR
+
+Example:
+
+TIP can automatically flag suspicious IPs across your network based on multiple reports
+
+Key Terms:
+
+Correlation: Matching multiple indicators to find patterns
+
+Enrichment: Adding context to threat data to make it actionable
+
+❓ Quiz
+
+Q1: A TIP is used to:
+A. Store documents
+B. Aggregate and analyze threat data ✅
+C. Encrypt emails
+D. Scan printers
+
+Q2: Correlation in TIPs means:
+A. Matching patterns across threat data ✅
+B. Running antivirus scans
+C. Logging user activity
+D. Rebooting devices
+
+📦 Cyber Expert: Module 2 — Advanced Red Team & Penetration Testing
+
+🧩 LESSON 1 — Introduction to Red Teaming
+📘 Content
+
+Title: What is a Red Team?
+
+Body:
+Red Teaming is a simulated cyber attack performed to test an organization’s defenses. Red Teams act like real attackers but legally and safely.
+
+Purpose:
+
+Identify vulnerabilities before real attackers do
+
+Test incident response procedures
+
+Improve overall security posture
+
+Key Differences:
+
+Red Team: Offensive, mimics attackers
+
+Blue Team: Defensive, protects the network
+
+Purple Team: Combines red and blue teams to improve collaboration
+
+Example:
+
+Simulating a phishing campaign to see if employees fall for it
+
+Attempting to gain access to sensitive servers through vulnerabilities
+
+Key Terms:
+
+SOC: Security Operations Center, monitors and responds to attacks
+
+Rules of Engagement: Defined scope and boundaries for ethical hacking exercises
+
+❓ Quiz
+
+Q1: Red Teaming is:
+A. Defensive only
+B. Offensive simulation of attacks ✅
+C. Writing policies
+D. Monitoring logs
+
+Q2: Who protects the network during a red team exercise?
+A. Red Team
+B. Blue Team ✅
+C. Pen Tester
+D. Hacker
+
+🧩 LESSON 2 — Penetration Testing Basics
+📘 Content
+
+Title: Understanding Pen Tests
+
+Body:
+Penetration testing (pen testing) is a controlled attempt to exploit vulnerabilities in a system.
+
+Goals:
+
+Discover weaknesses
+
+Test defenses under real-world conditions
+
+Provide actionable recommendations
+
+Phases of Pen Testing:
+
+Planning & Reconnaissance: Gather info about target
+
+Scanning & Enumeration: Identify open ports, services, and vulnerabilities
+
+Exploitation: Gain access using discovered weaknesses
+
+Post-Exploitation: Maintain access, pivot, or exfiltrate data
+
+Reporting: Document findings and remediation steps
+
+Tools Commonly Used:
+
+Nmap: Network scanning
+
+Metasploit: Exploitation framework
+
+Burp Suite: Web application testing
+
+Example:
+
+Testing a web app for SQL injection vulnerabilities
+
+❓ Quiz
+
+Q1: Pen testing is:
+A. Legal exploitation of vulnerabilities ✅
+B. Random hacking
+C. Only firewall configuration
+D. Virus scanning
+
+Q2: Which tool is used for scanning open ports?
+A. Wireshark
+B. Nmap ✅
+C. Notepad
+D. Excel
+
+🧩 LESSON 3 — Advanced Reconnaissance Techniques
+📘 Content
+
+Title: Gathering Intelligence Like an Attacker
+
+Body:
+Reconnaissance is the first step in penetration testing. Advanced techniques include:
+
+Passive Recon: No direct interaction with target (OSINT, WHOIS, social media)
+
+Active Recon: Direct interaction with target systems (ping sweeps, port scanning)
+
+Examples:
+
+Searching for leaked credentials on pastebin
+
+Mapping network structure using Nmap
+
+Gathering subdomains using DNS enumeration
+
+Key Terms:
+
+Footprinting: Gathering as much info about a target as possible
+
+OSINT Tools: Maltego, Recon-ng, SpiderFoot
+
+❓ Quiz
+
+Q1: Passive reconnaissance involves:
+A. Scanning ports directly
+B. Gathering info without interacting ✅
+C. Exploiting vulnerabilities
+D. Installing malware
+
+Q2: Footprinting is:
+A. Exploiting a vulnerability
+B. Gathering target information ✅
+C. Writing firewall rules
+D. Encrypting traffic
+
+🧩 LESSON 4 — Exploitation & Post-Exploitation
+📘 Content
+
+Title: How Hackers Gain and Use Access
+
+Body:
+Once vulnerabilities are identified, exploitation allows penetration testers to gain access.
+
+Exploitation Techniques:
+
+SQL Injection
+
+Buffer Overflow
+
+Phishing & Credential Theft
+
+Post-Exploitation:
+
+Maintain access (backdoors, tunnels)
+
+Escalate privileges
+
+Move laterally across the network
+
+Extract sensitive data
+
+Example:
+
+Exploiting weak passwords to access a server and then pivoting to a database
+
+Key Terms:
+
+Privilege Escalation: Gaining higher access rights than initially obtained
+
+Lateral Movement: Moving within a network to access additional systems
+
+❓ Quiz
+
+Q1: Post-exploitation is about:
+A. Initial scanning
+B. Maintaining access and further exploitation ✅
+C. Installing antivirus
+D. Logging out users
+
+Q2: Lateral movement allows:
+A. Moving within the network ✅
+B. Encrypting files
+C. Disconnecting devices
+D. Updating software
+
+🧩 LESSON 5 — Reporting & Remediation
+📘 Content
+
+Title: How Pen Test Results are Used
+
+Body:
+A crucial part of penetration testing is reporting:
+
+Document vulnerabilities discovered
+
+Describe impact of exploitation
+
+Suggest remediation steps
+
+Communicate results to stakeholders
+
+Example Report Sections:
+
+Executive Summary (high-level view)
+
+Technical Details (specific findings, screenshots)
+
+Risk Assessment (low/medium/high)
+
+Recommendations (patching, policy changes)
+
+Key Terms:
+
+Remediation: Fixing vulnerabilities
+
+Risk Rating: Assigning severity based on likelihood and impact
+
+❓ Quiz
+
+Q1: The main goal of pen test reporting is:
+A. Show off hacking skills
+B. Communicate vulnerabilities and remediation ✅
+C. Delete user data
+D. Install malware
+
+Q2: Risk rating helps to:
+A. Prioritize fixes ✅
+B. Increase firewall speed
+C. Configure routers
+D. Encrypt traffic
+
+Cyber Expert: Module 3 — Advanced Malware Analysis & Reverse Engineering
+
+🧩 LESSON 1 — Introduction to Malware Analysis
+📘 Content
+
+Title: Understanding Malware & Its Impact
+
+Body:
+Malware (malicious software) is designed to harm or exploit systems. An advanced cyber expert must analyze malware to understand behavior and prevent attacks.
+
+Types of Malware:
+
+Virus: Infects files and spreads
+
+Worm: Self-replicates across networks
+
+Trojan: Disguised as legitimate software
+
+Ransomware: Encrypts files and demands payment
+
+Spyware: Steals sensitive info
+
+Analysis Goals:
+
+Identify malware type
+
+Determine infection method
+
+Find payload and impact
+
+Suggest mitigation
+
+Example:
+
+A ransomware attack encrypts company files. Analysis identifies the encryption method and recommends decryption tools and prevention steps.
+
+Key Terms:
+
+Payload: The harmful action malware performs
+
+IOC (Indicator of Compromise): Evidence that a system has been infected
+
+❓ Quiz
+
+Q1: Ransomware:
+A. Steals passwords
+B. Encrypts files and demands payment ✅
+C. Deletes system logs
+D. Blocks internet
+
+Q2: IOC is:
+A. Malware type
+B. Evidence of infection ✅
+C. Antivirus software
+D. Encryption method
+
+🧩 LESSON 2 — Static vs Dynamic Analysis
+📘 Content
+
+Title: Two Approaches to Malware Analysis
+
+Body:
+Static Analysis: Examining malware without running it.
+
+Look at file properties, strings, headers
+
+Identify suspicious code patterns
+
+Tools: IDA Pro, Ghidra, strings command
+
+Dynamic Analysis: Running malware in a sandbox to observe behavior.
+
+Check network connections, files created, registry changes
+
+Tools: Cuckoo Sandbox, VirtualBox, Wireshark
+
+Example:
+
+Static: Analyze a suspicious file’s strings to find URLs it contacts
+
+Dynamic: Run the file in a virtual environment to see what it does
+
+Key Terms:
+
+Sandbox: Isolated environment to safely run malware
+
+Behavioral Analysis: Observing actions performed by malware
+
+❓ Quiz
+
+Q1: Static analysis:
+A. Runs malware on live system
+B. Examines malware without executing ✅
+C. Encrypts files
+D. Deletes malware
+
+Q2: Dynamic analysis:
+A. Observes malware behavior by running it ✅
+B. Only checks file size
+C. Edits code manually
+D. Scans for viruses without execution
+
+🧩 LESSON 3 — Reverse Engineering Basics
+📘 Content
+
+Title: Understanding How Malware Works Internally
+
+Body:
+Reverse engineering breaks down malware to see how it operates internally.
+
+Steps:
+
+Disassemble or decompile the malware
+
+Examine code logic
+
+Identify obfuscation techniques
+
+Determine exploit or payload
+
+Tools:
+
+IDA Pro, Ghidra: Disassembler & decompiler
+
+OllyDbg: Debugging tool
+
+Radare2: Open-source reverse engineering
+
+Example:
+
+Malware hides URLs it connects to. Reverse engineering reveals the true command-and-control server.
+
+Key Terms:
+
+Obfuscation: Techniques malware uses to hide true purpose
+
+Disassembler: Converts binary code to human-readable assembly
+
+❓ Quiz
+
+Q1: Reverse engineering is used to:
+A. Encrypt files
+B. Understand malware internal workings ✅
+C. Install malware
+D. Run malware safely
+
+Q2: Obfuscation:
+A. Hides malware behavior ✅
+B. Shows code clearly
+C. Deletes files
+D. Blocks execution
+
+🧩 LESSON 4 — Malware Behavior & Indicators
+📘 Content
+
+Title: Detecting Malware Through Behavior
+
+Body:
+Malware leaves indicators that experts can detect.
+
+Behavioral Signs:
+
+Unexpected network connections
+
+Creation of unknown files or folders
+
+System slowdowns or crashes
+
+Registry changes
+
+Example Indicators:
+
+New startup program not installed by user
+
+High outbound traffic to suspicious IP addresses
+
+Analysis Use:
+
+Helps SOC detect attacks
+
+Enables creation of IoC signatures
+
+Informs patching and mitigation
+
+❓ Quiz
+
+Q1: Malware behavior indicators include:
+A. CPU usage decreases
+B. Unknown files or registry changes ✅
+C. Only network printing
+D. Screen resolution changes
+
+Q2: Behavioral analysis helps:
+A. Install malware
+B. Detect infections ✅
+C. Increase memory
+D. Remove updates
+
+🧩 LESSON 5 — Advanced Malware Mitigation
+📘 Content
+
+Title: How Experts Neutralize Malware
+
+Body:
+Once malware is analyzed, mitigation reduces impact and prevents future infections.
+
+Mitigation Steps:
+
+Remove malicious files and processes
+
+Patch exploited vulnerabilities
+
+Update antivirus and endpoint detection
+
+Network segmentation to contain spread
+
+Educate users on phishing/social engineering
+
+Advanced Techniques:
+
+YARA rules: Custom signatures for malware detection
+
+Memory forensics: Analyze volatile memory for hidden malware
+
+Example:
+
+Malware detected connecting to C2 server. Block IP, isolate infected system, remove malware, and patch vulnerability.
+
+Key Terms:
+
+YARA: Tool for identifying malware families
+
+Memory Forensics: Investigating RAM for artifacts
+
+❓ Quiz
+
+Q1: YARA is used for:
+A. Network routing
+B. Malware detection ✅
+C. File encryption
+D. DNS resolving
+
+Q2: Mitigation includes:
+A. Leaving malware in system
+B. Removing malware and patching ✅
+C. Installing games
+D. Disabling firewall
+
+📦 Cyber Expert: Module 4 — Incident Response & Threat Hunting
+
+🧩 LESSON 1 — Introduction to Incident Response (IR)
+📘 Content
+
+Title: Understanding Incident Response
+
+Body:
+Incident Response (IR) is the structured approach to handling and managing cybersecurity incidents—attacks, breaches, or other security events.
+
+A proper IR plan helps organizations detect, contain, and recover from cyber attacks efficiently. Without it, small incidents can escalate into full-scale breaches causing financial loss, legal problems, and reputational damage.
+
+Phases of Incident Response (NIST Framework):
+
+Preparation:
+
+Create IR policies, team roles, and communication plans
+
+Ensure tools and logs are ready for monitoring
+
+Conduct employee awareness training
+
+Identification:
+
+Detect suspicious activity
+
+Examples: unusual login times, ransomware encryption processes, or unusual outbound traffic
+
+Tools: SIEM (Security Information and Event Management), IDS/IPS
+
+Containment:
+
+Short-term: stop attack spread immediately
+
+Long-term: isolate affected systems without disrupting business
+
+Example: Disconnect infected computers from the network
+
+Eradication:
+
+Remove malware or compromised accounts
+
+Patch vulnerabilities that were exploited
+
+Recovery:
+
+Restore systems to operational state
+
+Monitor for signs of reinfection
+
+Lessons Learned:
+
+Post-incident report detailing cause, response efficiency, and improvements
+
+Example:
+
+A company discovers ransomware encrypting files. IR team isolates infected machines, removes malware, restores backups, and patches the exploited vulnerability.
+
+Key Terms:
+
+SIEM: Tool that collects and analyzes log data for suspicious activity
+
+IDS/IPS: Intrusion Detection/Prevention Systems
+
+❓ Quiz
+
+Q1: Which phase involves stopping malware spread immediately?
+A. Preparation
+B. Containment ✅
+C. Eradication
+D. Recovery
+
+Q2: SIEM is used to:
+A. Monitor suspicious activity ✅
+B. Encrypt files
+C. Backup data
+D. Install software
+
+🧩 LESSON 2 — Threat Hunting Fundamentals
+📘 Content
+
+Title: Proactive Cyber Defense
+
+Body:
+Threat Hunting is actively searching for cyber threats that have bypassed traditional security measures. Unlike reactive IR, which responds to detected events, threat hunting finds hidden attackers before they cause damage.
+
+Steps in Threat Hunting:
+
+Hypothesis Creation:
+
+Based on logs, intelligence, or observed anomalies
+
+Example: “Are there unauthorized admin logins in the past 24 hours?”
+
+Data Collection:
+
+Gather logs from endpoints, network traffic, and cloud services
+
+Analysis:
+
+Use tools like ELK Stack, Splunk, or Microsoft Sentinel
+
+Look for unusual patterns, such as new processes or unexpected network connections
+
+Investigation:
+
+Confirm threat existence
+
+Identify compromised accounts, malware, or lateral movement
+
+Response & Remediation:
+
+Coordinate with IR team
+
+Remove threats and patch vulnerabilities
+
+Example:
+
+An analyst notices a rare process initiating outbound connections to foreign IPs. Threat hunting confirms it’s malware communicating with a C2 server. Action is taken before major damage occurs.
+
+Key Terms:
+
+Lateral Movement: When attackers move across systems inside a network
+
+C2 Server: Command-and-Control server that attackers use to control malware
+
+❓ Quiz
+
+Q1: Threat Hunting is:
+A. Reacting to detected attacks
+B. Actively searching for hidden threats ✅
+C. Installing firewalls
+D. Updating antivirus
+
+Q2: Lateral movement refers to:
+A. Installing software
+B. Attackers moving within a network ✅
+C. Encrypting files
+D. Changing passwords
+
+🧩 LESSON 3 — Tools for Incident Response & Threat Hunting
+📘 Content
+
+Title: Key Cybersecurity Tools
+
+Body:
+To perform effective IR and threat hunting, experts use specialized tools:
+
+SIEM Platforms:
+
+Splunk, IBM QRadar, LogRhythm
+
+Centralizes logs, correlates events, and triggers alerts
+
+Endpoint Detection & Response (EDR):
+
+CrowdStrike, SentinelOne, Microsoft Defender
+
+Monitors endpoints for suspicious behavior and automates containment
+
+Network Monitoring Tools:
+
+Wireshark, Zeek (formerly Bro), Suricata
+
+Analyze traffic for anomalies, suspicious connections, and malware activity
+
+Forensics Tools:
+
+Autopsy, FTK, EnCase
+
+Investigate disk images, recover deleted files, and trace attacker activities
+
+Threat Intelligence Platforms (TIP):
+
+Recorded Future, ThreatConnect
+
+Aggregate intelligence about emerging threats, malware signatures, and attack trends
+
+Example:
+
+Using Splunk, a SOC analyst detects repeated login failures from a foreign IP. Cross-referencing TIP shows the IP belongs to a known botnet. The SOC isolates the account immediately.
+
+Key Terms:
+
+SOC (Security Operations Center): Centralized team for monitoring and responding to threats
+
+EDR: Endpoint detection and response system
+
+❓ Quiz
+
+Q1: EDR is used to:
+A. Monitor endpoints for threats ✅
+B. Encrypt emails
+C. Backup data
+D. Install antivirus only
+
+Q2: TIPs provide:
+A. Threat intelligence and attack trends ✅
+B. Antivirus updates
+C. Physical security
+D. Cloud storage
+
+🧩 LESSON 4 — Advanced Log Analysis
+📘 Content
+
+Title: Extracting Insights from Logs
+
+Body:
+Logs are records of events happening in devices, servers, and networks. Advanced log analysis helps detect attacks that are not immediately obvious.
+
+Log Sources:
+
+Firewalls: connection attempts, blocked traffic
+
+Servers: login attempts, file access
+
+Applications: errors, failed authentications
+
+Network devices: traffic patterns
+
+Key Techniques:
+
+Pattern Recognition: Detect repeated unusual activity
+
+Correlation: Combine logs from multiple sources to see attack chain
+
+Anomaly Detection: Identify deviations from normal behavior
+
+Timeline Reconstruction: Understand attacker actions step by step
+
+Example:
+
+Logs show multiple failed SSH logins, followed by successful login from a new device. Advanced analysis reveals brute-force attack and potential compromise.
+
+Key Terms:
+
+Anomaly Detection: Identifying abnormal patterns in logs
+
+Correlation: Linking events from different sources to understand attacks
+
+❓ Quiz
+
+Q1: Correlation in log analysis means:
+A. Deleting old logs
+B. Linking events from multiple sources ✅
+C. Encrypting logs
+D. Running malware
+
+Q2: Anomaly detection helps to:
+A. Detect deviations from normal behavior ✅
+B. Install antivirus
+C. Backup data
+D. Block emails
+
+🧩 LESSON 5 — Threat Hunting Playbooks & Automation
+📘 Content
+
+Title: Structured & Automated Hunting
+
+Body:
+Threat hunting can be manual or automated. Experts create playbooks, which are step-by-step procedures for detecting and mitigating threats efficiently.
+
+Playbook Example: Phishing Email Attack
+
+Identify suspicious emails from logs or reports
+
+Check URLs and attachments
+
+Scan endpoints for malware
+
+Contain affected devices
+
+Notify affected users
+
+Update threat intelligence database
+
+Automation:
+
+Use scripts and tools to automatically scan endpoints, block malicious IPs, and generate alerts
+
+Reduces response time and improves accuracy
+
+Example:
+
+Automated playbook triggers whenever a user clicks a malicious link. The endpoint is isolated, logs are collected, and alert sent to SOC team.
+
+Key Terms:
+
+Playbook: Step-by-step guide for handling cyber threats
+
+Automation: Using tools to perform repetitive tasks automatically
+
+❓ Quiz
+
+Q1: Playbooks are used to:
+A. Write malware
+B. Provide step-by-step guidance for handling threats ✅
+C. Monitor CPU usage
+D. Encrypt data
+
+Q2: Automation in threat hunting helps to:
+A. Slow down response
+B. Reduce human intervention and speed up detection ✅
+C. Delete files
+D. Block emails only
+
+📦 Cyber Expert: Module 4 — Incident Response & Threat Hunting
+
+🧩 LESSON 1 — Introduction to Incident Response (IR)
+📘 Content
+
+Title: Understanding Incident Response
+
+Body:
+Incident Response (IR) is the structured approach to handling and managing cybersecurity incidents—attacks, breaches, or other security events.
+
+A proper IR plan helps organizations detect, contain, and recover from cyber attacks efficiently. Without it, small incidents can escalate into full-scale breaches causing financial loss, legal problems, and reputational damage.
+
+Phases of Incident Response (NIST Framework):
+
+Preparation:
+
+Create IR policies, team roles, and communication plans
+
+Ensure tools and logs are ready for monitoring
+
+Conduct employee awareness training
+
+Identification:
+
+Detect suspicious activity
+
+Examples: unusual login times, ransomware encryption processes, or unusual outbound traffic
+
+Tools: SIEM (Security Information and Event Management), IDS/IPS
+
+Containment:
+
+Short-term: stop attack spread immediately
+
+Long-term: isolate affected systems without disrupting business
+
+Example: Disconnect infected computers from the network
+
+Eradication:
+
+Remove malware or compromised accounts
+
+Patch vulnerabilities that were exploited
+
+Recovery:
+
+Restore systems to operational state
+
+Monitor for signs of reinfection
+
+Lessons Learned:
+
+Post-incident report detailing cause, response efficiency, and improvements
+
+Example:
+
+A company discovers ransomware encrypting files. IR team isolates infected machines, removes malware, restores backups, and patches the exploited vulnerability.
+
+Key Terms:
+
+SIEM: Tool that collects and analyzes log data for suspicious activity
+
+IDS/IPS: Intrusion Detection/Prevention Systems
+
+❓ Quiz
+
+Q1: Which phase involves stopping malware spread immediately?
+A. Preparation
+B. Containment ✅
+C. Eradication
+D. Recovery
+
+Q2: SIEM is used to:
+A. Monitor suspicious activity ✅
+B. Encrypt files
+C. Backup data
+D. Install software
+
+🧩 LESSON 2 — Threat Hunting Fundamentals
+📘 Content
+
+Title: Proactive Cyber Defense
+
+Body:
+Threat Hunting is actively searching for cyber threats that have bypassed traditional security measures. Unlike reactive IR, which responds to detected events, threat hunting finds hidden attackers before they cause damage.
+
+Steps in Threat Hunting:
+
+Hypothesis Creation:
+
+Based on logs, intelligence, or observed anomalies
+
+Example: “Are there unauthorized admin logins in the past 24 hours?”
+
+Data Collection:
+
+Gather logs from endpoints, network traffic, and cloud services
+
+Analysis:
+
+Use tools like ELK Stack, Splunk, or Microsoft Sentinel
+
+Look for unusual patterns, such as new processes or unexpected network connections
+
+Investigation:
+
+Confirm threat existence
+
+Identify compromised accounts, malware, or lateral movement
+
+Response & Remediation:
+
+Coordinate with IR team
+
+Remove threats and patch vulnerabilities
+
+Example:
+
+An analyst notices a rare process initiating outbound connections to foreign IPs. Threat hunting confirms it’s malware communicating with a C2 server. Action is taken before major damage occurs.
+
+Key Terms:
+
+Lateral Movement: When attackers move across systems inside a network
+
+C2 Server: Command-and-Control server that attackers use to control malware
+
+❓ Quiz
+
+Q1: Threat Hunting is:
+A. Reacting to detected attacks
+B. Actively searching for hidden threats ✅
+C. Installing firewalls
+D. Updating antivirus
+
+Q2: Lateral movement refers to:
+A. Installing software
+B. Attackers moving within a network ✅
+C. Encrypting files
+D. Changing passwords
+
+🧩 LESSON 3 — Tools for Incident Response & Threat Hunting
+📘 Content
+
+Title: Key Cybersecurity Tools
+
+Body:
+To perform effective IR and threat hunting, experts use specialized tools:
+
+SIEM Platforms:
+
+Splunk, IBM QRadar, LogRhythm
+
+Centralizes logs, correlates events, and triggers alerts
+
+Endpoint Detection & Response (EDR):
+
+CrowdStrike, SentinelOne, Microsoft Defender
+
+Monitors endpoints for suspicious behavior and automates containment
+
+Network Monitoring Tools:
+
+Wireshark, Zeek (formerly Bro), Suricata
+
+Analyze traffic for anomalies, suspicious connections, and malware activity
+
+Forensics Tools:
+
+Autopsy, FTK, EnCase
+
+Investigate disk images, recover deleted files, and trace attacker activities
+
+Threat Intelligence Platforms (TIP):
+
+Recorded Future, ThreatConnect
+
+Aggregate intelligence about emerging threats, malware signatures, and attack trends
+
+Example:
+
+Using Splunk, a SOC analyst detects repeated login failures from a foreign IP. Cross-referencing TIP shows the IP belongs to a known botnet. The SOC isolates the account immediately.
+
+Key Terms:
+
+SOC (Security Operations Center): Centralized team for monitoring and responding to threats
+
+EDR: Endpoint detection and response system
+
+❓ Quiz
+
+Q1: EDR is used to:
+A. Monitor endpoints for threats ✅
+B. Encrypt emails
+C. Backup data
+D. Install antivirus only
+
+Q2: TIPs provide:
+A. Threat intelligence and attack trends ✅
+B. Antivirus updates
+C. Physical security
+D. Cloud storage
+
+🧩 LESSON 4 — Advanced Log Analysis
+📘 Content
+
+Title: Extracting Insights from Logs
+
+Body:
+Logs are records of events happening in devices, servers, and networks. Advanced log analysis helps detect attacks that are not immediately obvious.
+
+Log Sources:
+
+Firewalls: connection attempts, blocked traffic
+
+Servers: login attempts, file access
+
+Applications: errors, failed authentications
+
+Network devices: traffic patterns
+
+Key Techniques:
+
+Pattern Recognition: Detect repeated unusual activity
+
+Correlation: Combine logs from multiple sources to see attack chain
+
+Anomaly Detection: Identify deviations from normal behavior
+
+Timeline Reconstruction: Understand attacker actions step by step
+
+Example:
+
+Logs show multiple failed SSH logins, followed by successful login from a new device. Advanced analysis reveals brute-force attack and potential compromise.
+
+Key Terms:
+
+Anomaly Detection: Identifying abnormal patterns in logs
+
+Correlation: Linking events from different sources to understand attacks
+
+❓ Quiz
+
+Q1: Correlation in log analysis means:
+A. Deleting old logs
+B. Linking events from multiple sources ✅
+C. Encrypting logs
+D. Running malware
+
+Q2: Anomaly detection helps to:
+A. Detect deviations from normal behavior ✅
+B. Install antivirus
+C. Backup data
+D. Block emails
+
+🧩 LESSON 5 — Threat Hunting Playbooks & Automation
+📘 Content
+
+Title: Structured & Automated Hunting
+
+Body:
+Threat hunting can be manual or automated. Experts create playbooks, which are step-by-step procedures for detecting and mitigating threats efficiently.
+
+Playbook Example: Phishing Email Attack
+
+Identify suspicious emails from logs or reports
+
+Check URLs and attachments
+
+Scan endpoints for malware
+
+Contain affected devices
+
+Notify affected users
+
+Update threat intelligence database
+
+Automation:
+
+Use scripts and tools to automatically scan endpoints, block malicious IPs, and generate alerts
+
+Reduces response time and improves accuracy
+
+Example:
+
+Automated playbook triggers whenever a user clicks a malicious link. The endpoint is isolated, logs are collected, and alert sent to SOC team.
+
+Key Terms:
+
+Playbook: Step-by-step guide for handling cyber threats
+
+Automation: Using tools to perform repetitive tasks automatically
+
+❓ Quiz
+
+Q1: Playbooks are used to:
+A. Write malware
+B. Provide step-by-step guidance for handling threats ✅
+C. Monitor CPU usage
+D. Encrypt data
+
+Q2: Automation in threat hunting helps to:
+A. Slow down response
+B. Reduce human intervention and speed up detection ✅
+C. Delete files
+D. Block emails only
+
+
+📦 Cyber Expert: Module 6 — Advanced Penetration Testing & Red Team Operations
+
+🧩 LESSON 1 — Introduction to Penetration Testing
+📘 Content
+
+Title: Understanding Penetration Testing (Pentesting)
+
+Body:
+Penetration testing is the process of simulating cyberattacks on a system, network, or application to identify vulnerabilities before attackers can exploit them. It’s a critical skill for cyber experts and red team professionals.
+
+Why Pentesting Matters:
+
+Exposes weaknesses in real-world scenarios
+
+Helps organizations comply with security regulations
+
+Prepares security teams for incident response
+
+Pentesting Process:
+
+Planning & Reconnaissance:
+
+Define scope and rules of engagement
+
+Gather information: domain names, IP ranges, technologies
+
+Scanning & Enumeration:
+
+Identify live hosts and open ports
+
+Tools: Nmap, Nessus
+
+Discover services, versions, and potential vulnerabilities
+
+Exploitation:
+
+Use knowledge from scanning to attempt access
+
+Ethical exploitation in controlled environment
+
+Post-Exploitation & Reporting:
+
+Assess damage potential
+
+Document findings and provide mitigation recommendations
+
+Key Terms:
+
+Reconnaissance: Collecting information about a target
+
+Enumeration: Active probing for detailed info
+
+Scope: Boundaries of the penetration test
+
+Example:
+
+A pentester identifies an outdated web server, exploits a known vulnerability, and demonstrates the risk to the organization.
+
+❓ Quiz
+
+Q1: Penetration testing is done to:
+A. Build software
+B. Identify vulnerabilities before attackers ✅
+C. Install antivirus
+D. Backup data
+
+Q2: Reconnaissance involves:
+A. Writing code
+B. Collecting information about the target ✅
+C. Encrypting files
+D. Logging out users
+
+🧩 LESSON 2 — Red Team vs Blue Team Operations
+📘 Content
+
+Title: Understanding Offensive and Defensive Security
+
+Body:
+Red Teaming simulates real-world attacks, while Blue Teaming defends against them. Advanced cyber experts often coordinate exercises to improve overall security posture.
+
+Red Team Responsibilities:
+
+Offensive testing (attacks)
+
+Evade detection
+
+Exploit vulnerabilities realistically
+
+Blue Team Responsibilities:
+
+Defensive operations
+
+Monitor for intrusions
+
+Patch vulnerabilities
+
+Purple Team:
+
+Collaboration between Red and Blue teams
+
+Ensures learning and mitigation strategies are implemented
+
+Example:
+
+Red Team breaches a simulated company network to test incident response. Blue Team responds, and both teams analyze results to improve security.
+
+Key Terms:
+
+Red Team: Attackers simulating real threats
+
+Blue Team: Defenders monitoring and responding
+
+Purple Team: Collaboration between Red & Blue for continuous improvement
+
+❓ Quiz
+
+Q1: Red Team’s main role is to:
+A. Defend networks
+B. Simulate attacks ✅
+C. Backup data
+D. Encrypt files
+
+Q2: Purple Team is:
+A. Only defensive
+B. Collaboration of Red & Blue ✅
+C. A type of malware
+D. Firewall software
+
+🧩 LESSON 3 — Advanced Social Engineering
+📘 Content
+
+Title: Exploiting Human Weaknesses
+
+Body:
+Social engineering targets human psychology, often bypassing technical defenses. Expert cyber operatives must understand how attackers manipulate people.
+
+Common Techniques:
+
+Phishing:
+
+Deceptive emails that trick users into revealing credentials or installing malware
+
+Example: Fake bank email requesting login
+
+Vishing:
+
+Voice calls to manipulate individuals
+
+Example: Pretending to be IT support
+
+Pretexting:
+
+Creating a fabricated scenario to extract information
+
+Example: Impersonating a company executive to get sensitive data
+
+Tailgating / Physical Access:
+
+Gaining physical access by following someone into a secure area
+
+Defensive Measures:
+
+Security awareness training
+
+Multi-factor authentication
+
+Verification protocols
+
+Key Terms:
+
+Phishing: Email-based deception
+
+Pretexting: Fake scenario to trick someone
+
+Tailgating: Unauthorized physical access
+
+❓ Quiz
+
+Q1: Social engineering attacks target:
+A. Software vulnerabilities
+B. Human behavior ✅
+C. Network ports
+D. Firewalls
+
+Q2: Phishing usually involves:
+A. Physical intrusion
+B. Fake emails to steal info ✅
+C. Exploit development
+D. Encryption
+
+🧩 LESSON 4 — Advanced Network & Web Application Testing
+📘 Content
+
+Title: Penetrating Networks and Applications
+
+Body:
+Advanced pentesting includes testing network protocols, servers, and web applications for vulnerabilities. Cyber experts simulate attacks like real-world hackers to find and fix weaknesses.
+
+Network Testing:
+
+Port scanning and service enumeration
+
+Exploit misconfigurations
+
+Analyze firewall and IDS/IPS rules
+
+Web Application Testing:
+
+SQL Injection → manipulate database queries
+
+Cross-Site Scripting (XSS) → inject malicious scripts
+
+Broken Authentication → bypass login systems
+
+Tools:
+
+Burp Suite → intercept and manipulate web traffic
+
+Metasploit → framework for exploitation
+
+Wireshark → analyze network traffic
+
+Example:
+
+Tester finds a web app vulnerability that allows unauthorized access to user accounts. Fixing the flaw prevents real attackers from exploiting it.
+
+Key Terms:
+
+XSS: Injecting malicious scripts into web pages
+
+SQL Injection: Exploit targeting database queries
+
+Metasploit: Exploit framework
+
+❓ Quiz
+
+Q1: SQL Injection targets:
+A. Network cables
+B. Database queries ✅
+C. User login logs
+D. Antivirus software
+
+Q2: Burp Suite is used for:
+A. Network cabling
+B. Intercepting web traffic ✅
+C. Encryption
+D. Password storage
+
+🧩 LESSON 5 — Reporting, Documentation & Ethics
+📘 Content
+
+Title: Documenting Findings and Staying Ethical
+
+Body:
+Pentesters and Red Team experts must report findings professionally and follow ethical guidelines. Good documentation ensures organizations can mitigate risks effectively.
+
+Reporting Steps:
+
+Executive Summary: High-level overview for management
+
+Technical Details: Detailed findings with screenshots and proof-of-concept
+
+Risk Assessment: Severity of vulnerabilities
+
+Recommendations: Steps to fix and mitigate risks
+
+Ethical Guidelines:
+
+Always have written permission
+
+Avoid causing damage to production systems
+
+Maintain confidentiality
+
+Example:
+
+After a Red Team exercise, the expert documents every exploited vulnerability, including methods, impact, and recommended fixes, to improve overall security posture.
+
+Key Terms:
+
+Proof-of-Concept (PoC): Demonstrates exploit without causing harm
+
+Risk Assessment: Evaluates potential damage from vulnerabilities
+
+❓ Quiz
+
+Q1: Ethical pentesting requires:
+A. Written permission ✅
+B. Unauthorized access
+C. Deleting logs
+D. Installing malware
+
+Q2: Proof-of-Concept demonstrates:
+A. How an exploit works safely ✅
+B. Backup strategy
+C. Firewall configuration
+D. User login
+
+📦 Cyber Expert: Module 6 — Advanced Penetration Testing & Red Team Operations
+
+🧩 LESSON 1 — Introduction to Penetration Testing
+📘 Content
+
+Title: Understanding Penetration Testing (Pentesting)
+
+Body:
+Penetration testing is the process of simulating cyberattacks on a system, network, or application to identify vulnerabilities before attackers can exploit them. It’s a critical skill for cyber experts and red team professionals.
+
+Why Pentesting Matters:
+
+Exposes weaknesses in real-world scenarios
+
+Helps organizations comply with security regulations
+
+Prepares security teams for incident response
+
+Pentesting Process:
+
+Planning & Reconnaissance:
+
+Define scope and rules of engagement
+
+Gather information: domain names, IP ranges, technologies
+
+Scanning & Enumeration:
+
+Identify live hosts and open ports
+
+Tools: Nmap, Nessus
+
+Discover services, versions, and potential vulnerabilities
+
+Exploitation:
+
+Use knowledge from scanning to attempt access
+
+Ethical exploitation in controlled environment
+
+Post-Exploitation & Reporting:
+
+Assess damage potential
+
+Document findings and provide mitigation recommendations
+
+Key Terms:
+
+Reconnaissance: Collecting information about a target
+
+Enumeration: Active probing for detailed info
+
+Scope: Boundaries of the penetration test
+
+Example:
+
+A pentester identifies an outdated web server, exploits a known vulnerability, and demonstrates the risk to the organization.
+
+❓ Quiz
+
+Q1: Penetration testing is done to:
+A. Build software
+B. Identify vulnerabilities before attackers ✅
+C. Install antivirus
+D. Backup data
+
+Q2: Reconnaissance involves:
+A. Writing code
+B. Collecting information about the target ✅
+C. Encrypting files
+D. Logging out users
+
+🧩 LESSON 2 — Red Team vs Blue Team Operations
+📘 Content
+
+Title: Understanding Offensive and Defensive Security
+
+Body:
+Red Teaming simulates real-world attacks, while Blue Teaming defends against them. Advanced cyber experts often coordinate exercises to improve overall security posture.
+
+Red Team Responsibilities:
+
+Offensive testing (attacks)
+
+Evade detection
+
+Exploit vulnerabilities realistically
+
+Blue Team Responsibilities:
+
+Defensive operations
+
+Monitor for intrusions
+
+Patch vulnerabilities
+
+Purple Team:
+
+Collaboration between Red and Blue teams
+
+Ensures learning and mitigation strategies are implemented
+
+Example:
+
+Red Team breaches a simulated company network to test incident response. Blue Team responds, and both teams analyze results to improve security.
+
+Key Terms:
+
+Red Team: Attackers simulating real threats
+
+Blue Team: Defenders monitoring and responding
+
+Purple Team: Collaboration between Red & Blue for continuous improvement
+
+❓ Quiz
+
+Q1: Red Team’s main role is to:
+A. Defend networks
+B. Simulate attacks ✅
+C. Backup data
+D. Encrypt files
+
+Q2: Purple Team is:
+A. Only defensive
+B. Collaboration of Red & Blue ✅
+C. A type of malware
+D. Firewall software
+
+🧩 LESSON 3 — Advanced Social Engineering
+📘 Content
+
+Title: Exploiting Human Weaknesses
+
+Body:
+Social engineering targets human psychology, often bypassing technical defenses. Expert cyber operatives must understand how attackers manipulate people.
+
+Common Techniques:
+
+Phishing:
+
+Deceptive emails that trick users into revealing credentials or installing malware
+
+Example: Fake bank email requesting login
+
+Vishing:
+
+Voice calls to manipulate individuals
+
+Example: Pretending to be IT support
+
+Pretexting:
+
+Creating a fabricated scenario to extract information
+
+Example: Impersonating a company executive to get sensitive data
+
+Tailgating / Physical Access:
+
+Gaining physical access by following someone into a secure area
+
+Defensive Measures:
+
+Security awareness training
+
+Multi-factor authentication
+
+Verification protocols
+
+Key Terms:
+
+Phishing: Email-based deception
+
+Pretexting: Fake scenario to trick someone
+
+Tailgating: Unauthorized physical access
+
+❓ Quiz
+
+Q1: Social engineering attacks target:
+A. Software vulnerabilities
+B. Human behavior ✅
+C. Network ports
+D. Firewalls
+
+Q2: Phishing usually involves:
+A. Physical intrusion
+B. Fake emails to steal info ✅
+C. Exploit development
+D. Encryption
+
+🧩 LESSON 4 — Advanced Network & Web Application Testing
+📘 Content
+
+Title: Penetrating Networks and Applications
+
+Body:
+Advanced pentesting includes testing network protocols, servers, and web applications for vulnerabilities. Cyber experts simulate attacks like real-world hackers to find and fix weaknesses.
+
+Network Testing:
+
+Port scanning and service enumeration
+
+Exploit misconfigurations
+
+Analyze firewall and IDS/IPS rules
+
+Web Application Testing:
+
+SQL Injection → manipulate database queries
+
+Cross-Site Scripting (XSS) → inject malicious scripts
+
+Broken Authentication → bypass login systems
+
+Tools:
+
+Burp Suite → intercept and manipulate web traffic
+
+Metasploit → framework for exploitation
+
+Wireshark → analyze network traffic
+
+Example:
+
+Tester finds a web app vulnerability that allows unauthorized access to user accounts. Fixing the flaw prevents real attackers from exploiting it.
+
+Key Terms:
+
+XSS: Injecting malicious scripts into web pages
+
+SQL Injection: Exploit targeting database queries
+
+Metasploit: Exploit framework
+
+❓ Quiz
+
+Q1: SQL Injection targets:
+A. Network cables
+B. Database queries ✅
+C. User login logs
+D. Antivirus software
+
+Q2: Burp Suite is used for:
+A. Network cabling
+B. Intercepting web traffic ✅
+C. Encryption
+D. Password storage
+
+🧩 LESSON 5 — Reporting, Documentation & Ethics
+📘 Content
+
+Title: Documenting Findings and Staying Ethical
+
+Body:
+Pentesters and Red Team experts must report findings professionally and follow ethical guidelines. Good documentation ensures organizations can mitigate risks effectively.
+
+Reporting Steps:
+
+Executive Summary: High-level overview for management
+
+Technical Details: Detailed findings with screenshots and proof-of-concept
+
+Risk Assessment: Severity of vulnerabilities
+
+Recommendations: Steps to fix and mitigate risks
+
+Ethical Guidelines:
+
+Always have written permission
+
+Avoid causing damage to production systems
+
+Maintain confidentiality
+
+Example:
+
+After a Red Team exercise, the expert documents every exploited vulnerability, including methods, impact, and recommended fixes, to improve overall security posture.
+
+Key Terms:
+
+Proof-of-Concept (PoC): Demonstrates exploit without causing harm
+
+Risk Assessment: Evaluates potential damage from vulnerabilities
+
+❓ Quiz
+
+Q1: Ethical pentesting requires:
+A. Written permission ✅
+B. Unauthorized access
+C. Deleting logs
+D. Installing malware
+
+Q2: Proof-of-Concept demonstrates:
+A. How an exploit works safely ✅
+B. Backup strategy
+C. Firewall configuration
+D. User login
+
+📦 Cyber Expert: Module 7 — Advanced Threat Hunting & Incident Response
+
+🧩 LESSON 1 — Introduction to Threat Hunting
+📘 Content
+
+Title: Proactive Threat Detection
+
+Body:
+Threat hunting is the proactive search for cyber threats that evade automated security tools. Unlike reactive measures, threat hunting looks for hidden attackers before they cause damage.
+
+Why It Matters:
+
+Modern attacks often bypass firewalls and antivirus
+
+Helps detect advanced persistent threats (APTs)
+
+Reduces dwell time of attackers in networks
+
+Threat Hunting Process:
+
+Hypothesis Development:
+
+Start with a question or suspicion about possible threats
+
+Example: “Are any endpoints infected with ransomware?”
+
+Data Collection:
+
+Gather logs, network traffic, endpoint activity
+
+Tools: SIEM (Security Information and Event Management), EDR (Endpoint Detection & Response)
+
+Analysis & Detection:
+
+Look for anomalies, unusual patterns, or signs of compromise
+
+Example: Unexpected login attempts from foreign IPs
+
+Response & Mitigation:
+
+Confirm findings and isolate threats
+
+Recommend fixes and prevent recurrence
+
+Key Terms:
+
+SIEM: Aggregates and analyzes log data for threats
+
+EDR: Monitors endpoints for suspicious activity
+
+Dwell Time: Time an attacker stays undetected
+
+❓ Quiz
+
+Q1: Threat hunting is:
+A. Reactive defense
+B. Proactive search for hidden threats ✅
+C. Installing antivirus
+D. Backup planning
+
+Q2: Dwell time refers to:
+A. Time attacker is undetected ✅
+B. Time for backup
+C. Password expiration
+D. Network latency
+
+🧩 LESSON 2 — Advanced Malware Analysis
+📘 Content
+
+Title: Understanding & Analyzing Malicious Code
+
+Body:
+Malware analysis helps experts understand how malicious software works and how to defend against it. Experts use static and dynamic analysis methods.
+
+Static Analysis:
+
+Examines malware without executing it
+
+Looks at file structure, strings, and code
+
+Example: Inspecting an executable with IDA Pro or Ghidra
+
+Dynamic Analysis:
+
+Executes malware in a controlled environment (sandbox)
+
+Observes behavior: file creation, registry changes, network activity
+
+Common Malware Types:
+
+Ransomware: Encrypts files for ransom
+
+Trojan: Malicious software disguised as legitimate
+
+Rootkit: Hides malicious processes in OS
+
+Spyware: Collects sensitive information
+
+Key Tools:
+
+Cuckoo Sandbox: Dynamic analysis
+
+Wireshark: Network traffic analysis
+
+YARA: Detect patterns in malware
+
+❓ Quiz
+
+Q1: Static analysis of malware involves:
+A. Running malware in production
+B. Examining code without execution ✅
+C. Deleting files
+D. Changing passwords
+
+Q2: Ransomware primarily:
+A. Monitors user activity
+B. Encrypts files for ransom ✅
+C. Installs updates
+D. Creates backups
+
+🧩 LESSON 3 — Digital Forensics
+📘 Content
+
+Title: Investigating Digital Incidents
+
+Body:
+Digital forensics involves identifying, preserving, analyzing, and presenting digital evidence for cybersecurity incidents or legal cases. Experts ensure evidence is forensically sound.
+
+Forensics Process:
+
+Identification: Determine affected systems
+
+Preservation: Make exact copies (images) of drives and logs
+
+Analysis: Examine files, memory, network logs
+
+Reporting: Present evidence in an understandable and admissible way
+
+Key Terms:
+
+Chain of Custody: Documented evidence handling
+
+Hashing: Verify file integrity (MD5, SHA256)
+
+Memory Forensics: Analyzing RAM for active malware
+
+Example:
+
+An employee’s workstation is compromised. Forensics uncovers malware traces, proves breach source, and supports incident response.
+
+❓ Quiz
+
+Q1: Chain of custody ensures:
+A. Software updates
+B. Proper handling of evidence ✅
+C. Malware removal
+D. User authentication
+
+Q2: Memory forensics analyzes:
+A. Hard drive only
+B. RAM for active processes ✅
+C. Network cabling
+D. Firewall rules
+
+🧩 LESSON 4 — Incident Response Lifecycle
+📘 Content
+
+Title: Responding to Cybersecurity Incidents
+
+Body:
+Incident response (IR) is a structured approach to manage and mitigate security breaches. Experts aim to minimize damage and restore normal operations.
+
+Phases of Incident Response:
+
+Preparation: Policies, tools, and team readiness
+
+Identification: Detect incident via monitoring or alerts
+
+Containment: Limit spread (short-term vs long-term)
+
+Eradication: Remove threat from environment
+
+Recovery: Restore systems and verify security
+
+Lessons Learned: Document and improve security posture
+
+Key Terms:
+
+Playbook: Predefined response steps for incidents
+
+Containment: Stopping an attack from spreading
+
+Root Cause Analysis: Determine origin of attack
+
+Example:
+
+A ransomware attack hits a company. IR team isolates infected devices, restores backups, and strengthens defenses to prevent recurrence.
+
+❓ Quiz
+
+Q1: First phase of incident response is:
+A. Identification
+B. Preparation ✅
+C. Recovery
+D. Containment
+
+Q2: Lessons learned phase is for:
+A. Detecting malware
+B. Improving future defenses ✅
+C. Installing firewalls
+D. Logging users
+
+🧩 LESSON 5 — Threat Intelligence & SOC Operations
+📘 Content
+
+Title: Using Intelligence to Stay Ahead
+
+Body:
+Threat intelligence involves collecting and analyzing information about emerging threats to anticipate attacks. SOC (Security Operations Center) teams act on this intelligence to protect organizations continuously.
+
+Threat Intelligence Types:
+
+Strategic: High-level trends, e.g., ransomware targeting hospitals
+
+Tactical: Indicators of attack (IoCs), attack techniques
+
+Operational: Real-time data for immediate response
+
+SOC Functions:
+
+Monitor security alerts 24/7
+
+Analyze and escalate incidents
+
+Maintain tools: SIEM, EDR, firewalls
+
+Example:
+
+SOC detects unusual outbound traffic. Threat intelligence shows malware signature, allowing immediate mitigation.
+
+Key Terms:
+
+IoC (Indicator of Compromise): Signs of malicious activity
+
+SIEM: Centralized log analysis
+
+SOC: Security operations hub
+
+❓ Quiz
+
+Q1: SOC primarily:
+A. Monitors and responds to threats ✅
+B. Backs up data
+C. Writes code
+D. Manufactures hardware
+
+Q2: Threat intelligence helps:
+A. Predict and prevent attacks ✅
+B. Encrypt emails
+C. Configure switches
+D. Build routers
+
+📦 Cyber Expert: Module 8 — Advanced Cyber Defense & Offensive Security Strategies
+
+🧩 LESSON 1 — Advanced Defensive Strategies
+📘 Content
+
+Title: Strengthening Defenses Against Sophisticated Attacks
+
+Body:
+As a cyber expert, you must defend against Advanced Persistent Threats (APTs), which are long-term, targeted attacks by sophisticated attackers.
+
+Key Defensive Strategies:
+
+Network Segmentation: Divide networks into secure zones to limit attacker movement
+
+Zero Trust Architecture: Never trust, always verify — verify users, devices, and access continuously
+
+Endpoint Hardening: Secure endpoints with up-to-date patches, antivirus, EDR agents
+
+Deception Technologies: Use honeypots and honeynets to detect attackers
+
+Advanced Monitoring: AI and ML-based threat detection to find unusual patterns
+
+Example:
+
+A company deploys a honeypot mimicking a database server. An attacker interacts with it, alerting SOC analysts without compromising real systems.
+
+Key Terms:
+
+APTs (Advanced Persistent Threats): Targeted attacks that persist undetected
+
+Honeypot: Fake system to lure attackers
+
+Zero Trust: Continuous verification model
+
+❓ Quiz
+
+Q1: Zero Trust principle means:
+A. Trust all internal users
+B. Always verify access ✅
+C. Disable firewalls
+D. Use one password for all
+
+Q2: Honeypots are used to:
+A. Backup data
+B. Lure and detect attackers ✅
+C. Encrypt emails
+D. Speed up networks
+
+🧩 LESSON 2 — Offensive Security Concepts
+📘 Content
+
+Title: Ethical Hacking and Attack Simulations
+
+Body:
+Offensive security teaches experts how attackers think and operate, allowing you to anticipate and prevent attacks.
+
+Core Concepts:
+
+Penetration Testing (Pentesting): Simulate attacks to find vulnerabilities
+
+Red Team Operations: Full-scope attack simulations to test defenses
+
+Vulnerability Assessment: Identify weak points in systems and applications
+
+Exploit Development: Understanding how exploits work to defend against them
+
+Example:
+
+Red Team simulates a phishing attack against employees. Blue Team detects it and improves email security training.
+
+Key Terms:
+
+Red Team: Simulates attackers
+
+Blue Team: Defends against attacks
+
+Exploit: Method to take advantage of a vulnerability
+
+❓ Quiz
+
+Q1: Red Team is responsible for:
+A. Defending systems
+B. Simulating attacks ✅
+C. Monitoring logs only
+D. Installing firewalls
+
+Q2: Penetration testing is:
+A. Installing antivirus
+B. Simulating attacks to find vulnerabilities ✅
+C. Encrypting data
+D. Disabling endpoints
+
+🧩 LESSON 3 — Threat Simulation & Attack Scenarios
+📘 Content
+
+Title: Practicing Realistic Attack/Defense Scenarios
+
+Body:
+Experts perform simulated attacks to evaluate an organization’s readiness. These exercises combine offensive and defensive skills.
+
+Simulation Types:
+
+Phishing & Social Engineering: Test human factor vulnerabilities
+
+Malware & Ransomware Simulation: Evaluate endpoint and network defenses
+
+Network Breach Simulations: Test firewall, IDS, and segmentation efficiency
+
+Steps for Simulation:
+
+Define objectives and scope
+
+Execute simulated attacks
+
+Monitor detection and response
+
+Analyze results and improve defenses
+
+Example:
+
+Simulated ransomware encrypts dummy files in a test network. The team practices containment and recovery without risking production data.
+
+❓ Quiz
+
+Q1: Simulation exercises help:
+A. Improve response skills ✅
+B. Delete real data
+C. Hack competitors
+D. Increase internet speed
+
+Q2: Social engineering tests:
+A. Network cables
+B. Human susceptibility ✅
+C. Firewall strength
+D. Server uptime
+
+🧩 LESSON 4 — Defensive Automation & SOAR
+📘 Content
+
+Title: Using Automation to Enhance Cyber Defense
+
+Body:
+Security Orchestration, Automation, and Response (SOAR) tools help teams automate repetitive tasks, speed up incident response, and reduce human error.
+
+Key Capabilities:
+
+Automated alert triage: Filter false positives in SIEM alerts
+
+Incident response playbooks: Predefined steps executed automatically
+
+Threat intelligence integration: Correlate IoCs for faster response
+
+Benefits:
+
+Faster detection and mitigation
+
+Reduced operational workload
+
+Consistent, repeatable responses
+
+Example:
+
+SOAR automatically blocks IP addresses identified as malicious and notifies the SOC team.
+
+Key Terms:
+
+SOAR: Security automation platform
+
+Playbook: Predefined sequence for incident handling
+
+Orchestration: Coordinating multiple security tools
+
+❓ Quiz
+
+Q1: SOAR helps to:
+A. Automate security tasks ✅
+B. Replace humans entirely
+C. Create malware
+D. Backup data
+
+Q2: Playbooks in SOAR are:
+A. Random scripts
+B. Predefined response steps ✅
+C. Network cables
+D. Antivirus updates
+
+📦 Cyber Expert: Module 9 — Red Team / Blue Team Simulations & Ethical Hacking
+
+🧩 LESSON 1 — Red Team Methodology
+📘 Content
+
+Title: Thinking Like an Attacker
+
+Body:
+Red Team operations simulate advanced attackers to test an organization’s defenses. Understanding the attacker mindset is crucial for anticipating threats.
+
+Phases of Red Team Operations:
+
+Reconnaissance: Gather information about the target (OSINT, network scanning, social media)
+
+Weaponization: Prepare malware, exploits, or phishing campaigns
+
+Delivery: Launch attack vectors to gain access
+
+Exploitation: Exploit vulnerabilities to escalate privileges
+
+Command & Control (C2): Maintain access and move laterally
+
+Exfiltration & Covering Tracks: Steal data or simulate theft while hiding activity
+
+Example:
+
+Red Team performs OSINT on a company, finds employee emails, and sends targeted phishing emails to test awareness.
+
+Key Terms:
+
+OSINT: Open Source Intelligence, gathering info from public sources
+
+Lateral Movement: Moving within the network to access sensitive resources
+
+Privilege Escalation: Gaining higher-level access
+
+❓ Quiz
+
+Q1: Reconnaissance in Red Teaming is:
+A. Defending networks
+B. Gathering target information ✅
+C. Installing firewalls
+D. Encrypting files
+
+Q2: Privilege escalation is:
+A. Reducing access
+B. Gaining higher-level permissions ✅
+C. Blocking users
+D. Backing up data
+
+🧩 LESSON 2 — Blue Team Methodology
+📘 Content
+
+Title: Defending Networks Against Attackers
+
+Body:
+Blue Teams defend organizations by detecting, analyzing, and responding to attacks. Their goal is to protect assets and minimize damage.
+
+Core Blue Team Functions:
+
+Monitoring: Use SIEM and IDS/IPS systems to detect threats
+
+Incident Response: Follow structured procedures for containment, mitigation, and recovery
+
+Threat Hunting: Proactively search for hidden threats in networks
+
+Forensics: Investigate attacks to understand attacker techniques and improve defenses
+
+Example:
+
+Blue Team notices unusual login patterns and blocks compromised accounts before a breach occurs.
+
+Key Terms:
+
+SIEM: Security Information and Event Management
+
+Threat Hunting: Proactive search for threats
+
+Forensics: Investigation of attacks to gather evidence
+
+❓ Quiz
+
+Q1: Blue Team’s main goal is to:
+A. Simulate attacks
+B. Defend networks ✅
+C. Create malware
+D. Hack competitors
+
+Q2: Threat hunting is:
+A. Automated backups
+B. Proactively searching for hidden threats ✅
+C. Installing firewalls
+D. Writing software
+
+🧩 LESSON 3 — Red Team vs Blue Team Exercises
+📘 Content
+
+Title: Full-Scope Simulation Exercises
+
+Body:
+Red Team vs Blue Team exercises are realistic simulations where the Red Team attacks and the Blue Team defends. This helps organizations prepare for real cyber threats.
+
+Exercise Structure:
+
+Define scope and rules
+
+Red Team launches attacks
+
+Blue Team monitors and responds
+
+Teams collaborate in post-exercise review
+
+Types of Attacks Tested:
+
+Phishing and social engineering
+
+Malware deployment
+
+Network breaches and lateral movement
+
+Data exfiltration
+
+Benefits:
+
+Test real-world readiness
+
+Improve coordination between teams
+
+Identify security gaps
+
+Example:
+
+A simulated ransomware attack tests both technical defenses (patching, backups) and human response (incident reporting).
+
+❓ Quiz
+
+Q1: Red vs Blue exercises help:
+A. Improve theoretical knowledge only
+B. Test real-world readiness ✅
+C. Replace IT staff
+D. Increase internet speed
+
+Q2: During exercises, post-mortem review is for:
+A. Blaming staff
+B. Identifying lessons and gaps ✅
+C. Deleting logs
+D. Changing passwords
+
+🧩 LESSON 4 — Ethical Hacking Principles
+📘 Content
+
+Title: Legal and Ethical Considerations
+
+Body:
+Ethical hacking ensures testing is authorized, controlled, and legal. Experts must follow a strict code of ethics.
+
+Principles:
+
+Authorization: Always have written permission before testing
+
+Scope: Only test what is approved
+
+Confidentiality: Protect data collected during testing
+
+Reporting: Provide clear findings and remediation recommendations
+
+Non-Disclosure: Avoid sharing sensitive data outside the organization
+
+Example:
+
+A penetration tester discovers a vulnerability but only reports it to the company and does not exploit it for personal gain.
+
+Key Terms:
+
+Ethical Hacking: Legally testing systems to find vulnerabilities
+
+Penetration Testing: Controlled attack simulation
+
+Non-Disclosure Agreement (NDA): Legal agreement to protect confidential info
+
+❓ Quiz
+
+Q1: Ethical hacking requires:
+A. Permission ✅
+B. Ignoring company rules
+C. Hacking competitors
+D. Selling exploits
+
+Q2: NDA in ethical hacking is for:
+A. Legal protection ✅
+B. Installing software
+C. Testing hardware
+D. Encrypting passwords
+
+📦 Cyber Expert: Module 10 — Cybersecurity Capstone & Real-World Labs
+
+🧩 LESSON 1 — Cyber Lab Environment Setup
+📘 Content
+
+Title: Building a Safe Lab for Practice
+
+Body:
+A dedicated lab environment is essential for practicing attacks and defenses without harming real networks.
+
+Components of a Lab:
+
+Virtual Machines (VMs): Run multiple OS instances for testing
+
+Network Simulation: Tools like GNS3, EVE-NG, or Packet Tracer for building networks
+
+Vulnerable Targets: Deliberately insecure systems like Metasploitable, DVWA
+
+Monitoring Tools: SIEM, Wireshark, and IDS/IPS for observation
+
+Best Practices:
+
+Isolate the lab from the internet
+
+Document all changes and tests
+
+Reset systems regularly to avoid persistent damage
+
+Example:
+
+A lab with 3 VMs: one attacker (Kali Linux), one vulnerable target (Windows Server), one monitoring server (Splunk).
+
+Key Terms:
+
+VM (Virtual Machine): Software emulation of a computer
+
+Isolated Network: Lab environment disconnected from real-world systems
+
+Metasploitable: A vulnerable system for testing exploits
+
+❓ Quiz
+
+Q1: A lab environment is important because:
+A. It replaces real networks
+B. Allows safe practice ✅
+C. Makes systems faster
+D. Increases bandwidth
+
+Q2: Which is used for vulnerable testing?
+A. Windows 10
+B. Metasploitable ✅
+C. Linux Mint
+D. Office Suite
+
+🧩 LESSON 2 — Full Penetration Testing Workflow
+📘 Content
+
+Title: From Reconnaissance to Reporting
+
+Body:
+A full penetration test combines all learned skills to simulate a real attack.
+
+Workflow Steps:
+
+Planning & Scoping: Define targets, goals, rules
+
+Reconnaissance: Gather OSINT, footprinting, scanning
+
+Exploitation: Use vulnerabilities to gain access
+
+Post-Exploitation: Maintain access, explore systems
+
+Reporting: Document findings, risk levels, and mitigation suggestions
+
+Example:
+
+Test a small company network: identify open ports, exploit a weak service, simulate exfiltration, and provide remediation.
+
+Key Terms:
+
+Footprinting: Collecting information about the target
+
+Exploitation: Taking advantage of vulnerabilities
+
+Mitigation: Steps to reduce risk
+
+❓ Quiz
+
+Q1: Penetration testing includes:
+A. Only monitoring networks
+B. Simulated attacks and reporting ✅
+C. Installing antivirus
+D. Writing software
+
+Q2: Mitigation in pen-testing means:
+A. Exploiting vulnerabilities
+B. Reducing risks ✅
+C. Hiding logs
+D. Deleting users
+
+🧩 LESSON 3 — Advanced Threat Scenarios
+📘 Content
+
+Title: Handling Complex, Multi-Step Attacks
+
+Body:
+Expert-level threats combine technical, social, and insider tactics. Practicing these prepares you for real-world attacks.
+
+Scenario Examples:
+
+Ransomware Attack Simulation: Red Team deploys ransomware in lab; Blue Team responds and restores backups
+
+APT Simulation (Advanced Persistent Threat): Simulate stealthy, long-term attacks
+
+Insider Threat: Test employee misuse or compromised credentials
+
+Skills Practiced:
+
+Incident response and mitigation
+
+Forensic investigation
+
+Coordinated Red & Blue team defense
+
+Key Terms:
+
+APT (Advanced Persistent Threat): Long-term, targeted attack
+
+Ransomware: Malware encrypting files for ransom
+
+Forensics: Investigating attacks to trace actions
+
+❓ Quiz
+
+Q1: APT attacks are:
+A. Short-lived and random
+B. Long-term and targeted ✅
+C. Only phishing emails
+D. Always detected
+
+Q2: Insider threat simulation helps:
+A. Replace IT staff
+B. Prepare for internal misuse ✅
+C. Hack competitors
+D. Delete logs
+
+🧩 LESSON 4 — Red & Blue Team Full Integration Exercise
+📘 Content
+
+Title: Coordinating Teams in Realistic Environments
+
+Body:
+Final exercises combine Red Team offensive skills and Blue Team defensive strategies.
+
+Steps:
+
+Red Team plans and launches attacks
+
+Blue Team monitors, detects, and responds
+
+Teams analyze results and improve strategies
+
+Focus Areas:
+
+Attack/defense balance
+
+Post-exercise reporting and documentation
+
+Learning from mistakes and strengthening policies
+
+Example:
+
+Red Team simulates phishing to gain access
+
+Blue Team identifies anomaly, blocks attack, and quarantines infected systems
+
+Both teams review logs to improve detection
+
+Key Terms:
+
+Post-Mortem: Analysis after exercise
+
+Anomaly Detection: Identifying unusual activity
+
+Quarantine: Isolating affected systems
+
+❓ Quiz
+
+Q1: The purpose of full integration exercises is:
+A. Only to test Red Team
+B. To coordinate offense and defense ✅
+C. Install updates
+D. Replace Blue Team
+
+Q2: Quarantine in cybersecurity means:
+A. Deleting files
+B. Isolating infected systems ✅
+C. Encrypting backups
+D. Blocking users permanently
+
+🧩 LESSON 5 — Capstone Project: Simulated Enterprise Attack
+📘 Content
+
+Title: Apply Everything Learned
+
+Body:
+The capstone simulates a real enterprise environment combining:
+
+Networking
+
+Security configurations
+
+Penetration testing
+
+Incident response
+
+Red/Blue team coordination
+
+Goals:
+
+Identify vulnerabilities across networks
+
+Respond to attacks in real-time
+
+Document findings with professional reporting standards
+
+Project Steps:
+
+Set up a lab environment mimicking an enterprise network
+
+Launch multiple attack vectors (phishing, malware, network scans)
+
+Defend, monitor, and mitigate attacks
+
+Create a detailed report with vulnerabilities, risk assessment, and recommended fixes
+
+Outcome:
+
+Students consolidate all skills learned from Beginner → Advanced → Expert
+
+Ready to handle real-world cybersecurity incidents
+
+Key Terms:
+
+Risk Assessment: Evaluating potential threats
+
+Enterprise Network: Large organization’s IT infrastructure
+
+Professional Reporting: Clear, actionable documentation
+
+❓ Quiz
+
+Q1: Capstone projects are designed to:
+A. Test theory only
+B. Apply all learned skills ✅
+C. Only scan networks
+D. Delete malware
+
+Q2: Risk assessment helps to:
+A. Identify and prioritize threats ✅
+B. Install antivirus
+C. Monitor emails only
+D. Backup data
+
+
+Cyber Expert Final Quiz — 35 Questions
+
+Scoring System:
+
+Correct answer = 1 point
+
+Incorrect answer = 0 points
+
+Total points = 35
+
+Pass = 80% → 28/35
+
+Questions
+
+Which layer of the OSI model is primarily responsible for logical addressing and routing?
+A. Data Link
+B. Network ✅
+C. Transport
+D. Physical
+
+In a penetration test, which phase involves gathering information about the target without directly interacting with it?
+A. Exploitation
+B. Post-Exploitation
+C. Reconnaissance ✅
+D. Reporting
+
+What is the key difference between a worm and a virus?
+A. Worm requires user interaction; virus does not
+B. Virus spreads autonomously; worm requires a host
+C. Worm spreads autonomously; virus requires a host ✅
+D. Both are identical
+
+Which tool is commonly used for network packet analysis?
+A. Metasploit
+B. Wireshark ✅
+C. Nmap
+D. Burp Suite
+
+What does the principle of least privilege enforce?
+A. Users have full access
+B. Users have only the access necessary ✅
+C. Admins cannot access sensitive data
+D. Access is unlimited
+
+In an APT attack, the threat actor's main objective is usually:
+A. Short-term profit
+B. Stealthy long-term access ✅
+C. Random destruction
+D. Denial-of-Service only
+
+Which type of firewall inspects traffic at the application layer?
+A. Packet-filtering
+B. Stateful
+C. Next-Generation Firewall (NGFW) ✅
+D. Circuit-level gateway
+
+What is the purpose of a honeypot in cybersecurity?
+A. Backup system
+B. Trap to detect attacks ✅
+C. Malware removal tool
+D. Firewall configuration
+
+Which of the following is an example of social engineering?
+A. SQL injection
+B. Phishing email ✅
+C. Cross-site scripting
+D. ARP spoofing
+
+In DHCP, what does the “lease time” specify?
+A. When the server will reboot
+B. Duration IP is assigned to a device ✅
+C. Bandwidth allocation
+D. DNS propagation time
+
+Which command in Linux displays network interfaces and IP addresses?
+A. ifconfig ✅
+B. ping
+C. netstat
+D. traceroute
+
+What is the primary purpose of a SIEM system?
+A. Scan for viruses
+B. Aggregate logs and detect anomalies ✅
+C. Encrypt data
+D. Assign IP addresses
+
+Which attack vector does a buffer overflow exploit?
+A. Network bandwidth
+B. Memory allocation ✅
+C. User credentials
+D. SSL certificates
+
+Which port is typically used by HTTPS traffic?
+A. 80
+B. 443 ✅
+C. 21
+D. 22
+
+Which tool would you use for simulating network attacks in a lab environment?
+A. GNS3 ✅
+B. WordPress
+C. Photoshop
+D. Git
+
+In incident response, what is the first step after identifying a breach?
+A. Containment ✅
+B. Eradication
+C. Recovery
+D. Reporting
+
+What is the main function of IDS (Intrusion Detection System)?
+A. Block traffic
+B. Monitor and alert ✅
+C. Assign IPs
+D. Encrypt data
+
+Which of the following is a persistent attack technique often used by APTs?
+A. Drive-by download
+B. Credential harvesting
+C. Installing rootkits ✅
+D. Port scanning
+
+Which hashing algorithm is considered cryptographically broken and should not be used?
+A. SHA-256
+B. MD5 ✅
+C. SHA-3
+D. BLAKE2
+
+In Red/Blue team exercises, what is the role of the Blue Team?
+A. Launch attacks
+B. Defend and detect attacks ✅
+C. Deploy malware
+D. Perform vulnerability scans only
+
+Which type of malware encrypts user files and demands ransom?
+A. Trojan
+B. Virus
+C. Ransomware ✅
+D. Worm
+
+In a corporate lab, why should attack simulations be isolated from the internet?
+A. To improve speed
+B. To prevent accidental real-world damage ✅
+C. To comply with licensing
+D. To reduce costs
+
+What is the primary difference between TCP and UDP?
+A. TCP is unreliable; UDP is reliable
+B. TCP uses encryption; UDP does not
+C. TCP is connection-oriented; UDP is connectionless ✅
+D. TCP is faster than UDP
+
+Which method is best for detecting insider threats?
+A. Firewall rules
+B. User behavior analytics ✅
+C. Port scanning
+D. Antivirus
+
+Which tool is primarily used for exploiting known vulnerabilities?
+A. Wireshark
+B. Metasploit ✅
+C. Nmap
+D. Burp Suite
+
+During post-exploitation, what is pivoting?
+A. Scanning the internet
+B. Moving laterally through a network ✅
+C. Encrypting files
+D. Blocking IP addresses
+
+Which of these is a vulnerability scanner?
+A. Nessus ✅
+B. Kali Linux
+C. Splunk
+D. Wireshark
+
+What is a zero-day vulnerability?
+A. Vulnerability patched the same day
+B. Vulnerability known to vendors
+C. Unknown vulnerability exploited before patch ✅
+D. Non-critical bug
+
+What does “sandboxing” a file accomplish?
+A. Deletes it
+B. Executes it in isolated environment ✅
+C. Encrypts it
+D. Blocks it from network
+
+Which type of forensic image is bit-for-bit copy of a storage device?
+A. Logical
+B. Full physical ✅
+C. Incremental
+D. Snapshot
+
+In penetration testing, which tool is used for web application testing?
+A. Burp Suite ✅
+B. GNS3
+C. Wireshark
+D. Nessus
+
+Which step in malware analysis is static analysis?
+A. Executing malware in lab
+B. Examining code without running ✅
+C. Reversing network traffic
+D. Cleaning infected files
+
+What is the main purpose of ARP spoofing?
+A. Encrypt traffic
+B. Redirect network traffic ✅
+C. Scan ports
+D. Install rootkits
+
+Which cryptographic attack attempts all possible keys until the correct one is found?
+A. Man-in-the-middle
+B. Brute force ✅
+C. SQL injection
+D. Side-channel
+
+In a Red Team engagement, what is the ultimate deliverable?
+A. List of tools used
+B. Risk assessment report with findings and mitigation ✅
+C. Backup of the network
+D. Firewall configuration
+
+Scoring & Passing
+
+Total questions: 35
+
+Points per question: 1
+
+Total points: 35
+
+Pass mark: 28 points (80%)

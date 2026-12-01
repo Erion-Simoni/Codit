@@ -1,0 +1,1319 @@
+[
+    {
+        "id": "cpp_game_engine_specialization",
+        "title": "C++ for Game Engines",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on C++ for Game Engines.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to Game Engines",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Game Engine?",
+                        "summary": "A game engine is a framework that handles rendering, physics, audio, input, scripting, and more.\n- Engines allow developers to focus on game content instead of low-level systems\n- Popular engines: Unreal Engine, Unity (C#), Godot, CryEngine\n- Key benefits: rapid development, cross-platform support, asset pipelines\n\nExample:\n\n```cpp\nUnreal Engine uses C++ and Blueprints for gameplay logic.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A game engine primarily:",
+                                "options": [
+                                    "Handles core systems like rendering and physics",
+                                    "Compiles Python scripts",
+                                    "Runs only on mobile",
+                                    "Plays music only"
+                                ],
+                                "answer": "Handles core systems like rendering and physics"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Core Components of Game Engines",
+                        "summary": "Most engines share core modules:\n- Renderer: Draws graphics (2D/3D)\n- Physics: Collision, rigid body simulation\n- Audio: Music, effects, 3D spatial sound\n- Input: Keyboard, mouse, controller\n- Scene Graph: Organizes objects hierarchically\n- Scripting: Gameplay logic (C++ in Unreal)\n\nExample:\n\n```cpp\nScene graph allows moving parent objects and automatically moving children.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scene graph in an engine is used to:",
+                                "options": [
+                                    "Organize objects hierarchically",
+                                    "Compile shaders",
+                                    "Play audio",
+                                    "Load AI paths"
+                                ],
+                                "answer": "Organize objects hierarchically"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Engine vs Framework",
+                        "summary": "Difference between engine and framework:\n- Engine: Full suite of tools, handles core systems\n- Framework: Provides library functions, less integration\n- Engines often include editors, scripting, asset management\n\nExample:\n\n```cpp\nUnreal Engine = engine; SDL = framework\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "An engine differs from a framework by:",
+                                "options": [
+                                    "Providing full tools including editors",
+                                    "Being written only in Python",
+                                    "Not handling rendering",
+                                    "Only for audio"
+                                ],
+                                "answer": "Providing full tools including editors"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Unreal Engine Basics with C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Setting up Unreal Engine for C++",
+                        "summary": "Steps to start Unreal C++ projects:\n- Install Unreal Engine and Visual Studio\n- Create new C++ project from template (First-Person, Third-Person)\n- Understand folder structure: Source, Content, Config\n- Build project to generate solution files for Visual Studio",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Unreal C++ projects require:",
+                                "options": [
+                                    "Visual Studio and Unreal Engine",
+                                    "Python interpreter",
+                                    "Only Blueprints",
+                                    "Java SDK"
+                                ],
+                                "answer": "Visual Studio and Unreal Engine"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Unreal Actors and Components",
+                        "summary": "Core Unreal concepts:\n- Actor: Any object that exists in the world (player, enemy, pickup)\n- Component: Reusable functionality attached to Actors (Mesh, Collider, Audio)\n- Example:\n\n```cpp\nA door Actor with a Mesh component and a Collision component triggers events\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In Unreal, an Actor is:",
+                                "options": [
+                                    "An object in the world",
+                                    "A shader",
+                                    "An audio file",
+                                    "A texture"
+                                ],
+                                "answer": "An object in the world"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Unreal C++ Classes and Blueprints",
+                        "summary": "You can extend gameplay via:\n- C++ classes for logic and performance\n- Blueprints for visual scripting\n- Best practice: Core mechanics in C++, high-level gameplay in Blueprints\n\nExample:\n\n```cpp\nPlayer movement logic in C++, then behavior like power-ups in Blueprints.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In Unreal, Blueprints are used for:",
+                                "options": [
+                                    "Visual scripting",
+                                    "Rendering 3D models",
+                                    "Physics engine",
+                                    "Compiling shaders"
+                                ],
+                                "answer": "Visual scripting"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Unreal Event System",
+                        "summary": "Events allow Actors to respond dynamically:\n- OnBeginPlay, OnTick, OnOverlap events\n- Bind C++ functions to events\n- Example:\n\n```cpp\nTrigger door opening when player overlaps a collision box\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Unreal events like OnOverlap are used to:",
+                                "options": [
+                                    "React to interactions",
+                                    "Compile shaders",
+                                    "Load textures",
+                                    "Handle audio only"
+                                ],
+                                "answer": "React to interactions"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Custom Engine Development Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Building a Simple Rendering Engine",
+                        "summary": "Steps to create a minimal engine in C++:\n- Initialize window with SDL or GLFW\n- Set up OpenGL or DirectX context\n- Render basic shapes (triangle, cube)\n- Maintain game loop with update and render",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Minimal custom engine requires:",
+                                "options": [
+                                    "Window, render context, game loop",
+                                    "Python interpreter",
+                                    "Only audio playback",
+                                    "Tile maps only"
+                                ],
+                                "answer": "Window, render context, game loop"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Game Loop Architecture",
+                        "summary": "Structure your engine loop:\n- Handle input\n- Update game objects\n- Physics and AI updates\n- Render frame\n- Manage delta time for frame-independent movement",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Game loop typically includes:",
+                                "options": [
+                                    "Input, update, render",
+                                    "Compile, link, execute",
+                                    "Audio only",
+                                    "Texture mapping only"
+                                ],
+                                "answer": "Input, update, render"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Scene Graph for Custom Engine",
+                        "summary": "Organize objects hierarchically:\n- Parent transforms affect children\n- Efficient traversal for rendering and updates\n- Example:\n\n```cpp\nMoving a vehicle moves wheels automatically\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scene graph is used to:",
+                                "options": [
+                                    "Organize objects hierarchically",
+                                    "Play audio",
+                                    "Compile shaders",
+                                    "Handle AI"
+                                ],
+                                "answer": "Organize objects hierarchically"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Basic Physics Integration",
+                        "summary": "Integrate physics engine like Bullet:\n- Simulate rigid bodies and collisions\n- Update positions and rotations\n- Apply forces and impulses for realism",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Physics integration allows:",
+                                "options": [
+                                    "Simulating realistic movement and collisions",
+                                    "Rendering textures",
+                                    "Playing audio",
+                                    "Handling input only"
+                                ],
+                                "answer": "Simulating realistic movement and collisions"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Engine Architecture & Game Loop",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Understanding Engine Architecture",
+                        "summary": "Before coding, design your engine architecture:\n- Core subsystems: Renderer, Physics, Audio, Input, AI, Scene Management\n- Each subsystem should be modular for reusability\n- Engine manages initialization, game loop, updates, and shutdown\n\nExample Diagram:\n```\nEngine\n├── Renderer\n├── Physics\n├── Audio\n├── Input\n└── SceneManager\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Core subsystems in a game engine include:",
+                                "options": [
+                                    "Renderer, Physics, Audio, Input, SceneManager",
+                                    "Only AI",
+                                    "Shaders only",
+                                    "Tile maps only"
+                                ],
+                                "answer": "Renderer, Physics, Audio, Input, SceneManager"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating the Game Loop",
+                        "summary": "The game loop is the heartbeat of the engine:\n1. **Process Input** — Keyboard, mouse, gamepad\n2. **Update** — Game logic, physics, AI\n3. **Render** — Draw all objects to screen\n4. **Loop** — Repeat until game exit\n\nExample in C++:\n```cpp\nwhile(running){\n  processInput();\n  update(deltaTime);\n  render();\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "The main function of the game loop is:",
+                                "options": [
+                                    "Process input, update logic, render frames",
+                                    "Compile shaders",
+                                    "Load assets only",
+                                    "Play audio only"
+                                ],
+                                "answer": "Process input, update logic, render frames"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Delta Time for Frame-Independent Movement",
+                        "summary": "Use deltaTime to make movement consistent across different FPS:\n- deltaTime = time between frames\n- Multiply velocities by deltaTime\n\nExample:\n```cpp\nposition += velocity * deltaTime;\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Delta time ensures:",
+                                "options": [
+                                    "Consistent movement across frame rates",
+                                    "Faster compilation",
+                                    "Shader compilation",
+                                    "Audio playback"
+                                ],
+                                "answer": "Consistent movement across frame rates"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Windowing, Input, and Events",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating a Window",
+                        "summary": "Use libraries like SDL, GLFW, or SFML to create a window:\n- Initialize library\n- Set window size, title, and context\n- Handle events like resize or close\n\nExample with GLFW:\n```cpp\nglfwInit();\nGLFWwindow* window = glfwCreateWindow(800,600,\"My Engine\",NULL,NULL);\nglfwMakeContextCurrent(window);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Libraries like GLFW or SDL are used to:",
+                                "options": [
+                                    "Create windows and handle input",
+                                    "Load textures",
+                                    "Play audio only",
+                                    "Compile shaders"
+                                ],
+                                "answer": "Create windows and handle input"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Handling Keyboard and Mouse Input",
+                        "summary": "Poll input events in the game loop:\n- Keyboard: WASD for movement, keys for actions\n- Mouse: Movement, clicks, scroll\n- Example with GLFW:\n```cpp\nif(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) moveForward();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Keyboard and mouse input are processed:",
+                                "options": [
+                                    "Inside the game loop",
+                                    "Before compilation",
+                                    "Only in physics engine",
+                                    "Only for audio"
+                                ],
+                                "answer": "Inside the game loop"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Event-Driven System",
+                        "summary": "Implement a simple event system for decoupling:\n- Example:\n\n```cpp\nPlayer jumps → emits OnJump event → other systems react (sound, particles)\n- Use observer pattern with listeners and event dispatchers\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Event-driven systems allow:",
+                                "options": [
+                                    "Decoupled communication between subsystems",
+                                    "Faster rendering only",
+                                    "Load textures",
+                                    "Physics simulation only"
+                                ],
+                                "answer": "Decoupled communication between subsystems"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Rendering Pipeline",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Initializing OpenGL/DirectX Context",
+                        "summary": "After window creation, initialize rendering API:\n- OpenGL: glad + GLFW\n- DirectX: D3D11 or D3D12\n- Create shaders, buffers, and render loop\n- Example: Clear screen each frame\n```cpp\nglClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "OpenGL context is initialized after:",
+                                "options": [
+                                    "Creating a window",
+                                    "Loading audio",
+                                    "Handling input only",
+                                    "Physics simulation"
+                                ],
+                                "answer": "Creating a window"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Meshes, Vertex Buffers, and Shaders",
+                        "summary": "Rendering 3D objects:\n- Store vertices in Vertex Buffers\n- Use Index Buffers for efficiency\n- Apply shaders for color, lighting, and effects\n- Example:\n\n```cpp\nRender triangle or cube\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Vertex buffers are used to:",
+                                "options": [
+                                    "Store object vertices for rendering",
+                                    "Store audio",
+                                    "Handle input",
+                                    "Manage physics"
+                                ],
+                                "answer": "Store object vertices for rendering"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Scene Graph Integration with Rendering",
+                        "summary": "Scene graph organizes objects for rendering:\n- Traverse tree to render objects\n- Apply parent transforms to children\n- Example:\n\n```cpp\nRender a car with wheels moving together\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scene graph traversal is used for:",
+                                "options": [
+                                    "Rendering objects with hierarchical transforms",
+                                    "Playing audio",
+                                    "Input processing only",
+                                    "Physics updates only"
+                                ],
+                                "answer": "Rendering objects with hierarchical transforms"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Resource Management & Asset Loading",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Loading Textures and Models",
+                        "summary": "Use libraries to load assets:\n- Textures: stb_image, SOIL\n- Models: Assimp for OBJ, FBX\n- Store in engine asset manager for reuse\n- Example:\n\n```cpp\nLoad cube texture and bind to mesh\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Assimp library is used to:",
+                                "options": [
+                                    "Load 3D models",
+                                    "Load audio",
+                                    "Compile shaders",
+                                    "Handle input"
+                                ],
+                                "answer": "Load 3D models"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Asset Manager System",
+                        "summary": "Centralize asset handling:\n- Prevent multiple loads of same resource\n- Reference counting for memory management\n- Example:\n\n```cpp\nRequest a texture → if loaded, return pointer; else load and store\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Asset manager helps to:",
+                                "options": [
+                                    "Avoid duplicate loading and manage memory",
+                                    "Play audio",
+                                    "Render shaders",
+                                    "Input handling"
+                                ],
+                                "answer": "Avoid duplicate loading and manage memory"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Physics Engine Integration",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Rigid Body Physics",
+                        "summary": "Rigid bodies represent solid objects with mass, velocity, and collision detection.\n- Use Bullet or custom physics engine\n- Properties: Mass, Position, Velocity, Acceleration\n- Forces: Gravity, impulses, collisions\n\nExample in C++:\n```cpp\nRigidBody cube;\ncube.mass = 1.0f;\ncube.velocity = Vector3(0,0,0);\napplyGravity(cube, deltaTime);\nupdatePosition(cube, deltaTime);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Rigid body physics handles:",
+                                "options": [
+                                    "Solid objects with mass and collisions",
+                                    "Textures",
+                                    "Audio playback",
+                                    "Input devices"
+                                ],
+                                "answer": "Solid objects with mass and collisions"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Collision Detection & Response",
+                        "summary": "Detect and respond to collisions:\n- Bounding volumes: AABB, Sphere, OBB\n- Detect intersections between objects\n- Apply response: stop movement, bounce, or trigger events\n\nExample:\n```cpp\nif(checkCollision(cube, floor)){\n  cube.velocity.y = 0;\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "AABB is used for:",
+                                "options": [
+                                    "Fast approximate collision detection",
+                                    "Audio mixing",
+                                    "Shader compilation",
+                                    "Input polling"
+                                ],
+                                "answer": "Fast approximate collision detection"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Physics Integration into Game Loop",
+                        "summary": "Update physics each frame:\n- Update forces and velocities\n- Detect collisions\n- Integrate positions\n- Keep physics time-step consistent with deltaTime for stability",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Physics should be updated:",
+                                "options": [
+                                    "Every game loop iteration using deltaTime",
+                                    "Only once on start",
+                                    "During audio playback",
+                                    "After rendering only"
+                                ],
+                                "answer": "Every game loop iteration using deltaTime"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Audio System",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Integrating Audio Engine",
+                        "summary": "Use libraries like OpenAL, FMOD, or SDL_mixer:\n- Load audio clips\n- Play sounds on events\n- Control volume and pitch\n- Example:\n\n```cpp\nPlay jump sound when player presses space\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "OpenAL and FMOD are used for:",
+                                "options": [
+                                    "Audio playback and spatial sound",
+                                    "Texture mapping",
+                                    "Physics collisions",
+                                    "Input handling"
+                                ],
+                                "answer": "Audio playback and spatial sound"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "3D Spatial Sound",
+                        "summary": "Position sounds in 3D space:\n- Listener = camera/player\n- Source = object emitting sound\n- Sound attenuates with distance\n- Example:\n\n```cpp\nEnemy gunshot louder when closer to player\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Spatial sound in games:",
+                                "options": [
+                                    "Simulates direction and distance of audio",
+                                    "Loads textures",
+                                    "Updates physics",
+                                    "Handles input"
+                                ],
+                                "answer": "Simulates direction and distance of audio"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Particle Systems & Visual Effects",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Basic Particle System",
+                        "summary": "Particles simulate effects like fire, smoke, sparks:\n- Each particle has position, velocity, lifespan\n- Spawn multiple particles per frame\n- Update positions and render as points or sprites\n\nExample:\n```cpp\nspawnParticle(position, velocity, lifetime);\nupdateParticles(deltaTime);\nrenderParticles();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Particles are used for:",
+                                "options": [
+                                    "Visual effects like fire or smoke",
+                                    "Rendering meshes",
+                                    "Audio playback",
+                                    "Input detection"
+                                ],
+                                "answer": "Visual effects like fire or smoke"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Particle Pooling for Optimization",
+                        "summary": "Reuse particle objects instead of creating new each frame:\n- Reduces memory allocation overhead\n- Improves performance for thousands of particles\n- Example:\n\n```cpp\nMaintain a pool and recycle inactive particles\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Particle pooling helps to:",
+                                "options": [
+                                    "Reduce memory and improve performance",
+                                    "Render textures",
+                                    "Play audio",
+                                    "Compile shaders"
+                                ],
+                                "answer": "Reduce memory and improve performance"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Scripting System",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Why Scripting?",
+                        "summary": "Scripting allows high-level game logic without recompiling engine:\n- Gameplay designers can write scripts\n- Examples: Player health, AI behavior, events\n- C++ engine exposes API to scripts",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scripting in game engines allows:",
+                                "options": [
+                                    "High-level gameplay logic without recompiling",
+                                    "Rendering shaders",
+                                    "Physics integration",
+                                    "Input polling only"
+                                ],
+                                "answer": "High-level gameplay logic without recompiling"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Embedding a Scripting Language",
+                        "summary": "Popular choices: Lua, Python, AngelScript:\n- Bind C++ classes to scripting language\n- Execute scripts per frame or on events\n- Example:\n\n```cpp\nLua script controlling enemy AI\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Lua is commonly used in engines for:",
+                                "options": [
+                                    "Scripting gameplay logic",
+                                    "Rendering textures",
+                                    "Physics engine",
+                                    "Audio only"
+                                ],
+                                "answer": "Scripting gameplay logic"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Event Binding Between C++ and Scripts",
+                        "summary": "Scripts listen to events emitted from engine:\n- C++ triggers OnPlayerDeath, OnItemPickup\n- Scripts implement response logic\n- Allows flexible, modular gameplay programming",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Event binding allows scripts to:",
+                                "options": [
+                                    "Respond to engine events",
+                                    "Compile shaders",
+                                    "Load textures",
+                                    "Play audio only"
+                                ],
+                                "answer": "Respond to engine events"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Optimization Techniques",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Profiling and Bottlenecks",
+                        "summary": "Measure CPU/GPU usage to find slow subsystems:\n- Use tools like Visual Studio Profiler, RenderDoc, gDEBugger\n- Focus on heavy loops in update or render\n- Optimize physics, AI, or rendering hotspots",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Profiling helps to:",
+                                "options": [
+                                    "Identify bottlenecks in engine performance",
+                                    "Play audio",
+                                    "Render textures",
+                                    "Compile scripts"
+                                ],
+                                "answer": "Identify bottlenecks in engine performance"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Multi-threading",
+                        "summary": "Offload tasks to threads:\n- Physics, AI, and audio can run parallel\n- Avoid race conditions using mutexes or lock-free structures\n- Example:\n\n```cpp\nSeparate thread updates particle system while main thread renders\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Multi-threading in engines allows:",
+                                "options": [
+                                    "Parallel processing for performance",
+                                    "Texture loading only",
+                                    "Single-threaded rendering",
+                                    "Input polling only"
+                                ],
+                                "answer": "Parallel processing for performance"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Memory Management & Object Pooling",
+                        "summary": "Reuse objects (bullets, particles, enemies) to reduce allocation/deallocation overhead\n- Prevent memory leaks\n- Optimize cache usage for faster CPU access",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Object pooling helps:",
+                                "options": [
+                                    "Reduce memory overhead and improve performance",
+                                    "Play audio",
+                                    "Compile shaders",
+                                    "Handle input only"
+                                ],
+                                "answer": "Reduce memory overhead and improve performance"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Building a Scene Editor",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Why an Editor?",
+                        "summary": "A scene editor allows designers to create, modify, and preview game worlds without touching code:\n- Place objects in 3D space\n- Adjust transforms, lights, materials\n- Save/load scenes\n- Example:\n\n```cpp\nMove a cube in the editor and see it in the engine in real-time\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A scene editor helps:",
+                                "options": [
+                                    "Design levels without modifying code",
+                                    "Compile shaders",
+                                    "Play audio",
+                                    "Run physics only"
+                                ],
+                                "answer": "Design levels without modifying code"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating GUI for Editor",
+                        "summary": "Use libraries like ImGui for immediate-mode GUI:\n- Create windows, buttons, sliders, tree views\n- Example: Inspector window to change position, rotation, scale\n```cpp\nImGui::SliderFloat3(\"Position\", &selectedObject.position.x, -100, 100);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ImGui is used for:",
+                                "options": [
+                                    "Creating editor GUI",
+                                    "Rendering 3D meshes",
+                                    "Handling input events",
+                                    "Audio playback"
+                                ],
+                                "answer": "Creating editor GUI"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Scene Serialization",
+                        "summary": "Save and load scenes to disk:\n- Store object types, transforms, components, and assets\n- Use JSON, XML, or binary formats\n- Example:\n\n```cpp\nSave player, enemies, lights to 'scene1.json' and reload later\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scene serialization allows:",
+                                "options": [
+                                    "Saving and loading game scenes",
+                                    "Playing audio",
+                                    "Rendering shaders",
+                                    "Handling physics only"
+                                ],
+                                "answer": "Saving and loading game scenes"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Advanced Rendering Techniques",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Physically-Based Rendering (PBR)",
+                        "summary": "PBR simulates realistic lighting:\n- Materials have albedo, metallic, roughness, normal maps\n- Lighting calculations are physically correct\n- Example:\n\n```cpp\nMetal surfaces reflect light differently than wood\n- Implement shaders using PBR formulas in GLSL/HLSL\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "PBR stands for:",
+                                "options": [
+                                    "Physically-Based Rendering",
+                                    "Pixel-Based Rasterization",
+                                    "Particle Beam Rendering",
+                                    "Programmed Buffer Rotation"
+                                ],
+                                "answer": "Physically-Based Rendering"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Lighting & Shadow Mapping",
+                        "summary": "Implement real-time lighting:\n- Directional, point, and spotlights\n- Shadow maps: render depth from light perspective, compare depth in scene\n- Example:\n\n```cpp\nDynamic shadow of a moving object on terrain\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Shadow mapping is used for:",
+                                "options": [
+                                    "Creating realistic shadows",
+                                    "Playing audio",
+                                    "Handling input",
+                                    "Managing assets"
+                                ],
+                                "answer": "Creating realistic shadows"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Post-Processing Effects",
+                        "summary": "Enhance visuals after rendering:\n- Bloom, motion blur, color grading, HDR\n- Implement as screen-space passes\n- Example:\n\n```cpp\nBloom for bright lights and explosions\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Post-processing effects are applied:",
+                                "options": [
+                                    "After the main render pass",
+                                    "During physics update",
+                                    "During input handling",
+                                    "When compiling shaders"
+                                ],
+                                "answer": "After the main render pass"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — Networking & Multiplayer Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Client-Server Architecture",
+                        "summary": "Most multiplayer games use client-server:\n- Server maintains game state\n- Clients send input and receive updates\n- Example:\n\n```cpp\nPlayer moves → input sent to server → server updates world → server sends positions back to all clients\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In client-server architecture, the server:",
+                                "options": [
+                                    "Maintains game state",
+                                    "Plays music",
+                                    "Renders objects locally",
+                                    "Handles single-player input only"
+                                ],
+                                "answer": "Maintains game state"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Sending Data Over Network",
+                        "summary": "Use TCP for reliability, UDP for speed:\n- Serialize objects to bytes\n- Send positions, rotations, events\n- Example:\n\n```cpp\nSend player position 60 times per second using UDP\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "UDP is commonly used for:",
+                                "options": [
+                                    "Fast, real-time data transfer",
+                                    "Loading textures",
+                                    "Compiling shaders",
+                                    "Audio playback"
+                                ],
+                                "answer": "Fast, real-time data transfer"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Client Prediction & Lag Compensation",
+                        "summary": "Smooth multiplayer gameplay:\n- Predict movement on client before server confirmation\n- Correct discrepancies when server updates arrive\n- Example:\n\n```cpp\nPlayer movement appears smooth even with 100ms latency\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Client prediction helps to:",
+                                "options": [
+                                    "Smooth gameplay despite network latency",
+                                    "Render shadows",
+                                    "Play audio",
+                                    "Compile shaders"
+                                ],
+                                "answer": "Smooth gameplay despite network latency"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_16",
+                "title": "Module 16 — Final Project: Mini-Engine",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Project Overview",
+                        "summary": "Objective: Build a mini-game engine that integrates all systems:\n- Window creation and input handling\n- Rendering pipeline with PBR lighting\n- Physics engine with collisions\n- Audio playback and particle effects\n- Scripting for gameplay\n- Optional: Multiplayer networking\n\nOutcome: A functional engine where you can place objects, control a player, and run simple games.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "The final mini-engine project includes:",
+                                "options": [
+                                    "Rendering, physics, audio, scripting, input",
+                                    "Only audio",
+                                    "Only physics",
+                                    "Only rendering"
+                                ],
+                                "answer": "Rendering, physics, audio, scripting, input"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Integrating Subsystems",
+                        "summary": "Step-by-step integration:\n1. Initialize engine core and window\n2. Load assets with asset manager\n3. Add physics and integrate with game loop\n4. Render objects and apply PBR materials\n5. Implement audio system\n6. Bind scripting for gameplay logic\n7. Test event system and editor support",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Subsystem integration ensures:",
+                                "options": [
+                                    "All engine modules work together",
+                                    "Only rendering works",
+                                    "Only physics works",
+                                    "Audio only works"
+                                ],
+                                "answer": "All engine modules work together"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Testing and Debugging",
+                        "summary": "Test engine for:\n- Frame-rate stability\n- Physics accuracy\n- Audio triggers\n- Scripted events\n- Visual correctness (lighting, shadows, particle effects)\n\nDebug using logs, breakpoints, and profiling tools to optimize performance.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Debugging the engine helps to:",
+                                "options": [
+                                    "Fix bugs and optimize performance",
+                                    "Compile shaders",
+                                    "Load textures only",
+                                    "Play audio only"
+                                ],
+                                "answer": "Fix bugs and optimize performance"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_17",
+                "title": "Module 17 — Master Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "C++ Game Engine Master Quiz",
+                        "summary": "This quiz covers **all modules** from engine basics to advanced systems.\n- 35 questions\n- Multiple-choice\n- Tests knowledge on architecture, rendering, physics, audio, scripting, optimization, editor, and networking.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which component manages rendering in a game engine?",
+                                "options": [
+                                    "Renderer",
+                                    "Audio system",
+                                    "Physics engine",
+                                    "Input manager"
+                                ],
+                                "answer": "Renderer"
+                            },
+                            {
+                                "question": "Delta time is used for:",
+                                "options": [
+                                    "Frame-independent movement",
+                                    "Audio playback",
+                                    "Shader compilation",
+                                    "Texture loading"
+                                ],
+                                "answer": "Frame-independent movement"
+                            },
+                            {
+                                "question": "Scene graph helps to:",
+                                "options": [
+                                    "Organize objects hierarchically",
+                                    "Handle network packets",
+                                    "Play audio",
+                                    "Compile scripts"
+                                ],
+                                "answer": "Organize objects hierarchically"
+                            },
+                            {
+                                "question": "Rigid body physics requires:",
+                                "options": [
+                                    "Mass, velocity, position",
+                                    "Texture maps",
+                                    "Shaders",
+                                    "GUI"
+                                ],
+                                "answer": "Mass, velocity, position"
+                            },
+                            {
+                                "question": "Bounding volumes are used for:",
+                                "options": [
+                                    "Collision detection",
+                                    "Audio playback",
+                                    "Texture mapping",
+                                    "Scripting"
+                                ],
+                                "answer": "Collision detection"
+                            },
+                            {
+                                "question": "Which library is used for 3D model loading?",
+                                "options": [
+                                    "Assimp",
+                                    "OpenAL",
+                                    "ImGui",
+                                    "Bullet"
+                                ],
+                                "answer": "Assimp"
+                            },
+                            {
+                                "question": "Scripting allows:",
+                                "options": [
+                                    "High-level game logic without recompiling",
+                                    "Playing audio",
+                                    "Physics calculation",
+                                    "Rendering only"
+                                ],
+                                "answer": "High-level game logic without recompiling"
+                            },
+                            {
+                                "question": "Event-driven systems help:",
+                                "options": [
+                                    "Decouple subsystems",
+                                    "Compile shaders",
+                                    "Load textures",
+                                    "Play audio"
+                                ],
+                                "answer": "Decouple subsystems"
+                            },
+                            {
+                                "question": "PBR materials require:",
+                                "options": [
+                                    "Albedo, metallic, roughness, normal maps",
+                                    "Audio clips",
+                                    "Input bindings",
+                                    "Particle systems"
+                                ],
+                                "answer": "Albedo, metallic, roughness, normal maps"
+                            },
+                            {
+                                "question": "Shadow mapping is used for:",
+                                "options": [
+                                    "Creating realistic shadows",
+                                    "Playing audio",
+                                    "Handling input",
+                                    "Networking"
+                                ],
+                                "answer": "Creating realistic shadows"
+                            },
+                            {
+                                "question": "Client-server architecture maintains:",
+                                "options": [
+                                    "Game state on server",
+                                    "Textures",
+                                    "Shaders",
+                                    "Audio clips"
+                                ],
+                                "answer": "Game state on server"
+                            },
+                            {
+                                "question": "UDP is preferred for:",
+                                "options": [
+                                    "Fast real-time updates",
+                                    "Texture loading",
+                                    "Audio streaming",
+                                    "Script execution"
+                                ],
+                                "answer": "Fast real-time updates"
+                            },
+                            {
+                                "question": "Multi-threading improves:",
+                                "options": [
+                                    "Performance via parallel processing",
+                                    "Texture quality",
+                                    "Shader compilation",
+                                    "Scene serialization"
+                                ],
+                                "answer": "Performance via parallel processing"
+                            },
+                            {
+                                "question": "ImGui is used for:",
+                                "options": [
+                                    "Editor GUI",
+                                    "Rendering 3D models",
+                                    "Audio playback",
+                                    "Physics"
+                                ],
+                                "answer": "Editor GUI"
+                            },
+                            {
+                                "question": "Particle pooling helps:",
+                                "options": [
+                                    "Reduce memory allocations",
+                                    "Audio mixing",
+                                    "Shader compilation",
+                                    "Input handling"
+                                ],
+                                "answer": "Reduce memory allocations"
+                            },
+                            {
+                                "question": "Collision response may include:",
+                                "options": [
+                                    "Stopping or bouncing objects",
+                                    "Playing audio",
+                                    "Shader compilation",
+                                    "Texture loading"
+                                ],
+                                "answer": "Stopping or bouncing objects"
+                            },
+                            {
+                                "question": "Delta time is measured as:",
+                                "options": [
+                                    "Time between frames",
+                                    "Time to compile code",
+                                    "Audio duration",
+                                    "Shader execution time"
+                                ],
+                                "answer": "Time between frames"
+                            },
+                            {
+                                "question": "RigidBody integration is done in:",
+                                "options": [
+                                    "Game loop",
+                                    "Audio engine",
+                                    "Texture loader",
+                                    "Editor GUI"
+                                ],
+                                "answer": "Game loop"
+                            },
+                            {
+                                "question": "Lua scripting is used to:",
+                                "options": [
+                                    "Control gameplay logic",
+                                    "Render textures",
+                                    "Play audio",
+                                    "Physics only"
+                                ],
+                                "answer": "Control gameplay logic"
+                            },
+                            {
+                                "question": "Scene serialization uses:",
+                                "options": [
+                                    "JSON, XML, or binary formats",
+                                    "Shaders",
+                                    "Audio",
+                                    "Input"
+                                ],
+                                "answer": "JSON, XML, or binary formats"
+                            },
+                            {
+                                "question": "Asset manager ensures:",
+                                "options": [
+                                    "Single instance of resources",
+                                    "Compile shaders",
+                                    "Play audio",
+                                    "Physics calculation"
+                                ],
+                                "answer": "Single instance of resources"
+                            },
+                            {
+                                "question": "Profiler tools help:",
+                                "options": [
+                                    "Identify engine bottlenecks",
+                                    "Render meshes",
+                                    "Play audio",
+                                    "Handle input"
+                                ],
+                                "answer": "Identify engine bottlenecks"
+                            },
+                            {
+                                "question": "Physics timestep consistency ensures:",
+                                "options": [
+                                    "Stable simulation",
+                                    "Audio quality",
+                                    "Shader compilation",
+                                    "Texture mapping"
+                                ],
+                                "answer": "Stable simulation"
+                            },
+                            {
+                                "question": "Event binding allows scripts to:",
+                                "options": [
+                                    "Respond to engine events",
+                                    "Compile shaders",
+                                    "Load textures",
+                                    "Play audio"
+                                ],
+                                "answer": "Respond to engine events"
+                            },
+                            {
+                                "question": "Post-processing is applied:",
+                                "options": [
+                                    "After main render pass",
+                                    "Before physics update",
+                                    "Input polling",
+                                    "Audio playback"
+                                ],
+                                "answer": "After main render pass"
+                            },
+                            {
+                                "question": "Directional, point, and spot lights are part of:",
+                                "options": [
+                                    "Lighting system",
+                                    "Audio engine",
+                                    "Input manager",
+                                    "Physics engine"
+                                ],
+                                "answer": "Lighting system"
+                            },
+                            {
+                                "question": "Bounding box abbreviation:",
+                                "options": [
+                                    "AABB",
+                                    "FPS",
+                                    "PBR",
+                                    "GUI"
+                                ],
+                                "answer": "AABB"
+                            },
+                            {
+                                "question": "Client prediction helps:",
+                                "options": [
+                                    "Smooth network gameplay",
+                                    "Render shadows",
+                                    "Compile shaders",
+                                    "Texture loading"
+                                ],
+                                "answer": "Smooth network gameplay"
+                            },
+                            {
+                                "question": "Asset reference counting helps:",
+                                "options": [
+                                    "Memory management",
+                                    "Audio playback",
+                                    "Shader compilation",
+                                    "Input handling"
+                                ],
+                                "answer": "Memory management"
+                            },
+                            {
+                                "question": "Physics force integration updates:",
+                                "options": [
+                                    "Velocity and position",
+                                    "Audio clips",
+                                    "Shaders",
+                                    "Textures"
+                                ],
+                                "answer": "Velocity and position"
+                            },
+                            {
+                                "question": "Event-driven systems implement:",
+                                "options": [
+                                    "Observer pattern",
+                                    "Vertex buffers",
+                                    "Shaders",
+                                    "Textures"
+                                ],
+                                "answer": "Observer pattern"
+                            },
+                            {
+                                "question": "Particle systems simulate:",
+                                "options": [
+                                    "Visual effects",
+                                    "Physics only",
+                                    "Audio only",
+                                    "Input only"
+                                ],
+                                "answer": "Visual effects"
+                            },
+                            {
+                                "question": "Game loop order is:",
+                                "options": [
+                                    "Input → Update → Render",
+                                    "Render → Update → Input",
+                                    "Audio → Physics → Render",
+                                    "Textures → Shaders → Input"
+                                ],
+                                "answer": "Input → Update → Render"
+                            },
+                            {
+                                "question": "Rigid body velocity is updated by:",
+                                "options": [
+                                    "Applying forces",
+                                    "Textures",
+                                    "Shaders",
+                                    "Audio"
+                                ],
+                                "answer": "Applying forces"
+                            },
+                            {
+                                "question": "Serialization allows:",
+                                "options": [
+                                    "Saving engine state to disk",
+                                    "Playing audio",
+                                    "Rendering shadows",
+                                    "Handling input"
+                                ],
+                                "answer": "Saving engine state to disk"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

@@ -1,0 +1,79 @@
+{
+  "id": "proj_python_quiz_game",
+  "title": "Build a Quiz Game with Score Tracking",
+  "description": "Create a fun, interactive command-line quiz game. You'll learn how to manage complex data structures, handle user input, and implement game logic like scoring and timers.",
+  "category": "Python",
+  "difficulty": "Beginner",
+  "estimatedMinutes": 45,
+  "xpReward": 75,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 3,
+  "iconPath": "assets/icons/Python full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Defining the Question Data",
+      "objective": "Organize your quiz questions and answers using a list of dictionaries.",
+      "why": "In real apps, data isn't hard-coded as variables. Using a list of dictionaries makes your quiz easy to expand — you can add 100 more questions without changing a single line of your game logic code.",
+      "instruction": "Create a file named `quiz_game.py`. Define a variable `QUESTIONS` that is a list. Each item in the list should be a dictionary with keys: 'question', 'options' (a list), and 'answer'.",
+      "codeSnippet": "QUESTIONS = [\n    {\n        'question': 'Which keyword is used to define a function in Python?',\n        'options': ['func', 'def', 'define', 'function'],\n        'answer': 'def'\n    },\n    {\n        'question': 'What is the correct file extension for Python files?',\n        'options': ['.pt', '.pyt', '.py', '.python'],\n        'answer': '.py'\n    },\n    {\n        'question': 'Which data type is used to store multiple items in a single variable?',\n        'options': ['List', 'String', 'Integer', 'Float'],\n        'answer': 'List'\n    }\n]\n\ndef start_quiz():\n    print('Welcome to the Codit Python Quiz!')\n    print('-------------------------------')",
+      "expectedOutput": "Welcome to the Codit Python Quiz!\n-------------------------------",
+      "hint": "Using uppercase for variable names like QUESTIONS is a Python convention for constants (values that don't change while the program is running).",
+      "conceptsTaught": ["Dictionaries", "Lists", "Constants", "Data modeling"]
+    },
+    {
+      "id": "step_2",
+      "title": "Looping Through Questions",
+      "objective": "Use a for loop to present each question to the user one by one.",
+      "why": "Loops allow you to perform the same action multiple times. Instead of writing code for Question 1, then Question 2, then Question 3, you write the logic once and let the loop handle as many questions as you have.",
+      "instruction": "Write a loop that iterates through the `QUESTIONS` list. Inside the loop, print the question text and the multiple-choice options.",
+      "codeSnippet": "def run_quiz():\n    for i, q in enumerate(QUESTIONS, 1):\n        print(f'\\nQuestion {i}: {q[\"question\"]}')\n        for j, option in enumerate(q['options'], 1):\n            print(f'  {j}. {option}')",
+      "expectedOutput": "Question 1: Which keyword is used to define a function in Python?\n  1. func\n  2. def\n  3. define\n  4. function",
+      "hint": "The enumerate() function is very handy here — it gives you both the index (i) and the item (q) at the same time.",
+      "conceptsTaught": ["For loops", "enumerate() function", "F-strings", "Accessing dictionary values"]
+    },
+    {
+      "id": "step_3",
+      "title": "Handling User Input & Scoring",
+      "objective": "Get the user's choice, check if it's correct, and update their score.",
+      "why": "Interactivity is what makes a game. You need to capture what the user types, compare it to the correct answer, and provide immediate feedback so they can learn from their mistakes.",
+      "instruction": "Inside your loop, use `input()` to get the user's answer. Compare it to the correct answer in the dictionary. Keep a `score` variable that starts at 0 and increments for every correct answer.",
+      "codeSnippet": "def run_quiz():\n    score = 0\n    for q in QUESTIONS:\n        print(f'\\n{q[\"question\"]}')\n        user_choice = input('Your answer: ').strip()\n        \n        if user_choice.lower() == q['answer'].lower():\n            print('✅ Correct!')\n            score += 1\n        else:\n            print(f'❌ Wrong! The correct answer was: {q[\"answer\"]}')\n    return score",
+      "expectedOutput": "Your answer: def\n✅ Correct!",
+      "hint": "Using .lower() on both the user's input and the answer makes your game 'case-insensitive', so 'DEF' and 'def' both count as correct.",
+      "conceptsTaught": ["Input handling", "Conditionals (if/else)", "Arithmetic operations", "Case-insensitive comparison"]
+    },
+    {
+      "id": "step_4",
+      "title": "Adding Input Validation",
+      "objective": "Ensure the user enters a valid option to prevent the game from crashing.",
+      "why": "Users will eventually type something unexpected. Professional software must 'fail gracefully' — instead of crashing, it should tell the user what they did wrong and let them try again.",
+      "instruction": "Wrap your input logic in a `while` loop that only breaks when the user provides a valid choice (e.g., one of the options listed).",
+      "codeSnippet": "def get_user_choice(options):\n    while True:\n        choice = input('Enter your choice: ').strip()\n        if choice in options:\n            return choice\n        print(f'⚠ Please choose one of: {options}')",
+      "expectedOutput": "Enter your choice: hello\n⚠ Please choose one of: ['func', 'def', 'define', 'function']\nEnter your choice: def",
+      "hint": "The 'in' keyword is a fast way to check if a value exists within a list.",
+      "conceptsTaught": ["Input validation", "While loops", "Error prevention", "List membership"]
+    },
+    {
+      "id": "step_5",
+      "title": "Final Results and Percentage",
+      "objective": "Show the user their final score and calculate their percentage.",
+      "why": "The end of a game provides closure and a sense of achievement. Calculating a percentage gives the user a standardized metric of how well they know the material.",
+      "instruction": "After the loop finishes, print the final score and use simple math to calculate and display the percentage.",
+      "codeSnippet": "def display_results(score, total):\n    percentage = (score / total) * 100\n    print('\\n' + '=' * 30)\n    print('      QUIZ COMPLETED!')\n    print('=' * 30)\n    print(f'Score: {score}/{total}')\n    print(f'Grade: {percentage:.1f}%')\n    \n    if percentage >= 80:\n        print('Excellent work! You are a Python pro! 🐍')\n    elif percentage >= 50:\n        print('Good effort! Keep practicing.')\n    else:\n        print('Keep studying and try again!')",
+      "expectedOutput": "      QUIZ COMPLETED!\n==============================\nScore: 3/3\nGrade: 100.0%\nExcellent work! You are a Python pro! 🐍",
+      "hint": "The ':.1f' inside the f-string formats the number to exactly one decimal place.",
+      "conceptsTaught": ["Arithmetic expressions", "Float formatting", "Conditional branching", "User feedback"]
+    }
+  ],
+  "completionSummary": "Great job! You've created a complete Quiz Game. You mastered how to structure data with dictionaries, control program flow with loops, and create a resilient user interface with input validation. You can now easily turn this into a quiz for any subject by just changing the QUESTIONS list!",
+  "skillsLearned": [
+    "Data modeling with Lists and Dictionaries",
+    "Looping and iteration patterns",
+    "Interactive input and output",
+    "Case-insensitive string comparison",
+    "Input validation and error handling",
+    "Basic mathematical calculations and formatting"
+  ],
+  "nextProjectSuggestion": "proj_python_todo_manager"
+}

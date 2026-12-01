@@ -1,0 +1,835 @@
+[
+  {
+    "id": "javascript_full_course",
+    "title": "JavaScript Full Course",
+    "path": "JavaScript",
+    "level": "Beginner to Advanced",
+    "description": "The complete guide to modern JavaScript. Understand core concepts, DOM manipulation, and asynchronous programming.",
+    "imagePath": "assets/icons/javascript full course icon.png",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Introduction to JavaScript",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is JavaScript?",
+            "summary": "JavaScript is a high-level, interpreted programming language used to create dynamic and interactive web applications.\n\nIt is one of the three core technologies of the web:\n\n- HTML (structure)\n- CSS (style)\n- JavaScript (behavior)\n\nJavaScript allows developers to:\n\n- Respond to user actions (clicks, typing)\n- Update content dynamically\n- Communicate with servers (APIs)\n- Build full applications (frontend + backend with Node.js)\n\nExample:\n```javascript\n// Your first JavaScript program\nconsole.log(\"Hello, World!\");\n\n// Variables and data types\nlet greeting = \"Welcome to JavaScript!\";\nconst year = 2026;\nlet isLearning = true;\n\n// Output to console\nconsole.log(greeting);\nconsole.log(\"Year:\", year);\nconsole.log(\"Are we learning?\", isLearning);\n```\n\nKey Points:\n\n- JavaScript runs in browsers\n- It can also run on servers using Node.js\n- It is event-driven and asynchronous\n- It is one of the most popular languages in the world",
+            "resources": [],
+            "quiz": [
+              {"question": "JavaScript is mainly used for:", "options": ["Styling websites", "Adding interactivity", "Database management", "Hardware control"], "answer": "Adding interactivity"},
+              {"question": "JavaScript is one of the core web technologies along with:", "options": ["Python and C++", "HTML and CSS", "Java and SQL", "Node and React"], "answer": "HTML and CSS"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "How JavaScript Works",
+            "summary": "JavaScript runs inside a JavaScript engine. In browsers, this engine executes your code.\n\nKey Concepts:\n\n- JavaScript Engine: Executes JS code (e.g., V8 in Chrome)\n- Call Stack: Keeps track of function execution\n- Event Loop: Handles asynchronous operations\n- Web APIs: Browser features (DOM, fetch, timers)\n\nExecution Flow:\n\n1. Code enters the call stack\n2. Functions execute\n3. Async tasks go to Web APIs\n4. Event loop moves them back when ready\n\nExample - Synchronous vs Asynchronous:\n```javascript\n// Synchronous code (runs line by line)\nconsole.log(\"Start\");\nconsole.log(\"Middle\");\nconsole.log(\"End\");\n\n// Asynchronous code (with setTimeout)\nconsole.log(\"Start\");\nsetTimeout(() => {\n  console.log(\"Async callback executed!\");\n}, 1000); // Wait 1 second\nconsole.log(\"End\");\n\n// Output will be:\n// Start\n// End\n// Async callback executed! (after 1 second)\n```\n\nAnother Example - Event Loop in Action:\n```javascript\nconsole.log(\"1\");\n\nsetTimeout(() => {\n  console.log(\"2 - Timeout callback\");\n}, 0); // Even with 0 delay, it's async\n\nPromise.resolve().then(() => {\n  console.log(\"3 - Promise callback\");\n});\n\nconsole.log(\"4\");\n\n// Output: 1, 4, 3, 2\n// Promise callbacks run before setTimeout callbacks\n```\n\nKey Points:\n\n- JavaScript is single-threaded\n- Async behavior is handled by the event loop\n- Understanding this is critical for advanced coding",
+            "resources": [],
+            "quiz": [
+              {"question": "JavaScript is:", "options": ["Multi-threaded only", "Single-threaded", "Compiled only", "Hardware-based"], "answer": "Single-threaded"},
+              {"question": "Event loop handles:", "options": ["Variables", "Async operations", "Loops", "Objects"], "answer": "Async operations"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Setting Up Environment",
+            "summary": "You can run JavaScript in multiple environments.\n\n1. Browser Environment:\n\n- Open DevTools (F12 or Ctrl+Shift+I)\n- Use Console tab for quick testing\n- Perfect for beginners and web development\n\nExample - Browser Console:\n```javascript\n// Type this directly in browser console\nconsole.log(\"Hello from browser!\");\n\n// Test JavaScript features\nlet message = \"Learning JavaScript\";\nalert(message);\n\n// DOM manipulation\ndocument.body.style.backgroundColor = \"lightblue\";\n```\n\n2. Node.js Environment:\n\n- Install Node.js from nodejs.org\n- Run JavaScript files from command line\n- Great for backend development and automation\n\nExample - Node.js File:\n```javascript\n// Save as app.js and run with: node app.js\nconsole.log(\"Hello from Node.js!\");\n\n// Node.js specific features\nconst fs = require('fs');\nconst path = require('path');\n\n// File system operations\nfs.writeFileSync('hello.txt', 'Hello World!');\nconsole.log('File created successfully');\n\n// Built-in modules\nconst os = require('os');\nconsole.log('Platform:', os.platform());\nconsole.log('Node.js version:', process.version);\n```\n\n3. Online Editors:\n\n- CodePen, JSFiddle, Replit\n- No installation required\n- Great for quick experiments\n\nExample - Online Editor:\n```javascript\n// Try this in any online editor\nfunction greetUser(name) {\n  return `Welcome ${name}!`;\n}\n\nconsole.log(greetUser(\"JavaScript Learner\"));\n\n// Array methods in action\nconst numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);\nconsole.log('Original:', numbers);\nconsole.log('Doubled:', doubled);\n```\n\nKey Points:\n\n- Browser is easiest for beginners and web development\n- Node.js allows backend development and system access\n- Both use JavaScript but have different capabilities\n- Choose environment based on your project needs",
+            "resources": [],
+            "quiz": [
+              {"question": "Node.js is used for:", "options": ["Styling", "Backend JavaScript", "HTML creation", "CSS animations"], "answer": "Backend JavaScript"},
+              {"question": "DevTools console is used to:", "options": ["Style page", "Run JS code", "Create HTML", "Store data"], "answer": "Run JS code"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "First JavaScript Program",
+            "summary": "Writing your first JavaScript program helps you understand syntax and fundamental concepts.\n\nBasic Syntax Essentials:\n\n- Statements end with semicolons (optional but recommended)\n- Code executes line by line (top to bottom)\n- console.log is used for debugging and output\n- Comments help explain your code\n\nExample 1 - Hello World Program:\n```javascript\n// This is a single-line comment\n\n/* This is a multi-line comment\n   that can span multiple lines */\n\n// Basic output\nconsole.log(\"Welcome to JavaScript!\");\nconsole.log(\"Hello, World!\");\n\n// Using variables\nlet greeting = \"Hello\";\nlet target = \"World\";\nconsole.log(greeting + \", \" + target + \"!\");\n\n// Template literals (modern string formatting)\nlet name = \"Erion\";\nlet message = `Hello ${name}! Welcome to JavaScript.`;\nconsole.log(message);\n```\n\nExample 2 - Variables and Data Types:\n```javascript\n// Different ways to declare variables\nvar oldWay = \"Using var (avoid in modern JS)\";\nlet modernWay = \"Using let (preferred)\";\nconst constant = \"Using const (cannot be reassigned)\";\n\n// Data types\nlet text = \"This is a string\";           // String\nlet number = 42;                         // Number\nlet decimal = 3.14;                      // Number (decimal)\nlet isTrue = true;                       // Boolean\nlet isFalse = false;                     // Boolean\nlet nothing = null;                      // Null (intentionally empty)\nlet notDefined = undefined;              // Undefined\n\n// Arrays (lists)\nlet fruits = [\"apple\", \"banana\", \"orange\"];\nconsole.log(\"Fruits:\", fruits);\nconsole.log(\"First fruit:\", fruits[0]);\n\n// Objects (key-value pairs)\nlet person = {\n  name: \"Erion\",\n  age: 25,\n  city: \"New York\",\n  isStudent: true\n};\nconsole.log(\"Person:\", person);\nconsole.log(\"Name:\", person.name);\n```\n\nExample 3 - Basic Operations:\n```javascript\n// Arithmetic operations\nlet x = 10;\nlet y = 5;\n\nconsole.log(\"Addition:\", x + y);        // 15\nconsole.log(\"Subtraction:\", x - y);     // 5\nconsole.log(\"Multiplication:\", x * y);  // 50\nconsole.log(\"Division:\", x / y);        // 2\nconsole.log(\"Modulus (remainder):\", x % y); // 0\n\n// String operations\nlet firstName = \"John\";\nlet lastName = \"Doe\";\nlet fullName = firstName + \" \" + lastName;\nconsole.log(\"Full name:\", fullName);\n\n// Comparison operations\nconsole.log(\"10 > 5:\", 10 > 5);         // true\nconsole.log(\"10 < 5:\", 10 < 5);         // false\nconsole.log(\"10 == 10:\", 10 == 10);     // true\nconsole.log(\"10 === '10':\", 10 === '10'); // false (strict equality)\n```\n\nExample 4 - Functions:\n```javascript\n// Function declaration\nfunction greet(name) {\n  return \"Hello, \" + name + \"!\";\n}\n\n// Function call\nconsole.log(greet(\"Alice\"));\nconsole.log(greet(\"Bob\"));\n\n// Arrow function (modern syntax)\nconst add = (a, b) => a + b;\nconsole.log(\"5 + 3 =\", add(5, 3));\n\n// Function with multiple parameters\nfunction calculateArea(length, width) {\n  return length * width;\n}\n\nlet area = calculateArea(10, 5);\nconsole.log(\"Area of 10x5 rectangle:\", area);\n```\n\nKey Points:\n\n- Use `let` for variables that will change\n- Use `const` for variables that won't change\n- Add comments to explain complex code\n- Test your code frequently with console.log\n- Modern JavaScript prefers arrow functions and template literals",
+            "resources": [],
+            "quiz": [
+              {"question": "console.log is used to:", "options": ["Input data", "Display output", "Create loops", "Define variables"], "answer": "Display output"},
+              {"question": "JavaScript executes:", "options": ["Randomly", "Line by line", "Backward", "Parallel"], "answer": "Line by line"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Console and Debugging",
+            "summary": "Debugging helps find and fix errors in your code. Mastering debugging is essential for every developer.\n\nCommon Console Methods:\n\n- `console.log()` - General output and debugging\n- `console.error()` - Error messages (shown in red)\n- `console.warn()` - Warning messages (shown in yellow)\n- `console.info()` - Informational messages\n- `console.table()` - Display data in table format\n\nExample 1 - Basic Debugging:\n```javascript\n// Debugging variable values\nlet x = 10;\nlet y = 5;\nlet result = x + y;\n\nconsole.log(\"x =\", x);\nconsole.log(\"y =\", y);\nconsole.log(\"result =\", result);\n\n// Debugging function behavior\nfunction calculateTotal(price, quantity, taxRate) {\n  console.log(\"Price:\", price);\n  console.log(\"Quantity:\", quantity);\n  console.log(\"Tax Rate:\", taxRate);\n  \n  let subtotal = price * quantity;\n  console.log(\"Subtotal:\", subtotal);\n  \n  let tax = subtotal * taxRate;\n  console.log(\"Tax:\", tax);\n  \n  let total = subtotal + tax;\n  console.log(\"Total:\", total);\n  \n  return total;\n}\n\nlet total = calculateTotal(19.99, 3, 0.08);\nconsole.log(\"Final Total: $\", total.toFixed(2));\n```\n\nExample 2 - Different Console Methods:\n```javascript\n// Different types of console output\nconsole.log(\"This is a regular log message\");\nconsole.info(\"This is an informational message\");\nconsole.warn(\"This is a warning message\");\nconsole.error(\"This is an error message\");\n\n// Console with styling\nconsole.log(\"%cThis is styled text!\", \"color: blue; font-size: 20px; font-weight: bold;\");\nconsole.log(\"%cError: %cSomething went wrong!\", \"color: red; font-weight: bold;\", \"color: orange;\");\n\n// Display objects and arrays\nlet user = {\n  name: \"John Doe\",\n  age: 30,\n  email: \"john@example.com\"\n};\n\nconsole.log(\"User object:\", user);\nconsole.table(user);\n\nlet scores = [85, 92, 78, 95, 88];\nconsole.log(\"Scores array:\", scores);\nconsole.table(scores);\n```\n\nExample 3 - Debugging Loops and Conditions:\n```javascript\n// Debugging a loop\nlet numbers = [1, 2, 3, 4, 5];\nlet sum = 0;\n\nconsole.log(\"Starting loop...\");\nfor (let i = 0; i < numbers.length; i++) {\n  console.log(`Iteration ${i}: number = ${numbers[i]}`);\n  sum += numbers[i];\n  console.log(`Current sum: ${sum}`);\n}\nconsole.log(\"Final sum:\", sum);\n\n// Debugging conditional logic\nfunction checkAge(age) {\n  console.log(`Checking age: ${age}`);\n  \n  if (age < 0) {\n    console.error(\"Invalid age: negative number\");\n    return \"Invalid age\";\n  } else if (age < 18) {\n    console.warn(\"User is underage\");\n    return \"Minor\";\n  } else if (age >= 18 && age < 65) {\n    console.info(\"User is adult\");\n    return \"Adult\";\n  } else {\n    console.warn(\"User is senior citizen\");\n    return \"Senior\";\n  }\n}\n\nconsole.log(checkAge(25));\nconsole.log(checkAge(15));\nconsole.log(checkAge(70));\n```\n\nExample 4 - Finding and Fixing Bugs:\n```javascript\n// Common bug: undefined variable\nfunction calculateAverage(numbers) {\n  console.log(\"Input array:\", numbers);\n  \n  // Bug check: is array empty?\n  if (numbers.length === 0) {\n    console.error(\"Cannot calculate average of empty array\");\n    return 0;\n  }\n  \n  let sum = 0;\n  for (let i = 0; i < numbers.length; i++) {\n    console.log(`Adding ${numbers[i]} to sum`);\n    sum += numbers[i];\n  }\n  \n  console.log(`Total sum: ${sum}`);\n  console.log(`Array length: ${numbers.length}`);\n  \n  let average = sum / numbers.length;\n  console.log(`Average: ${average}`);\n  \n  return average;\n}\n\n// Test cases\nconsole.log(\"=== Test Case 1 ===\");\nlet result1 = calculateAverage([10, 20, 30]);\nconsole.log(\"Result:\", result1);\n\nconsole.log(\"\\n=== Test Case 2 (Empty Array) ===\");\nlet result2 = calculateAverage([]);\nconsole.log(\"Result:\", result2);\n\n// Debugging async code\nfunction fetchData() {\n  console.log(\"Starting data fetch...\");\n  \n  setTimeout(() => {\n    console.log(\"Data received!\");\n    let data = { id: 1, name: \"Sample Data\" };\n    console.log(\"Data:\", data);\n  }, 1000);\n  \n  console.log(\"Fetch initiated, waiting for data...\");\n}\n\nfetchData();\n```\n\nExample 5 - Browser DevTools Debugging:\n```javascript\n// Breakpoints and step-through debugging\nfunction processOrder(order) {\n  console.log(\"Processing order:\", order);\n  \n  // Set a breakpoint here in browser DevTools\n  let total = 0;\n  \n  for (let item of order.items) {\n    console.log(\"Processing item:\", item);\n    let itemTotal = item.price * item.quantity;\n    console.log(\"Item total:\", itemTotal);\n    total += itemTotal;\n  }\n  \n  console.log(\"Subtotal:\", total);\n  \n  // Apply discount if applicable\n  if (order.discountCode) {\n    console.log(\"Applying discount code:\", order.discountCode);\n    // Add breakpoint here to debug discount logic\n    let discount = total * 0.1; // 10% discount\n    total -= discount;\n    console.log(\"Discount applied:\", discount);\n  }\n  \n  console.log(\"Final total:\", total);\n  return total;\n}\n\nlet sampleOrder = {\n  id: \"ORD-001\",\n  items: [\n    { name: \"Laptop\", price: 999, quantity: 1 },\n    { name: \"Mouse\", price: 25, quantity: 2 }\n  ],\n  discountCode: \"SAVE10\"\n};\n\nprocessOrder(sampleOrder);\n```\n\nDebugging Best Practices:\n\n1. Use descriptive log messages - Explain what you're checking\n2. Log at key points - Before and after important operations\n3. Use console.table() for arrays and objects\n4. Group related logs with `console.group()` and `console.groupEnd()`\n5. Remove or comment out debug logs in production code\n6. Use browser DevTools for complex debugging\n7. Test edge cases - empty arrays, null values, etc.\n\nKey Points:\n\n- Debugging is a critical skill that saves time\n- Helps understand code behavior and flow\n- Systematic debugging approach prevents frustration\n- Good debugging habits make you a better developer",
+            "resources": [],
+            "quiz": [
+              {"question": "Debugging helps to:", "options": ["Create bugs", "Fix errors", "Write HTML", "Compile code"], "answer": "Fix errors"},
+              {"question": "console.error is used for:", "options": ["Normal output", "Errors", "Loops", "Arrays"], "answer": "Errors"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "Variables and Data Types",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Variables (var, let, const)",
+            "summary": "Variables store data values.\n\nThree ways to declare:\n\nvar: Old, function-scoped\nlet: Block-scoped, changeable\nconst: Block-scoped, not reassignable\n\nExample:\n\nlet age = 20;\nconst name = \"Erion\";\n\nKey Points:\n\n- Prefer let and const\n- Avoid var in modern JavaScript\n- const prevents reassignment, not mutation",
+            "resources": [],
+            "quiz": [
+              {"question": "Which is block-scoped?", "options": ["var", "let", "Both", "None"], "answer": "let"},
+              {"question": "const allows:", "options": ["Reassignment", "No reassignment", "Looping", "Functions"], "answer": "No reassignment"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Primitive Data Types",
+            "summary": "Primitive data types are basic types.\n\nTypes:\n\n- String\n- Number\n- Boolean\n- Null\n- Undefined\n- Symbol\n\nExample:\n\nlet name = \"JS\";\nlet age = 25;\nlet active = true;\n\nKey Points:\n\n- Immutable values\n- Stored by value",
+            "resources": [],
+            "quiz": [
+              {"question": "Which is primitive?", "options": ["Object", "Array", "String", "Function"], "answer": "String"},
+              {"question": "Boolean values are:", "options": ["Text", "Numbers", "true/false", "Objects"], "answer": "true/false"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Reference Data Types",
+            "summary": "Reference types store complex data.\n\nExamples:\n\n- Objects\n- Arrays\n- Functions\n\nExample:\n\nlet user = { name: \"Erion\" };\n\nKey Points:\n\n- Stored by reference\n- Changing one affects others referencing it",
+            "resources": [],
+            "quiz": [
+              {"question": "Reference types are stored:", "options": ["By value", "By reference", "In CPU", "In cache"], "answer": "By reference"},
+              {"question": "Which is reference type?", "options": ["Number", "Boolean", "Object", "Null"], "answer": "Object"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Dynamic Typing",
+            "summary": "JavaScript is dynamically typed.\n\nExample:\n\nlet x = 10;\nx = \"Hello\";\n\nKey Points:\n\n- Variable type can change\n- Flexible but can cause bugs",
+            "resources": [],
+            "quiz": [
+              {"question": "Dynamic typing means:", "options": ["Fixed type", "Type can change", "No variables", "Static"], "answer": "Type can change"},
+              {"question": "JS typing is:", "options": ["Static", "Dynamic", "None", "Compiled"], "answer": "Dynamic"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Type Conversion & Coercion",
+            "summary": "Type conversion changes data types.\n\nExample:\n\nNumber(\"5\") → 5\nString(10) → \"10\"\n\nCoercion happens automatically:\n\n\"5\" + 1 → \"51\"\n\nKey Points:\n\n- Explicit vs implicit conversion\n- Can cause unexpected results",
+            "resources": [],
+            "quiz": [
+              {"question": "\"5\" + 1 equals:", "options": ["6", "\"51\"", "Error", "5"], "answer": "\"51\""},
+              {"question": "Explicit conversion is:", "options": ["Automatic", "Manual", "Random", "None"], "answer": "Manual"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_3",
+        "title": "Operators",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Arithmetic Operators",
+            "summary": "Arithmetic operators are used to perform mathematical operations.\n\nOperators:\n\n+ (Addition)\n- (Subtraction)\n* (Multiplication)\n/ (Division)\n% (Modulus)\n\nExample:\n\nlet a = 10;\nlet b = 3;\n\nconsole.log(a + b); // 13\nconsole.log(a % b); // 1\n\nKey Points:\n\n- % returns remainder\n- Used in calculations and logic",
+            "resources": [],
+            "quiz": [
+              {"question": "10 % 3 equals:", "options": ["3", "1", "0", "10"], "answer": "1"},
+              {"question": "Operator for multiplication:", "options": ["+", "-", "*", "/"], "answer": "*"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Assignment Operators",
+            "summary": "Assignment operators assign values to variables.\n\nExamples:\n\n=, +=, -=, *=, /=\n\nExample:\n\nlet x = 5;\nx += 3; // x = 8\n\nKey Points:\n\n- Shortens code\n- Common in loops and calculations",
+            "resources": [],
+            "quiz": [
+              {"question": "x += 2 means:", "options": ["x = x + 2", "x = 2", "x - 2", "x * 2"], "answer": "x = x + 2"},
+              {"question": "Assignment operator is:", "options": ["==", "=", "===", "!"], "answer": "="}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Comparison Operators",
+            "summary": "Comparison operators compare values and return true or false.\n\nOperators:\n\n== (equal value)\n=== (equal value and type)\n!= (not equal)\n> < >= <=\n\nExample:\n\nconsole.log(5 == \"5\"); // true\nconsole.log(5 === \"5\"); // false\n\nKey Points:\n\n- Always prefer ===\n- Avoid unexpected coercion",
+            "resources": [],
+            "quiz": [
+              {"question": "=== checks:", "options": ["Value only", "Type only", "Both value and type", "None"], "answer": "Both value and type"},
+              {"question": "5 == \"5\" returns:", "options": ["true", "false", "error", "null"], "answer": "true"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Logical Operators",
+            "summary": "Logical operators combine conditions.\n\nOperators:\n\n&& (AND)\n|| (OR)\n! (NOT)\n\nExample:\n\nlet age = 20;\nconsole.log(age > 18 && age < 30);\n\nKey Points:\n\n- Used in conditions\n- Important for decision making",
+            "resources": [],
+            "quiz": [
+              {"question": "&& means:", "options": ["OR", "AND", "NOT", "EQUAL"], "answer": "AND"},
+              {"question": "|| means:", "options": ["AND", "OR", "NOT", "EQUAL"], "answer": "OR"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Operator Precedence",
+            "summary": "Operator precedence determines execution order.\n\nExample:\n\nlet result = 2 + 3 * 4;\nconsole.log(result); // 14\n\nKey Points:\n\n- Multiplication runs before addition\n- Use parentheses to control order",
+            "resources": [],
+            "quiz": [
+              {"question": "2 + 3 * 4 =", "options": ["20", "14", "10", "24"], "answer": "14"},
+              {"question": "Parentheses are used to:", "options": ["Ignore code", "Control order", "Create loops", "Store values"], "answer": "Control order"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "Control Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "If, Else, Else If",
+            "summary": "Conditional statements control decision making.\n\nExample:\n\nlet age = 18;\n\nif (age >= 18) {\n  console.log(\"Adult\");\n} else {\n  console.log(\"Minor\");\n}\n\nKey Points:\n\n- Executes based on condition\n- Core programming concept",
+            "resources": [],
+            "quiz": [
+              {"question": "if is used for:", "options": ["Loops", "Decisions", "Functions", "Arrays"], "answer": "Decisions"},
+              {"question": "else executes when:", "options": ["True", "False", "Always", "Never"], "answer": "False"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Switch Statements",
+            "summary": "Switch is used for multiple conditions.\n\nExample:\n\nlet day = 1;\n\nswitch(day) {\n  case 1:\n    console.log(\"Monday\");\n    break;\n}\n\nKey Points:\n\n- Cleaner than many if statements\n- break prevents fall-through",
+            "resources": [],
+            "quiz": [
+              {"question": "switch is used for:", "options": ["Loops", "Multiple conditions", "Arrays", "Objects"], "answer": "Multiple conditions"},
+              {"question": "break prevents:", "options": ["Looping", "Fall-through", "Errors", "Variables"], "answer": "Fall-through"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Ternary Operator",
+            "summary": "Short form of if-else.\n\nExample:\n\nlet age = 20;\nlet result = age >= 18 ? \"Adult\" : \"Minor\";\n\nKey Points:\n\n- Compact syntax\n- Useful for simple conditions",
+            "resources": [],
+            "quiz": [
+              {"question": "Ternary operator uses:", "options": ["if", "?", "switch", "loop"], "answer": "?"},
+              {"question": "Used for:", "options": ["Loops", "Short conditions", "Arrays", "Functions"], "answer": "Short conditions"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Truthy and Falsy Values",
+            "summary": "JavaScript treats values as true or false.\n\nFalsy values:\n\nfalse, 0, \"\", null, undefined, NaN\n\nExample:\n\nif(\"\") {\n console.log(\"Won't run\");\n}\n\nKey Points:\n\n- Important for conditions\n- Helps avoid bugs",
+            "resources": [],
+            "quiz": [
+              {"question": "Falsy value:", "options": ["1", "\"text\"", "0", "true"], "answer": "0"},
+              {"question": "Truthy value:", "options": ["0", "null", "\"hello\"", "false"], "answer": "\"hello\""}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Short-Circuit Evaluation",
+            "summary": "Logical operators stop early.\n\nExample:\n\nconsole.log(false && \"Hello\"); // false\nconsole.log(true || \"Hi\"); // true\n\nKey Points:\n\n- && stops on false\n- || stops on true",
+            "resources": [],
+            "quiz": [
+              {"question": "false && \"Hi\" returns:", "options": ["Hi", "false", "true", "null"], "answer": "false"},
+              {"question": "true || \"Hi\" returns:", "options": ["Hi", "false", "true", "null"], "answer": "true"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_5",
+        "title": "Loops",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "for Loop",
+            "summary": "for loop repeats code a set number of times.\n\nExample:\n\nfor (let i = 0; i < 5; i++) {\n  console.log(i);\n}\n\nKey Points:\n\n- Initialization, condition, increment\n- Most common loop",
+            "resources": [],
+            "quiz": [
+              {"question": "for loop is used for:", "options": ["Conditions", "Repeating code", "Functions", "Objects"], "answer": "Repeating code"},
+              {"question": "Loop starts with:", "options": ["Condition", "Initialization", "Return", "Break"], "answer": "Initialization"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "while Loop",
+            "summary": "while loop runs while condition is true.\n\nExample:\n\nlet i = 0;\nwhile(i < 5) {\n  console.log(i);\n  i++;\n}\n\nKey Points:\n\n- Condition checked first\n- Risk of infinite loops",
+            "resources": [],
+            "quiz": [
+              {"question": "while loop runs:", "options": ["Once", "Until false", "Forever", "Never"], "answer": "Until false"},
+              {"question": "Infinite loop happens when:", "options": ["Condition false", "Condition never changes", "Break used", "Return used"], "answer": "Condition never changes"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "do...while Loop",
+            "summary": "Runs at least once.\n\nExample:\n\ndo {\n console.log(\"Run\");\n} while(false);\n\nKey Points:\n\n- Executes before checking condition",
+            "resources": [],
+            "quiz": [
+              {"question": "do...while runs:", "options": ["Never", "Once at least", "Only if true", "Only twice"], "answer": "Once at least"},
+              {"question": "Condition checked:", "options": ["Before", "After", "Never", "Twice"], "answer": "After"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "break and continue",
+            "summary": "Control loop execution.\n\nbreak: stops loop\ncontinue: skips iteration\n\nExample:\n\nfor(let i=0;i<5;i++){\n if(i===2) continue;\n console.log(i);\n}\n\nKey Points:\n\n- break exits loop\n- continue skips step",
+            "resources": [],
+            "quiz": [
+              {"question": "break does:", "options": ["Skip", "Stop loop", "Repeat", "Return"], "answer": "Stop loop"},
+              {"question": "continue does:", "options": ["Stop", "Skip iteration", "Restart", "Exit"], "answer": "Skip iteration"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Nested Loops",
+            "summary": "Loops inside loops.\n\nExample:\n\nfor(let i=0;i<3;i++){\n for(let j=0;j<2;j++){\n  console.log(i,j);\n }\n}\n\nKey Points:\n\n- Used in grids, matrices\n- Can impact performance",
+            "resources": [],
+            "quiz": [
+              {"question": "Nested loop means:", "options": ["Loop inside loop", "Loop outside", "Single loop", "No loop"], "answer": "Loop inside loop"},
+              {"question": "Nested loops are used for:", "options": ["Arrays", "Grids", "Variables", "Functions"], "answer": "Grids"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Functions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Function Declaration vs Expression",
+            "summary": "Functions can be declared or assigned.\n\nExample:\n\nfunction greet() {}\n\nconst greet2 = function() {};\n\nKey Points:\n\n- Declarations are hoisted\n- Expressions are not",
+            "resources": [],
+            "quiz": [
+              {"question": "Hoisted means:", "options": ["Runs later", "Available before declaration", "Deleted", "Ignored"], "answer": "Available before declaration"},
+              {"question": "Function expression is:", "options": ["Assigned to variable", "Loop", "Condition", "Object"], "answer": "Assigned to variable"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Parameters and Return Values",
+            "summary": "Functions take input and return output.\n\nExample:\n\nfunction add(a,b){\n return a+b;\n}\n\nKey Points:\n\n- Parameters are inputs\n- return gives result",
+            "resources": [],
+            "quiz": [
+              {"question": "Parameters are:", "options": ["Outputs", "Inputs", "Loops", "Objects"], "answer": "Inputs"},
+              {"question": "return does:", "options": ["Loop", "Output value", "Input", "Stop program"], "answer": "Output value"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Arrow Functions",
+            "summary": "Shorter function syntax.\n\nExample:\n\nconst add = (a,b) => a+b;\n\nKey Points:\n\n- Cleaner syntax\n- No own this",
+            "resources": [],
+            "quiz": [
+              {"question": "Arrow functions use:", "options": ["=>", "->", "==", "::"], "answer": "=>"},
+              {"question": "Arrow functions are:", "options": ["Longer", "Shorter", "Loops", "Objects"], "answer": "Shorter"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Scope",
+            "summary": "Scope defines where variables exist.\n\nTypes:\n\n- Global\n- Local\n\nExample:\n\nlet x = 10;\n\nfunction test(){\n let y = 5;\n}\n\nKey Points:\n\n- Local variables not accessible outside\n- Global accessible everywhere",
+            "resources": [],
+            "quiz": [
+              {"question": "Local variable is:", "options": ["Global", "Inside function", "Outside", "None"], "answer": "Inside function"},
+              {"question": "Global variable is:", "options": ["Local", "Everywhere", "Hidden", "Private"], "answer": "Everywhere"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Closures",
+            "summary": "Closures allow functions to remember variables.\n\nExample:\n\nfunction outer(){\n let count=0;\n return function(){ count++; return count; }\n}\n\nKey Points:\n\n- Advanced concept\n- Used in real applications",
+            "resources": [],
+            "quiz": [
+              {"question": "Closure means:", "options": ["Loop", "Remember variables", "Delete variables", "Array"], "answer": "Remember variables"},
+              {"question": "Closures are:", "options": ["Basic", "Advanced", "Loops", "Objects"], "answer": "Advanced"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "Arrays",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Creating Arrays",
+            "summary": "Arrays are used to store multiple values in a single variable.\n\nExample:\n\nlet fruits = [\"apple\", \"banana\", \"orange\"];\n\nKey Points:\n\n- Arrays are ordered collections\n- Can store different data types\n- Index starts at 0",
+            "resources": [],
+            "quiz": [
+              {"question": "Array index starts at:", "options": ["1", "0", "-1", "2"], "answer": "0"},
+              {"question": "Arrays store:", "options": ["Single value", "Multiple values", "Functions only", "Nothing"], "answer": "Multiple values"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Accessing and Modifying Arrays",
+            "summary": "You can access elements using index.\n\nExample:\n\nlet fruits = [\"apple\", \"banana\"];\nconsole.log(fruits[0]);\n\nModify:\nfruits[1] = \"orange\";\n\nKey Points:\n\n- Use index to access\n- Arrays are mutable",
+            "resources": [],
+            "quiz": [
+              {"question": "fruits[0] gives:", "options": ["First element", "Last element", "Error", "Index"], "answer": "First element"},
+              {"question": "Arrays are:", "options": ["Immutable", "Mutable", "Static", "None"], "answer": "Mutable"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Basic Array Methods",
+            "summary": "Common methods:\n\npush() → add end\npop() → remove end\nshift() → remove start\nunshift() → add start\n\nExample:\n\nlet arr = [1,2];\narr.push(3);\n\nKey Points:\n\n- Modify arrays easily\n- Used constantly in development",
+            "resources": [],
+            "quiz": [
+              {"question": "push adds:", "options": ["Start", "End", "Middle", "None"], "answer": "End"},
+              {"question": "pop removes:", "options": ["Start", "End", "Middle", "All"], "answer": "End"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Array Iteration Methods",
+            "summary": "Methods to loop arrays:\n\nforEach()\nmap()\nfilter()\n\nExample:\n\nlet nums = [1,2,3];\nnums.map(n => n*2);\n\nKey Points:\n\n- map returns new array\n- forEach does not return\n- filter selects elements",
+            "resources": [],
+            "quiz": [
+              {"question": "map returns:", "options": ["Nothing", "New array", "Same array", "Object"], "answer": "New array"},
+              {"question": "filter does:", "options": ["Adds elements", "Selects elements", "Deletes all", "None"], "answer": "Selects elements"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Advanced Array Methods",
+            "summary": "Advanced tools:\n\nreduce()\nfind()\nsome()\nevery()\n\nExample:\n\nlet sum = [1,2,3].reduce((a,b)=>a+b,0);\n\nKey Points:\n\n- reduce combines values\n- find returns first match",
+            "resources": [],
+            "quiz": [
+              {"question": "reduce is used to:", "options": ["Loop", "Combine values", "Delete array", "Sort"], "answer": "Combine values"},
+              {"question": "find returns:", "options": ["All matches", "First match", "None", "Array"], "answer": "First match"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_8",
+        "title": "Objects",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Creating Objects",
+            "summary": "Objects store key-value pairs.\n\nExample:\n\nlet user = {\n name: \"Erion\",\n age: 20\n};\n\nKey Points:\n\n- Keys are properties\n- Values store data",
+            "resources": [],
+            "quiz": [
+              {"question": "Objects store:", "options": ["Arrays", "Key-value pairs", "Loops", "Functions"], "answer": "Key-value pairs"},
+              {"question": "Key is:", "options": ["Value", "Property name", "Function", "Loop"], "answer": "Property name"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Accessing Object Properties",
+            "summary": "Access using dot or bracket notation.\n\nExample:\n\nuser.name\nuser[\"age\"]\n\nKey Points:\n\n- Dot is simpler\n- Bracket allows dynamic keys",
+            "resources": [],
+            "quiz": [
+              {"question": "Dot notation uses:", "options": ["[]", ".", "()", "{}"], "answer": "."},
+              {"question": "Bracket notation allows:", "options": ["Static access", "Dynamic keys", "Loops", "Functions"], "answer": "Dynamic keys"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Methods in Objects",
+            "summary": "Objects can contain functions.\n\nExample:\n\nlet user = {\n greet: function(){ return \"Hi\"; }\n};\n\nKey Points:\n\n- Functions inside objects = methods\n- Used in real applications",
+            "resources": [],
+            "quiz": [
+              {"question": "Object functions are called:", "options": ["Loops", "Methods", "Variables", "Keys"], "answer": "Methods"},
+              {"question": "Methods are:", "options": ["Strings", "Functions", "Numbers", "Arrays"], "answer": "Functions"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Object Destructuring",
+            "summary": "Extract values easily.\n\nExample:\n\nlet {name, age} = user;\n\nKey Points:\n\n- Cleaner syntax\n- Modern JavaScript feature",
+            "resources": [],
+            "quiz": [
+              {"question": "Destructuring is used to:", "options": ["Delete object", "Extract values", "Loop object", "Create array"], "answer": "Extract values"},
+              {"question": "Destructuring is:", "options": ["Old feature", "Modern feature", "Loop", "Condition"], "answer": "Modern feature"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Object Methods",
+            "summary": "Useful built-in methods:\n\nObject.keys()\nObject.values()\nObject.entries()\n\nExample:\n\nObject.keys(user);\n\nKey Points:\n\n- Helps work with objects\n- Used in loops and APIs",
+            "resources": [],
+            "quiz": [
+              {"question": "Object.keys returns:", "options": ["Values", "Keys", "Entries", "Array"], "answer": "Keys"},
+              {"question": "Object.values returns:", "options": ["Keys", "Values", "Entries", "Objects"], "answer": "Values"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "DOM Manipulation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is the DOM?",
+            "summary": "DOM (Document Object Model) represents the HTML structure as objects.\n\nJavaScript can interact with it.\n\nKey Points:\n\n- DOM connects JS and HTML\n- Allows dynamic changes",
+            "resources": [],
+            "quiz": [
+              {"question": "DOM represents:", "options": ["CSS", "HTML structure", "Database", "Server"], "answer": "HTML structure"},
+              {"question": "DOM allows:", "options": ["Static pages", "Dynamic changes", "No interaction", "Compilation"], "answer": "Dynamic changes"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Selecting Elements",
+            "summary": "Select elements using:\n\ngetElementById\nquerySelector\nquerySelectorAll\n\nExample:\n\ndocument.getElementById(\"id\");\n\nKey Points:\n\n- querySelector uses CSS selectors\n- Very important skill",
+            "resources": [],
+            "quiz": [
+              {"question": "querySelector uses:", "options": ["HTML", "CSS selectors", "JS only", "None"], "answer": "CSS selectors"},
+              {"question": "getElementById selects:", "options": ["Class", "Tag", "ID", "All"], "answer": "ID"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Changing Content and Styles",
+            "summary": "Modify elements.\n\nExample:\n\nel.innerText = \"Hello\";\nel.style.color = \"red\";\n\nKey Points:\n\n- Change text\n- Change styles dynamically",
+            "resources": [],
+            "quiz": [
+              {"question": "innerText changes:", "options": ["Style", "Content", "Loop", "Object"], "answer": "Content"},
+              {"question": "style is used for:", "options": ["Content", "CSS changes", "Loops", "Arrays"], "answer": "CSS changes"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Creating and Removing Elements",
+            "summary": "You can create elements.\n\nExample:\n\nlet div = document.createElement(\"div\");\ndocument.body.appendChild(div);\n\nKey Points:\n\n- Dynamic UI creation\n- Used in apps",
+            "resources": [],
+            "quiz": [
+              {"question": "createElement creates:", "options": ["Variable", "HTML element", "Array", "Loop"], "answer": "HTML element"},
+              {"question": "appendChild adds:", "options": ["Style", "Element", "Loop", "Value"], "answer": "Element"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Traversing the DOM",
+            "summary": "Navigate DOM structure.\n\nExample:\n\nel.parentElement\nel.children\n\nKey Points:\n\n- Move between elements\n- Useful in complex UIs",
+            "resources": [],
+            "quiz": [
+              {"question": "parentElement gets:", "options": ["Child", "Parent", "Sibling", "None"], "answer": "Parent"},
+              {"question": "children returns:", "options": ["Parent", "Child elements", "Text", "None"], "answer": "Child elements"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_10",
+        "title": "Events",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Event Basics",
+            "summary": "Events are user actions.\n\nExamples:\n\nclick, input, submit\n\nKey Points:\n\n- Make apps interactive\n- Core frontend concept",
+            "resources": [],
+            "quiz": [
+              {"question": "Event example:", "options": ["Loop", "Click", "Variable", "Object"], "answer": "Click"},
+              {"question": "Events are:", "options": ["Static", "User actions", "Loops", "Arrays"], "answer": "User actions"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Event Listeners",
+            "summary": "Attach events.\n\nExample:\n\nel.addEventListener(\"click\", ()=>{});\n\nKey Points:\n\n- Preferred method\n- Can attach multiple events",
+            "resources": [],
+            "quiz": [
+              {"question": "addEventListener is used to:", "options": ["Create loop", "Attach event", "Delete element", "Style"], "answer": "Attach event"},
+              {"question": "It allows:", "options": ["One event", "Multiple events", "No events", "Static"], "answer": "Multiple events"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Common Events",
+            "summary": "Important events:\n\nclick\ninput\nsubmit\nkeydown\n\nKey Points:\n\n- Used in forms\n- Used in apps",
+            "resources": [],
+            "quiz": [
+              {"question": "input event triggers when:", "options": ["Click", "Typing", "Submit", "Load"], "answer": "Typing"},
+              {"question": "submit event is used for:", "options": ["Images", "Forms", "Loops", "Objects"], "answer": "Forms"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Event Object",
+            "summary": "Event object contains details.\n\nExample:\n\nel.addEventListener(\"click\", (e)=>{\n console.log(e.target);\n});\n\nKey Points:\n\n- Provides info about event\n- Used in advanced logic",
+            "resources": [],
+            "quiz": [
+              {"question": "e.target refers to:", "options": ["Parent", "Clicked element", "Loop", "Array"], "answer": "Clicked element"},
+              {"question": "Event object contains:", "options": ["Data", "Event details", "Loop", "Nothing"], "answer": "Event details"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Event Delegation",
+            "summary": "Handle events on parent.\n\nExample:\n\nparent.addEventListener(\"click\", e=>{\n if(e.target.tagName === \"LI\"){}\n});\n\nKey Points:\n\n- Improves performance\n- Handles dynamic elements",
+            "resources": [],
+            "quiz": [
+              {"question": "Event delegation uses:", "options": ["Child only", "Parent element", "Loop", "Object"], "answer": "Parent element"},
+              {"question": "It improves:", "options": ["Speed", "UI only", "Nothing", "Errors"], "answer": "Speed"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_11",
+        "title": "Asynchronous JavaScript",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Synchronous vs Asynchronous",
+            "summary": "JavaScript runs code line by line (synchronous), but can also handle asynchronous operations like API calls, timers, and file loading.\n\nExample:\n\nconsole.log(\"Start\");\nsetTimeout(()=> console.log(\"Async\"), 1000);\nconsole.log(\"End\");\n\nOutput:\nStart → End → Async\n\nKey Points:\n\n- Async does not block execution\n- Used in real-world apps constantly",
+            "resources": [],
+            "quiz": [
+              {"question": "Async code runs:", "options": ["Before everything", "After delay", "Blocking code", "Never"], "answer": "After delay"},
+              {"question": "JavaScript is:", "options": ["Only async", "Only sync", "Both sync and async", "None"], "answer": "Both sync and async"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Callbacks",
+            "summary": "Callbacks are functions passed as arguments.\n\nExample:\n\nfunction greet(cb){ cb(); }\ngreet(()=> console.log(\"Hello\"));\n\nKey Points:\n\n- Used in async operations\n- Can lead to callback hell",
+            "resources": [],
+            "quiz": [
+              {"question": "Callback is:", "options": ["Variable", "Function passed as argument", "Loop", "Object"], "answer": "Function passed as argument"},
+              {"question": "Callback hell is:", "options": ["Error", "Nested callbacks", "Loop", "Array"], "answer": "Nested callbacks"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Promises",
+            "summary": "Promises handle async operations.\n\nStates:\npending\nfulfilled\nrejected\n\nExample:\n\nfetch(\"url\")\n.then(res => res.json())\n.catch(err => console.log(err));\n\nKey Points:\n\n- Cleaner than callbacks\n- Chainable",
+            "resources": [],
+            "quiz": [
+              {"question": "Promise states include:", "options": ["Done", "Pending", "Start", "Loop"], "answer": "Pending"},
+              {"question": "catch handles:", "options": ["Success", "Errors", "Loops", "Arrays"], "answer": "Errors"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Async/Await",
+            "summary": "Async/await simplifies promises.\n\nExample:\n\nasync function load(){\n let res = await fetch(\"url\");\n}\n\nKey Points:\n\n- Looks synchronous\n- Easier to read",
+            "resources": [],
+            "quiz": [
+              {"question": "await is used with:", "options": ["Loops", "Promises", "Arrays", "Objects"], "answer": "Promises"},
+              {"question": "async function returns:", "options": ["Number", "Promise", "String", "Array"], "answer": "Promise"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Fetch API",
+            "summary": "Fetch is used to get data from APIs.\n\nExample:\n\nfetch(\"https://api.com\")\n.then(res => res.json())\n.then(data => console.log(data));\n\nKey Points:\n\n- Used in web apps\n- Returns promises",
+            "resources": [],
+            "quiz": [
+              {"question": "fetch returns:", "options": ["Array", "Promise", "String", "Loop"], "answer": "Promise"},
+              {"question": "res.json() does:", "options": ["Convert data", "Delete data", "Loop", "None"], "answer": "Convert data"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_12",
+        "title": "ES6+ Modern JavaScript",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Arrow Functions",
+            "summary": "Shorter function syntax.\n\nExample:\n\nconst add = (a,b) => a+b;\n\nKey Points:\n\n- Cleaner syntax\n- No own 'this'",
+            "resources": [],
+            "quiz": [
+              {"question": "Arrow functions are:", "options": ["Long", "Short syntax", "Loops", "Objects"], "answer": "Short syntax"},
+              {"question": "Arrow functions have:", "options": ["Own this", "No this", "Loop", "None"], "answer": "No this"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Spread and Rest Operators",
+            "summary": "Spread (...) expands arrays/objects.\n\nExample:\n\nlet arr2 = [...arr1];\n\nKey Points:\n\n- Copy arrays\n- Merge objects",
+            "resources": [],
+            "quiz": [
+              {"question": "Spread operator is:", "options": ["...", "==", "=>", "{}"], "answer": "..."},
+              {"question": "Used to:", "options": ["Loop", "Expand data", "Delete", "None"], "answer": "Expand data"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Template Literals",
+            "summary": "Use backticks for strings.\n\nExample:\n\n`Hello ${name}`\n\nKey Points:\n\n- Easier string formatting\n- Supports multi-line",
+            "resources": [],
+            "quiz": [
+              {"question": "Template literals use:", "options": ["\"", "'", "`", "()"], "answer": "`"},
+              {"question": "${} is used for:", "options": ["Loop", "Variables", "Arrays", "Objects"], "answer": "Variables"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Modules (import/export)",
+            "summary": "Split code into files.\n\nExample:\n\nexport function test(){}\nimport {test} from './file.js';\n\nKey Points:\n\n- Better structure\n- Reusable code",
+            "resources": [],
+            "quiz": [
+              {"question": "export is used to:", "options": ["Import code", "Share code", "Delete code", "Loop"], "answer": "Share code"},
+              {"question": "import is used to:", "options": ["Use code", "Delete code", "Loop", "None"], "answer": "Use code"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Optional Chaining & Nullish Coalescing",
+            "summary": "Safe property access.\n\nExample:\n\nuser?.name\n\nKey Points:\n\n- Prevents errors\n- Cleaner checks",
+            "resources": [],
+            "quiz": [
+              {"question": "?. prevents:", "options": ["Errors", "Loops", "Arrays", "None"], "answer": "Errors"},
+              {"question": "Nullish coalescing handles:", "options": ["null/undefined", "Loops", "Arrays", "Objects"], "answer": "null/undefined"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_13",
+        "title": "Debugging & Performance",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Common Errors",
+            "summary": "Types of errors:\n\nSyntax\nRuntime\nLogical\n\nKey Points:\n\n- Learn to read errors\n- Debug efficiently",
+            "resources": [],
+            "quiz": [
+              {"question": "Syntax error is:", "options": ["Logic issue", "Code mistake", "Runtime only", "None"], "answer": "Code mistake"},
+              {"question": "Logical error affects:", "options": ["Output", "Syntax", "Compiler", "None"], "answer": "Output"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Using Console",
+            "summary": "Console helps debug.\n\nExample:\n\nconsole.log()\nconsole.error()\n\nKey Points:\n\n- Essential tool\n- Used in development",
+            "resources": [],
+            "quiz": [
+              {"question": "console.log is used for:", "options": ["Output", "Delete", "Loop", "None"], "answer": "Output"},
+              {"question": "console.error shows:", "options": ["Errors", "Arrays", "Loops", "Objects"], "answer": "Errors"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Breakpoints",
+            "summary": "Pause execution in browser dev tools.\n\nKey Points:\n\n- Inspect variables\n- Step through code",
+            "resources": [],
+            "quiz": [
+              {"question": "Breakpoints are used to:", "options": ["Run faster", "Pause execution", "Delete code", "None"], "answer": "Pause execution"},
+              {"question": "Used in:", "options": ["Browser dev tools", "Compiler", "Database", "None"], "answer": "Browser dev tools"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Performance Optimization",
+            "summary": "Make code faster.\n\nTechniques:\n\n- Avoid unnecessary loops\n- Cache values\n\nKey Points:\n\n- Important for large apps",
+            "resources": [],
+            "quiz": [
+              {"question": "Optimization improves:", "options": ["Speed", "Errors", "Size", "None"], "answer": "Speed"},
+              {"question": "Caching avoids:", "options": ["Recalculation", "Loops", "Errors", "None"], "answer": "Recalculation"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Memory Basics",
+            "summary": "Understand memory usage.\n\nKey Points:\n\n- Avoid leaks\n- Clean unused data",
+            "resources": [],
+            "quiz": [
+              {"question": "Memory leaks cause:", "options": ["Better performance", "Slow apps", "No effect", "None"], "answer": "Slow apps"},
+              {"question": "Clean code helps:", "options": ["Memory", "Errors", "Speed", "All"], "answer": "All"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_14",
+        "title": "Best Practices",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Clean Code",
+            "summary": "Write readable code.\n\nKey Points:\n\n- Use meaningful names\n- Keep functions small",
+            "resources": [],
+            "quiz": [
+              {"question": "Clean code is:", "options": ["Readable", "Complex", "Long", "None"], "answer": "Readable"},
+              {"question": "Good names are:", "options": ["Short random", "Meaningful", "Numbers", "None"], "answer": "Meaningful"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Code Structure",
+            "summary": "Organize code into modules.\n\nKey Points:\n\n- Separation of concerns\n- Maintainability",
+            "resources": [],
+            "quiz": [
+              {"question": "Structure improves:", "options": ["Maintainability", "Errors", "Size", "None"], "answer": "Maintainability"},
+              {"question": "Modules help:", "options": ["Organize code", "Delete code", "Loop", "None"], "answer": "Organize code"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Avoiding Bad Practices",
+            "summary": "Avoid:\n\nGlobal variables\nDeep nesting\n\nKey Points:\n\n- Leads to bugs\n- Hard to maintain",
+            "resources": [],
+            "quiz": [
+              {"question": "Global variables are:", "options": ["Good", "Risky", "Required", "None"], "answer": "Risky"},
+              {"question": "Deep nesting causes:", "options": ["Clean code", "Confusion", "Speed", "None"], "answer": "Confusion"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Writing Reusable Code",
+            "summary": "Reusable code saves time.\n\nKey Points:\n\n- Functions\n- Modules\n\nUsed everywhere",
+            "resources": [],
+            "quiz": [
+              {"question": "Reusable code:", "options": ["Used once", "Used multiple times", "Deleted", "None"], "answer": "Used multiple times"},
+              {"question": "Functions help:", "options": ["Reuse", "Delete", "Loop", "None"], "answer": "Reuse"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Final Tips for Mastery",
+            "summary": "To master JS:\n\n- Build projects\n- Practice daily\n- Read code\n\nKey Points:\n\n- Experience matters most",
+            "resources": [],
+            "quiz": [
+              {"question": "Best way to learn JS:", "options": ["Reading only", "Practice", "Watching only", "None"], "answer": "Practice"},
+              {"question": "Mastery requires:", "options": ["Time", "Effort", "Practice", "All"], "answer": "All"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "javascript_final_module",
+        "title": "Course Final Quiz",
+        "lessons": [
+          {
+            "id": "js_final_quiz",
+            "title": "JavaScript Final Quiz (25 Questions)",
+            "summary": "Score 75% to pass.",
+            "resources": [],
+            "quiz": [
+              {"question": "JavaScript is:", "options": ["Compiled only", "Interpreted language", "Database", "OS"], "answer": "Interpreted language"},
+              {"question": "let is:", "options": ["Global only", "Block scoped", "Function", "None"], "answer": "Block scoped"},
+              {"question": "=== checks:", "options": ["Value only", "Value and type", "Type only", "None"], "answer": "Value and type"},
+              {"question": "Function keyword is used to:", "options": ["Loop", "Create function", "Array", "Object"], "answer": "Create function"},
+              {"question": "Array stores:", "options": ["Single value", "Multiple values", "Loop", "None"], "answer": "Multiple values"},
+              {"question": "Object stores:", "options": ["Values", "Key-value pairs", "Loops", "None"], "answer": "Key-value pairs"},
+              {"question": "DOM is used for:", "options": ["Backend", "HTML interaction", "Database", "None"], "answer": "HTML interaction"},
+              {"question": "Event example:", "options": ["Loop", "Click", "Array", "Object"], "answer": "Click"},
+              {"question": "Async code is:", "options": ["Blocking", "Non-blocking", "Loop", "None"], "answer": "Non-blocking"},
+              {"question": "Promise handles:", "options": ["Sync code", "Async code", "Loop", "Array"], "answer": "Async code"},
+              {"question": "await works with:", "options": ["Loop", "Promise", "Array", "Object"], "answer": "Promise"},
+              {"question": "fetch is used for:", "options": ["Loops", "API calls", "Objects", "None"], "answer": "API calls"},
+              {"question": "Arrow functions are:", "options": ["Long", "Short syntax", "Loop", "None"], "answer": "Short syntax"},
+              {"question": "Spread operator:", "options": ["==", "...", "=>", "{}"], "answer": "..."},
+              {"question": "Template literals use:", "options": ["\"", "'", "`", "()"], "answer": "`"},
+              {"question": "Modules improve:", "options": ["Chaos", "Structure", "Errors", "None"], "answer": "Structure"},
+              {"question": "?. prevents:", "options": ["Errors", "Loops", "Arrays", "None"], "answer": "Errors"},
+              {"question": "Syntax error is:", "options": ["Logic issue", "Code mistake", "Runtime", "None"], "answer": "Code mistake"},
+              {"question": "console.log:", "options": ["Deletes", "Outputs", "Loops", "None"], "answer": "Outputs"},
+              {"question": "Breakpoints:", "options": ["Run code", "Pause code", "Delete code", "None"], "answer": "Pause code"},
+              {"question": "Optimization improves:", "options": ["Speed", "Errors", "Size", "None"], "answer": "Speed"},
+              {"question": "Memory leaks cause:", "options": ["Speed", "Slow app", "No effect", "None"], "answer": "Slow app"},
+              {"question": "Clean code is:", "options": ["Messy", "Readable", "Long", "None"], "answer": "Readable"},
+              {"question": "Reusable code:", "options": ["Once", "Multiple times", "Never", "None"], "answer": "Multiple times"},
+              {"question": "Best way to master JS:", "options": ["Reading", "Practice", "Videos only", "None"], "answer": "Practice"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

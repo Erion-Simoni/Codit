@@ -1,0 +1,67 @@
+{
+  "id": "proj_web_markdown_blog",
+  "title": "Build a Markdown Personal Blog",
+  "description": "Create a professional blog engine that turns Markdown text files into beautiful web pages. This project teaches you how to handle complex text processing, implement a file-based CMS, and build a multi-page dynamic site.",
+  "category": "Web Development",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 120,
+  "xpReward": 175,
+  "prerequisiteCourseId": "javascript_full_course",
+  "prerequisiteModuleIndex": 5,
+  "iconPath": "assets/icons/javascript full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Setting Up the Project & Parser",
+      "objective": "Install a Markdown parsing library and set up the basic HTML structure.",
+      "why": "Markdown is the standard for developers to write content. It's much easier than writing raw HTML. By building a parser, you create a 'headless CMS' where you just drop a .md file into a folder and it becomes a blog post automatically.",
+      "instruction": "Include the `marked` library via CDN in your `index.html`. Create a simple layout with a header and a main content area where the blog post will be rendered.",
+      "codeSnippet": "<!-- HTML -->\n<script src=\"https://cdn.jsdelivr.net/npm/marked/marked.min.js\"></script>\n\n<div class=\"blog-container\">\n    <header>\n        <h1>✍️ My Dev Blog</h1>\n        <nav><a href=\"/\">Home</a></nav>\n    </header>\n    <article id=\"post-content\">\n        <!-- Parsed Markdown goes here -->\n    </article>\n</div>",
+      "expectedOutput": "A clean blog layout with a header, ready to show posts.",
+      "hint": "The 'marked' library is the same one used by GitHub to render README.md files!",
+      "conceptsTaught": ["Markdown syntax", "Library integration via CDN", "Headless CMS concept", "Article semantics"]
+    },
+    {
+      "id": "step_2",
+      "title": "Fetching Markdown Files",
+      "objective": "Use Fetch to read the raw text of a Markdown file from your server.",
+      "why": "Instead of hardcoding text into HTML, we store it in separate `.md` files. This makes it easy to update your blog without touching the code. This is the foundation of 'Static Site Generators' like Jekyll or Hugo.",
+      "instruction": "Create a folder named `posts/` and add a file `hello-world.md`. In `script.js`, write an async function that fetches this file as plain text.",
+      "codeSnippet": "async function loadPost(slug) {\n    try {\n        const response = await fetch(`posts/${slug}.md`);\n        if (!response.ok) throw new Error('Post not found');\n        \n        const markdownText = await response.text();\n        renderMarkdown(markdownText);\n    } catch (error) {\n        document.getElementById('post-content').innerHTML = `<h2>Oops! ${error.message}</h2>`;\n    }\n}",
+      "expectedOutput": "The raw markdown text is fetched and logged to the console.",
+      "hint": "A 'slug' is the URL-friendly version of a title, like 'my-first-post' instead of 'My First Post!'.",
+      "conceptsTaught": ["File-based data fetching", "Text parsing", "Error handling in fetch", "Slug architecture"]
+    },
+    {
+      "id": "step_3",
+      "title": "Rendering Markdown to HTML",
+      "objective": "Use the parser to convert the raw text into styled HTML elements.",
+      "why": "This is where the magic happens. The parser looks for patterns like `#` (h1), `**` (bold), and `-` (list) and converts them into the correct HTML tags. This separates your content (Markdown) from your presentation (CSS).",
+      "instruction": "Pass the fetched markdown text through the `marked.parse()` function and inject the result into the `#post-content` article tag.",
+      "codeSnippet": "function renderMarkdown(text) {\n    const htmlContent = marked.parse(text);\n    document.getElementById('post-content').innerHTML = htmlContent;\n}\n\n// Load a specific post on page load\nloadPost('hello-world');",
+      "expectedOutput": "Your .md file's content appears on the page, formatted correctly as headings, lists, and bold text.",
+      "hint": "Remember to add some CSS for tags like <code>, <blockquote>, and <img> to make them look as good as the text!",
+      "conceptsTaught": ["Content parsing", "Security (sanitization)", "Dynamic HTML injection", "Content vs Presentation"]
+    },
+    {
+      "id": "step_4",
+      "title": "Adding 'Frontmatter' Parsing",
+      "objective": "Extract metadata like 'Title' and 'Date' from the top of your Markdown files.",
+      "why": "Real blog posts need metadata (Title, Date, Author, Tags). Usually, this is stored at the top of the file between `---` lines. Parsing this manually allows you to update the page title and date dynamically.",
+      "instruction": "Update your `hello-world.md` to include a metadata block at the top. Write a regex to split the metadata from the content and display them separately.",
+      "codeSnippet": "/* hello-world.md example */\n---\ntitle: My First Post\ndate: 2026-05-01\n---\n# This is the actual content...\n\n/* JS Logic */\nfunction parseMetadata(rawText) {\n    const parts = rawText.split('---');\n    const metadata = {};\n    parts[1].split('\\n').forEach(line => {\n        const [key, value] = line.split(':');\n        if (key && value) metadata[key.trim()] = value.trim();\n    });\n    return { metadata, content: parts[2] };\n}",
+      "expectedOutput": "The page title and date update based on the metadata at the top of your .md file.",
+      "hint": "Frontmatter is almost always written in YAML format, but for this project, our simple key:value parser works perfectly.",
+      "conceptsTaught": ["Metadata extraction", "YAML/Frontmatter basics", "Advanced string splitting", "Dynamic metadata"]
+    }
+  ],
+  "completionSummary": "You've built a custom blog engine! You mastered file-based content management, integrated a complex text parser, and learned how to handle metadata in a professional way. This is exactly how modern documentation sites and personal developer blogs are built.",
+  "skillsLearned": [
+    "Integrating and using Markdown parsers",
+    "File-based CMS architecture",
+    "Metadata (Frontmatter) extraction and parsing",
+    "Building dynamic, content-driven web pages",
+    "Advanced string manipulation and regex"
+  ],
+  "nextProjectSuggestion": "proj_web_weather_dashboard"
+}

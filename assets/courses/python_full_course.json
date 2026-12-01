@@ -1,0 +1,1255 @@
+[
+  {
+    "id": "python_full_course",
+    "title": "Python Full Course",
+    "path": "Python",
+    "level": "Beginner to Advanced",
+    "description": "Master Python from basics to advanced. Learn syntax, data structures, OOP, and real-world scripting.",
+    "imagePath": "assets/icons/Python full course icon.png",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Introduction to Python",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Python?",
+            "summary": "Python is a high-level, interpreted programming language known for its readability and simplicity. It is widely used in web development, data science, AI, automation, and more.\n\nKey Features:\n\n- Easy to learn: Simple syntax that mimics human language\n- Interpreted: Python code is executed line by line\n- Cross-platform: Works on Windows, macOS, Linux\n- Versatile: Used for web apps, data analysis, AI, scripting, and automation\n\nExample:\n```python\nprint(\"Hello, World!\")  # Prints text to the console\n```\n\nKey Terms:\n\n- Interpreter: Program that executes Python code line by line\n- Syntax: Rules for writing Python code\n- Script: A Python file containing code to be executed",
+            "resources": [],
+            "quiz": [
+              {"question": "Python is:", "options": ["Compiled language", "Interpreted language", "Assembly language", "Machine language"], "answer": "Interpreted language"},
+              {"question": "Which of these is a Python feature?", "options": ["Difficult to learn", "Interpreted", "Works only on Windows", "Cannot be used for AI"], "answer": "Interpreted"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Installing Python and IDEs",
+            "summary": "To start programming, you need Python installed.\n\nSteps:\n\n1. Download Python from python.org\n2. Install and ensure \"Add to PATH\" is checked\n3. Choose an IDE or text editor:\n   - IDLE: Comes with Python\n   - PyCharm: Full-featured IDE\n   - VS Code: Lightweight, popular editor\n\nChecking Installation:\n```bash\npython --version  # Check installed version\n```\n\nKey Terms:\n\n- IDE (Integrated Development Environment): Software with tools for coding, testing, and debugging\n- PATH: System variable that allows running Python from the command line",
+            "resources": [],
+            "quiz": [
+              {"question": "Which command checks Python version?", "options": ["python --check", "python --version", "python -v", "python info"], "answer": "python --version"},
+              {"question": "Which of these is an IDE?", "options": ["IDLE", "Terminal", "Explorer", "Notepad"], "answer": "IDLE"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Python Syntax and Comments",
+            "summary": "Python uses indentation instead of braces {} for code blocks. Proper indentation is crucial.\n\nComments: Used for explanations and ignored by the interpreter.\n\n```python\n# This is a single-line comment\n\n\"\"\"\nThis is a \nmulti-line comment\n\"\"\"\n```\n\nKey Terms:\n\n- Indentation: Spaces or tabs at the start of a line to define code blocks\n- Comment: Text ignored by Python, used for notes",
+            "resources": [],
+            "quiz": [
+              {"question": "What is a comment in Python?", "options": ["Code executed by Python", "Text ignored by Python", "Syntax error", "Function"], "answer": "Text ignored by Python"},
+              {"question": "Python uses ___ to define blocks.", "options": ["Braces", "Indentation", "Semicolons", "Parentheses"], "answer": "Indentation"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Variables and Data Types",
+            "summary": "A variable stores data for later use. Python is dynamically typed, meaning you don't declare types explicitly.\n\nExamples:\n```python\nname = \"Alice\"        # String\nage = 25              # Integer\nheight = 5.6          # Float\nis_student = True     # Boolean\n```\n\nKey Data Types:\n\n- int: whole numbers\n- float: decimal numbers\n- str: text\n- bool: True/False\n\nKey Terms:\n\n- Dynamic typing: Type inferred automatically\n- Variable: Named storage for data",
+            "resources": [],
+            "quiz": [
+              {"question": "What type is 5.5?", "options": ["int", "float", "str", "bool"], "answer": "float"},
+              {"question": "Boolean values can be:", "options": ["0 or 1", "True or False", "Yes or No", "None"], "answer": "True or False"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Operators",
+            "summary": "Python uses operators to perform operations on data.\n\nArithmetic Operators:\n```python\nx = 5\ny = 2\nprint(x + y)  # 7\nprint(x - y)  # 3\nprint(x * y)  # 10\nprint(x / y)  # 2.5\nprint(x % y)  # 1 (modulo)\n```\n\nComparison Operators:\n```python\nx == y  # False\nx != y  # True\nx > y   # True\n```\n\nLogical Operators:\n```python\nx > 3 and y < 5  # True\nx > 3 or y < 1   # True\nnot(x > 3)       # False\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "7 % 3 equals:", "options": ["1", "2", "0", "3"], "answer": "1"},
+              {"question": "True and False is:", "options": ["True", "False", "Error", "None"], "answer": "False"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Input and Output",
+            "summary": "Use input() to get user input and print() to display output.\n\nExample:\n```python\nname = input(\"Enter your name: \")\nprint(\"Hello, \" + name)\n```\n\nConverting Types:\n```python\nage = int(input(\"Enter age: \"))\nprint(age + 5)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "How to get input from user?", "options": ["input()", "scan()", "read()", "ask()"], "answer": "input()"},
+              {"question": "int(\"5\") converts string to:", "options": ["String", "Integer", "Float", "Boolean"], "answer": "Integer"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Strings",
+            "summary": "Strings are sequences of characters. Python provides many ways to manipulate them.\n\nExamples:\n```python\ntext = \"Hello, Python!\"\nprint(len(text))        # Length\nprint(text.upper())     # Uppercase\nprint(text.lower())     # Lowercase\nprint(text[0:5])        # Slicing\nprint(text.replace(\"Python\", \"World\"))\n```\n\nKey Terms:\n\n- Indexing: Accessing a character by position\n- Slicing: Extracting a substring",
+            "resources": [],
+            "quiz": [
+              {"question": "\"Python\"[0] gives:", "options": ["P", "y", "n", "o"], "answer": "P"},
+              {"question": "len(\"Hello\") is:", "options": ["4", "5", "6", "0"], "answer": "5"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "Data Structures and Control Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Lists",
+            "summary": "A list is an ordered collection of items. Lists can hold any type of data, including numbers, strings, or even other lists.\n\nCreating a List:\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nnumbers = [1, 2, 3, 4, 5]\nmixed = [1, \"apple\", True]\n```\n\nAccessing Elements:\n```python\nprint(fruits[0])   # \"apple\" (indexing starts at 0)\nprint(fruits[-1])  # \"cherry\" (negative index = from the end)\n```\n\nModifying Lists:\n```python\nfruits.append(\"orange\")  # Add item at end\nfruits.insert(1, \"kiwi\") # Add item at position 1\nfruits.remove(\"banana\")   # Remove specific item\n```\n\nUseful Functions:\n```python\nlen(fruits)  # Number of elements\nfruits.sort() # Sort alphabetically or numerically\n```\n\nKey Terms:\n\n- Indexing: Access an item by its position\n- Mutable: Lists can be changed after creation",
+            "resources": [],
+            "quiz": [
+              {"question": "Lists are:", "options": ["Immutable", "Mutable", "Numbers only", "Strings only"], "answer": "Mutable"},
+              {"question": "fruits[-1] gives:", "options": ["First element", "Last element", "Error", "None"], "answer": "Last element"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Tuples",
+            "summary": "A tuple is similar to a list but immutable, meaning its elements cannot be changed after creation. Tuples are often used for fixed data.\n\nCreating a Tuple:\n```python\npoint = (10, 20)\ncolors = (\"red\", \"green\", \"blue\")\n```\n\nAccessing Elements:\n```python\nprint(point[0])  # 10\nprint(colors[-1]) # \"blue\"\n```\n\nWhy Use Tuples:\n\n- Safety: Prevent accidental changes\n- Faster than lists\n- Can be used as dictionary keys (lists cannot)",
+            "resources": [],
+            "quiz": [
+              {"question": "Tuples are:", "options": ["Mutable", "Immutable", "Like lists but slower", "Only numbers"], "answer": "Immutable"},
+              {"question": "Can a tuple be a dictionary key?", "options": ["Yes", "No"], "answer": "Yes"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Sets",
+            "summary": "A set is an unordered collection of unique items. Sets are useful for removing duplicates and performing mathematical operations like union, intersection, and difference.\n\nCreating a Set:\n```python\nnumbers = {1, 2, 3, 3, 4}  # Duplicate 3 removed automatically\nfruits = {\"apple\", \"banana\", \"cherry\"}\n```\n\nOperations:\n```python\na = {1, 2, 3}\nb = {3, 4, 5}\n\nprint(a.union(b))        # {1,2,3,4,5}\nprint(a.intersection(b)) # {3}\nprint(a.difference(b))   # {1,2}\n```\n\nKey Terms:\n\n- Unordered: Items have no specific position\n- Unique: No duplicates allowed",
+            "resources": [],
+            "quiz": [
+              {"question": "Sets allow:", "options": ["Duplicates", "Unique items", "Ordered access", "Indexing"], "answer": "Unique items"},
+              {"question": "a.intersection(b) returns:", "options": ["Items only in a", "Items only in b", "Items common to a and b", "All items combined"], "answer": "Items common to a and b"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Dictionaries",
+            "summary": "A dictionary stores data as key-value pairs. Keys must be unique and immutable. Dictionaries are unordered.\n\nCreating a Dictionary:\n```python\nperson = {\n    \"name\": \"Alice\",\n    \"age\": 25,\n    \"city\": \"New York\"\n}\n```\n\nAccessing Values:\n```python\nprint(person[\"name\"])  # \"Alice\"\nprint(person.get(\"age\")) # 25\n```\n\nModifying Dictionary:\n```python\nperson[\"age\"] = 26       # Update value\nperson[\"email\"] = \"a@example.com\"  # Add new key\ndel person[\"city\"]       # Remove key-value\n```\n\nUseful Methods:\n```python\nperson.keys()    # All keys\nperson.values()  # All values\nperson.items()   # All key-value pairs\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Dictionary stores data in:", "options": ["List", "Key-value pairs", "Indexed order", "Tuple"], "answer": "Key-value pairs"},
+              {"question": "Can keys be duplicated?", "options": ["Yes", "No"], "answer": "No"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "If, Elif, Else",
+            "summary": "Python uses conditional statements to make decisions based on data.\n\nExample:\n```python\nage = 18\n\nif age >= 18:\n    print(\"Adult\")\nelif age >= 13:\n    print(\"Teenager\")\nelse:\n    print(\"Child\")\n```\n\nKey Terms:\n\n- If: Executes code if condition is true\n- Elif: Executes if previous conditions were false\n- Else: Executes if all conditions are false",
+            "resources": [],
+            "quiz": [
+              {"question": "Which keyword executes when all conditions fail?", "options": ["if", "elif", "else", "case"], "answer": "else"},
+              {"question": "if age > 18 checks:", "options": ["Equality", "Greater than", "Assignment", "Less than"], "answer": "Greater than"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Loops",
+            "summary": "Loops are used to repeat actions. Python has for and while loops.\n\nFor Loop:\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(fruit)\n```\n\nWhile Loop:\n```python\ncount = 0\nwhile count < 5:\n    print(count)\n    count += 1\n```\n\nLoop Control:\n\n- break: exit loop early\n- continue: skip current iteration",
+            "resources": [],
+            "quiz": [
+              {"question": "Which loop iterates over a sequence?", "options": ["while", "for", "if", "switch"], "answer": "for"},
+              {"question": "break is used to:", "options": ["Skip iteration", "Exit loop", "Start loop", "None"], "answer": "Exit loop"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "List Comprehensions",
+            "summary": "List comprehensions provide a concise way to create lists.\n\nExample:\n```python\nnumbers = [1, 2, 3, 4, 5]\nsquares = [x**2 for x in numbers]  # [1,4,9,16,25]\n```\n\nWith Condition:\n```python\neven_squares = [x**2 for x in numbers if x % 2 == 0] # [4,16]\n```\n\nBenefits:\n\n- Shorter code\n- Faster execution\n- Cleaner syntax",
+            "resources": [],
+            "quiz": [
+              {"question": "[x*2 for x in range(5)] returns:", "options": ["[0,1,2,3,4]", "[0,2,4,6,8]", "[1,2,3,4,5]", "Error"], "answer": "[0,2,4,6,8]"},
+              {"question": "Can list comprehensions include conditions?", "options": ["Yes", "No"], "answer": "Yes"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_3",
+        "title": "Functions and Modules",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is a Function?",
+            "summary": "A function is a reusable block of code that performs a specific task. Instead of repeating code multiple times, you define it once and call it whenever needed.\n\nWhy Functions Matter:\n\n- Reduce code repetition (DRY principle - Don't Repeat Yourself)\n- Make code easier to read and maintain\n- Break complex problems into smaller parts\n\nBasic Syntax:\n```python\ndef greet():\n    print(\"Hello, welcome to Python!\")\n```\n\nCalling a Function:\n```python\ngreet()\n```\n\nKey Terms:\n\n- Function Definition: Creating a function using def\n- Function Call: Executing the function\n- Reusable Code: Code that can be used multiple times",
+            "resources": [],
+            "quiz": [
+              {"question": "Functions are used to:", "options": ["Repeat code manually", "Reuse code", "Store data", "Delete variables"], "answer": "Reuse code"},
+              {"question": "Which keyword defines a function?", "options": ["function", "def", "create", "func"], "answer": "def"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Parameters and Arguments",
+            "summary": "Functions can accept inputs called parameters. When calling the function, you pass values called arguments.\n\nExample:\n```python\ndef greet(name):\n    print(\"Hello, \" + name)\n\ngreet(\"Alice\")\n```\n\nMultiple Parameters:\n```python\ndef add(a, b):\n    print(a + b)\n\nadd(3, 5)  # Output: 8\n```\n\nKey Terms:\n\n- Parameter: Variable in function definition\n- Argument: Value passed to function",
+            "resources": [],
+            "quiz": [
+              {"question": "Parameter is:", "options": ["Value passed", "Variable in function", "Output", "Loop"], "answer": "Variable in function"},
+              {"question": "Argument is:", "options": ["Variable", "Value passed to function", "Function name", "Syntax"], "answer": "Value passed to function"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Return Values",
+            "summary": "Functions can return values using the return keyword. This allows you to store or use the result later.\n\nExample:\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(5, 3)\nprint(result)  # 8\n```\n\nImportant Notes:\n\n- return ends the function\n- A function can return multiple values\n\n```python\ndef get_user():\n    return \"Alice\", 25\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "return is used to:", "options": ["Print output", "Send value back", "Stop program", "Loop"], "answer": "Send value back"},
+              {"question": "Can a function return multiple values?", "options": ["Yes", "No"], "answer": "Yes"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Default and Keyword Arguments",
+            "summary": "Default Arguments:\nProvide default values if no argument is passed.\n\n```python\ndef greet(name=\"Guest\"):\n    print(\"Hello, \" + name)\n\ngreet()         # Hello, Guest\ngreet(\"Alice\")  # Hello, Alice\n```\n\nKeyword Arguments:\nYou can pass arguments by name (order doesn't matter).\n\n```python\ndef user_info(name, age):\n    print(name, age)\n\nuser_info(age=25, name=\"Alice\")\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Default arguments are:", "options": ["Required", "Optional values", "Errors", "Loops"], "answer": "Optional values"},
+              {"question": "Keyword arguments allow:", "options": ["Ordered input only", "Named input", "No parameters", "Faster code"], "answer": "Named input"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Variable Scope",
+            "summary": "Scope defines where a variable can be accessed.\n\nLocal Variable:\nDefined inside a function, only accessible there.\n```python\ndef my_func():\n    x = 10\n    print(x)\n```\n\nGlobal Variable:\nDefined outside, accessible everywhere.\n```python\nx = 5\n\ndef show():\n    print(x)\n```\n\nModifying Global Variable:\n```python\nx = 5\n\ndef change():\n    global x\n    x = 10\n```\n\nKey Terms:\n\n- Local Scope: Inside function\n- Global Scope: Outside function",
+            "resources": [],
+            "quiz": [
+              {"question": "Local variables exist:", "options": ["Everywhere", "Inside function only", "Outside only", "In loops"], "answer": "Inside function only"},
+              {"question": "Keyword to modify global variable:", "options": ["var", "global", "def", "set"], "answer": "global"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Lambda Functions",
+            "summary": "A lambda function is a small, one-line function without a name.\n\nSyntax:\n```python\nlambda arguments: expression\n```\n\nExample:\n```python\nadd = lambda a, b: a + b\nprint(add(3, 5))  # 8\n```\n\nUse Cases:\n\n- Short operations\n- Used with functions like map(), filter()",
+            "resources": [],
+            "quiz": [
+              {"question": "Lambda functions are:", "options": ["Named", "Anonymous", "Loops", "Classes"], "answer": "Anonymous"},
+              {"question": "Lambda is used for:", "options": ["Large programs", "Short functions", "Files", "Classes"], "answer": "Short functions"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Modules and Imports",
+            "summary": "A module is a file containing Python code (functions, variables). You can import modules to reuse code.\n\nImporting Modules:\n```python\nimport math\n\nprint(math.sqrt(16))  # 4.0\n```\n\nImport Specific Function:\n```python\nfrom math import sqrt\n\nprint(sqrt(25))\n```\n\nCustom Modules:\nYou can create your own .py file and import it.\n\nExample:\n```python\n# file: mymodule.py\ndef hello():\n    print(\"Hello from module\")\n\nimport mymodule\nmymodule.hello()\n```\n\nKey Terms:\n\n- Module: Python file with code\n- Library: Collection of modules",
+            "resources": [],
+            "quiz": [
+              {"question": "Module is:", "options": ["Function", "Python file", "Variable", "Loop"], "answer": "Python file"},
+              {"question": "import math is used to:", "options": ["Delete code", "Use external code", "Create variables", "Run loops"], "answer": "Use external code"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Built-in Functions",
+            "summary": "Python includes many built-in functions that simplify tasks.\n\nExamples:\n```python\nprint(len(\"Hello\"))   # 5\nprint(max(1, 5, 3))   # 5\nprint(min(1, 5, 3))   # 1\nprint(sum([1,2,3]))   # 6\n```\n\nType Conversion:\n```python\nint(\"5\")\nfloat(\"5.5\")\nstr(10)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "len() returns:", "options": ["Value", "Length", "Type", "Index"], "answer": "Length"},
+              {"question": "max(2,4,1) returns:", "options": ["1", "2", "4", "Error"], "answer": "4"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "Object-Oriented Programming (OOP) - Part 1",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is OOP?",
+            "summary": "Object-Oriented Programming (OOP) is a programming paradigm that organizes code using objects and classes instead of just functions and variables.\n\nThink of OOP like real life:\n\n- A Car is an object\n- It has properties (color, speed)\n- It has behaviors (drive, stop)\n\nWhy OOP is Important:\n\n- Makes code organized and modular\n- Easier to maintain and scale\n- Used in almost all large applications\n\nKey Concepts of OOP:\n\n- Classes\n- Objects\n- Encapsulation\n- Inheritance\n- Polymorphism",
+            "resources": [],
+            "quiz": [
+              {"question": "OOP organizes code using:", "options": ["Loops", "Objects and classes", "Variables only", "Files"], "answer": "Objects and classes"},
+              {"question": "OOP helps code to be:", "options": ["Longer", "Organized", "Slower", "Harder"], "answer": "Organized"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Classes and Objects",
+            "summary": "A class is a blueprint for creating objects.\nAn object is an instance of a class.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np1 = Person(\"Alice\", 25)\nprint(p1.name)\n```\n\nExplanation:\n\n- __init__ = constructor (runs when object is created)\n- self = reference to current object\n\nKey Terms:\n\n- Class: Blueprint\n- Object: Instance of class\n- Attribute: Variable inside class",
+            "resources": [],
+            "quiz": [
+              {"question": "A class is:", "options": ["Object", "Blueprint", "Function", "Loop"], "answer": "Blueprint"},
+              {"question": "self refers to:", "options": ["Function", "Current object", "Class name", "Variable"], "answer": "Current object"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Methods",
+            "summary": "A method is a function defined inside a class.\n\nExample:\n```python\nclass Car:\n    def __init__(self, brand):\n        self.brand = brand\n\n    def drive(self):\n        print(self.brand + \" is driving\")\n\ncar1 = Car(\"BMW\")\ncar1.drive()\n```\n\nKey Idea:\n\n- Methods define behavior of objects",
+            "resources": [],
+            "quiz": [
+              {"question": "Method is:", "options": ["Variable", "Function inside class", "Loop", "Module"], "answer": "Function inside class"},
+              {"question": "car1.drive() is:", "options": ["Variable", "Method call", "Class", "Error"], "answer": "Method call"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Encapsulation",
+            "summary": "Encapsulation means restricting access to certain parts of the code to protect data.\n\nPrivate Variables:\n```python\nclass Bank:\n    def __init__(self):\n        self.__balance = 1000\n\n    def get_balance(self):\n        return self.__balance\n```\n\nExplanation:\n\n- __balance is private\n- Access through method only\n\nWhy Important:\n\n- Prevents direct modification\n- Improves security",
+            "resources": [],
+            "quiz": [
+              {"question": "Encapsulation is used for:", "options": ["Speed", "Data protection", "Loops", "Printing"], "answer": "Data protection"},
+              {"question": "Private variable starts with:", "options": ["_", "__", "##", "!!"], "answer": "__"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Inheritance",
+            "summary": "Inheritance allows a class to inherit properties and methods from another class.\n\nExample:\n```python\nclass Animal:\n    def speak(self):\n        print(\"Animal speaks\")\n\nclass Dog(Animal):\n    def bark(self):\n        print(\"Dog barks\")\n\nd = Dog()\nd.speak()\nd.bark()\n```\n\nKey Terms:\n\n- Parent class (Base class)\n- Child class (Derived class)\n\nBenefits:\n\n- Code reuse\n- Less duplication",
+            "resources": [],
+            "quiz": [
+              {"question": "Inheritance allows:", "options": ["Deleting code", "Reusing code", "Slowing program", "Looping"], "answer": "Reusing code"},
+              {"question": "Child class inherits from:", "options": ["Variable", "Parent class", "Function", "Loop"], "answer": "Parent class"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Polymorphism",
+            "summary": "Polymorphism means the same method name can behave differently depending on the object.\n\nExample:\n```python\nclass Dog:\n    def speak(self):\n        print(\"Bark\")\n\nclass Cat:\n    def speak(self):\n        print(\"Meow\")\n\nfor animal in [Dog(), Cat()]:\n    animal.speak()\n```\n\nKey Idea:\n\n- Same method name -> different outputs",
+            "resources": [],
+            "quiz": [
+              {"question": "Polymorphism means:", "options": ["One behavior", "Multiple behaviors", "No behavior", "Same output"], "answer": "Multiple behaviors"},
+              {"question": "Same method name can:", "options": ["Fail", "Work differently", "Stop code", "Loop"], "answer": "Work differently"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Abstraction",
+            "summary": "Abstraction hides complex implementation and shows only essential features.\n\nExample (Concept):\nWhen you use a car, you don't need to know how the engine works - you just drive it.\n\nPython Example:\n```python\nfrom abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n```\n\nKey Idea:\n\n- Focus on what, not how",
+            "resources": [],
+            "quiz": [
+              {"question": "Abstraction hides:", "options": ["Variables", "Complexity", "Functions", "Loops"], "answer": "Complexity"},
+              {"question": "Abstract class is used to:", "options": ["Show everything", "Hide implementation", "Loop", "Print"], "answer": "Hide implementation"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Magic Methods (Dunder Methods)",
+            "summary": "Magic methods (also called dunder methods) start and end with double underscores.\n\nExamples:\n```python\n__init__   # Constructor\n__str__    # String representation\n__len__    # Length\n```\n\nExample:\n```python\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\np = Person(\"Alice\")\nprint(p)  # Calls __str__\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Magic methods start with:", "options": ["#", "__", "!!", "//"], "answer": "__"},
+              {"question": "__init__ is:", "options": ["Loop", "Constructor", "Variable", "Module"], "answer": "Constructor"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Class vs Instance Variables",
+            "summary": "Class Variable: Shared by all objects\n```python\nclass Car:\n    wheels = 4\n```\n\nInstance Variable: Unique per object\n```python\nclass Car:\n    def __init__(self, brand):\n        self.brand = brand\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Class variables are:", "options": ["Unique", "Shared", "Deleted", "Local"], "answer": "Shared"},
+              {"question": "Instance variables belong to:", "options": ["Class", "Object"], "answer": "Object"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_5",
+        "title": "Data Structures Deep Dive",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Lists (Advanced Usage)",
+            "summary": "Lists are one of the most powerful and commonly used data structures in Python. They are ordered, mutable, and allow duplicates.\n\nCreating Lists:\n```python\nnumbers = [1, 2, 3, 4]\nmixed = [1, \"hello\", 3.5, True]\n```\n\nIndexing & Slicing:\n```python\nnumbers = [10, 20, 30, 40, 50]\n\nprint(numbers[0])     # 10\nprint(numbers[-1])    # 50\nprint(numbers[1:4])   # [20, 30, 40]\n```\n\nModifying Lists:\n```python\nnumbers[0] = 100\n```\n\nCommon Methods:\n```python\nnumbers.append(60)     # Add item\nnumbers.insert(1, 15)  # Insert at index\nnumbers.remove(30)     # Remove value\nnumbers.pop()          # Remove last item\nnumbers.sort()         # Sort list\nnumbers.reverse()      # Reverse order\n```\n\nList Comprehension (VERY IMPORTANT):\n```python\nsquares = [x**2 for x in range(5)]\n# Output: [0, 1, 4, 9, 16]\n\n# With condition:\nevens = [x for x in range(10) if x % 2 == 0]\n```\n\nNested Lists:\n```python\nmatrix = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9]\n]\n\nprint(matrix[1][2])  # 6\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "What does numbers[-1] return?", "options": ["First element", "Last element", "Error", "None"], "answer": "Last element"},
+              {"question": "List comprehension creates:", "options": ["Dictionaries", "Lists concisely", "Files", "Classes"], "answer": "Lists concisely"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Tuples (Deep Dive)",
+            "summary": "Tuples are similar to lists, but they are immutable (cannot be changed after creation).\n\nCreating Tuples:\n```python\nmy_tuple = (1, 2, 3)\nsingle = (5,)  # IMPORTANT: comma needed\n```\n\nAccessing Elements:\n```python\nprint(my_tuple[0])\n```\n\nTuple Packing & Unpacking:\n```python\nperson = (\"John\", 25)\n\nname, age = person\n\nprint(name)  # John\nprint(age)   # 25\n```\n\nWhy Use Tuples:\n\n- Faster than lists\n- Safer (cannot be modified)\n- Used for fixed data\n\nTuple Methods:\n```python\nnumbers = (1, 2, 2, 3)\n\nprint(numbers.count(2))\nprint(numbers.index(3))\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Tuples are:", "options": ["Mutable", "Immutable", "Dynamic", "None"], "answer": "Immutable"},
+              {"question": "Single item tuple needs:", "options": ["Parentheses only", "Comma", "Brackets", "Semicolon"], "answer": "Comma"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Sets (Deep Dive)",
+            "summary": "Sets are unordered collections of unique elements.\n\nCreating Sets:\n```python\nmy_set = {1, 2, 3, 3}\nprint(my_set)  # {1, 2, 3}\n```\n\nAdding & Removing:\n```python\nmy_set.add(4)\nmy_set.remove(2)\n```\n\nSet Operations:\n```python\na = {1, 2, 3}\nb = {3, 4, 5}\n\nprint(a.union(b))        # {1,2,3,4,5}\nprint(a.intersection(b)) # {3}\nprint(a.difference(b))   # {1,2}\n```\n\nUse Cases:\n\n- Removing duplicates\n- Membership testing (very fast)",
+            "resources": [],
+            "quiz": [
+              {"question": "Sets allow duplicates?", "options": ["Yes", "No"], "answer": "No"},
+              {"question": "Set lookup is:", "options": ["Slow O(n)", "Fast O(1)", "Medium", "Variable"], "answer": "Fast O(1)"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Dictionaries (Deep Dive)",
+            "summary": "Dictionaries store data as key-value pairs.\n\nCreating Dictionaries:\n```python\nperson = {\n    \"name\": \"Alice\",\n    \"age\": 25,\n    \"city\": \"Paris\"\n}\n```\n\nAccessing Values:\n```python\nprint(person[\"name\"])\nprint(person.get(\"age\"))\n```\n\nModifying:\n```python\nperson[\"age\"] = 26\nperson[\"email\"] = \"alice@email.com\"\n```\n\nRemoving Items:\n```python\nperson.pop(\"city\")\ndel person[\"age\"]\n```\n\nLooping Through Dictionary:\n```python\nfor key, value in person.items():\n    print(key, value)\n```\n\nDictionary Comprehension:\n```python\nsquares = {x: x**2 for x in range(5)}\n```\n\nNested Dictionaries:\n```python\nusers = {\n    \"user1\": {\"name\": \"Alice\", \"age\": 25},\n    \"user2\": {\"name\": \"Bob\", \"age\": 30}\n}\n\nprint(users[\"user1\"][\"name\"])\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Dictionary keys must be:", "options": ["Mutable", "Immutable", "Lists", "Any type"], "answer": "Immutable"},
+              {"question": "person.items() returns:", "options": ["Only keys", "Only values", "Key-value pairs", "Length"], "answer": "Key-value pairs"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Choosing the Right Data Structure",
+            "summary": "Understanding when to use each structure is critical.\n\nComparison Table:\n\n| Type   | Ordered | Mutable | Allows Duplicates |\n|--------|---------|---------|-------------------|\n| List   | Yes     | Yes     | Yes               |\n| Tuple  | Yes     | No      | Yes               |\n| Set    | No      | Yes     | No                |\n| Dict   | Yes*    | Yes     | Keys No           |\n\n*Python 3.7+\n\nWhen to Use:\n\n- List: ordered collection (most common)\n- Tuple: fixed data (coordinates, constants)\n- Set: unique values, fast lookup\n- Dict: structured data (JSON-like)\n\nReal-World Example:\n```python\nstudents = [\n    {\"name\": \"John\", \"grade\": 90},\n    {\"name\": \"Anna\", \"grade\": 95}\n]\n```\n\nThis combines: List + Dictionary (very common pattern)",
+            "resources": [],
+            "quiz": [
+              {"question": "For fixed data (coordinates), use:", "options": ["List", "Tuple", "Set", "Dict"], "answer": "Tuple"},
+              {"question": "For unique values with fast lookup, use:", "options": ["List", "Tuple", "Set", "Dict"], "answer": "Set"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Data Structure Performance",
+            "summary": "Understanding performance helps you write better code.\n\nBig Ideas:\n\n- List search -> slow (O(n))\n- Set lookup -> fast (O(1))\n- Dictionary lookup -> fast (O(1))\n\nExample:\n```python\nnumbers = list(range(1000000))\nprint(999999 in numbers)  # slow\n\nnumbers_set = set(numbers)\nprint(999999 in numbers_set)  # fast\n```\n\nWhy?\n\n- Lists scan elements one by one\n- Sets use hashing (very fast lookup)\n\nKey Concept:\n\n👉 Choosing the right data structure = faster programs",
+            "resources": [],
+            "quiz": [
+              {"question": "Which has O(1) lookup?", "options": ["List", "Set", "String", "Both B and D"], "answer": "Both B and D"},
+              {"question": "List search is:", "options": ["Fast", "Slow O(n)", "Medium", "Instant"], "answer": "Slow O(n)"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Functions Deep Dive and Advanced Concepts",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Functions (Full Understanding)",
+            "summary": "A function is a block of reusable code that performs a specific task.\n\nBasic Function Syntax:\n```python\ndef greet():\n    print(\"Hello!\")\n\ngreet()\n```\n\nFunctions with Parameters:\n```python\ndef greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Alice\")\n```\n\nReturn Values (VERY IMPORTANT):\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(5, 3)\nprint(result)\n```\n\n👉 return sends data back from the function\n\nWhy Functions Matter:\n\n- Reusability\n- Cleaner code\n- Easier debugging\n- Modular programming",
+            "resources": [],
+            "quiz": [
+              {"question": "return is used to:", "options": ["Print", "Send data back", "Loop", "Import"], "answer": "Send data back"},
+              {"question": "Functions provide:", "options": ["Reusability", "Complexity", "Errors", "Slow code"], "answer": "Reusability"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Default and Keyword Arguments",
+            "summary": "Default Arguments:\n```python\ndef greet(name=\"Guest\"):\n    print(\"Hello\", name)\n\ngreet()         # Hello Guest\ngreet(\"John\")   # Hello John\n```\n\nKeyword Arguments:\n```python\ndef introduce(name, age):\n    print(name, age)\n\nintroduce(age=25, name=\"Alice\")\n```\n\nMixing Arguments:\n```python\ndef func(a, b=10):\n    print(a, b)\n\nfunc(5)       # 5 10\nfunc(5, 20)   # 5 20\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Default args are:", "options": ["Required", "Optional", "Error", "Loop"], "answer": "Optional"},
+              {"question": "Keyword args allow:", "options": ["Any order", "Fixed order", "No order", "Random"], "answer": "Any order"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "*args and **kwargs",
+            "summary": "These allow functions to accept any number of arguments.\n\n*args (Multiple Positional Arguments):\n```python\ndef add(*numbers):\n    return sum(numbers)\n\nprint(add(1, 2, 3, 4))\n```\n\n**kwargs (Multiple Keyword Arguments):\n```python\ndef print_info(**data):\n    for key, value in data.items():\n        print(key, value)\n\nprint_info(name=\"Alice\", age=25)\n```\n\nCombined:\n```python\ndef func(*args, **kwargs):\n    print(args)\n    print(kwargs)\n```\n\nKey Concept:\n\n- *args -> tuple\n- **kwargs -> dictionary",
+            "resources": [],
+            "quiz": [
+              {"question": "*args becomes a:", "options": ["List", "Tuple", "Dict", "Set"], "answer": "Tuple"},
+              {"question": "**kwargs becomes a:", "options": ["List", "Tuple", "Dict", "Set"], "answer": "Dict"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Lambda Functions (Advanced)",
+            "summary": "Lambda functions are small, one-line functions.\n\nSyntax:\n```python\nlambda arguments: expression\n```\n\nExamples:\n```python\nadd = lambda a, b: a + b\nprint(add(2, 3))\n```\n\nWith map():\n```python\nnumbers = [1, 2, 3]\nsquares = list(map(lambda x: x**2, numbers))\n```\n\nWith filter():\n```python\nnumbers = [1, 2, 3, 4]\nevens = list(filter(lambda x: x % 2 == 0, numbers))\n```\n\nWhen to Use:\n\n- Simple operations\n- Short, temporary functions",
+            "resources": [],
+            "quiz": [
+              {"question": "Lambda is a:", "options": ["Large function", "One-line function", "Module", "Class"], "answer": "One-line function"},
+              {"question": "filter() with lambda returns:", "options": ["All items", "Filtered items", "Mapped items", "None"], "answer": "Filtered items"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Scope (CRITICAL CONCEPT)",
+            "summary": "Scope determines where a variable can be accessed.\n\nLocal Scope:\n```python\ndef func():\n    x = 10\n    print(x)\n```\n\nGlobal Scope:\n```python\nx = 5\n\ndef func():\n    print(x)\n```\n\nModifying Global Variables:\n```python\nx = 5\n\ndef func():\n    global x\n    x = 10\n```\n\nLEGB Rule (VERY IMPORTANT):\n\nPython searches variables in this order:\n\n1. Local\n2. Enclosing\n3. Global\n4. Built-in",
+            "resources": [],
+            "quiz": [
+              {"question": "LEGB stands for:", "options": ["Local, Enclosing, Global, Built-in", "List, Etc, Global, Built", "Local, External, General, Basic"], "answer": "Local, Enclosing, Global, Built-in"},
+              {"question": "To modify global var, use:", "options": ["var", "global", "def", "set"], "answer": "global"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Recursion",
+            "summary": "Recursion is when a function calls itself.\n\nExample: Factorial\n```python\ndef factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n```\n\nKey Concepts:\n\n- Base case -> stops recursion\n- Recursive case -> repeats\n\nWarning:\n\n- Too much recursion -> stack overflow",
+            "resources": [],
+            "quiz": [
+              {"question": "Recursion is when a function:", "options": ["Calls another", "Calls itself", "Stops", "Loops"], "answer": "Calls itself"},
+              {"question": "What stops recursion?", "options": ["Base case", "Recursive case", "Return", "Print"], "answer": "Base case"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Docstrings and Documentation",
+            "summary": "Docstrings describe what a function does.\n\nExample:\n```python\ndef add(a, b):\n    \"\"\"\n    Adds two numbers and returns the result.\n    \"\"\"\n    return a + b\n```\n\nAccessing Docstring:\n```python\nprint(add.__doc__)\n```\n\nWhy Important:\n\n- Helps others understand your code\n- Used in professional development",
+            "resources": [],
+            "quiz": [
+              {"question": "Docstrings help:", "options": ["Speed up code", "Document code", "Create errors", "Delete files"], "answer": "Document code"},
+              {"question": "Access docstring via:", "options": ["__doc__", "doc()", "help()", "info"], "answer": "__doc__"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Type Hints (Modern Python)",
+            "summary": "Type hints specify expected data types.\n\nExample:\n```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```\n\nBenefits:\n\n- Better readability\n- Helps IDEs detect errors\n- Used in large projects",
+            "resources": [],
+            "quiz": [
+              {"question": "Type hints improve:", "options": ["Speed", "Readability", "Errors", "Loops"], "answer": "Readability"},
+              {"question": "Type hints are used in:", "options": ["Small scripts", "Large projects", "Games only", "Web only"], "answer": "Large projects"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Higher-Order Functions",
+            "summary": "In Python, functions can:\n\n- Be passed as arguments\n- Be returned from other functions\n\nExample:\n```python\ndef greet():\n    return \"Hello\"\n\ndef call_func(func):\n    print(func())\n\ncall_func(greet)\n```\n\nReturning Functions:\n```python\ndef outer():\n    def inner():\n        return \"Inside\"\n    return inner\n\nf = outer()\nprint(f())\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Higher-order functions can:", "options": ["Only call functions", "Pass/return functions", "Only define functions", "Delete functions"], "answer": "Pass/return functions"},
+              {"question": "Functions are:", "options": ["First-class citizens", "Second-class", "Not objects", "Static"], "answer": "First-class citizens"}
+            ]
+          },
+          {
+            "id": "lesson_10",
+            "title": "Closures",
+            "summary": "A closure is a function that remembers variables from its outer scope.\n\nExample:\n```python\ndef outer(x):\n    def inner(y):\n        return x + y\n    return inner\n\nadd5 = outer(5)\nprint(add5(3))  # 8\n```\n\nWhy Important:\n\n- Used in advanced programming\n- Helps build decorators",
+            "resources": [],
+            "quiz": [
+              {"question": "Closure remembers variables from:", "options": ["Inner scope", "Outer scope", "Global scope", "Any scope"], "answer": "Outer scope"},
+              {"question": "Closures help build:", "options": ["Loops", "Decorators", "Imports", "Exceptions"], "answer": "Decorators"}
+            ]
+          },
+          {
+            "id": "lesson_11",
+            "title": "Decorators (VERY IMPORTANT)",
+            "summary": "Decorators allow you to modify behavior of functions.\n\nBasic Example:\n```python\ndef decorator(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n        print(\"After\")\n    return wrapper\n```\n\nUsing Decorator:\n```python\n@decorator\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()\n```\n\nReal Use Cases:\n\n- Logging\n- Authentication\n- Performance tracking",
+            "resources": [],
+            "quiz": [
+              {"question": "Decorators modify:", "options": ["Variables", "Function behavior", "Classes", "Files"], "answer": "Function behavior"},
+              {"question": "Decorator syntax uses:", "options": ["#", "@", "!", "$"], "answer": "@"}
+            ]
+          },
+          {
+            "id": "lesson_12",
+            "title": "Generators",
+            "summary": "Generators produce values one at a time using yield.\n\nExample:\n```python\ndef count_up(n):\n    for i in range(n):\n        yield i\n\nfor num in count_up(5):\n    print(num)\n```\n\nGenerator vs List:\n\n- List -> stores all values\n- Generator -> generates on demand\n\nKey Benefit:\n\n👉 Saves memory (important for large data)",
+            "resources": [],
+            "quiz": [
+              {"question": "Generators use:", "options": ["return", "yield", "print", "output"], "answer": "yield"},
+              {"question": "Generators save:", "options": ["Time", "Memory", "CPU", "Disk"], "answer": "Memory"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "File Handling, Errors and Debugging",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "File Handling Basics",
+            "summary": "File handling allows your program to store and retrieve data from your computer.\n\nOpening a File:\n```python\nfile = open(\"example.txt\", \"r\")\n```\n\nModes:\n\n- \"r\" -> read\n- \"w\" -> write (overwrites file)\n- \"a\" -> append\n- \"x\" -> create new file\n\nReading a File:\n```python\ncontent = file.read()\nprint(content)\n```\n\nClosing a File:\n```python\nfile.close()\n```\n\nImportant Concept:\n\n👉 Always close files to avoid memory issues",
+            "resources": [],
+            "quiz": [
+              {"question": "Which mode opens a file for reading?", "options": ["r", "w", "a", "x"], "answer": "r"},
+              {"question": "Why close files after use?", "options": ["Speed up program", "Avoid memory issues", "Delete file", "Encrypt data"], "answer": "Avoid memory issues"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Using with Statement (Best Practice)",
+            "summary": "Using with automatically closes the file.\n\nExample:\n```python\nwith open(\"example.txt\", \"r\") as file:\n    content = file.read()\n    print(content)\n```\n\nWhy Use with?\n\n- Cleaner code\n- No need to manually close\n- Prevents errors",
+            "resources": [],
+            "quiz": [
+              {"question": "with statement automatically:", "options": ["Deletes file", "Closes file", "Copies file", "Encrypts file"], "answer": "Closes file"},
+              {"question": "Benefit of using with:", "options": ["More code", "Cleaner code", "Slower execution", "More errors"], "answer": "Cleaner code"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Writing to Files",
+            "summary": "Write Mode:\n```python\nwith open(\"example.txt\", \"w\") as file:\n    file.write(\"Hello World\")\n```\n\nOverwrites existing content\n\nAppend Mode:\n```python\nwith open(\"example.txt\", \"a\") as file:\n    file.write(\"\\nNew line\")\n```\n\nWriting Multiple Lines:\n```python\nlines = [\"Line 1\\n\", \"Line 2\\n\"]\n\nwith open(\"file.txt\", \"w\") as file:\n    file.writelines(lines)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Which mode overwrites existing content?", "options": ["r", "w", "a", "x"], "answer": "w"},
+              {"question": "Which mode adds to existing content?", "options": ["r", "w", "a", "x"], "answer": "a"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Working with File Paths",
+            "summary": "Absolute Path:\n```python\n\"C:/Users/Name/file.txt\"\n```\n\nRelative Path:\n```python\n\"file.txt\"\n```\n\nUsing os Module:\n```python\nimport os\n\nprint(os.getcwd())  # current directory\n```\n\nWhy Important:\n\n👉 Avoid file not found errors",
+            "resources": [],
+            "quiz": [
+              {"question": "os.getcwd() returns:", "options": ["File size", "Current directory", "User name", "System info"], "answer": "Current directory"},
+              {"question": "Relative path is relative to:", "options": ["Root", "Current directory", "Home folder", "Desktop"], "answer": "Current directory"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Exception Handling (CRITICAL)",
+            "summary": "Errors happen - good programs handle them.\n\nBasic Try/Except:\n```python\ntry:\n    x = 10 / 0\nexcept:\n    print(\"Error occurred\")\n```\n\nSpecific Exceptions:\n```python\ntry:\n    x = int(\"abc\")\nexcept ValueError:\n    print(\"Invalid number\")\n```\n\nMultiple Exceptions:\n```python\ntry:\n    pass\nexcept ValueError:\n    pass\nexcept ZeroDivisionError:\n    pass\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Exception handling is used for:", "options": ["Speed up code", "Handle errors gracefully", "Delete files", "Create loops"], "answer": "Handle errors gracefully"},
+              {"question": "ValueError occurs when:", "options": ["Division by zero", "Invalid type conversion", "File not found", "Network error"], "answer": "Invalid type conversion"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Else and Finally",
+            "summary": "Example:\n```python\ntry:\n    x = 10 / 2\nexcept:\n    print(\"Error\")\nelse:\n    print(\"Success:\", x)\nfinally:\n    print(\"Always runs\")\n```\n\nMeaning:\n\n- else -> runs if no error\n- finally -> always runs",
+            "resources": [],
+            "quiz": [
+              {"question": "else block runs when:", "options": ["Error occurs", "No error occurs", "Always", "Never"], "answer": "No error occurs"},
+              {"question": "finally block runs:", "options": ["Only on error", "Only on success", "Always", "Never"], "answer": "Always"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Raising Exceptions",
+            "summary": "Example:\n```python\nage = -5\n\nif age < 0:\n    raise ValueError(\"Age cannot be negative\")\n```\n\nWhy Use This?\n\n- Validate inputs\n- Prevent bad data",
+            "resources": [],
+            "quiz": [
+              {"question": "raise is used to:", "options": ["Catch errors", "Create custom errors", "Ignore errors", "Fix errors"], "answer": "Create custom errors"},
+              {"question": "Raising exceptions helps:", "options": ["Hide bugs", "Validate inputs", "Speed up code", "Delete files"], "answer": "Validate inputs"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Custom Exceptions",
+            "summary": "Example:\n```python\nclass CustomError(Exception):\n    pass\n\nraise CustomError(\"Something went wrong\")\n```\n\nUse Cases:\n\n- Large applications\n- Better error tracking",
+            "resources": [],
+            "quiz": [
+              {"question": "Custom exceptions inherit from:", "options": ["Error", "Exception", "Class", "Object"], "answer": "Exception"},
+              {"question": "Custom exceptions are useful for:", "options": ["Small scripts", "Large applications", "Math only", "Graphics"], "answer": "Large applications"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Debugging Basics",
+            "summary": "Debugging is the process of finding and fixing errors.\n\nCommon Techniques:\n\nPrint debugging:\n```python\nprint(variable)\n```\n\nStep-by-step checking\n\nReading error messages carefully\n\nExample:\n```python\nx = 5\ny = 0\n\nprint(x / y)  # Error -> division by zero\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Debugging is:", "options": ["Writing code", "Finding and fixing errors", "Deleting code", "Running code"], "answer": "Finding and fixing errors"},
+              {"question": "print() debugging is used to:", "options": ["Check variable values", "Delete code", "Import modules", "Create loops"], "answer": "Check variable values"}
+            ]
+          },
+          {
+            "id": "lesson_10",
+            "title": "Using Debuggers",
+            "summary": "Most IDEs have built-in debuggers.\n\nWhat You Can Do:\n\n- Pause execution\n- Inspect variables\n- Step line-by-line\n\nExample Tools:\n\n- VS Code debugger\n- PyCharm debugger",
+            "resources": [],
+            "quiz": [
+              {"question": "Debuggers allow you to:", "options": ["Pause execution", "Delete code", "Import faster", "Create classes"], "answer": "Pause execution"},
+              {"question": "Which IDE has a debugger?", "options": ["VS Code", "Notepad", "Calculator", "Paint"], "answer": "VS Code"}
+            ]
+          },
+          {
+            "id": "lesson_11",
+            "title": "Logging (VERY IMPORTANT)",
+            "summary": "Logging is used instead of print statements in real apps.\n\nExample:\n```python\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\n\nlogging.info(\"Program started\")\nlogging.error(\"An error occurred\")\n```\n\nLog Levels:\n\n- DEBUG\n- INFO\n- WARNING\n- ERROR\n- CRITICAL\n\nWhy Logging?\n\n- Tracks issues\n- Helps debugging in production\n- Professional standard",
+            "resources": [],
+            "quiz": [
+              {"question": "Logging is used in:", "options": ["Toy programs", "Real apps", "Math only", "Games only"], "answer": "Real apps"},
+              {"question": "Highest log level:", "options": ["DEBUG", "ERROR", "CRITICAL", "INFO"], "answer": "CRITICAL"}
+            ]
+          },
+          {
+            "id": "lesson_12",
+            "title": "Common Errors in Python",
+            "summary": "Syntax Error:\n```python\nprint(\"Hello\"\n```\n\nRuntime Error:\n```python\n10 / 0\n```\n\nLogical Error:\n```python\n# Wrong result, no crash\nprint(2 + 2 == 5)\n```\n\nKey Idea:\n\n👉 Not all errors crash your program — some give wrong results",
+            "resources": [],
+            "quiz": [
+              {"question": "Syntax error is:", "options": ["Wrong logic", "Grammar mistake", "Division by zero", "File not found"], "answer": "Grammar mistake"},
+              {"question": "Logical error:", "options": ["Crashes program", "Wrong result, no crash", "Syntax mistake", "Import error"], "answer": "Wrong result, no crash"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_8",
+        "title": "Modules, Libraries and Virtual Environments",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What are Modules?",
+            "summary": "A module is simply a Python file (.py) that contains code (functions, classes, variables).\n\nExample:\n```python\n# math_utils.py\ndef add(a, b):\n    return a + b\n```\n\nUsing it:\n```python\nimport math_utils\n\nprint(math_utils.add(2, 3))\n```\n\nWhy Use Modules?\n\n- Organize code\n- Reuse code\n- Keep projects clean",
+            "resources": [],
+            "quiz": [
+              {"question": "Module is a:", "options": ["Function", "Python file", "Variable", "Class"], "answer": "Python file"},
+              {"question": "Modules help to:", "options": ["Organize code", "Create errors", "Slow down", "Delete files"], "answer": "Organize code"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Importing Modules",
+            "summary": "Standard Import:\n```python\nimport math\n\nprint(math.sqrt(16))\n```\n\nImport Specific Function:\n```python\nfrom math import sqrt\n\nprint(sqrt(25))\n```\n\nAlias Import:\n```python\nimport math as m\n\nprint(m.pi)\n```\n\nImport All (NOT RECOMMENDED):\n```python\nfrom math import *\n```\n\n⚠️ Can cause conflicts",
+            "resources": [],
+            "quiz": [
+              {"question": "import math as m creates:", "options": ["Error", "Alias", "Module", "Function"], "answer": "Alias"},
+              {"question": "from math import * is:", "options": ["Recommended", "Not recommended", "Required", "Optional"], "answer": "Not recommended"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Built-in Modules",
+            "summary": "Python comes with many built-in modules.\n\nUseful Examples:\n```python\nimport random\nprint(random.randint(1, 10))\n\nimport datetime\nprint(datetime.datetime.now())\n\nimport os\nprint(os.listdir())\n```\n\nCommon Modules:\n\n- math -> math operations\n- random -> random numbers\n- datetime -> dates & time\n- os -> system operations",
+            "resources": [],
+            "quiz": [
+              {"question": "random.randint() generates:", "options": ["Random float", "Random integer", "Fixed number", "String"], "answer": "Random integer"},
+              {"question": "os.listdir() lists:", "options": ["Files in directory", "System users", "Processes", "Memory"], "answer": "Files in directory"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Creating Your Own Modules",
+            "summary": "Example:\n```python\n# my_module.py\ndef greet(name):\n    return f\"Hello {name}\"\n```\n\nUse It:\n```python\nimport my_module\n\nprint(my_module.greet(\"Alice\"))\n```\n\nBest Practice:\n\n👉 Keep related functions in one module",
+            "resources": [],
+            "quiz": [
+              {"question": "Custom modules are:", "options": ["Pre-installed", "Created by you", "Downloaded only", "System modules"], "answer": "Created by you"},
+              {"question": "Module files end with:", "options": [".txt", ".py", ".json", ".csv"], "answer": ".py"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Packages",
+            "summary": "A package is a folder containing multiple modules.\n\nStructure:\n```\nmy_package/\n    __init__.py\n    module1.py\n    module2.py\n```\n\nImport Example:\n```python\nfrom my_package import module1\n```\n\nWhy Packages?\n\n- Organize large applications\n- Avoid clutter",
+            "resources": [],
+            "quiz": [
+              {"question": "Package is a:", "options": ["Single file", "Folder with modules", "Variable", "Function"], "answer": "Folder with modules"},
+              {"question": "__init__.py is:", "options": ["Required in packages", "Optional", "Deprecated", "A function"], "answer": "Required in packages"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Installing External Libraries",
+            "summary": "Python has thousands of external libraries.\n\nInstall Library:\n```bash\npip install requests\n```\n\nExample:\n```python\nimport requests\n\nresponse = requests.get(\"https://example.com\")\nprint(response.status_code)\n```\n\nPopular Libraries:\n\n- requests -> HTTP requests\n- numpy -> scientific computing\n- pandas -> data analysis\n- flask -> web apps",
+            "resources": [],
+            "quiz": [
+              {"question": "pip install requests installs:", "options": ["Built-in module", "External library", "Python itself", "IDE"], "answer": "External library"},
+              {"question": "requests is for:", "options": ["HTTP requests", "Math only", "GUI apps", "Databases"], "answer": "HTTP requests"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Virtual Environments (VERY IMPORTANT)",
+            "summary": "A virtual environment is a separate Python environment for each project.\n\nWhy Needed?\n\n- Avoid conflicts between libraries\n- Keep projects clean\n\nCreate Environment:\n```bash\npython -m venv myenv\n```\n\nActivate:\n\nWindows:\n```bash\nmyenv\\Scripts\\activate\n```\n\nMac/Linux:\n```bash\nsource myenv/bin/activate\n```\n\nDeactivate:\n```bash\ndeactivate\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Virtual environments help:", "options": ["Speed up code", "Avoid library conflicts", "Delete files", "Create websites"], "answer": "Avoid library conflicts"},
+              {"question": "Command to create virtual environment:", "options": ["python -m venv", "python create env", "python virtual", "python env"], "answer": "python -m venv"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Requirements File",
+            "summary": "Save Dependencies:\n```bash\npip freeze > requirements.txt\n```\n\nInstall from File:\n```bash\npip install -r requirements.txt\n```\n\nWhy Important?\n\n- Share projects easily\n- Recreate environments",
+            "resources": [],
+            "quiz": [
+              {"question": "pip freeze saves:", "options": ["Installed packages", "Python version", "System info", "User data"], "answer": "Installed packages"},
+              {"question": "requirements.txt is used to:", "options": ["Share dependencies", "Store code", "Run program", "Debug code"], "answer": "Share dependencies"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Working with APIs",
+            "summary": "APIs allow your program to communicate with other systems.\n\nExample:\n```python\nimport requests\n\nresponse = requests.get(\"https://api.github.com\")\nprint(response.json())\n```\n\nKey Concepts:\n\n- Request -> send data\n- Response -> receive data (usually JSON)\n\nReal Use Cases:\n\n- Weather apps\n- Login systems\n- Payment systems",
+            "resources": [],
+            "quiz": [
+              {"question": "API stands for:", "options": ["Application Program Interface", "Application Programming Interface", "Applied Program Integration", "Advanced Programming Interface"], "answer": "Application Programming Interface"},
+              {"question": "requests.get() is used to:", "options": ["Send data", "Fetch data", "Delete data", "Update data"], "answer": "Fetch data"}
+            ]
+          },
+          {
+            "id": "lesson_10",
+            "title": "JSON Handling",
+            "summary": "JSON is widely used for data exchange.\n\nExample:\n```python\nimport json\n\ndata = '{\"name\": \"Alice\", \"age\": 25}'\nparsed = json.loads(data)\n\nprint(parsed[\"name\"])\n```\n\nConvert to JSON:\n```python\njson_data = json.dumps(parsed)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "json.loads() converts:", "options": ["JSON to Python", "Python to JSON", "String to int", "List to dict"], "answer": "JSON to Python"},
+              {"question": "JSON is used for:", "options": ["Data exchange", "Only Python", "Only JavaScript", "File deletion"], "answer": "Data exchange"}
+            ]
+          },
+          {
+            "id": "lesson_11",
+            "title": "Environment Variables",
+            "summary": "Environment variables store sensitive data like passwords.\n\nExample:\n```python\nimport os\n\napi_key = os.getenv(\"API_KEY\")\n```\n\nWhy Important?\n\n- Keeps secrets safe\n- Used in production apps",
+            "resources": [],
+            "quiz": [
+              {"question": "Environment variables store:", "options": ["Public data", "Sensitive data", "Temp files", "Code"], "answer": "Sensitive data"},
+              {"question": "os.getenv() gets:", "options": ["Any variable", "Environment variable", "Global variable", "Local variable"], "answer": "Environment variable"}
+            ]
+          },
+          {
+            "id": "lesson_12",
+            "title": "Best Practices for Libraries",
+            "summary": "Best Practices:\n\n- Use virtual environments\n- Don't install unnecessary packages\n- Keep requirements.txt updated\n- Read documentation\n\nKey Idea:\n\n👉 Good developers reuse code instead of rewriting everything",
+            "resources": [],
+            "quiz": [
+              {"question": "Good practice: Use virtual environments?", "options": ["Yes", "No"], "answer": "Yes"},
+              {"question": "Should you read documentation?", "options": ["Yes", "No"], "answer": "Yes"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "File Handling and Working with Data",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is File Handling?",
+            "summary": "File handling allows your Python program to:\n\n- Read data from files\n- Write data to files\n- Store information permanently\n\nWithout files:\n👉 Data is lost when the program stops\n\nWith files:\n👉 Data is saved and reusable\n\nTypes of Files:\n\n- Text Files (.txt, .csv, .log)\n- Binary Files (.jpg, .exe, .pdf)\n\nKey Idea:\n\nThink of files like:\n👉 A notebook your program can read and write in",
+            "resources": [],
+            "quiz": [
+              {"question": "Without files, data is:", "options": ["Saved", "Lost when program stops", "Encrypted", "Compressed"], "answer": "Lost when program stops"},
+              {"question": "CSV is a:", "options": ["Text file", "Binary file", "Executable", "Image"], "answer": "Text file"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Opening Files",
+            "summary": "To work with a file, you must open it first.\n\nSyntax:\n```python\nfile = open(\"filename.txt\", \"mode\")\n```\n\nFile Modes:\n\n| Mode | Meaning |\n|------|---------|\n| \"r\" | Read (default) |\n| \"w\" | Write (overwrites file) |\n| \"a\" | Append (adds to file) |\n| \"x\" | Create new file |\n\nExample:\n```python\nfile = open(\"data.txt\", \"r\")\n```\n\n⚠️ Important:\n\nAlways close files after use:\n```python\nfile.close()\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Which mode creates a new file?", "options": ["r", "w", "a", "x"], "answer": "x"},
+              {"question": "\"w\" mode overwrites?", "options": ["Yes", "No"], "answer": "Yes"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Reading Files",
+            "summary": "Python provides multiple ways to read data.\n\n1. Read entire file:\n```python\nfile = open(\"data.txt\", \"r\")\ncontent = file.read()\nprint(content)\nfile.close()\n```\n\n2. Read one line:\n```python\nfile.readline()\n```\n\n3. Read all lines into list:\n```python\nlines = file.readlines()\n```\n\nExample Output:\n```\nLine 1\nLine 2\nLine 3\n```\n\nTip:\n\nUse loops to read line by line:\n```python\nfor line in file:\n    print(line)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "file.read() reads:", "options": ["One line", "Entire file", "First word", "Last line"], "answer": "Entire file"},
+              {"question": "file.readlines() returns:", "options": ["String", "List of lines", "Single char", "Number"], "answer": "List of lines"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Writing to Files",
+            "summary": "Writing allows you to store data.\n\nExample:\n```python\nfile = open(\"data.txt\", \"w\")\nfile.write(\"Hello World\")\nfile.close()\n```\n\n⚠️ Important:\n\n\"w\" will overwrite existing content\n\nUse \"a\" to add instead\n\nAppend Example:\n```python\nfile = open(\"data.txt\", \"a\")\nfile.write(\"\\nNew line added\")\nfile.close()\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "write() is used to:", "options": ["Read file", "Write to file", "Delete file", "Close file"], "answer": "Write to file"},
+              {"question": "Append mode adds:", "options": ["To beginning", "To end", "Overwrites", "Nothing"], "answer": "To end"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Using with Statement (Best Practice)",
+            "summary": "Using with automatically closes files.\n\nExample:\n```python\nwith open(\"data.txt\", \"r\") as file:\n    content = file.read()\n    print(content)\n```\n\nBenefits:\n\n- No need to manually close file\n- Cleaner code\n- Safer (avoids memory issues)",
+            "resources": [],
+            "quiz": [
+              {"question": "with statement auto:", "options": ["Opens", "Closes", "Deletes", "Copies"], "answer": "Closes"},
+              {"question": "Best practice for files?", "options": ["with statement", "Manual close", "Never close", "Auto close"], "answer": "with statement"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Working with CSV Files",
+            "summary": "CSV = Comma Separated Values\n\nExample:\n```\nname,age\nJohn,25\nAnna,30\n```\n\nReading CSV:\n```python\nimport csv\n\nwith open(\"data.csv\", \"r\") as file:\n    reader = csv.reader(file)\n    for row in reader:\n        print(row)\n```\n\nWriting CSV:\n```python\nimport csv\n\nwith open(\"data.csv\", \"w\", newline=\"\") as file:\n    writer = csv.writer(file)\n    writer.writerow([\"Name\", \"Age\"])\n    writer.writerow([\"John\", 25])\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "CSV stands for:", "options": ["Computer System Values", "Comma Separated Values", "Code Syntax Validator", "Common System Variable"], "answer": "Comma Separated Values"},
+              {"question": "Which module for CSV?", "options": ["csv", "json", "xml", "pandas"], "answer": "csv"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Working with JSON",
+            "summary": "JSON = JavaScript Object Notation\nUsed in APIs and web apps\n\nExample JSON:\n```json\n{\n  \"name\": \"John\",\n  \"age\": 25\n}\n```\n\nReading JSON:\n```python\nimport json\n\nwith open(\"data.json\", \"r\") as file:\n    data = json.load(file)\n    print(data[\"name\"])\n```\n\nWriting JSON:\n```python\nimport json\n\ndata = {\"name\": \"Anna\", \"age\": 30}\n\nwith open(\"data.json\", \"w\") as file:\n    json.dump(data, file)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "JSON stands for:", "options": ["Java Object Notation", "JavaScript Object Notation", "Java Open Network", "JavaScript Online"], "answer": "JavaScript Object Notation"},
+              {"question": "json.load() is for:", "options": ["Writing JSON", "Reading JSON from file", "Creating JSON", "Deleting JSON"], "answer": "Reading JSON from file"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "File Errors and Exception Handling",
+            "summary": "Files may not exist or may fail to open.\n\nExample:\n```python\ntry:\n    with open(\"file.txt\", \"r\") as file:\n        print(file.read())\nexcept FileNotFoundError:\n    print(\"File not found!\")\n```\n\nCommon Errors:\n\n- File not found\n- Permission denied\n- Wrong mode",
+            "resources": [],
+            "quiz": [
+              {"question": "FileNotFoundError occurs when:", "options": ["File exists", "File doesn't exist", "File is open", "File is closed"], "answer": "File doesn't exist"},
+              {"question": "try/except handles:", "options": ["Syntax errors", "Runtime errors", "Logic errors", "All errors"], "answer": "Runtime errors"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Practical Example (Mini Project)",
+            "summary": "Create a program that saves notes.\n\nExample:\n```python\nwhile True:\n    note = input(\"Write a note (or 'exit'): \")\n    \n    if note == \"exit\":\n        break\n    \n    with open(\"notes.txt\", \"a\") as file:\n        file.write(note + \"\\n\")\n```\n\nWhat You Learned:\n\n- File writing\n- Loops\n- Real-world usage",
+            "resources": [],
+            "quiz": [
+              {"question": "This mini project uses:", "options": ["Loops and file writing", "Only loops", "Only functions", "Only imports"], "answer": "Loops and file writing"},
+              {"question": "Mode 'a' means:", "options": ["Read", "Write", "Append", "Execute"], "answer": "Append"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_10",
+        "title": "Object-Oriented Programming (OOP) - Part 2",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is OOP?",
+            "summary": "Object-Oriented Programming (OOP) is a programming style based on objects and classes.\n\nCore Idea:\n\nInstead of writing everything as functions:\n👉 You organize code into objects (real-world models)\n\nReal-Life Example:\n\nThink of a Car:\n\n- Properties -> color, brand, speed\n- Actions -> drive, stop, accelerate\n\nIn Python:\n👉 This becomes a class\n\nKey Concepts:\n\n- Class -> blueprint\n- Object -> instance of class\n- Attributes -> variables inside class\n- Methods -> functions inside class",
+            "resources": [],
+            "quiz": [
+              {"question": "OOP organizes code into:", "options": ["Functions only", "Objects and classes", "Variables only", "Files only"], "answer": "Objects and classes"},
+              {"question": "Class is a:", "options": ["Blueprint", "Object", "Function", "Variable"], "answer": "Blueprint"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Creating a Class",
+            "summary": "A class is a blueprint for creating objects.\n\nSyntax:\n```python\nclass Car:\n    pass\n```\n\nCreating an Object:\n```python\ncar1 = Car()\n```\n\nKey Idea:\n\n- Class = design\n- Object = real thing",
+            "resources": [],
+            "quiz": [
+              {"question": "class keyword creates:", "options": ["Function", "Class", "Variable", "Module"], "answer": "Class"},
+              {"question": "Object is an ___ of class:", "options": ["Blueprint", "Instance", "Copy", "Reference"], "answer": "Instance"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Attributes (Variables in Classes)",
+            "summary": "Attributes store data inside objects.\n\nExample:\n```python\nclass Car:\n    def __init__(self, brand, color):\n        self.brand = brand\n        self.color = color\n\ncar1 = Car(\"BMW\", \"Black\")\nprint(car1.brand)\n```\n\nExplanation:\n\n- __init__ -> constructor (runs when object is created)\n- self -> refers to current object\n\nOutput:\n```\nBMW\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "__init__ is the:", "options": ["Destructor", "Constructor", "Method", "Class"], "answer": "Constructor"},
+              {"question": "self refers to:", "options": ["Class", "Current object", "Function", "Module"], "answer": "Current object"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Methods (Functions in Classes)",
+            "summary": "Methods define what an object can do.\n\nExample:\n```python\nclass Car:\n    def __init__(self, brand):\n        self.brand = brand\n    \n    def drive(self):\n        print(self.brand + \" is driving\")\n\ncar1 = Car(\"Audi\")\ncar1.drive()\n```\n\nOutput:\n```\nAudi is driving\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Methods are:", "options": ["Variables", "Functions in classes", "Loops", "Imports"], "answer": "Functions in classes"},
+              {"question": "car1.drive() calls a:", "options": ["Variable", "Method", "Class", "Function outside"], "answer": "Method"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "The self Keyword",
+            "summary": "self refers to the current object.\n\nWhy it matters:\n\nWithout self, Python wouldn't know which object you are using.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\np1 = Person(\"John\")\nprint(p1.name)\n```\n\nKey Rule:\n\n👉 Always include self as first parameter in methods",
+            "resources": [],
+            "quiz": [
+              {"question": "self is the:", "options": ["First parameter", "Last parameter", "Optional", "Not needed"], "answer": "First parameter"},
+              {"question": "Without self:", "options": ["Code runs faster", "Python can't identify object", "More memory", "Better performance"], "answer": "Python can't identify object"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Inheritance",
+            "summary": "Inheritance allows one class to inherit from another.\n\nExample:\n```python\nclass Animal:\n    def speak(self):\n        print(\"Animal speaks\")\n\nclass Dog(Animal):\n    def bark(self):\n        print(\"Dog barks\")\n\ndog = Dog()\ndog.speak()\ndog.bark()\n```\n\nOutput:\n```\nAnimal speaks\nDog barks\n```\n\nBenefits:\n\n- Reuse code\n- Avoid repetition\n- Build hierarchies",
+            "resources": [],
+            "quiz": [
+              {"question": "Inheritance allows:", "options": ["Code reuse", "Code deletion", "Errors", "Slow execution"], "answer": "Code reuse"},
+              {"question": "Dog(Animal) means Dog:", "options": ["Contains Animal", "Inherits from Animal", "Creates Animal", "Deletes Animal"], "answer": "Inherits from Animal"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Encapsulation",
+            "summary": "Encapsulation means restricting access to data.\n\nExample:\n```python\nclass BankAccount:\n    def __init__(self, balance):\n        self.__balance = balance\n\n    def get_balance(self):\n        return self.__balance\n\nacc = BankAccount(1000)\nprint(acc.get_balance())\n```\n\nKey Idea:\n\n- __balance -> private variable\n- Cannot be accessed directly",
+            "resources": [],
+            "quiz": [
+              {"question": "__variable is:", "options": ["Public", "Private", "Global", "Local"], "answer": "Private"},
+              {"question": "Encapsulation protects:", "options": ["Speed", "Data", "Memory", "Files"], "answer": "Data"}
+            ]
+          },
+          {
+            "id": "lesson_8",
+            "title": "Polymorphism",
+            "summary": "Polymorphism allows different objects to use the same method name.\n\nExample:\n```python\nclass Dog:\n    def speak(self):\n        print(\"Bark\")\n\nclass Cat:\n    def speak(self):\n        print(\"Meow\")\n\nfor animal in [Dog(), Cat()]:\n    animal.speak()\n```\n\nOutput:\n```\nBark\nMeow\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "Polymorphism means:", "options": ["Same method, different behavior", "Different method, same behavior", "No methods", "One class"], "answer": "Same method, different behavior"},
+              {"question": "speak() in Dog and Cat is:", "options": ["Same method", "Polymorphism example", "Error", "Private"], "answer": "Polymorphism example"}
+            ]
+          },
+          {
+            "id": "lesson_9",
+            "title": "Magic Methods (__str__, __len__, etc.)",
+            "summary": "Magic methods customize object behavior.\n\nExample:\n```python\nclass Book:\n    def __init__(self, title):\n        self.title = title\n\n    def __str__(self):\n        return self.title\n\nb = Book(\"Python Guide\")\nprint(b)\n```\n\nOutput:\n```\nPython Guide\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "__str__ is used when:", "options": ["Creating object", "Printing object", "Deleting object", "Comparing objects"], "answer": "Printing object"},
+              {"question": "Magic methods start with:", "options": ["_", "__", "##", "!!"], "answer": "__"}
+            ]
+          },
+          {
+            "id": "lesson_10",
+            "title": "Practical Example (Mini Project)",
+            "summary": "Student Management System:\n```python\nclass Student:\n    def __init__(self, name, grade):\n        self.name = name\n        self.grade = grade\n\n    def display(self):\n        print(self.name, \"-\", self.grade)\n\ns1 = Student(\"Alice\", \"A\")\ns2 = Student(\"Bob\", \"B\")\n\ns1.display()\ns2.display()\n```\n\nOutput:\n```\nAlice - A\nBob - B\n```\n\nWhat You Learned:\n\n- Classes & objects\n- Attributes & methods\n- Inheritance\n- Encapsulation\n- Polymorphism",
+            "resources": [],
+            "quiz": [
+              {"question": "This project uses:", "options": ["OOP concepts", "Only functions", "Only variables", "Only loops"], "answer": "OOP concepts"},
+              {"question": "display() is a:", "options": ["Variable", "Method", "Class", "Module"], "answer": "Method"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_11",
+        "title": "Working with APIs and Requests",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is an API?",
+            "summary": "API stands for Application Programming Interface.\n\nIt allows different software applications to communicate with each other.\n\nThink of it as a waiter in a restaurant: You (client) request data or action -> waiter (API) delivers it -> kitchen (server) processes -> response is served.\n\nReal-Life Example:\n\n- Getting weather data from OpenWeatherMap\n- Retrieving tweets from Twitter\n- Fetching cryptocurrency prices from CoinGecko\n\nKey Terms:\n\n- Endpoint -> URL where the API listens\n- Request -> Asking for data\n- Response -> Data returned\n- JSON -> Common format for sending data",
+            "resources": [],
+            "quiz": [
+              {"question": "API stands for:", "options": ["Application Program Interface", "Application Programming Interface", "Applied Program Integration", "Advanced Programming Interface"], "answer": "Application Programming Interface"},
+              {"question": "API allows:", "options": ["Apps to communicate", "Faster coding", "Deleting files", "Creating GUIs"], "answer": "Apps to communicate"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Installing and Using requests",
+            "summary": "requests is the most popular Python library for interacting with APIs.\n\nInstallation:\n```bash\npip install requests\n```\n\nMaking a GET Request:\n```python\nimport requests\n\nresponse = requests.get(\"https://api.github.com\")\nprint(response.status_code)\nprint(response.json())\n```\n\nKey Points:\n\n- .get() -> fetch data\n- .post() -> send data\n- .status_code -> check if request succeeded\n- .json() -> parse JSON response",
+            "resources": [],
+            "quiz": [
+              {"question": "requests.get() fetches:", "options": ["Data", "Errors", "Files", "Users"], "answer": "Data"},
+              {"question": "status_code 200 means:", "options": ["Error", "Success", "Not found", "Server error"], "answer": "Success"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Handling JSON Data",
+            "summary": "Most APIs return JSON, a lightweight data format.\n\nExample JSON:\n```json\n{\n  \"name\": \"Alice\",\n  \"age\": 25,\n  \"city\": \"London\"\n}\n```\n\nAccessing JSON in Python:\n```python\nimport requests\n\nresponse = requests.get(\"https://api.example.com/user\")\ndata = response.json()\nprint(data['name'])\n```\n\nKey Points:\n\n- JSON = dictionary-like structure\n- Access data using keys\n- Can also iterate lists of JSON objects",
+            "resources": [],
+            "quiz": [
+              {"question": "JSON is like a:", "options": ["List", "Dictionary", "Tuple", "Set"], "answer": "Dictionary"},
+              {"question": "response.json() converts to:", "options": ["String", "Python dict", "List", "File"], "answer": "Python dict"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Sending Data (POST Requests)",
+            "summary": "Some APIs require you to send data, like creating a new user or posting a tweet.\n\nExample:\n```python\nimport requests\n\nurl = \"https://api.example.com/users\"\ndata = {\"name\": \"Alice\", \"age\": 25}\n\nresponse = requests.post(url, json=data)\nprint(response.status_code)\nprint(response.json())\n```\n\nKey Points:\n\n- Use .post() to send data\n- json= automatically converts Python dict to JSON\n- Always check API docs for required fields",
+            "resources": [],
+            "quiz": [
+              {"question": "POST is used to:", "options": ["Fetch data", "Send data", "Delete data", "Update data"], "answer": "Send data"},
+              {"question": "json= parameter:", "options": ["Converts dict to JSON", "Reads JSON", "Deletes JSON", "Creates file"], "answer": "Converts dict to JSON"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "API Authentication",
+            "summary": "Many APIs require authentication via:\n\n- API key -> unique string\n- OAuth token -> more secure\n\nExample with API Key:\n```python\nimport requests\n\nurl = \"https://api.example.com/data\"\nheaders = {\"Authorization\": \"Bearer YOUR_API_KEY\"}\n\nresponse = requests.get(url, headers=headers)\nprint(response.json())\n```\n\nKey Points:\n\n- Never share your API key publicly\n- Store keys in environment variables\n- Headers send secure information",
+            "resources": [],
+            "quiz": [
+              {"question": "API key should be:", "options": ["Shared publicly", "Kept secret", "In code", "In README"], "answer": "Kept secret"},
+              {"question": "Headers are used for:", "options": ["Styling", "Authentication", "Comments", "Loops"], "answer": "Authentication"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Error Handling",
+            "summary": "Sometimes requests fail — server is down, key is invalid, or endpoint doesn't exist.\n\nExample:\n```python\nimport requests\n\ntry:\n    response = requests.get(\"https://api.example.com/data\")\n    response.raise_for_status()  # Raises error for bad status\n    data = response.json()\nexcept requests.exceptions.HTTPError as err:\n    print(\"HTTP error:\", err)\nexcept requests.exceptions.RequestException as err:\n    print(\"Request error:\", err)\n```\n\nKey Points:\n\n- .raise_for_status() -> automatically handles 4xx & 5xx errors\n- Always use try-except to prevent crashes\n- Good practice in real-world apps",
+            "resources": [],
+            "quiz": [
+              {"question": "try-except prevents:", "options": ["Syntax errors", "Crashes", "Logic errors", "Import errors"], "answer": "Crashes"},
+              {"question": "raise_for_status() handles:", "options": ["All errors", "HTTP errors", "Syntax errors", "Type errors"], "answer": "HTTP errors"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Practical Project: Weather App",
+            "summary": "Goal: Fetch weather data from OpenWeatherMap API\n\nExample:\n```python\nimport requests\n\nAPI_KEY = \"YOUR_API_KEY\"\ncity = \"London\"\nurl = f\"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}\"\n\nresponse = requests.get(url)\ndata = response.json()\n\nprint(f\"City: {data['name']}\")\nprint(f\"Temperature: {data['main']['temp']}K\")\nprint(f\"Weather: {data['weather'][0]['description']}\")\n```\n\nKey Learnings:\n\n- Fetch live data\n- Parse JSON\n- Handle errors\n- Display formatted output",
+            "resources": [],
+            "quiz": [
+              {"question": "Weather app uses:", "options": ["API", "File only", "Local data", "No data"], "answer": "API"},
+              {"question": "data['main']['temp'] is:", "options": ["Nested dictionary access", "List access", "Error", "Variable"], "answer": "Nested dictionary access"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_12",
+        "title": "File Handling and Automation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Reading Files in Python",
+            "summary": "Python can read files like text documents, CSVs, logs, etc.\n\nOpening a file:\n```python\nfile = open(\"example.txt\", \"r\")  # \"r\" = read mode\ncontent = file.read()\nprint(content)\nfile.close()\n```\n\nKey Points:\n\n- \"r\" -> read mode\n- .read() -> reads entire file\n- .readline() -> reads one line at a time\n- Always close the file after reading\n\nBest Practice:\n\nUse with statement to automatically close files:\n```python\nwith open(\"example.txt\", \"r\") as file:\n    content = file.read()\n    print(content)\n```",
+            "resources": [],
+            "quiz": [
+              {"question": "\"r\" mode is for:", "options": ["Reading", "Writing", "Appending", "Creating"], "answer": "Reading"},
+              {"question": "with statement auto:", "options": ["Opens", "Closes", "Deletes", "Renames"], "answer": "Closes"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Writing Files",
+            "summary": "Python can create or modify files easily.\n\nWrite mode:\n```python\nwith open(\"example.txt\", \"w\") as file:\n    file.write(\"Hello, Python!\\n\")\n```\n\n\"w\" -> write mode (overwrites existing content)\n\"a\" -> append mode (adds new content to the end)\n\nKey Points:\n\n- Writing overwrites unless \"a\" is used\n- Always use with to ensure file closes properly",
+            "resources": [],
+            "quiz": [
+              {"question": "\"w\" mode overwrites?", "options": ["Yes", "No"], "answer": "Yes"},
+              {"question": "\"a\" mode:", "options": ["Overwrites", "Appends", "Reads", "Deletes"], "answer": "Appends"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Reading and Writing CSV Files",
+            "summary": "CSV (Comma Separated Values) files store structured data. Python has csv module for easy reading/writing.\n\nExample: Reading CSV\n```python\nimport csv\n\nwith open(\"data.csv\", \"r\") as file:\n    reader = csv.reader(file)\n    for row in reader:\n        print(row)\n```\n\nExample: Writing CSV\n```python\nimport csv\n\ndata = [[\"Name\", \"Age\"], [\"Alice\", 25], [\"Bob\", 30]]\n\nwith open(\"output.csv\", \"w\", newline=\"\") as file:\n    writer = csv.writer(file)\n    writer.writerows(data)\n```\n\nKey Points:\n\n- .reader -> read CSV\n- .writer -> write CSV\n- newline=\"\" avoids blank lines on Windows",
+            "resources": [],
+            "quiz": [
+              {"question": "CSV stands for:", "options": ["Comma Separated Values", "Computer System Values", "Code Syntax Validator", "Common System Variable"], "answer": "Comma Separated Values"},
+              {"question": "newline=\"\" avoids:", "options": ["Errors", "Blank lines on Windows", "File creation", "Reading"], "answer": "Blank lines on Windows"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Working with JSON Files",
+            "summary": "JSON files are common for storing structured data (like API responses).\n\nRead JSON:\n```python\nimport json\n\nwith open(\"data.json\", \"r\") as file:\n    data = json.load(file)\n    print(data[\"name\"])\n```\n\nWrite JSON:\n```python\nimport json\n\ndata = {\"name\": \"Alice\", \"age\": 25}\n\nwith open(\"output.json\", \"w\") as file:\n    json.dump(data, file, indent=4)\n```\n\nKey Points:\n\n- .load() -> read JSON from file\n- .dump() -> write JSON to file\n- indent=4 -> makes file human-readable",
+            "resources": [],
+            "quiz": [
+              {"question": "json.load() reads from:", "options": ["String", "File", "List", "Dict"], "answer": "File"},
+              {"question": "indent=4 makes JSON:", "options": ["Faster", "Human-readable", "Smaller", "Encrypted"], "answer": "Human-readable"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Automating Tasks with Python",
+            "summary": "Python can automate repetitive tasks, like:\n\n- Renaming files\n- Sending emails\n- Reading/writing logs\n- Fetching API data periodically\n\nExample: Rename multiple files\n```python\nimport os\n\nfor filename in os.listdir(\"my_folder\"):\n    if filename.endswith(\".txt\"):\n        os.rename(f\"my_folder/{filename}\", f\"my_folder/new_{filename}\")\n```\n\nKey Points:\n\n- os.listdir() -> list folder contents\n- os.rename() -> rename files\n- Automation saves time and reduces errors",
+            "resources": [],
+            "quiz": [
+              {"question": "Automation saves:", "options": ["Time", "Errors", "Both A and B", "None"], "answer": "Both A and B"},
+              {"question": "os.listdir() lists:", "options": ["Files in folder", "System users", "Processes", "Memory"], "answer": "Files in folder"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Scheduling Python Scripts",
+            "summary": "You can run scripts on a schedule:\n\n- Windows: Task Scheduler\n- Linux/macOS: cron jobs\n\nPython Example (Self-Scheduling Script):\n```python\nimport schedule\nimport time\n\ndef job():\n    print(\"Task running...\")\n\nschedule.every(5).seconds.do(job)\n\nwhile True:\n    schedule.run_pending()\n    time.sleep(1)\n```\n\n- schedule library -> run jobs at intervals\n- time.sleep() -> prevents high CPU usage",
+            "resources": [],
+            "quiz": [
+              {"question": "Windows scheduler is:", "options": ["cron", "Task Scheduler", "at", "systemd"], "answer": "Task Scheduler"},
+              {"question": "schedule.every(5).seconds runs:", "options": ["Every 5 seconds", "Every 5 minutes", "Once", "Never"], "answer": "Every 5 seconds"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Practical Project: Daily Report Automation",
+            "summary": "Goal: Fetch data from CSV -> generate summary -> save report\n```python\nimport csv\nfrom datetime import date\n\nwith open(\"sales.csv\", \"r\") as file:\n    reader = csv.DictReader(file)\n    total_sales = sum(int(row[\"Amount\"]) for row in reader)\n\nreport_name = f\"daily_report_{date.today()}.txt\"\nwith open(report_name, \"w\") as file:\n    file.write(f\"Total Sales Today: ${total_sales}\")\n```\n\nLearnings:\n\n- Read CSV and process data\n- Use date for dynamic filenames\n- Write summaries automatically",
+            "resources": [],
+            "quiz": [
+              {"question": "This project:", "options": ["Reads CSV", "Generates report", "Both A and B", "None"], "answer": "Both A and B"},
+              {"question": "Dynamic filename uses:", "options": ["Random numbers", "Date", "User input", "Fixed name"], "answer": "Date"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_13",
+        "title": "Advanced Python Concepts",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Object-Oriented Programming (OOP) in Python",
+            "summary": "OOP is a programming paradigm that organizes code into objects, making it reusable and modular.\n\nKey Terms:\n\n- Class: Blueprint for creating objects\n- Object: Instance of a class\n- Attributes: Variables inside a class\n- Methods: Functions inside a class\n\nExample:\n```python\nclass Car:\n    def __init__(self, brand, model):\n        self.brand = brand\n        self.model = model\n\n    def drive(self):\n        print(f\"{self.brand} {self.model} is driving.\")\n\nmy_car = Car(\"Toyota\", \"Corolla\")\nmy_car.drive()\n```\n\nOutput:\n```\nToyota Corolla is driving.\n```\n\nKey Points:\n\n- __init__ -> constructor to initialize objects\n- self -> refers to the current object\n- OOP promotes code reusability, modularity, and organization",
+            "resources": [],
+            "quiz": [
+              {"question": "Class is a:", "options": ["Object", "Blueprint", "Function", "Variable"], "answer": "Blueprint"},
+              {"question": "OOP promotes:", "options": ["Reusability", "Complexity", "Errors", "Slow code"], "answer": "Reusability"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Inheritance and Polymorphism",
+            "summary": "Inheritance allows one class to derive from another, sharing attributes and methods.\n\nExample:\n```python\nclass Vehicle:\n    def start(self):\n        print(\"Vehicle starting...\")\n\nclass Car(Vehicle):\n    def honk(self):\n        print(\"Car honking!\")\n\nmy_car = Car()\nmy_car.start()  # inherited\nmy_car.honk()   # own method\n```\n\nPolymorphism: Methods behave differently depending on object\n\nExample:\n```python\nclass Dog:\n    def speak(self):\n        print(\"Woof!\")\n\nclass Cat:\n    def speak(self):\n        print(\"Meow!\")\n\nfor animal in [Dog(), Cat()]:\n    animal.speak()\n```\n\nOutput:\n```\nWoof!\nMeow!\n```\n\nKey Points:\n\n- Inheritance -> reuse code\n- Polymorphism -> same method, different behavior\n- Encourages clean and maintainable code",
+            "resources": [],
+            "quiz": [
+              {"question": "Inheritance allows:", "options": ["Code reuse", "Code deletion", "Errors", "Slow execution"], "answer": "Code reuse"},
+              {"question": "Polymorphism means:", "options": ["Same method, same behavior", "Same method, different behavior", "Different method, same behavior", "No methods"], "answer": "Same method, different behavior"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Decorators",
+            "summary": "Decorators modify or enhance functions without changing their code.\n\nExample:\n```python\ndef decorator(func):\n    def wrapper():\n        print(\"Before function\")\n        func()\n        print(\"After function\")\n    return wrapper\n\n@decorator\ndef say_hello():\n    print(\"Hello!\")\n\nsay_hello()\n```\n\nOutput:\n```\nBefore function\nHello!\nAfter function\n```\n\nKey Points:\n\n- Use @decorator_name above a function\n- Useful for logging, authentication, and timing functions\n- Decorators keep code DRY (Don't Repeat Yourself)",
+            "resources": [],
+            "quiz": [
+              {"question": "Decorators use symbol:", "options": ["#", "@", "!", "$"], "answer": "@"},
+              {"question": "Decorators modify:", "options": ["Variables", "Function behavior", "Classes", "Files"], "answer": "Function behavior"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Generators",
+            "summary": "Generators produce items one at a time, saving memory for large datasets.\n\nExample:\n```python\ndef my_gen():\n    for i in range(5):\n        yield i\n\nfor num in my_gen():\n    print(num)\n```\n\nOutput:\n```\n0\n1\n2\n3\n4\n```\n\nKey Points:\n\n- yield -> produces a value and pauses function\n- Memory-efficient for big data\n- Useful for streams and pipelines",
+            "resources": [],
+            "quiz": [
+              {"question": "Generators use:", "options": ["return", "yield", "print", "output"], "answer": "yield"},
+              {"question": "Generators save:", "options": ["Time", "Memory", "CPU", "Disk"], "answer": "Memory"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Context Managers",
+            "summary": "Context managers automatically handle setup and cleanup, often with files or network connections.\n\nExample:\n```python\nwith open(\"example.txt\", \"w\") as file:\n    file.write(\"Python Context Managers\")\n# File automatically closed\n```\n\nCustom Context Manager:\n```python\nclass MyContext:\n    def __enter__(self):\n        print(\"Enter\")\n        return self\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"Exit\")\n\nwith MyContext():\n    print(\"Inside context\")\n```\n\nOutput:\n```\nEnter\nInside context\nExit\n```\n\nKey Points:\n\n- __enter__ -> executed at start\n- __exit__ -> executed at end\n- Ensures resource safety and avoids leaks",
+            "resources": [],
+            "quiz": [
+              {"question": "__enter__ executes:", "options": ["At start", "At end", "In middle", "Never"], "answer": "At start"},
+              {"question": "Context managers ensure:", "options": ["Resource safety", "Speed", "Errors", "Loops"], "answer": "Resource safety"}
+            ]
+          },
+          {
+            "id": "lesson_6",
+            "title": "Multithreading and Multiprocessing",
+            "summary": "Python can run multiple tasks at the same time:\n\nMultithreading -> multiple threads share memory (good for I/O tasks)\n```python\nimport threading\n\ndef task():\n    print(\"Task running\")\n\nthread = threading.Thread(target=task)\nthread.start()\nthread.join()\n```\n\nMultiprocessing -> separate memory space (good for CPU-heavy tasks)\n```python\nfrom multiprocessing import Process\n\ndef task():\n    print(\"Process running\")\n\nprocess = Process(target=task)\nprocess.start()\nprocess.join()\n```\n\nKey Points:\n\n- Threads -> lightweight, share memory\n- Processes -> heavier, isolated memory\n- Use threading for I/O, multiprocessing for CPU-bound",
+            "resources": [],
+            "quiz": [
+              {"question": "Threading is best for:", "options": ["CPU tasks", "I/O tasks", "Memory tasks", "Disk tasks"], "answer": "I/O tasks"},
+              {"question": "Processes have:", "options": ["Shared memory", "Isolated memory", "No memory", "Global memory"], "answer": "Isolated memory"}
+            ]
+          },
+          {
+            "id": "lesson_7",
+            "title": "Practical Project: Web Scraper with Automation",
+            "summary": "Goal: Fetch data from website -> save to CSV -> run daily\n\n```python\nimport requests\nfrom bs4 import BeautifulSoup\nimport csv\n\nurl = \"https://example.com\"\nresponse = requests.get(url)\nsoup = BeautifulSoup(response.text, \"html.parser\")\n\ndata = []\nfor item in soup.find_all(\"h2\"):\n    data.append([item.text])\n\nwith open(\"output.csv\", \"w\", newline=\"\") as file:\n    writer = csv.writer(file)\n    writer.writerows(data)\n```\n\nLearnings:\n\n- requests -> fetch HTML\n- BeautifulSoup -> parse HTML\n- csv -> save structured data\n- Can combine with scheduling for automation",
+            "resources": [],
+            "quiz": [
+              {"question": "Web scraper uses:", "options": ["requests", "BeautifulSoup", "Both A and B", "None"], "answer": "Both A and B"},
+              {"question": "This saves data to:", "options": ["JSON", "CSV", "Database", "XML"], "answer": "CSV"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "python_full_course_final_quiz",
+        "title": "Final Course Quiz",
+        "lessons": [
+          {
+            "id": "final_quiz_lesson",
+            "title": "Python Full Course - Final Quiz (25 Questions)",
+            "summary": "Complete this final quiz to finish the Python Full Course. This quiz covers all 13 modules: Introduction to Python, Data Structures and Control Flow, Functions and Modules, OOP Part 1, Data Structures Deep Dive, Functions Deep Dive, File Handling/Errors/Debugging, Modules/Libraries/Virtual Environments, File Handling and Working with Data, OOP Part 2, Working with APIs and Requests, File Handling and Automation, Advanced Python Concepts.",
+            "resources": [],
+            "quiz": [
+              {"question": "Which is a float?", "options": ["5", "5.0", "\"5\"", "True"], "answer": "5.0"},
+              {"question": "Lists are:", "options": ["Immutable", "Mutable", "Fixed size", "Unordered"], "answer": "Mutable"},
+              {"question": "Tuples are:", "options": ["Mutable", "Immutable", "Dynamic", "None"], "answer": "Immutable"},
+              {"question": "Dictionary stores data as:", "options": ["List", "Key-value pairs", "Array", "Stack"], "answer": "Key-value pairs"},
+              {"question": "Function keyword in Python is:", "options": ["function", "def", "func", "define"], "answer": "def"},
+              {"question": "Class keyword creates a:", "options": ["Function", "Blueprint for objects", "Variable", "Loop"], "answer": "Blueprint for objects"},
+              {"question": "Encapsulation is for:", "options": ["Speed", "Data protection", "Loops", "Printing"], "answer": "Data protection"},
+              {"question": "Inheritance allows:", "options": ["Reusing code", "Deleting code", "Error handling", "Input"], "answer": "Reusing code"},
+              {"question": "File mode for reading is:", "options": ["r", "w", "a", "x"], "answer": "r"},
+              {"question": "with statement automatically:", "options": ["Deletes file", "Closes file", "Copies file", "Renames file"], "answer": "Closes file"},
+              {"question": "Exception handling uses:", "options": ["try/except", "if/else", "for/while", "switch"], "answer": "try/except"},
+              {"question": "Generators use:", "options": ["return", "yield", "print", "output"], "answer": "yield"},
+              {"question": "Decorators use symbol:", "options": ["#", "@", "!", "$"], "answer": "@"},
+              {"question": "Module is a:", "options": ["Python file", "Function", "Variable", "Class"], "answer": "Python file"},
+              {"question": "self refers to:", "options": ["Function", "Current object", "Class", "Module"], "answer": "Current object"},
+              {"question": "List comprehension creates:", "options": ["Dictionaries", "Lists concisely", "Files", "Classes"], "answer": "Lists concisely"},
+              {"question": "Virtual environments help:", "options": ["Speed up code", "Avoid library conflicts", "Delete files", "Create websites"], "answer": "Avoid library conflicts"},
+              {"question": "API stands for:", "options": ["Application Program Interface", "Application Programming Interface", "Applied Program Integration", "Advanced Programming Interface"], "answer": "Application Programming Interface"},
+              {"question": "JSON stands for:", "options": ["Java Object Notation", "JavaScript Object Notation", "Java Open Network", "JavaScript Online"], "answer": "JavaScript Object Notation"},
+              {"question": "pip is used to:", "options": ["Install packages", "Run Python", "Debug code", "Create files"], "answer": "Install packages"},
+              {"question": "OOP stands for:", "options": ["Object-Oriented Programming", "Object-Only Programming", "Open Object Programming", "Object-Oriented Process"], "answer": "Object-Oriented Programming"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

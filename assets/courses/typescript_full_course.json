@@ -1,0 +1,1323 @@
+[
+{
+"id": "typescript_full_course",
+"title": "TypeScript Full Course",
+"path": "TypeScript",
+"level": "Beginner to Mastery",
+"description": "Master TypeScript from beginner to advanced. Learn static typing, interfaces, generics, advanced types, architecture, and real-world TypeScript development.",
+"imagePath": "assets/icons/typescript_full_course.png",
+"modules": [
+
+{
+"id": "m_1",
+"title": "Introduction to TypeScript",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "What is TypeScript?",
+"summary": "TypeScript is a strongly typed superset of JavaScript developed by Microsoft. It adds static typing, better tooling, and improved scalability to JavaScript.\n\nWhy TypeScript Exists:\n\nJavaScript Problems:\n\n- No type safety\n- Hard to maintain large apps\n- Runtime errors\n\nTypeScript Solutions:\n\n- Static typing\n- Better IDE support\n- Early error detection\n- Better scalability\n\nExample:\n\nJavaScript:\n\n```js\nfunction add(a, b) {\n  return a + b\n}\n```\n\nTypeScript:\n\n```ts\nfunction add(a: number, b: number): number {\n  return a + b\n}\n```\n\nKey Features:\n\n- Static typing\n- Interfaces\n- Generics\n- Enums\n- Classes\n- Advanced type system\n\nKey Terms:\n\n- Static typing\n- Compiler\n- Type safety\n- Superset",
+"resources": [],
+"quiz": [
+{"question": "TypeScript is:", "options": ["Separate language", "JavaScript superset", "Framework", "Library"], "answer": "JavaScript superset"},
+{"question": "TypeScript helps prevent:", "options": ["Syntax", "Runtime errors", "Loops", "Functions"], "answer": "Runtime errors"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Installing TypeScript",
+"summary": "Install TypeScript using npm.\n\nInstall globally:\n\n```bash\nnpm install -g typescript\n```\n\nCheck version:\n\n```bash\ntsc --version\n```\n\nCompile TypeScript:\n\n```bash\ntsc app.ts\n```\n\nThis generates:\n\n```bash\napp.js\n```\n\nKey Terms:\n\n- Compiler\n- tsc\n- transpile",
+"resources": [],
+"quiz": [
+{"question": "TypeScript compiler command:", "options": ["ts", "tsc", "node", "compile"], "answer": "tsc"},
+{"question": "TypeScript compiles to:", "options": ["Python", "JavaScript", "C++", "Binary"], "answer": "JavaScript"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "TypeScript vs JavaScript",
+"summary": "TypeScript adds features to JavaScript.\n\nComparison:\n\nJavaScript:\n\n- Dynamic typing\n- Runtime errors\n\nTypeScript:\n\n- Static typing\n- Compile-time errors\n\nExample:\n\n```ts\nlet age: number = 25\n```\n\nKey Benefits:\n\n- Better tooling\n- Safer code\n- Large-scale development",
+"resources": [],
+"quiz": [
+{"question": "TypeScript typing is:", "options": ["Dynamic", "Static", "Optional", "None"], "answer": "Static"},
+{"question": "TypeScript improves:", "options": ["Typing", "Safety", "Tooling", "All"], "answer": "All"}
+]
+}
+
+]
+},
+
+{
+"id": "m_2",
+"title": "TypeScript Basics",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Basic Types",
+"summary": "TypeScript supports basic data types.\n\nNumber:\n\n```ts\nlet age: number = 25\n```\n\nString:\n\n```ts\nlet name: string = \"John\"\n```\n\nBoolean:\n\n```ts\nlet isActive: boolean = true\n```\n\nArray:\n\n```ts\nlet numbers: number[] = [1,2,3]\n```\n\nTuple:\n\n```ts\nlet user: [string, number] = [\"John\", 25]\n```",
+"resources": [],
+"quiz": [
+{"question": "number type stores:", "options": ["Text", "Numbers", "Objects", "Functions"], "answer": "Numbers"},
+{"question": "boolean values:", "options": ["1/0", "true/false", "yes/no", "all"], "answer": "true/false"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Any Type",
+"summary": "Any disables type checking.\n\nExample:\n\n```ts\nlet data: any = 5\n```\n\nAvoid using any.\n\nBetter alternative:\n\nunknown type",
+"resources": [],
+"quiz": [
+{"question": "any disables:", "options": ["Functions", "Typing", "Loops", "Classes"], "answer": "Typing"},
+{"question": "Should you use any often?", "options": ["Yes", "No"], "answer": "No"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Unknown Type",
+"summary": "Unknown is safer than any.\n\nExample:\n\n```ts\nlet value: unknown\n```\n\nMust check before use.",
+"resources": [],
+"quiz": [
+{"question": "unknown is safer than:", "options": ["string", "number", "any", "boolean"], "answer": "any"},
+{"question": "unknown requires:", "options": ["Casting", "Checking", "Loop", "None"], "answer": "Checking"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Type Inference",
+"summary": "TypeScript automatically infers types.\n\nExample:\n\n```ts\nlet age = 25\n```\n\nTypeScript infers number.",
+"resources": [],
+"quiz": [
+{"question": "Type inference means:", "options": ["Manual typing", "Automatic typing", "No typing", "Dynamic typing"], "answer": "Automatic typing"}
+]
+}
+
+]
+},
+
+{
+"id": "m_3",
+"title": "Functions in TypeScript",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Function Types",
+"summary": "Functions can define parameter and return types.\n\nExample:\n\n```ts\nfunction add(a:number,b:number):number{\n return a+b\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Return type defined after:", "options": ["()", ":", "=", "=>"], "answer": ":"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Optional Parameters",
+"summary": "Optional parameters use ?.\n\nExample:\n\n```ts\nfunction greet(name?:string){}\n```",
+"resources": [],
+"quiz": [
+{"question": "Optional param symbol:", "options": ["*", "?", "!", "$"], "answer": "?"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Default Parameters",
+"summary": "Default values.\n\nExample:\n\n```ts\nfunction greet(name=\"John\"){}\n```",
+"resources": [],
+"quiz": [
+{"question": "Default parameter assigns:", "options": ["Value", "Type", "Loop", "Class"], "answer": "Value"}
+]
+}
+
+]
+},
+
+{
+"id": "m_4",
+"title": "Advanced Types",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Union Types",
+"summary": "Union allows multiple types.\n\n```ts\nlet id: string | number\n```",
+"resources": [],
+"quiz": [
+{"question": "Union uses:", "options": ["&", "|", "?", ":"], "answer": "|"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Literal Types",
+"summary": "Literal types restrict values.\n\n```ts\nlet direction: \"left\" | \"right\"\n```",
+"resources": [],
+"quiz": [
+{"question": "Literal restricts:", "options": ["Values", "Types", "Classes", "Functions"], "answer": "Values"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Type Aliases",
+"summary": "Create custom types.\n\n```ts\ntype User = {\nname:string\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "type creates:", "options": ["Alias", "Class", "Loop", "Module"], "answer": "Alias"}
+]
+}
+
+]
+}
+
+,
+
+{
+"id": "m_5",
+"title": "Interfaces",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Introduction to Interfaces",
+"summary": "Interfaces define object shapes.\n\nExample:\n\n```ts\ninterface User {\n name: string\n age: number\n}\n\nconst user: User = {\n name: 'John',\n age: 30\n}\n```\n\nBenefits:\n\n- Strong typing\n- Reusable\n- Better architecture",
+"resources": [],
+"quiz": [
+{"question": "Interfaces define:", "options": ["Functions", "Objects", "Loops", "Variables"], "answer": "Objects"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Optional Properties",
+"summary": "Optional properties use ?.\n\n```ts\ninterface User {\n name: string\n age?: number\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Optional property symbol:", "options": ["?", "!", "&", "|"], "answer": "?"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Readonly Properties",
+"summary": "Readonly properties cannot be changed.\n\n```ts\ninterface User {\n readonly id: number\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "readonly prevents:", "options": ["Editing", "Reading", "Writing", "Declaring"], "answer": "Editing"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Extending Interfaces",
+"summary": "Interfaces can extend others.\n\n```ts\ninterface Animal {\n name: string\n}\n\ninterface Dog extends Animal {\n breed: string\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Extend keyword:", "options": ["extend", "extends", "inherit", "inherits"], "answer": "extends"}
+]
+},
+
+{
+"id": "lesson_5",
+"title": "Interface vs Type",
+"summary": "Interfaces vs Types differences.\n\nUse Interface for objects.\nUse type for unions and advanced types.",
+"resources": [],
+"quiz": [
+{"question": "Interfaces best for:", "options": ["Objects", "Numbers", "Loops", "Functions"], "answer": "Objects"}
+]
+}
+
+]
+},
+
+{
+"id": "m_6",
+"title": "Enums",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Numeric Enums",
+"summary": "Enums define constants.\n\n```ts\nenum Direction {\n Up,\n Down,\n Left,\n Right\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Enum defines:", "options": ["Constants", "Loops", "Functions", "Objects"], "answer": "Constants"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "String Enums",
+"summary": "String enums example.\n\n```ts\nenum Role {\n Admin = \"ADMIN\",\n User = \"USER\"\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "String enums use:", "options": ["Numbers", "Strings", "Objects", "Arrays"], "answer": "Strings"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Const Enums",
+"summary": "Const enums improve performance.\n\n```ts\nconst enum Size {\n Small,\n Large\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Const enums improve:", "options": ["Speed", "Loops", "Classes", "Objects"], "answer": "Speed"}
+]
+}
+
+]
+},
+
+{
+"id": "m_7",
+"title": "Classes and OOP",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Classes in TypeScript",
+"summary": "Classes define blueprints.\n\n```ts\nclass User {\n name: string\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Classes define:", "options": ["Blueprints", "Loops", "Functions", "Arrays"], "answer": "Blueprints"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Constructors",
+"summary": "Constructor initializes values.\n\n```ts\nclass User {\n constructor(name:string){}\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Constructor purpose:", "options": ["Initialize", "Loop", "Return", "Print"], "answer": "Initialize"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Access Modifiers",
+"summary": "Access modifiers:\n\n- public\n- private\n- protected",
+"resources": [],
+"quiz": [
+{"question": "private means:", "options": ["Accessible everywhere", "Class only", "Global", "Public"], "answer": "Class only"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Inheritance",
+"summary": "Inheritance example.\n\n```ts\nclass Animal {}\nclass Dog extends Animal {}\n```",
+"resources": [],
+"quiz": [
+{"question": "Inheritance keyword:", "options": ["extends", "inherit", "extendsFrom", "use"], "answer": "extends"}
+]
+},
+
+{
+"id": "lesson_5",
+"title": "Abstract Classes",
+"summary": "Abstract classes cannot be instantiated.",
+"resources": [],
+"quiz": [
+{"question": "Abstract classes:", "options": ["Instantiated", "Not instantiated"], "answer": "Not instantiated"}
+]
+}
+
+]
+},
+
+{
+"id": "m_8",
+"title": "Generics",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Introduction to Generics",
+"summary": "Generics allow reusable types.\n\n```ts\nfunction identity<T>(arg:T):T{\n return arg\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Generics allow:", "options": ["Reusable types", "Loops", "Objects", "Enums"], "answer": "Reusable types"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Generic Interfaces",
+"summary": "Generic interface example.",
+"resources": [],
+"quiz": [
+{"question": "Generics use:", "options": ["<>", "{}", "()", "[]"], "answer": "<>"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Generic Classes",
+"summary": "Generic class example.",
+"resources": [],
+"quiz": [
+{"question": "Generic classes:", "options": ["Reusable", "Static", "Dynamic", "None"], "answer": "Reusable"}
+]
+}
+
+]
+},
+
+{
+"id": "m_9",
+"title": "Advanced Generics",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Generic Constraints",
+"summary": "Constraints restrict generics.\n\n```ts\nfunction test<T extends string>(){}\n```",
+"resources": [],
+"quiz": [
+{"question": "extends restricts:", "options": ["Generics", "Loops", "Classes", "Enums"], "answer": "Generics"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Keyof Operator",
+"summary": "Keyof returns keys.\n\n```ts\nkeyof User\n```",
+"resources": [],
+"quiz": [
+{"question": "keyof returns:", "options": ["Keys", "Values", "Objects", "Classes"], "answer": "Keys"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Mapped Types",
+"summary": "Mapped types transform types.",
+"resources": [],
+"quiz": [
+{"question": "Mapped types:", "options": ["Transform", "Delete", "Loop", "Print"], "answer": "Transform"}
+]
+}
+
+]
+}
+
+,
+
+{
+"id": "m_10",
+"title": "Utility Types",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Partial Type",
+"summary": "Partial makes all properties optional.\n\nExample:\n\n```ts\ninterface User {\n name: string\n age: number\n}\n\nconst user: Partial<User> = {\n name: 'John'\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "Partial makes properties:", "options": ["Required", "Optional", "Readonly", "Private"], "answer": "Optional"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Required Type",
+"summary": "Required makes all properties mandatory.\n\n```ts\nRequired<User>\n```",
+"resources": [],
+"quiz": [
+{"question": "Required makes properties:", "options": ["Optional", "Mandatory", "Readonly", "None"], "answer": "Mandatory"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Readonly Type",
+"summary": "Readonly prevents modification.\n\n```ts\nReadonly<User>\n```",
+"resources": [],
+"quiz": [
+{"question": "Readonly prevents:", "options": ["Editing", "Reading", "Writing", "Typing"], "answer": "Editing"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Pick Type",
+"summary": "Pick selects properties.\n\n```ts\nPick<User,'name'>\n```",
+"resources": [],
+"quiz": [
+{"question": "Pick selects:", "options": ["Keys", "Values", "Objects", "Functions"], "answer": "Keys"}
+]
+},
+
+{
+"id": "lesson_5",
+"title": "Omit Type",
+"summary": "Omit removes properties.\n\n```ts\nOmit<User,'age'>\n```",
+"resources": [],
+"quiz": [
+{"question": "Omit removes:", "options": ["Properties", "Classes", "Objects", "Functions"], "answer": "Properties"}
+]
+}
+
+]
+},
+
+{
+"id": "m_11",
+"title": "Modules and Namespaces",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Modules",
+"summary": "Modules split code into files.\n\nExample:\n\n```ts\nexport const name = 'John'\n```",
+"resources": [],
+"quiz": [
+{"question": "Modules help:", "options": ["Organize code", "Delete code", "Compile code", "Run code"], "answer": "Organize code"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Import Export",
+"summary": "Importing modules.\n\n```ts\nimport { name } from './file'\n```",
+"resources": [],
+"quiz": [
+{"question": "Import keyword:", "options": ["import", "require", "load", "use"], "answer": "import"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Default Export",
+"summary": "Default export example.\n\n```ts\nexport default User\n```",
+"resources": [],
+"quiz": [
+{"question": "Default export keyword:", "options": ["export default", "export", "default", "module"], "answer": "export default"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Namespaces",
+"summary": "Namespaces group code.\n\n```ts\nnamespace App {}\n```",
+"resources": [],
+"quiz": [
+{"question": "Namespaces group:", "options": ["Code", "Loops", "Classes", "Functions"], "answer": "Code"}
+]
+}
+
+]
+},
+
+{
+"id": "m_12",
+"title": "TypeScript Configuration",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "tsconfig.json",
+"summary": "tsconfig.json configures TypeScript.\n\nExample:\n\n```json\n{\n\"compilerOptions\": {}\n}\n```",
+"resources": [],
+"quiz": [
+{"question": "tsconfig configures:", "options": ["Compiler", "Browser", "Server", "Node"], "answer": "Compiler"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Compiler Options",
+"summary": "Common options:\n\n- target\n- module\n- strict\n- outDir",
+"resources": [],
+"quiz": [
+{"question": "strict enables:", "options": ["Strict typing", "Functions", "Classes", "Objects"], "answer": "Strict typing"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Strict Mode",
+"summary": "Strict mode improves safety.\n\n```json\n\"strict\": true\n```",
+"resources": [],
+"quiz": [
+{"question": "Strict improves:", "options": ["Safety", "Speed", "Loops", "Classes"], "answer": "Safety"}
+]
+}
+
+]
+},
+
+{
+"id": "m_13",
+"title": "Debugging TypeScript",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Source Maps",
+"summary": "Source maps help debugging.\n\n```json\n\"sourceMap\": true\n```",
+"resources": [],
+"quiz": [
+{"question": "Source maps help:", "options": ["Debugging", "Compiling", "Typing", "Classes"], "answer": "Debugging"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "VS Code Debugging",
+"summary": "Debug TypeScript in VS Code.",
+"resources": [],
+"quiz": [
+{"question": "Debugger helps:", "options": ["Find bugs", "Compile", "Run", "Build"], "answer": "Find bugs"}
+]
+}
+
+]
+},
+
+{
+"id": "m_14",
+"title": "Advanced TypeScript Features",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Type Guards",
+"summary": "Type guards narrow types.\n\n```ts\nif(typeof value === 'string'){}\n```",
+"resources": [],
+"quiz": [
+{"question": "Type guards narrow:", "options": ["Types", "Objects", "Classes", "Loops"], "answer": "Types"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Type Assertions",
+"summary": "Type assertion example.\n\n```ts\nvalue as string\n```",
+"resources": [],
+"quiz": [
+{"question": "Type assertion uses:", "options": ["as", "is", "typeof", "instanceof"], "answer": "as"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Discriminated Unions",
+"summary": "Discriminated unions example.",
+"resources": [],
+"quiz": [
+{"question": "Discriminated unions use:", "options": ["Tags", "Loops", "Classes", "Functions"], "answer": "Tags"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Never Type",
+"summary": "Never represents impossible values.",
+"resources": [],
+"quiz": [
+{"question": "Never means:", "options": ["Impossible", "Possible", "Optional", "Required"], "answer": "Impossible"}
+]
+}
+
+]
+}
+
+,
+
+{
+"id": "m_15",
+"title": "TypeScript with React",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "React with TypeScript Setup",
+"summary": "Create React app with TypeScript.\n\n```bash\nnpx create-react-app my-app --template typescript\n```\n\nOr with Vite:\n\n```bash\nnpm create vite@latest my-app -- --template react-ts\n```",
+"resources": [],
+"quiz": [
+{"question": "React TypeScript template:", "options": ["react-ts", "react-js", "ts-react", "typescript"], "answer": "react-ts"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Typing Props",
+"summary": "Typing component props.\n\n```ts\ntype Props = {\n name: string\n}\n\nconst User = ({name}:Props)=>{}\n```",
+"resources": [],
+"quiz": [
+{"question": "Props typing uses:", "options": ["interface", "type", "Both", "None"], "answer": "Both"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Typing State",
+"summary": "Typing useState.\n\n```ts\nconst [count,setCount] = useState<number>(0)\n```",
+"resources": [],
+"quiz": [
+{"question": "useState typing:", "options": ["<>", "{}", "()", "[]"], "answer": "<>"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Typing Events",
+"summary": "Typing events.\n\n```ts\nconst handle = (e:React.ChangeEvent<HTMLInputElement>)=>{}\n```",
+"resources": [],
+"quiz": [
+{"question": "React events use:", "options": ["React types", "HTML types", "JS types", "None"], "answer": "React types"}
+]
+},
+
+{
+"id": "lesson_5",
+"title": "Typing Context API",
+"summary": "TypeScript Context example.",
+"resources": [],
+"quiz": [
+{"question": "Context used for:", "options": ["State", "Loops", "Classes", "Functions"], "answer": "State"}
+]
+}
+
+]
+},
+
+{
+"id": "m_16",
+"title": "TypeScript with Node.js",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Node TypeScript Setup",
+"summary": "Install dependencies.\n\n```bash\nnpm install typescript ts-node @types/node\n```",
+"resources": [],
+"quiz": [
+{"question": "Node types package:", "options": ["@types/node", "node-types", "types-node", "node-ts"], "answer": "@types/node"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Running TypeScript in Node",
+"summary": "Run TypeScript directly.\n\n```bash\nnpx ts-node app.ts\n```",
+"resources": [],
+"quiz": [
+{"question": "Run TS directly:", "options": ["ts-node", "node", "tsc", "run"], "answer": "ts-node"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "File System Module",
+"summary": "Using fs module.\n\n```ts\nimport fs from 'fs'\n```",
+"resources": [],
+"quiz": [
+{"question": "File system module:", "options": ["fs", "file", "system", "node"], "answer": "fs"}
+]
+}
+
+]
+},
+
+{
+"id": "m_17",
+"title": "TypeScript with Express",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Express Setup",
+"summary": "Install express.\n\n```bash\nnpm install express\nnpm install @types/express\n```",
+"resources": [],
+"quiz": [
+{"question": "Express types:", "options": ["@types/express", "express-types", "types-express", "express-ts"], "answer": "@types/express"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Typed Routes",
+"summary": "Typing routes.\n\n```ts\napp.get('/',(req,res)=>{})\n```",
+"resources": [],
+"quiz": [
+{"question": "Route method:", "options": ["get", "route", "api", "fetch"], "answer": "get"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Request & Response Types",
+"summary": "Typing req and res.\n\n```ts\nimport {Request,Response} from 'express'\n```",
+"resources": [],
+"quiz": [
+{"question": "Express types:", "options": ["Request", "Response", "Both", "None"], "answer": "Both"}
+]
+}
+
+]
+},
+
+{
+"id": "m_18",
+"title": "API Development",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "REST API Structure",
+"summary": "REST API structure using TypeScript.",
+"resources": [],
+"quiz": [
+{"question": "REST uses:", "options": ["HTTP", "FTP", "SMTP", "SSH"], "answer": "HTTP"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Controllers",
+"summary": "Controller pattern.",
+"resources": [],
+"quiz": [
+{"question": "Controllers handle:", "options": ["Logic", "UI", "CSS", "HTML"], "answer": "Logic"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Services",
+"summary": "Service layer.",
+"resources": [],
+"quiz": [
+{"question": "Services contain:", "options": ["Business logic", "UI", "Routes", "CSS"], "answer": "Business logic"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Models",
+"summary": "Data models.",
+"resources": [],
+"quiz": [
+{"question": "Models represent:", "options": ["Data", "Routes", "Functions", "Loops"], "answer": "Data"}
+]
+}
+
+]
+},
+
+{
+"id": "m_19",
+"title": "Architecture & Clean Code",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Project Structure",
+"summary": "Professional project structure.",
+"resources": [],
+"quiz": [
+{"question": "Structure improves:", "options": ["Maintainability", "Speed", "Memory", "CPU"], "answer": "Maintainability"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "SOLID Principles",
+"summary": "SOLID principles explained.",
+"resources": [],
+"quiz": [
+{"question": "SOLID improves:", "options": ["Design", "Loops", "Variables", "Arrays"], "answer": "Design"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Dependency Injection",
+"summary": "Dependency injection pattern.",
+"resources": [],
+"quiz": [
+{"question": "DI improves:", "options": ["Flexibility", "Loops", "Functions", "Arrays"], "answer": "Flexibility"}
+]
+}
+
+]
+},
+
+{
+"id": "m_20",
+"title": "Best Practices",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Strict Typing",
+"summary": "Use strict typing always.",
+"resources": [],
+"quiz": [
+{"question": "Strict typing improves:", "options": ["Safety", "Speed", "UI", "CSS"], "answer": "Safety"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Avoid Any",
+"summary": "Avoid any type.",
+"resources": [],
+"quiz": [
+{"question": "Avoid:", "options": ["any", "string", "number", "boolean"], "answer": "any"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Use Interfaces",
+"summary": "Prefer interfaces.",
+"resources": [],
+"quiz": [
+{"question": "Interfaces improve:", "options": ["Structure", "Speed", "UI", "CSS"], "answer": "Structure"}
+]
+}
+
+]
+}
+
+,
+
+{
+"id": "m_21",
+"title": "Real World Projects",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Project 1 — Todo App",
+"summary": "Build a fully typed Todo App.\n\nFeatures:\n\n- Add tasks\n- Remove tasks\n- Edit tasks\n- Type-safe state\n\nSkills Learned:\n\n- Interfaces\n- Types\n- Generics\n- State management",
+"resources": [],
+"quiz": [
+{"question": "Todo project teaches:", "options": ["Typing", "Loops", "CSS", "HTML"], "answer": "Typing"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Project 2 — REST API",
+"summary": "Build REST API with TypeScript.\n\nFeatures:\n\n- CRUD\n- Controllers\n- Services\n- Models",
+"resources": [],
+"quiz": [
+{"question": "REST API includes:", "options": ["CRUD", "Loops", "Arrays", "CSS"], "answer": "CRUD"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Project 3 — Authentication System",
+"summary": "Build login/register system.\n\nFeatures:\n\n- JWT\n- Login\n- Register\n- Auth middleware",
+"resources": [],
+"quiz": [
+{"question": "Auth system uses:", "options": ["JWT", "CSS", "HTML", "Loops"], "answer": "JWT"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Project 4 — TypeScript CLI Tool",
+"summary": "Create CLI using TypeScript.",
+"resources": [],
+"quiz": [
+{"question": "CLI stands for:", "options": ["Command Line Interface", "Code Loop Interface", "Class Logic Interface", "None"], "answer": "Command Line Interface"}
+]
+}
+
+]
+},
+
+{
+"id": "m_22",
+"title": "Advanced TypeScript Patterns",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Factory Pattern",
+"summary": "Factory pattern in TypeScript.",
+"resources": [],
+"quiz": [
+{"question": "Factory pattern creates:", "options": ["Objects", "Loops", "Functions", "Classes"], "answer": "Objects"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Singleton Pattern",
+"summary": "Singleton pattern example.",
+"resources": [],
+"quiz": [
+{"question": "Singleton creates:", "options": ["One instance", "Multiple", "None", "Array"], "answer": "One instance"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Repository Pattern",
+"summary": "Repository pattern for data layer.",
+"resources": [],
+"quiz": [
+{"question": "Repository handles:", "options": ["Data", "UI", "CSS", "HTML"], "answer": "Data"}
+]
+},
+
+{
+"id": "lesson_4",
+"title": "Builder Pattern",
+"summary": "Builder pattern example.",
+"resources": [],
+"quiz": [
+{"question": "Builder constructs:", "options": ["Objects", "Loops", "Functions", "Arrays"], "answer": "Objects"}
+]
+}
+
+]
+},
+
+{
+"id": "m_23",
+"title": "Testing TypeScript",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Unit Testing",
+"summary": "Unit testing basics.",
+"resources": [],
+"quiz": [
+{"question": "Unit tests test:", "options": ["Small units", "Whole app", "UI", "Server"], "answer": "Small units"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Jest with TypeScript",
+"summary": "Install Jest.\n\n```bash\nnpm install jest ts-jest\n```",
+"resources": [],
+"quiz": [
+{"question": "Testing framework:", "options": ["Jest", "Node", "React", "Express"], "answer": "Jest"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Mocking",
+"summary": "Mocking dependencies.",
+"resources": [],
+"quiz": [
+{"question": "Mocking helps:", "options": ["Testing", "Building", "Compiling", "Deploying"], "answer": "Testing"}
+]
+}
+
+]
+},
+
+{
+"id": "m_24",
+"title": "Performance Optimization",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Compilation Optimization",
+"summary": "Optimize TypeScript compilation.",
+"resources": [],
+"quiz": [
+{"question": "Optimization improves:", "options": ["Speed", "Loops", "Objects", "Arrays"], "answer": "Speed"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Lazy Loading",
+"summary": "Lazy loading modules.",
+"resources": [],
+"quiz": [
+{"question": "Lazy loading loads:", "options": ["On demand", "All at once", "Never", "None"], "answer": "On demand"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Tree Shaking",
+"summary": "Remove unused code.",
+"resources": [],
+"quiz": [
+{"question": "Tree shaking removes:", "options": ["Unused code", "Used code", "Loops", "Classes"], "answer": "Unused code"}
+]
+}
+
+]
+},
+
+{
+"id": "m_25",
+"title": "TypeScript Interview Preparation",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Common Interview Questions",
+"summary": "Most asked questions.",
+"resources": [],
+"quiz": [
+{"question": "Interview prep improves:", "options": ["Hiring chances", "Loops", "Classes", "Arrays"], "answer": "Hiring chances"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Advanced Interview Questions",
+"summary": "Advanced questions.",
+"resources": [],
+"quiz": [
+{"question": "Advanced questions test:", "options": ["Knowledge", "CSS", "HTML", "UI"], "answer": "Knowledge"}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Coding Challenges",
+"summary": "TypeScript coding challenges.",
+"resources": [],
+"quiz": [
+{"question": "Coding challenges test:", "options": ["Skills", "UI", "Design", "CSS"], "answer": "Skills"}
+]
+}
+
+]
+},
+
+{
+"id": "m_26",
+"title": "Final Mastery Exam",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Final Exam",
+"summary": "Complete TypeScript Mastery Exam.\n\nTopics:\n\n- Types\n- Interfaces\n- Generics\n- OOP\n- React\n- Node\n- Architecture",
+"resources": [],
+"quiz": [
+{"question": "Final exam covers:", "options": ["Everything", "Basics", "React only", "Node only"], "answer": "Everything"}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Certification",
+"summary": "Award certification after completion.",
+"resources": [],
+"quiz": [
+{"question": "Certification given after:", "options": ["Completion", "Start", "Install", "Compile"], "answer": "Completion"}
+]
+}
+
+]
+}
+
+]
+}
+]
+{
+"id": "typescript_full_course_exam",
+"title": "TypeScript Full Course Final Exam",
+"description": "Test your TypeScript knowledge from beginner to mastery level.",
+"questions": [
+
+{
+"question": "TypeScript is a:",
+"options": ["Programming language", "JavaScript superset", "Framework", "Library"],
+"answer": "JavaScript superset"
+},
+
+{
+"question": "TypeScript compiles to:",
+"options": ["Python", "Java", "JavaScript", "C++"],
+"answer": "JavaScript"
+},
+
+{
+"question": "Which command compiles TypeScript?",
+"options": ["ts", "compile", "tsc", "node"],
+"answer": "tsc"
+},
+
+{
+"question": "Which type stores numbers?",
+"options": ["string", "number", "boolean", "array"],
+"answer": "number"
+},
+
+{
+"question": "Which type disables type checking?",
+"options": ["unknown", "never", "any", "void"],
+"answer": "any"
+},
+
+{
+"question": "Unknown type is safer than:",
+"options": ["string", "boolean", "any", "number"],
+"answer": "any"
+},
+
+{
+"question": "Union types use:",
+"options": ["&", "|", "?", ":"],
+"answer": "|"
+},
+
+{
+"question": "Optional properties use:",
+"options": ["*", "?", "!", "&"],
+"answer": "?"
+},
+
+{
+"question": "Interfaces define:",
+"options": ["Functions", "Objects", "Classes", "Loops"],
+"answer": "Objects"
+},
+
+{
+"question": "Readonly properties:",
+"options": ["Can change", "Cannot change", "Optional", "Hidden"],
+"answer": "Cannot change"
+},
+
+{
+"question": "Enums define:",
+"options": ["Variables", "Constants", "Functions", "Classes"],
+"answer": "Constants"
+},
+
+{
+"question": "Classes define:",
+"options": ["Functions", "Blueprints", "Variables", "Interfaces"],
+"answer": "Blueprints"
+},
+
+{
+"question": "Inheritance keyword:",
+"options": ["extend", "extends", "inherit", "super"],
+"answer": "extends"
+},
+
+{
+"question": "Generics allow:",
+"options": ["Reusable types", "Loops", "Objects", "Enums"],
+"answer": "Reusable types"
+},
+
+{
+"question": "Generic syntax uses:",
+"options": ["{}", "()", "<>", "[]"],
+"answer": "<>"
+},
+
+{
+"question": "Keyof operator returns:",
+"options": ["Values", "Keys", "Objects", "Arrays"],
+"answer": "Keys"
+},
+
+{
+"question": "Partial utility type makes properties:",
+"options": ["Required", "Optional", "Readonly", "Hidden"],
+"answer": "Optional"
+},
+
+{
+"question": "Readonly utility type:",
+"options": ["Makes readonly", "Deletes", "Optional", "Required"],
+"answer": "Makes readonly"
+},
+
+{
+"question": "Modules help:",
+"options": ["Organize code", "Compile", "Delete", "Run"],
+"answer": "Organize code"
+},
+
+{
+"question": "Import keyword:",
+"options": ["require", "import", "load", "include"],
+"answer": "import"
+},
+
+{
+"question": "tsconfig.json configures:",
+"options": ["Compiler", "Browser", "Server", "Node"],
+"answer": "Compiler"
+},
+
+{
+"question": "Strict mode improves:",
+"options": ["Speed", "Safety", "UI", "CSS"],
+"answer": "Safety"
+},
+
+{
+"question": "Type guards:",
+"options": ["Narrow types", "Create types", "Delete types", "Merge types"],
+"answer": "Narrow types"
+},
+
+{
+"question": "Type assertion uses:",
+"options": ["as", "typeof", "instanceof", "extends"],
+"answer": "as"
+},
+
+{
+"question": "TypeScript with React uses:",
+"options": ["Typed props", "Typed state", "Typed events", "All"],
+"answer": "All"
+},
+
+{
+"question": "Node TypeScript runner:",
+"options": ["ts-node", "node-ts", "typescript-node", "run-ts"],
+"answer": "ts-node"
+},
+
+{
+"question": "Express types package:",
+"options": ["@types/express", "express-types", "ts-express", "express-ts"],
+"answer": "@types/express"
+},
+
+{
+"question": "SOLID principles improve:",
+"options": ["Design", "Speed", "Loops", "UI"],
+"answer": "Design"
+},
+
+{
+"question": "Tree shaking removes:",
+"options": ["Unused code", "Used code", "Loops", "Types"],
+"answer": "Unused code"
+},
+
+{
+"question": "Generics constraints use:",
+"options": ["extends", "limit", "restrict", "where"],
+"answer": "extends"
+}
+
+]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "proj_web_crypto_tracker",
+  "title": "Build a Live Crypto Currency Tracker",
+  "description": "Create a high-performance web dashboard that tracks Bitcoin, Ethereum, and other cryptocurrencies in real-time. Use the CoinGecko API to fetch live market data and learn how to handle frequent UI updates.",
+  "category": "Web Development",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 90,
+  "xpReward": 125,
+  "prerequisiteCourseId": "javascript_full_course",
+  "prerequisiteModuleIndex": 6,
+  "iconPath": "assets/icons/javascript full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Designing the Grid Layout",
+      "objective": "Build a responsive grid of 'Coin Cards' to display price data.",
+      "why": "A crypto tracker needs to show many coins at once. Using a grid layout is the best way to keep the information organized on large screens while stacking them neatly on mobile phones. This is a core 'responsive design' pattern.",
+      "instruction": "Create `index.html` and `style.css`. Define a container for your crypto cards. Use CSS Grid to make them align in rows and columns.",
+      "codeSnippet": "<!-- HTML -->\n<div class=\"container\">\n    <h1>🪙 Live Crypto Tracker</h1>\n    <div class=\"crypto-grid\" id=\"crypto-grid\">\n        <!-- Cards will be injected here by JS -->\n    </div>\n</div>\n\n/* CSS */\n.crypto-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n    gap: 20px;\n    margin-top: 30px;\n}",
+      "expectedOutput": "A centered layout with a heading, ready for content.",
+      "hint": "Using 'auto-fit' and 'minmax' is the modern 'no-media-query' way to make grids responsive.",
+      "conceptsTaught": ["CSS Grid", "Responsive containers", "Dynamic containers", "UI structure"]
+    },
+    {
+      "id": "step_2",
+      "title": "Connecting to the CoinGecko API",
+      "objective": "Fetch the top 10 cryptocurrencies and their price data.",
+      "why": "CoinGecko is one of the world's most trusted sources for crypto data. Their API is free and doesn't even require a key for basic use, making it the perfect choice for learning how to integrate real-time financial data into your web apps.",
+      "instruction": "Create `script.js`. Use the `fetch()` API to call the CoinGecko endpoint. Log the results to the console to see the data structure (price, 24h change, market cap).",
+      "codeSnippet": "const API_URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false';\n\nasync function getPrices() {\n    const response = await fetch(API_URL);\n    const data = await response.json();\n    console.log(data);\n    return data;\n}",
+      "expectedOutput": "An array of 10 objects in the console, each containing coin data like 'current_price' and 'price_change_percentage_24h'.",
+      "hint": "Check the network tab in your browser's dev tools (F12) to see exactly how long the request takes and what the raw JSON looks like.",
+      "conceptsTaught": ["API integration", "Fetch API", "Handling external data", "Network monitoring"]
+    },
+    {
+      "id": "step_3",
+      "title": "Dynamic Card Injection",
+      "objective": "Use JavaScript to create a card for each coin returned by the API.",
+      "why": "In modern web dev, we don't hardcode content. We create 'templates' and then use data to populate them. This allows your app to show 10 coins or 1,000 coins without you changing a single line of HTML.",
+      "instruction": "Loop through the API data. For each coin, create a `div` with the class `coin-card`. Add the coin's logo, name, price, and color-code the 24h change (green for up, red for down).",
+      "codeSnippet": "function displayCoins(coins) {\n    const grid = document.getElementById('crypto-grid');\n    grid.innerHTML = ''; // Clear old data\n\n    coins.forEach(coin => {\n        const card = document.createElement('div');\n        card.className = 'coin-card';\n        \n        const colorClass = coin.price_change_percentage_24h >= 0 ? 'up' : 'down';\n        \n        card.innerHTML = `\n            <img src=\"${coin.image}\" width=\"50\">\n            <h3>${coin.name} (${coin.symbol.toUpperCase()})</h3>\n            <p class=\"price\">$${coin.current_price.toLocaleString()}</p>\n            <p class=\"change ${colorClass}\">${coin.price_change_percentage_24h.toFixed(2)}%</p>\n        `;\n        grid.appendChild(card);\n    });\n}",
+      "expectedOutput": "A grid of 10 beautiful cards showing real Bitcoin and Ethereum prices.",
+      "hint": "toLocaleString() is a helpful JS method that adds commas to large numbers (like $65,000) automatically.",
+      "conceptsTaught": ["DOM manipulation", "Template literals", "Conditional styling", "Array.forEach()", "Number formatting"]
+    },
+    {
+      "id": "step_4",
+      "title": "Auto-Refresh & Loading State",
+      "objective": "Make the tracker 'Live' by refreshing the data every 60 seconds and adding a loading spinner.",
+      "why": "A tracker that doesn't update is just a static table. By using `setInterval`, you can keep the data fresh. Adding a loading indicator ensures the user knows the app is working while waiting for the network.",
+      "instruction": "Use `setInterval` to call your `getPrices` function every 60,000 milliseconds. Add a loading message that disappears once the data arrives.",
+      "codeSnippet": "// Initial Load\nasync function init() {\n    const coins = await getPrices();\n    displayCoins(coins);\n}\n\ninit();\n\n// Refresh every 60 seconds\nsetInterval(async () => {\n    const coins = await getPrices();\n    displayCoins(coins);\n}, 60000);",
+      "expectedOutput": "The data refreshes automatically every minute without the page reloading.",
+      "hint": "Don't refresh too often (like every 1 second) or the API might block you for 'spamming' requests!",
+      "conceptsTaught": ["setInterval", "Lifecycle management", "Polled updates", "UX feedback"]
+    }
+  ],
+  "completionSummary": "You've built a real-time financial dashboard! You mastered responsive grid layouts, integrated a live third-party API, handled dynamic UI updates, and implemented automated data polling. This project is a perfect addition to your portfolio for a Frontend or Fullstack role.",
+  "skillsLearned": [
+    "Working with live financial APIs (CoinGecko)",
+    "Asynchronous data fetching and error handling",
+    "Responsive CSS Grid layouts",
+    "Dynamic DOM injection with template literals",
+    "Implementing automated data refresh cycles"
+  ],
+  "nextProjectSuggestion": "proj_web_node_api"
+}

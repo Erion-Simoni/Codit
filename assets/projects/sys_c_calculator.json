@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_c_calculator",
+  "title": "Build a CLI Calculator in C",
+  "description": "Create a high-performance command-line calculator using the C programming language. This project teaches you the fundamentals of low-level programming, memory management, and control flow.",
+  "category": "Systems & Languages",
+  "difficulty": "Beginner",
+  "estimatedMinutes": 30,
+  "xpReward": 50,
+  "prerequisiteCourseId": "c_full_course",
+  "prerequisiteModuleIndex": 2,
+  "iconPath": "assets/icons/C programming icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Project Structure and Headers",
+      "objective": "Set up the basic structure of a C program and include standard libraries.",
+      "why": "C is a compiled language. You need to include 'header files' like stdio.h to allow your program to perform basic tasks like printing to the screen or reading keyboard input.",
+      "instruction": "Create a file named `calculator.c`. Include the `stdio.h` header and define your `main` function. Add a welcome message.",
+      "codeSnippet": "#include <stdio.h>\n\nint main() {\n    printf(\"-----------------------------------\\n\");\n    printf(\"   🧮 Professional C Calculator   \\n\");\n    printf(\"-----------------------------------\\n\");\n    \n    return 0;\n}",
+      "expectedOutput": "-----------------------------------\n   🧮 Professional C Calculator   \n-----------------------------------",
+      "hint": "Every C program must return an integer from main(). Returning 0 tells the operating system that the program finished successfully.",
+      "conceptsTaught": ["C project structure", "Standard I/O headers", "Main function", "Return codes"]
+    },
+    {
+      "id": "step_2",
+      "title": "Variables and User Input",
+      "objective": "Declare variables to hold numbers and use scanf to read user input.",
+      "why": "In C, you must explicitly tell the computer what kind of data you are storing (int, float, double). This makes C incredibly fast because the computer knows exactly how much memory to reserve.",
+      "instruction": "Declare two `double` variables for the numbers and a `char` for the operator (+, -, *, /). Use `scanf()` to get these values from the user.",
+      "codeSnippet": "double num1, num2;\nchar op;\n\nprintf(\"Enter first number: \");\nscanf(\"%lf\", &num1);\n\nprintf(\"Enter operator (+, -, *, /): \");\nscanf(\" %c\", &op);  // Note the space before %c!\n\nprintf(\"Enter second number: \");\nscanf(\"%lf\", &num2);",
+      "expectedOutput": "Enter first number: 10\nEnter operator (+, -, *, /): +\nEnter second number: 5",
+      "hint": "The space before %c in scanf is a 'trick' in C to skip any leftover newline characters in the input buffer, preventing the program from skipping the operator input.",
+      "conceptsTaught": ["Data types (double, char)", "scanf and format specifiers", "Memory addresses (&)", "Input buffering"]
+    },
+    {
+      "id": "step_3",
+      "title": "Logic with Switch Case",
+      "objective": "Implement the calculation logic using a switch statement.",
+      "why": "Switch statements are cleaner and often faster than multiple if/else blocks when you have many possible values for a single variable (like our operator).",
+      "instruction": "Write a switch statement that checks the `op` variable and performs the corresponding math. Store the result in a variable named `result`.",
+      "codeSnippet": "double result;\n\nswitch(op) {\n    case '+': result = num1 + num2; break;\n    case '-': result = num1 - num2; break;\n    case '*': result = num1 * num2; break;\n    case '/':\n        if(num2 != 0) {\n            result = num1 / num2;\n        } else {\n            printf(\"Error: Division by zero!\\n\");\n            return 1;\n        }\n        break;\n    default:\n        printf(\"Error: Invalid operator!\\n\");\n        return 1;\n}",
+      "expectedOutput": "Logic defined for addition, subtraction, multiplication, and division.",
+      "hint": "Always check for 'Division by zero' in math programs. If you don't, the program will crash or produce undefined behavior.",
+      "conceptsTaught": ["Switch statements", "Arithmetic logic", "Error checking", "Break keyword"]
+    },
+    {
+      "id": "step_4",
+      "title": "Formatting the Output",
+      "objective": "Print the final result with professional formatting.",
+      "why": "C gives you precise control over how numbers are displayed. You can specify how many decimal places to show, which is important for a calculator.",
+      "instruction": "Use `printf()` with the `.2lf` format specifier to show the result rounded to two decimal places.",
+      "codeSnippet": "printf(\"\\nResult: %.2lf %c %.2lf = %.2lf\\n\", num1, op, num2, result);",
+      "expectedOutput": "Result: 10.00 + 5.00 = 15.00",
+      "hint": "%.2lf means 'long float' (double) with 2 digits after the decimal point.",
+      "conceptsTaught": ["Output formatting", "Format specifiers", "String interpolation", "Precision control"]
+    }
+  ],
+  "completionSummary": "You've built a solid foundation in systems programming! You learned how C manages memory, handles strict data types, and controls program flow at a low level. This same logic is used in everything from operating systems to game engines.",
+  "skillsLearned": [
+    "C syntax and standard libraries",
+    "Typed variable declaration (int, double, char)",
+    "Console I/O with printf and scanf",
+    "Switch-case control flow",
+    "Division-by-zero error handling"
+  ],
+  "nextProjectSuggestion": "proj_sys_java_grades"
+}

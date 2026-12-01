@@ -1,0 +1,1163 @@
+[
+{
+"id": "c_os_dev",
+"title": "C for Operating System Development",
+"path": "Programming",
+"level": "Specialization",
+    "description": "Learn C programming for operating system development. Master low-level concepts, memory management, interrupts, and kernel development.",
+    "imagePath": "assets/icons/c courses icon.png",
+"modules": [
+
+{
+"id": "module_1",
+"title": "Low-Level C Review for OS Development",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Why C is Used for OS Development",
+"summary": "Operating systems require precise control over hardware and memory. C provides:\n\nDirect memory access\n\nLow runtime overhead\n\nAbility to interact with hardware registers\n\nPortable assembly integration\n\nMost kernels are written in C with small parts in Assembly.\n\nC allows:\n\nManual memory control\n\nPointer arithmetic\n\nBit-level manipulation\n\nInteraction with CPU architecture",
+"resources": [],
+"quiz": [
+{
+"question": "Main reason C is used in OS:",
+"options": [
+"easy graphics",
+"hardware control",
+"web development",
+"database support"
+],
+"answer": "hardware control"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Memory Layout of C Program",
+"summary": "A compiled C program has multiple memory segments:\n\nText segment → machine code\n\nData segment → global variables\n\nBSS → uninitialized variables\n\nHeap → dynamic memory\n\nStack → function calls\n\nUnderstanding memory layout is critical for kernel development.",
+"resources": [],
+"quiz": [
+{
+"question": "Stack stores:",
+"options": [
+"global variables",
+"function calls",
+"files",
+"drivers"
+],
+"answer": "function calls"
+}
+]
+},
+
+{
+"id": "lesson_3",
+"title": "Volatile Keyword",
+"summary": "volatile tells compiler not to optimize variable.\n\nUsed when working with hardware registers.\n\nExample:\n\nvolatile int *port = (int*)0x3F8;\n\nPrevents unexpected behavior.",
+"resources": [],
+"quiz": [
+{
+"question": "volatile prevents:",
+"options": [
+"loops",
+"compiler optimization",
+"memory allocation",
+"struct creation"
+],
+"answer": "compiler optimization"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_2",
+"title": "Computer Architecture Fundamentals",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "CPU Basics",
+"summary": "CPU executes instructions from memory.\n\nKey parts:\n\nALU\n\nRegisters\n\nControl Unit\n\nRegisters store temporary data.\n\nExamples:\n\nEAX\n\nEBX\n\nECX\n\nEDX",
+"resources": [],
+"quiz": [
+{
+"question": "CPU stores temporary values in:",
+"options": [
+"disk",
+"registers",
+"files",
+"drivers"
+],
+"answer": "registers"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "User Mode vs Kernel Mode",
+"summary": "Modern CPUs operate in privilege levels.\n\nUser mode:\n\nLimited permissions\n\nApplications run here\n\nKernel mode:\n\nFull hardware access\n\nOS core runs here\n\nSwitching between modes happens via system calls.",
+"resources": [],
+"quiz": [
+{
+"question": "Kernel mode has:",
+"options": [
+"limited access",
+"full hardware access",
+"no memory",
+"no CPU"
+],
+"answer": "full hardware access"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_3",
+"title": "Memory Layout and Linking",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Linker Role",
+"summary": "Linker combines object files into executable.\n\nKernel requires custom linker script.\n\nDefines:\n\nmemory addresses\n\nentry point\n\nsection placement",
+"resources": [],
+"quiz": [
+{
+"question": "Linker combines:",
+"options": [
+"text files",
+"object files",
+"images",
+"drivers"
+],
+"answer": "object files"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Linker Script Basics",
+"summary": "Example linker script defines memory layout.\n\nSECTIONS\n{\n .text : { *(.text) }\n}\n\nImportant for kernel placement in memory.",
+"resources": [],
+"quiz": [
+{
+"question": "Linker script defines:",
+"options": [
+"variables",
+"memory layout",
+"loops",
+"drivers"
+],
+"answer": "memory layout"
+}
+]
+}
+
+]
+}
+,
+{
+"id": "module_4",
+"title": "Bare Metal Programming",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "What is Bare Metal",
+"summary": "Bare metal programming means writing software that runs directly on hardware without an operating system.\n\nThere is no:\n\nstandard library\n\nmemory protection\n\nprocess manager\n\nfilesystem\n\nThe programmer must manually control hardware resources.\n\nExample uses:\n\nbootloaders\n\nkernels\n\nfirmware\n\nembedded systems\n\nPrograms must define their own entry point instead of relying on main().",
+"resources": [],
+"quiz": [
+{
+"question": "Bare metal means:",
+"options": [
+"runs on browser",
+"runs directly on hardware",
+"runs in VM only",
+"runs on OS only"
+],
+"answer": "runs directly on hardware"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Custom Entry Point",
+"summary": "Operating systems do not start at main().\n\nThey start at a specific memory address defined by bootloader.\n\nExample entry function:\n\nvoid kernel_main()\n{\n while(1){}\n}\n\nProgram must avoid standard runtime initialization.",
+"resources": [],
+"quiz": [
+{
+"question": "Kernel entry point replaces:",
+"options": [
+"loop",
+"main function",
+"struct",
+"pointer"
+],
+"answer": "main function"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_5",
+"title": "Bootloaders",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Role of Bootloader",
+"summary": "Bootloader loads operating system kernel into memory.\n\nSteps:\n\nBIOS loads bootloader\n\nBootloader loads kernel\n\nKernel initializes hardware\n\nCommon bootloaders:\n\nGRUB\n\nUEFI loaders\n\nBootloader written in Assembly + C.",
+"resources": [],
+"quiz": [
+{
+"question": "Bootloader loads:",
+"options": [
+"drivers",
+"kernel",
+"files",
+"process"
+],
+"answer": "kernel"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "GRUB Basics",
+"summary": "GRUB is commonly used bootloader.\n\nLoads kernel from disk.\n\nSupports multiboot standard.\n\nKernel compiled to ELF format.\n\nGRUB passes system information to kernel.",
+"resources": [],
+"quiz": [
+{
+"question": "GRUB is:",
+"options": [
+"filesystem",
+"bootloader",
+"compiler",
+"driver"
+],
+"answer": "bootloader"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_6",
+"title": "Kernel Fundamentals",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Kernel Responsibilities",
+"summary": "Kernel is core of operating system.\n\nResponsibilities:\n\nmemory management\n\nprocess scheduling\n\nhardware communication\n\nfilesystem management\n\nsecurity enforcement",
+"resources": [],
+"quiz": [
+{
+"question": "Kernel manages:",
+"options": [
+"websites",
+"hardware resources",
+"images",
+"fonts"
+],
+"answer": "hardware resources"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Monolithic vs Microkernel",
+"summary": "Kernel architectures:\n\nMonolithic:\n\nall services inside kernel\n\nExample: Linux\n\nMicrokernel:\n\nminimal kernel\n\nservices in user space\n\nExample: MINIX",
+"resources": [],
+"quiz": [
+{
+"question": "Microkernel keeps services:",
+"options": [
+"in kernel",
+"in user space",
+"in BIOS",
+"in RAM only"
+],
+"answer": "in user space"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_7",
+"title": "Interrupts",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "What is Interrupt",
+"summary": "Interrupt is signal from hardware or software.\n\nCPU pauses execution to handle event.\n\nExamples:\n\nkeyboard input\n\ntimer tick\n\nnetwork packet",
+"resources": [],
+"quiz": [
+{
+"question": "Interrupt causes CPU to:",
+"options": [
+"shutdown",
+"pause current task",
+"format disk",
+"restart OS"
+],
+"answer": "pause current task"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Interrupt Descriptor Table",
+"summary": "IDT stores interrupt handler addresses.\n\nEach interrupt has entry pointing to handler function.\n\nKernel defines handlers in C.",
+"resources": [],
+"quiz": [
+{
+"question": "IDT stores:",
+"options": [
+"files",
+"interrupt handlers",
+"structs",
+"arrays"
+],
+"answer": "interrupt handlers"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_8",
+"title": "Memory Management",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Paging",
+"summary": "Paging divides memory into fixed blocks.\n\nBenefits:\n\nmemory isolation\n\nvirtual memory\n\nsecurity\n\nEach process sees virtual address space.",
+"resources": [],
+"quiz": [
+{
+"question": "Paging provides:",
+"options": [
+"audio",
+"memory isolation",
+"drivers",
+"network"
+],
+"answer": "memory isolation"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Virtual Memory",
+"summary": "Virtual memory allows processes to use independent address space.\n\nOS maps virtual addresses to physical memory.",
+"resources": [],
+"quiz": [
+{
+"question": "Virtual memory maps:",
+"options": [
+"files to disk",
+"virtual to physical memory",
+"CPU to GPU",
+"RAM to BIOS"
+],
+"answer": "virtual to physical memory"
+}
+]
+}
+
+]
+}
+,
+{
+"id": "module_9",
+"title": "Process Management",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "What is a Process",
+"summary": "A process is a running program instance.\n\nEach process has:\n\nmemory space\n\nregister state\n\nstack\n\nheap\n\nprocess ID (PID)\n\nOperating system tracks processes using Process Control Block (PCB).\n\nPCB contains:\n\nprocess state\n\nprogram counter\n\nmemory limits\n\nCPU registers",
+"resources": [],
+"quiz": [
+{
+"question": "Process is:",
+"options": [
+"file only",
+"running program",
+"pointer",
+"interrupt"
+],
+"answer": "running program"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Context Switching",
+"summary": "Context switch occurs when CPU switches between processes.\n\nKernel saves state of current process and loads next process state.\n\nEnsures multitasking.\n\nContext switching involves:\n\nsaving registers\n\nloading new registers\n\nchanging memory mapping",
+"resources": [],
+"quiz": [
+{
+"question": "Context switch changes:",
+"options": [
+"keyboard layout",
+"running process",
+"display color",
+"filesystem"
+],
+"answer": "running process"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_10",
+"title": "File Systems",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Filesystem Basics",
+"summary": "Filesystem organizes data on storage devices.\n\nKernel manages reading and writing data blocks.\n\nKey components:\n\nsuperblock\n\ninode\n\ndata blocks\n\nfile table",
+"resources": [],
+"quiz": [
+{
+"question": "Filesystem organizes:",
+"options": [
+"CPU instructions",
+"disk data",
+"keyboard signals",
+"registers"
+],
+"answer": "disk data"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Inodes",
+"summary": "Inode stores metadata about files.\n\nIncludes:\n\nfile size\n\npermissions\n\nblock pointers\n\ntimestamps\n\nDoes not store filename.",
+"resources": [],
+"quiz": [
+{
+"question": "Inode stores:",
+"options": [
+"filename only",
+"file metadata",
+"keyboard layout",
+"memory map"
+],
+"answer": "file metadata"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_11",
+"title": "Device Drivers",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Driver Basics",
+"summary": "Device drivers allow OS to communicate with hardware.\n\nExamples:\n\nkeyboard driver\n\ndisk driver\n\nnetwork driver\n\nDrivers interact with hardware registers.",
+"resources": [],
+"quiz": [
+{
+"question": "Drivers communicate with:",
+"options": [
+"websites",
+"hardware",
+"images",
+"fonts"
+],
+"answer": "hardware"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Memory-Mapped IO",
+"summary": "Devices mapped into memory addresses.\n\nKernel reads and writes memory locations to control hardware.\n\nExample:\n\nvolatile int* device = (int*)0xFFFF0000;",
+"resources": [],
+"quiz": [
+{
+"question": "MMIO means:",
+"options": [
+"memory mapped IO",
+"multi memory IO",
+"minimal IO",
+"main memory IO"
+],
+"answer": "memory mapped IO"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_12",
+"title": "Multitasking",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Scheduling Algorithms",
+"summary": "Scheduler decides which process runs next.\n\nCommon algorithms:\n\nRound Robin\n\nPriority scheduling\n\nFirst Come First Serve\n\nGoal:\n\nfair CPU usage\n\nresponsiveness",
+"resources": [],
+"quiz": [
+{
+"question": "Scheduler manages:",
+"options": [
+"memory",
+"CPU time",
+"disk speed",
+"display resolution"
+],
+"answer": "CPU time"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Time Slicing",
+"summary": "Each process receives small CPU time slice.\n\nAfter slice expires, scheduler switches process.\n\nCreates illusion of parallel execution.",
+"resources": [],
+"quiz": [
+{
+"question": "Time slice gives process:",
+"options": [
+"memory only",
+"limited CPU time",
+"disk space",
+"GPU priority"
+],
+"answer": "limited CPU time"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_13",
+"title": "System Calls",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "What is System Call",
+"summary": "System calls allow user programs to request kernel services.\n\nExamples:\n\nread()\n\nwrite()\n\nopen()\n\nexit()\n\nSystem call switches CPU to kernel mode.",
+"resources": [],
+"quiz": [
+{
+"question": "System calls allow access to:",
+"options": [
+"hardware through kernel",
+"screen resolution",
+"mouse DPI",
+"fonts"
+],
+"answer": "hardware through kernel"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Trap Instruction",
+"summary": "Trap instruction triggers switch to kernel mode.\n\nEnsures controlled hardware access.\n\nProtects system from misuse.",
+"resources": [],
+"quiz": [
+{
+"question": "Trap switches CPU to:",
+"options": [
+"user mode",
+"kernel mode",
+"safe mode",
+"BIOS mode"
+],
+"answer": "kernel mode"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_14",
+"title": "Synchronization",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Race Conditions",
+"summary": "Race condition occurs when multiple processes access shared data simultaneously.\n\nLeads to unpredictable results.",
+"resources": [],
+"quiz": [
+{
+"question": "Race condition occurs when:",
+"options": [
+"single process runs",
+"multiple processes access shared data",
+"file deleted",
+"driver removed"
+],
+"answer": "multiple processes access shared data"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Mutex and Semaphores",
+"summary": "Mutex ensures only one process accesses resource.\n\nSemaphore controls access count.\n\nPrevents conflicts in multitasking.",
+"resources": [],
+"quiz": [
+{
+"question": "Mutex ensures:",
+"options": [
+"multiple access",
+"single access",
+"no memory",
+"file deletion"
+],
+"answer": "single access"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_15",
+"title": "Kernel Security Concepts",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Kernel Privilege Protection",
+"summary": "Kernel must prevent unauthorized access.\n\nSecurity mechanisms:\n\nmemory protection\n\naccess control\n\nprivilege separation",
+"resources": [],
+"quiz": [
+{
+"question": "Kernel security protects:",
+"options": [
+"images",
+"hardware resources",
+"fonts",
+"videos"
+],
+"answer": "hardware resources"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Buffer Overflow Risks",
+"summary": "Buffer overflow overwrites memory beyond limits.\n\nCommon vulnerability in C programs.\n\nMitigation:\n\nbounds checking\n\nsafe functions\n\nstack protection",
+"resources": [],
+"quiz": [
+{
+"question": "Buffer overflow affects:",
+"options": [
+"display",
+"memory",
+"printer",
+"network cable"
+],
+"answer": "memory"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_16",
+"title": "Building a Simple Kernel",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Kernel Project Structure",
+"summary": "Basic kernel includes:\n\nbootloader\n\nkernel entry\n\ninterrupt handlers\n\nmemory manager\n\nscheduler",
+"resources": [],
+"quiz": [
+{
+"question": "Kernel core manages:",
+"options": [
+"fonts",
+"hardware resources",
+"icons",
+"videos"
+],
+"answer": "hardware resources"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Compiling Kernel",
+"summary": "Kernel compiled using cross compiler.\n\nExample:\n\ni686-elf-gcc\n\nAvoids dependency on host OS libraries.",
+"resources": [],
+"quiz": [
+{
+"question": "Cross compiler avoids:",
+"options": [
+"hardware",
+"host OS dependency",
+"files",
+"drivers"
+],
+"answer": "host OS dependency"
+}
+]
+}
+
+]
+}
+,
+{
+"id": "module_17",
+"title": "Interrupts and Exception Handling",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Hardware Interrupts",
+"summary": "Interrupts allow hardware to signal the CPU.\n\nCPU stops current execution and runs interrupt handler.\n\nExamples:\n\nkeyboard input\n\ntimer\n\ndisk IO\n\nSteps:\n\n1. Device raises interrupt\n2. CPU saves context\n3. Executes ISR (Interrupt Service Routine)\n4. Restores context",
+"resources": [],
+"quiz": [
+{
+"question": "Interrupt allows CPU to:",
+"options": [
+"ignore hardware",
+"respond to hardware events",
+"run faster",
+"allocate memory"
+],
+"answer": "respond to hardware events"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Exception Handling",
+"summary": "Exceptions occur due to software errors:\n\ndivision by zero\n\ninvalid memory access\n\nCPU invokes exception handler\n\nKernel handles safely and prevents crash.",
+"resources": [],
+"quiz": [
+{
+"question": "Division by zero triggers:",
+"options": [
+"hardware interrupt",
+"software exception",
+"context switch",
+"kernel panic"
+],
+"answer": "software exception"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_18",
+"title": "Advanced Memory Management",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Paging and Segmentation",
+"summary": "Paging divides memory into fixed-size pages.\nSegmentation divides memory logically (code, data, stack).\n\nCombining paging + segmentation allows flexible memory management and protection.",
+"resources": [],
+"quiz": [
+{
+"question": "Paging divides memory into:",
+"options": [
+"fixed-size pages",
+"logical segments",
+"registers",
+"buffers"
+],
+"answer": "fixed-size pages"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Virtual Memory",
+"summary": "Virtual memory uses disk to extend RAM.\n\nBenefits:\n\nmore memory than physical RAM\n\nisolation of processes\n\nOS handles page tables and swapping.",
+"resources": [],
+"quiz": [
+{
+"question": "Virtual memory uses:",
+"options": [
+"GPU",
+"disk storage",
+"keyboard",
+"stack only"
+],
+"answer": "disk storage"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_19",
+"title": "Bootloaders",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Bootloader Overview",
+"summary": "Bootloader initializes system and loads kernel.\n\nSteps:\n\n1. CPU starts at reset vector\n2. BIOS/UEFI runs\n3. Bootloader loads kernel from disk\n4. Transfers control to kernel",
+"resources": [],
+"quiz": [
+{
+"question": "Bootloader loads:",
+"options": [
+"user programs",
+"kernel",
+"drivers",
+"fonts"
+],
+"answer": "kernel"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Writing a Simple Bootloader",
+"summary": "Bootloader written in assembly and C.\n\nMust fit first sector (512 bytes) on disk.\n\nResponsibilities:\n\nSet CPU mode\n\nLoad kernel into memory\n\nJump to kernel entry",
+"resources": [],
+"quiz": [
+{
+"question": "Bootloader size limit:",
+"options": [
+"512 KB",
+"512 MB",
+"512 bytes",
+"1 KB"
+],
+"answer": "512 bytes"
+}
+]
+}
+
+]
+},
+
+{
+"id": "module_20",
+"title": "Final Project: Minimal OS",
+"lessons": [
+
+{
+"id": "lesson_1",
+"title": "Project Overview",
+"summary": "Combine all learned concepts:\n\nBootloader\n\nKernel entry\n\nInterrupts\n\nMemory management\n\nProcess scheduling\n\nSystem calls\n\nBuild minimal working OS",
+"resources": [],
+"quiz": [
+{
+"question": "Minimal OS includes:",
+"options": [
+"web browser",
+"kernel and basic services",
+"text editor",
+"media player"
+],
+"answer": "kernel and basic services"
+}
+]
+},
+
+{
+"id": "lesson_2",
+"title": "Testing and Debugging",
+"summary": "Test OS using emulator (QEMU/Bochs) or real hardware.\n\nDebug techniques:\n\nserial output\n\nGDB with remote debugging\n\nCheck bootloader, kernel, and drivers.",
+"resources": [],
+"quiz": [
+{
+"question": "OS testing can be done on:",
+"options": [
+"real hardware or emulator",
+"photos",
+"PDF files",
+"browser only"
+],
+"answer": "real hardware or emulator"
+}
+]
+}
+]
+}
+],
+"course_quiz": {
+    "title": "C for OS Development - Final Quiz",
+    "total_questions": 45,
+    "passing_percentage": 70,
+    "scoring": "Each correct answer = 1 point, incorrect = 0 points. Total points = 45. Minimum points to pass = 32.",
+    "questions": [
+      {
+        "question": "Which C data type is used for integers?",
+        "options": ["int", "float", "char", "double"],
+        "answer": "int"
+      },
+      {
+        "question": "Which operator is used to get the address of a variable?",
+        "options": ["*", "&", "%", "#"],
+        "answer": "&"
+      },
+      {
+        "question": "Dynamic memory allocation uses which functions?",
+        "options": ["malloc/free", "printf/scanf", "for/while", "int/char"],
+        "answer": "malloc/free"
+      },
+      {
+        "question": "What is the purpose of a header file?",
+        "options": ["Store functions declarations", "Store main()", "Execute program", "Allocate memory"],
+        "answer": "Store functions declarations"
+      },
+      {
+        "question": "Which of the following is a loop in C?",
+        "options": ["for", "if", "switch", "define"],
+        "answer": "for"
+      },
+      {
+        "question": "Pointer arithmetic can increment a pointer by:",
+        "options": ["1 byte", "size of the pointed type", "CPU cycles", "Memory address 0"],
+        "answer": "size of the pointed type"
+      },
+      {
+        "question": "Recursion is:",
+        "options": ["Function calling itself", "Function calling main only", "Variable increment", "Pointer operation"],
+        "answer": "Function calling itself"
+      },
+      {
+        "question": "What does 'volatile' keyword indicate?",
+        "options": ["Value can change unexpectedly", "Variable is constant", "Loop iteration", "Pointer arithmetic"],
+        "answer": "Value can change unexpectedly"
+      },
+      {
+        "question": "Which bitwise operator is NOT in C?",
+        "options": ["&", "|", "^", "&&&"],
+        "answer": "&&&"
+      },
+      {
+        "question": "Structs are used to:",
+        "options": ["Group variables", "Allocate memory dynamically", "Loop", "Perform IO"],
+        "answer": "Group variables"
+      },
+      {
+        "question": "Enum in C is used to:",
+        "options": ["Define named constants", "Allocate memory", "Loop", "Pointer manipulation"],
+        "answer": "Define named constants"
+      },
+      {
+        "question": "What does 'static' keyword do in C?",
+        "options": ["Limits scope to file or function", "Allocates heap memory", "Makes variable volatile", "Prevents compilation"],
+        "answer": "Limits scope to file or function"
+      },
+      {
+        "question": "Which function is used to terminate a program?",
+        "options": ["exit()", "return", "main()", "continue"],
+        "answer": "exit()"
+      },
+      {
+        "question": "Which type of memory is used by malloc?",
+        "options": ["Heap", "Stack", "Code segment", "Data segment"],
+        "answer": "Heap"
+      },
+      {
+        "question": "Which segment contains global variables?",
+        "options": ["Data segment", "Stack", "Heap", "Text segment"],
+        "answer": "Data segment"
+      },
+      {
+        "question": "What is the stack used for?",
+        "options": ["Function calls and local variables", "Dynamic memory", "Kernel code", "Bootloader only"],
+        "answer": "Function calls and local variables"
+      },
+      {
+        "question": "Which instruction saves CPU state before ISR?",
+        "options": ["Context switch", "Push registers", "Call main", "Halt CPU"],
+        "answer": "Push registers"
+      },
+      {
+        "question": "What triggers a software exception?",
+        "options": ["Division by zero", "Keyboard press", "Disk IO", "Timer interrupt"],
+        "answer": "Division by zero"
+      },
+      {
+        "question": "Which CPU mode is usually set by bootloader first?",
+        "options": ["Real mode", "Protected mode", "User mode", "Kernel mode"],
+        "answer": "Real mode"
+      },
+      {
+        "question": "Which function sets up periodic tasks in OS?",
+        "options": ["Timer ISR", "malloc", "printf", "fork"],
+        "answer": "Timer ISR"
+      },
+      {
+        "question": "How does a process invoke kernel service?",
+        "options": ["System call", "Pointer arithmetic", "Function return", "Loop"],
+        "answer": "System call"
+      },
+      {
+        "question": "What is the smallest addressable memory unit in C?",
+        "options": ["byte", "bit", "word", "dword"],
+        "answer": "byte"
+      },
+      {
+        "question": "Which memory management scheme isolates processes?",
+        "options": ["Virtual memory", "Stack", "Heap", "Cache"],
+        "answer": "Virtual memory"
+      },
+      {
+        "question": "Which C feature allows direct hardware access?",
+        "options": ["Pointers", "Enums", "Macros", "Switch-case"],
+        "answer": "Pointers"
+      },
+      {
+        "question": "What is required for inter-process communication in kernel?",
+        "options": ["Shared memory or message queues", "Static variables", "main()", "printf"],
+        "answer": "Shared memory or message queues"
+      },
+      {
+        "question": "Which C keyword is used to define constants?",
+        "options": ["const", "volatile", "static", "register"],
+        "answer": "const"
+      },
+      {
+        "question": "Which operator dereferences a pointer?",
+        "options": ["*", "&", "%", "#"],
+        "answer": "*"
+      },
+      {
+        "question": "Which is true about inline functions?",
+        "options": ["Compiler may replace function call with code", "Always allocated on heap", "Always recursive", "Cannot return values"],
+        "answer": "Compiler may replace function call with code"
+      },
+      {
+        "question": "Which data structure is used for OS process scheduling?",
+        "options": ["Queue", "Stack", "Array only", "Linked list only"],
+        "answer": "Queue"
+      },
+      {
+        "question": "Which memory type is fastest?",
+        "options": ["Cache", "RAM", "ROM", "Disk"],
+        "answer": "Cache"
+      },
+      {
+        "question": "What is the purpose of linker?",
+        "options": ["Combine object files", "Allocate heap memory", "Execute program directly", "Create interrupts"],
+        "answer": "Combine object files"
+      },
+      {
+        "question": "What is required for compiling multi-file C project?",
+        "options": ["Header files and object files", "Only main.c", "Only assembly files", "Disk bootloader"],
+        "answer": "Header files and object files"
+      },
+      {
+        "question": "What is an ISR?",
+        "options": ["Interrupt Service Routine", "Input System Request", "Internal Stack Register", "Initial Startup Routine"],
+        "answer": "Interrupt Service Routine"
+      },
+      {
+        "question": "What does the 'break' statement do?",
+        "options": ["Exit loop or switch", "Exit function", "Allocate memory", "Create pointer"],
+        "answer": "Exit loop or switch"
+      },
+      {
+        "question": "Which segment holds executable code?",
+        "options": ["Text segment", "Stack", "Heap", "Data segment"],
+        "answer": "Text segment"
+      },
+      {
+        "question": "Which C operator checks equality?",
+        "options": ["==", "=", "=>", "!="],
+        "answer": "=="
+      },
+      {
+        "question": "Which command compiles C code to object file?",
+        "options": ["gcc -c file.c", "gcc file.c", "gcc -o file", "makefile"],
+        "answer": "gcc -c file.c"
+      },
+      {
+        "question": "Which is true for const pointer?",
+        "options": ["Cannot modify value pointed to", "Cannot modify pointer itself", "Cannot declare", "Always global"],
+        "answer": "Cannot modify value pointed to"
+      },
+      {
+        "question": "How is memory protection implemented?",
+        "options": ["MMU with paging/segmentation", "Only compiler checks", "Kernel bypass", "Stack alone"],
+        "answer": "MMU with paging/segmentation"
+      },
+      {
+        "question": "Which instruction is executed at CPU reset?",
+        "options": ["Bootloader start", "main()", "malloc", "ISR"],
+        "answer": "Bootloader start"
+      },
+      {
+        "question": "Which of these is required to build minimal OS?",
+        "options": ["Bootloader + Kernel + ISR + Scheduler", "printf + scanf", "Header files only", "Only assembly"],
+        "answer": "Bootloader + Kernel + ISR + Scheduler"
+      }
+    ]
+  }
+}
+]

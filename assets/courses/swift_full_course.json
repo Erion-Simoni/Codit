@@ -1,0 +1,1297 @@
+[
+    {
+        "id": "swift_full_course",
+        "title": "SWIFT Full Course",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on swift_full_course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction & Setup",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Swift?",
+                        "summary": "Swift is a modern, fast, and safe programming language developed by Apple for iOS, macOS, watchOS, and tvOS. It emphasizes readability, safety, and performance.\n\nKey Points:\n- Strongly typed language\n- Modern syntax and easy to read\n- Safe memory management with automatic reference counting (ARC)\n- Interoperable with Objective-C\n\nExample:\n\n```swift\nprint(\"Hello, Swift!\")\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Swift was developed by:",
+                                "options": [
+                                    "Apple",
+                                    "Google",
+                                    "Microsoft",
+                                    "IBM"
+                                ],
+                                "answer": "Apple"
+                            },
+                            {
+                                "question": "Swift emphasizes:",
+                                "options": [
+                                    "Safety and performance",
+                                    "Only speed",
+                                    "Only readability",
+                                    "Only web development"
+                                ],
+                                "answer": "Safety and performance"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Installing Xcode",
+                        "summary": "Xcode is the official IDE for Swift development.\nSteps:\n1. Download Xcode from the Mac App Store\n2. Install and open Xcode\n3. Create a new Playground to try Swift code immediately\n\nExample:\n\n```swift\n- Open Xcode → File → New Playground → Choose iOS Playground → Click Next\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Xcode is used for:",
+                                "options": [
+                                    "Swift development",
+                                    "Python scripting",
+                                    "Java compilation",
+                                    "C++ editing"
+                                ],
+                                "answer": "Swift development"
+                            },
+                            {
+                                "question": "Playground allows:",
+                                "options": [
+                                    "Run Swift code instantly",
+                                    "Compile Java",
+                                    "Run C programs",
+                                    "Edit HTML"
+                                ],
+                                "answer": "Run Swift code instantly"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Swift Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Variables & Constants",
+                        "summary": "Variables store mutable data; constants store immutable data.\n\nSyntax:\n\n```swift\nvar age = 25 // mutable\nlet name = \"John\" // immutable\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Variable keyword in Swift:",
+                                "options": [
+                                    "var",
+                                    "let",
+                                    "dim",
+                                    "const"
+                                ],
+                                "answer": "var"
+                            },
+                            {
+                                "question": "Constant keyword in Swift:",
+                                "options": [
+                                    "let",
+                                    "var",
+                                    "const",
+                                    "dim"
+                                ],
+                                "answer": "let"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Data Types",
+                        "summary": "Swift is strongly typed. Common types:\n- Int: integer numbers\n- Double / Float: decimal numbers\n- String: text\n- Bool: true/false\n- Character: single character\n\nExample:\n\n```swift\nlet pi: Double = 3.14\nvar isActive: Bool = true\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Boolean type in Swift:",
+                                "options": [
+                                    "Bool",
+                                    "Boolean",
+                                    "bool",
+                                    "Bit"
+                                ],
+                                "answer": "Bool"
+                            },
+                            {
+                                "question": "Type for decimal numbers:",
+                                "options": [
+                                    "Double",
+                                    "Int",
+                                    "String",
+                                    "Bool"
+                                ],
+                                "answer": "Double"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Printing & String Interpolation",
+                        "summary": "Printing in Swift uses print(). You can embed variables with \\(variable).\n\nExample:\n\n```swift\nlet name = \"Alice\"\nlet age = 20\nprint(\"My name is \\(name) and I am \\(age) years old\")\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Embed variable in string using:",
+                                "options": [
+                                    "\\()",
+                                    "${}",
+                                    "{}",
+                                    "%"
+                                ],
+                                "answer": "\\()"
+                            },
+                            {
+                                "question": "Print text in Swift:",
+                                "options": [
+                                    "print()",
+                                    "echo()",
+                                    "console.log()",
+                                    "println()"
+                                ],
+                                "answer": "print()"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Operators & Expressions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arithmetic Operators",
+                        "summary": "Swift supports +, -, *, /, %, +=, -=, *=, /=\n\nExample:\n\n```swift\nvar a = 10\na += 5 // a = 15\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Operator for addition:",
+                                "options": [
+                                    "+",
+                                    "-",
+                                    "*",
+                                    "/"
+                                ],
+                                "answer": "+"
+                            },
+                            {
+                                "question": "Operator for modulus:",
+                                "options": [
+                                    "%",
+                                    "/",
+                                    "*",
+                                    "-"
+                                ],
+                                "answer": "%"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Comparison Operators",
+                        "summary": "Compare values with ==, !=, <, <=, >, >=\n\nExample:\n\n```swift\nlet x = 10\nlet y = 20\nprint(x < y) // true\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Check equality operator:",
+                                "options": [
+                                    "==",
+                                    "!=",
+                                    "<",
+                                    ">"
+                                ],
+                                "answer": "=="
+                            },
+                            {
+                                "question": "Check inequality operator:",
+                                "options": [
+                                    "!=",
+                                    "==",
+                                    "<",
+                                    ">"
+                                ],
+                                "answer": "!="
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Logical Operators",
+                        "summary": "Used in conditions: && (and), || (or), ! (not)\n\nExample:\n\n```swift\nlet a = true\nlet b = false\nprint(a && b) // false\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Logical AND operator:",
+                                "options": [
+                                    "&&",
+                                    "||",
+                                    "!",
+                                    "&"
+                                ],
+                                "answer": "&&"
+                            },
+                            {
+                                "question": "Logical NOT operator:",
+                                "options": [
+                                    "!",
+                                    "&&",
+                                    "||",
+                                    "?"
+                                ],
+                                "answer": "!"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Control Flow",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "If Statements",
+                        "summary": "Used to execute code based on a condition.\n\nSyntax:\n\n```swift\nlet age = 18\nif age >= 18 {\n print(\"Adult\")\n} else {\n print(\"Minor\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword for conditional execution:",
+                                "options": [
+                                    "if",
+                                    "switch",
+                                    "for",
+                                    "while"
+                                ],
+                                "answer": "if"
+                            },
+                            {
+                                "question": "Else block executes when:",
+                                "options": [
+                                    "Condition is false",
+                                    "Condition is true",
+                                    "Always",
+                                    "Never"
+                                ],
+                                "answer": "Condition is false"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Switch Statements",
+                        "summary": "Use switch for multiple conditions. Swift switch must be exhaustive.\n\nExample:\n\n```swift\nlet day = 3\nswitch day {\n case 1: print(\"Mon\")\n case 2: print(\"Tue\")\n default: print(\"Other\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Switch requires:",
+                                "options": [
+                                    "All cases or default",
+                                    "Only one case",
+                                    "No default",
+                                    "Optional default"
+                                ],
+                                "answer": "All cases or default"
+                            },
+                            {
+                                "question": "Use switch for:",
+                                "options": [
+                                    "Multiple condition checks",
+                                    "Single check",
+                                    "Loops",
+                                    "Functions"
+                                ],
+                                "answer": "Multiple condition checks"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Loops",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "For Loops",
+                        "summary": "Use for loops to iterate.\n\nExample:\n\n```swift\nfor i in 1...5 {\n print(i)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Range operator in for loop:",
+                                "options": [
+                                    "...",
+                                    "..",
+                                    "->",
+                                    "=>"
+                                ],
+                                "answer": "..."
+                            },
+                            {
+                                "question": "Loop from 1 to 5 prints:",
+                                "options": [
+                                    "1 2 3 4 5",
+                                    "0 1 2 3 4",
+                                    "5 4 3 2 1",
+                                    "1 2 3 4"
+                                ],
+                                "answer": "1 2 3 4 5"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "While Loops",
+                        "summary": "While executes code while condition is true.\n\nExample:\n\n```swift\nvar i = 1\nwhile i <= 5 {\n print(i)\n i += 1\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "While loop executes when:",
+                                "options": [
+                                    "Condition true",
+                                    "Condition false",
+                                    "Once always",
+                                    "Never"
+                                ],
+                                "answer": "Condition true"
+                            },
+                            {
+                                "question": "Increment inside while is needed to:",
+                                "options": [
+                                    "Avoid infinite loop",
+                                    "Stop loop early",
+                                    "Start loop",
+                                    "Optional"
+                                ],
+                                "answer": "Avoid infinite loop"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Repeat-While Loops",
+                        "summary": "Executes at least once, then checks condition.\n\nExample:\n\n```swift\nvar i = 6\nrepeat {\n print(i)\n i += 1\n} while i <= 5\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Repeat-while differs from while by:",
+                                "options": [
+                                    "Always runs once first",
+                                    "Never runs",
+                                    "Runs twice",
+                                    "Runs only if condition true"
+                                ],
+                                "answer": "Always runs once first"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Defining Functions",
+                        "summary": "Functions group reusable code.\n\nSyntax:\nfunc greet(name: String) -> String {\n return \"Hello \\(name)\"\n}",
+                        "quiz": [
+                            {
+                                "question": "Function keyword in Swift:",
+                                "options": [
+                                    "func",
+                                    "function",
+                                    "def",
+                                    "method"
+                                ],
+                                "answer": "func"
+                            },
+                            {
+                                "question": "Function return type indicated by:",
+                                "options": [
+                                    "-> Type",
+                                    "=> Type",
+                                    "Type",
+                                    ":"
+                                ],
+                                "answer": "-> Type"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Calling Functions",
+                        "summary": "Call functions with parameters.\n\nExample:\n\n```swift\nprint(greet(name: \"Alice\"))\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Call function using:",
+                                "options": [
+                                    "functionName(params)",
+                                    "func functionName",
+                                    "call function",
+                                    "run function"
+                                ],
+                                "answer": "functionName(params)"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Parameters and Return Values",
+                        "summary": "Functions can have multiple parameters and return values.\n\nExample:\n\n```swift\nfunc sum(a: Int, b: Int) -> Int {\n return a + b\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Function can return:",
+                                "options": [
+                                    "Single or multiple values",
+                                    "Nothing",
+                                    "Only Int",
+                                    "Only String"
+                                ],
+                                "answer": "Single or multiple values"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Optionals & Error Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is an Optional?",
+                        "summary": "Optionals store a value or nil. Useful to handle absence of value.\n\nSyntax:\n\n```swift\nvar name: String? = \"Alice\"\nname = nil\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Optional type declared with:",
+                                "options": [
+                                    "?",
+                                    "!",
+                                    "*",
+                                    "&"
+                                ],
+                                "answer": "?"
+                            },
+                            {
+                                "question": "Optional stores:",
+                                "options": [
+                                    "Value or nil",
+                                    "Only value",
+                                    "Only nil",
+                                    "Pointer"
+                                ],
+                                "answer": "Value or nil"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Unwrapping Optionals",
+                        "summary": "Use if-let or guard-let to safely access optional values.\n\nExample:\n\n```swift\nif let n = name {\n print(n)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Safe unwrapping uses:",
+                                "options": [
+                                    "if let",
+                                    "!",
+                                    "?",
+                                    "guard var"
+                                ],
+                                "answer": "if let"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Error Handling",
+                        "summary": "Swift uses do-try-catch to handle errors.\n\nExample:\n\n```swift\ndo {\n try riskyFunction()\n} catch {\n print(error)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword for catching errors:",
+                                "options": [
+                                    "catch",
+                                    "error",
+                                    "try",
+                                    "do"
+                                ],
+                                "answer": "catch"
+                            },
+                            {
+                                "question": "Keyword to try error-prone code:",
+                                "options": [
+                                    "try",
+                                    "do",
+                                    "catch",
+                                    "handle"
+                                ],
+                                "answer": "try"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Collections in Swift",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arrays",
+                        "summary": "Arrays store ordered values of the same type.\n\nExample:\n\n```swift\nvar fruits: [String] = [\"Apple\", \"Banana\", \"Orange\"]\nfruits.append(\"Mango\")\nprint(fruits[0])\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Array declaration uses:",
+                                "options": [
+                                    "[Type]",
+                                    "(Type)",
+                                    "{Type}",
+                                    "<Type>"
+                                ],
+                                "answer": "[Type]"
+                            },
+                            {
+                                "question": "Access first element:",
+                                "options": [
+                                    "array[0]",
+                                    "array[1]",
+                                    "array.first()",
+                                    "array.get(0)"
+                                ],
+                                "answer": "array[0]"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Dictionaries",
+                        "summary": "Dictionaries store key-value pairs.\n\nExample:\n\n```swift\nvar capitals: [String: String] = [\"USA\":\"Washington\", \"France\":\"Paris\"]\nprint(capitals[\"USA\"]!)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Dictionary stores:",
+                                "options": [
+                                    "Key-value pairs",
+                                    "Ordered elements",
+                                    "Only Strings",
+                                    "Only Ints"
+                                ],
+                                "answer": "Key-value pairs"
+                            },
+                            {
+                                "question": "Access value by key:",
+                                "options": [
+                                    "dict[key]!",
+                                    "dict.key",
+                                    "dict[key]",
+                                    "dict.get(key)"
+                                ],
+                                "answer": "dict[key]!"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Sets",
+                        "summary": "Sets store unique unordered values.\n\nExample:\n\n```swift\nvar uniqueNumbers: Set<Int> = [1,2,3,3]\nprint(uniqueNumbers) // {1,2,3}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Set stores:",
+                                "options": [
+                                    "Unique unordered elements",
+                                    "Ordered elements",
+                                    "Key-value pairs",
+                                    "Only Strings"
+                                ],
+                                "answer": "Unique unordered elements"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Structs & Classes",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Structs",
+                        "summary": "Structs are value types that encapsulate data and behavior.\n\nExample:\n\n```swift\nstruct Point {\n var x: Int\n var y: Int\n func display() { print(\"(\\(x), \\(y))\") }\n}\nlet p = Point(x: 10, y: 20)\np.display()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Structs are:",
+                                "options": [
+                                    "Value types",
+                                    "Reference types",
+                                    "Pointers",
+                                    "Enums"
+                                ],
+                                "answer": "Value types"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Classes",
+                        "summary": "Classes are reference types and support inheritance.\n\nExample:\n\n```swift\nclass Animal {\n var name: String\n init(name: String){ self.name = name }\n func speak(){ print(\"Hello\") }\n}\nlet dog = Animal(name: \"Dog\")\ndog.speak()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Classes are:",
+                                "options": [
+                                    "Reference types",
+                                    "Value types",
+                                    "Pointers",
+                                    "Structs"
+                                ],
+                                "answer": "Reference types"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Struct vs Class",
+                        "summary": "- Struct: value type, copied when assigned\n- Class: reference type, shared reference\n- Use struct for lightweight data, class for complex objects with identity",
+                        "quiz": [
+                            {
+                                "question": "Struct assignment creates:",
+                                "options": [
+                                    "Copy",
+                                    "Reference",
+                                    "Pointer",
+                                    "Link"
+                                ],
+                                "answer": "Copy"
+                            },
+                            {
+                                "question": "Class assignment creates:",
+                                "options": [
+                                    "Reference",
+                                    "Copy",
+                                    "Value",
+                                    "Struct"
+                                ],
+                                "answer": "Reference"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Enums & Switch",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Enums",
+                        "summary": "Enums define a common type with finite possible values.\n\nExample:\n\n```swift\nenum Direction { case north, south, east, west }\nvar dir = Direction.north\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Enum defines:",
+                                "options": [
+                                    "Finite set of values",
+                                    "Infinite values",
+                                    "Structs",
+                                    "Classes"
+                                ],
+                                "answer": "Finite set of values"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Enums with Associated Values",
+                        "summary": "Enums can store associated values for each case.\n\nExample:\n\n```swift\nenum Result { case success(String), failure(String) }\nlet r = Result.success(\"Done\")\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Associated values are:",
+                                "options": [
+                                    "Extra info for each enum case",
+                                    "Extra methods",
+                                    "Extra structs",
+                                    "Extra classes"
+                                ],
+                                "answer": "Extra info for each enum case"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Using Switch with Enums",
+                        "summary": "Switch works well with enums and must be exhaustive.\n\nExample:\n\n```swift\nswitch r {\n case .success(let msg): print(msg)\n case .failure(let msg): print(msg)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Switch with enum must be:",
+                                "options": [
+                                    "Exhaustive",
+                                    "Optional",
+                                    "Partial",
+                                    "Random"
+                                ],
+                                "answer": "Exhaustive"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Properties & Methods",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Stored Properties",
+                        "summary": "Store values in class or struct.\n\nExample:\n\n```swift\nstruct User { var name: String }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Stored property stores:",
+                                "options": [
+                                    "Data in object",
+                                    "Methods",
+                                    "Functions",
+                                    "Enums"
+                                ],
+                                "answer": "Data in object"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Computed Properties",
+                        "summary": "Calculate value dynamically.\n\nExample:\n\n```swift\nstruct Circle {\n var radius: Double\n var area: Double { return 3.14 * radius * radius }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Computed property calculates:",
+                                "options": [
+                                    "Value on demand",
+                                    "Stored value",
+                                    "Reference",
+                                    "Pointer"
+                                ],
+                                "answer": "Value on demand"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Methods",
+                        "summary": "Functions inside classes or structs.\n\nExample:\n\n```swift\nstruct Person {\n var name: String\n func greet(){ print(\"Hello \\(name)\") }\n}\nlet p = Person(name: \"Alice\")\np.greet()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Methods are:",
+                                "options": [
+                                    "Functions inside types",
+                                    "Global functions",
+                                    "Structs",
+                                    "Enums"
+                                ],
+                                "answer": "Functions inside types"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Inheritance & Polymorphism",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Inheritance Basics",
+                        "summary": "Classes can inherit from another class to reuse properties and methods.\n\nExample:\n\n```swift\nclass Animal {\n func speak(){ print(\"Some sound\") }\n}\nclass Dog: Animal {\n override func speak(){ print(\"Bark\") }\n}\nlet d = Dog()\nd.speak() // Bark\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword for overriding method:",
+                                "options": [
+                                    "override",
+                                    "over",
+                                    "super",
+                                    "extends"
+                                ],
+                                "answer": "override"
+                            },
+                            {
+                                "question": "Inheritance allows:",
+                                "options": [
+                                    "Reuse of code",
+                                    "Multiple main functions",
+                                    "Global variables",
+                                    "Enums only"
+                                ],
+                                "answer": "Reuse of code"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Polymorphism",
+                        "summary": "Objects of different types can be accessed through a common superclass.\n\nExample:\n\n```swift\nlet animals: [Animal] = [Dog(), Animal()]\nfor a in animals { a.speak() }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Polymorphism allows:",
+                                "options": [
+                                    "Treat different objects uniformly",
+                                    "Only one object type",
+                                    "Copy values",
+                                    "Change enums"
+                                ],
+                                "answer": "Treat different objects uniformly"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Protocols & Delegates",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Protocols",
+                        "summary": "Protocols define a blueprint of methods, properties, and requirements.\n\nExample:\n\n```swift\nprotocol Drivable { func drive() }\nclass Car: Drivable {\n func drive(){ print(\"Driving\") }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Protocols are like:",
+                                "options": [
+                                    "Interfaces",
+                                    "Classes",
+                                    "Structs",
+                                    "Enums"
+                                ],
+                                "answer": "Interfaces"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Protocol Inheritance & Delegates",
+                        "summary": "Protocols can inherit from other protocols. Delegates are used to communicate between objects.\n\nExample:\n\n```swift\nprotocol A {}\nprotocol B: A {}\n// Delegates often use weak references to prevent retain cycles\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Delegates help in:",
+                                "options": [
+                                    "Object communication",
+                                    "Memory allocation",
+                                    "Looping",
+                                    "Variable declaration"
+                                ],
+                                "answer": "Object communication"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Extensions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Extending Types",
+                        "summary": "Add new functionality to existing types.\n\nExample:\n\n```swift\nextension Int {\n func squared() -> Int { return self * self }\n}\nprint(5.squared()) // 25\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Extensions add:",
+                                "options": [
+                                    "New functionality to types",
+                                    "New variables only",
+                                    "New loops",
+                                    "New enums"
+                                ],
+                                "answer": "New functionality to types"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Protocol Extensions",
+                        "summary": "Add default implementation for protocols.\n\nExample:\n\n```swift\nprotocol Printable { func printName() }\nextension Printable {\n func printName(){ print(\"Default Name\") }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Protocol extensions provide:",
+                                "options": [
+                                    "Default implementation",
+                                    "Inheritance",
+                                    "Global variables",
+                                    "Loops"
+                                ],
+                                "answer": "Default implementation"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — Generics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Generic Functions",
+                        "summary": "Write functions that work with any type.\n\nExample:\n\n```swift\nfunc swapValues<T>(a: inout T, b: inout T) {\n let temp = a\n a = b\n b = temp\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Generics allow:",
+                                "options": [
+                                    "Reusable code for multiple types",
+                                    "Only Int",
+                                    "Only String",
+                                    "Only Double"
+                                ],
+                                "answer": "Reusable code for multiple types"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Generic Types",
+                        "summary": "Define classes, structs, or enums with generic placeholders.\n\nExample:\n\n```swift\nstruct Stack<T> {\n var items = [T]()\n mutating func push(_ item: T) { items.append(item) }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Stack<T> allows:",
+                                "options": [
+                                    "Any type of elements",
+                                    "Only Int",
+                                    "Only String",
+                                    "Only Double"
+                                ],
+                                "answer": "Any type of elements"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_16",
+                "title": "Module 16 — Advanced Optionals",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Optional Chaining",
+                        "summary": "Access properties/methods safely even if optional is nil.\n\nExample:\n\n```swift\nlet person: Person? = nil\nprint(person?.name)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Optional chaining uses:",
+                                "options": [
+                                    "?",
+                                    "!",
+                                    "*",
+                                    "&"
+                                ],
+                                "answer": "?"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Nil-Coalescing Operator",
+                        "summary": "Provide default value if optional is nil.\n\nExample:\n\n```swift\nlet name: String? = nil\nprint(name ?? \"Guest\")\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Nil-coalescing operator:",
+                                "options": [
+                                    "??",
+                                    "?",
+                                    "!",
+                                    "||"
+                                ],
+                                "answer": "??"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_17",
+                "title": "Module 17 — Closures & Higher-Order Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Closures",
+                        "summary": "Anonymous functions that can be assigned to variables or passed as arguments.\n\nExample:\n\n```swift\nlet greet = { (name: String) -> String in return \"Hello \\(name)\" }\nprint(greet(\"Alice\"))\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Closures are:",
+                                "options": [
+                                    "Anonymous functions",
+                                    "Classes",
+                                    "Structs",
+                                    "Enums"
+                                ],
+                                "answer": "Anonymous functions"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Higher-Order Functions",
+                        "summary": "Functions that take or return functions.\n\nExample:\n\n```swift\nlet numbers = [1,2,3]\nlet doubled = numbers.map { $0 * 2 }\nprint(doubled) // [2,4,6]\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "map() is:",
+                                "options": [
+                                    "Higher-order function",
+                                    "Closure",
+                                    "Struct",
+                                    "Class"
+                                ],
+                                "answer": "Higher-order function"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_18",
+                "title": "Module 18 — Swift Concurrency",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Async/Await Basics",
+                        "summary": "Swift 5.5+ introduces async/await for structured concurrency.\n\nExample:\n\n```swift\nfunc fetchData() async -> String {\n return \"Data fetched\"\n}\n\nTask {\n let result = await fetchData()\n print(result)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword to define asynchronous function:",
+                                "options": [
+                                    "async",
+                                    "await",
+                                    "task",
+                                    "defer"
+                                ],
+                                "answer": "async"
+                            },
+                            {
+                                "question": "Keyword to wait for async result:",
+                                "options": [
+                                    "await",
+                                    "async",
+                                    "try",
+                                    "defer"
+                                ],
+                                "answer": "await"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Tasks & Structured Concurrency",
+                        "summary": "Tasks allow running async code concurrently.\n\nExample:\n\n```swift\nTask {\n await fetchData()\n}\n\n// Structured concurrency ensures tasks are managed safely\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Task{} in Swift is used to:",
+                                "options": [
+                                    "Run async code",
+                                    "Run sync code",
+                                    "Define a function",
+                                    "Create a class"
+                                ],
+                                "answer": "Run async code"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_19",
+                "title": "Module 19 — Property Wrappers",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Property Wrappers",
+                        "summary": "Property wrappers add reusable behavior to properties.\n\nExample:\n\n```swift\n@propertyWrapper\nstruct Clamped { var value: Int\n init(wrappedValue: Int){ value = min(max(wrappedValue,0),100) }\n var wrappedValue: Int { get { value } set { value = min(max(newValue,0),100) } } }\n\nstruct Player { @Clamped var health: Int }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Property wrappers use:",
+                                "options": [
+                                    "@",
+                                    "$",
+                                    "%",
+                                    "#"
+                                ],
+                                "answer": "@"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Built-in Property Wrappers",
+                        "summary": "Swift has @State, @Published, @Environment, @AppStorage in SwiftUI for state management.",
+                        "quiz": [
+                            {
+                                "question": "@State is used in:",
+                                "options": [
+                                    "SwiftUI",
+                                    "UIKit",
+                                    "Objective-C",
+                                    "C++"
+                                ],
+                                "answer": "SwiftUI"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_20",
+                "title": "Module 20 — SwiftUI Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Views & Modifiers",
+                        "summary": "SwiftUI uses declarative UI.\n\nExample:\n\n```swift\nimport SwiftUI\nstruct ContentView: View {\n var body: some View {\n Text(\"Hello SwiftUI!\").font(.title).foregroundColor(.blue)\n }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "SwiftUI uses:",
+                                "options": [
+                                    "Declarative UI",
+                                    "Imperative UI",
+                                    "Storyboard UI",
+                                    "XIB UI"
+                                ],
+                                "answer": "Declarative UI"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Stacks & Layouts",
+                        "summary": "VStack, HStack, ZStack arrange views vertically, horizontally, and overlay.\n\nExample:\n\n```swift\nVStack {\n Text(\"Top\")\n Text(\"Bottom\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "VStack arranges views:",
+                                "options": [
+                                    "Vertically",
+                                    "Horizontally",
+                                    "Overlay",
+                                    "Randomly"
+                                ],
+                                "answer": "Vertically"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "State & Binding",
+                        "summary": "Use @State for local state, @Binding to pass state between views.\n\nExample:\n\n```swift\n@State var counter = 0\nButton(\"Increment\") { counter += 1 }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "@Binding allows:",
+                                "options": [
+                                    "Passing state between views",
+                                    "Global variable",
+                                    "Class inheritance",
+                                    "Looping"
+                                ],
+                                "answer": "Passing state between views"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_21",
+                "title": "Module 21 — Advanced Error Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Throwing Functions",
+                        "summary": "Functions can throw errors.\n\nExample:\n\n```swift\nenum FileError: Error { case notFound }\nfunc readFile() throws { throw FileError.notFound }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword to define a throwing function:",
+                                "options": [
+                                    "throws",
+                                    "throw",
+                                    "try",
+                                    "catch"
+                                ],
+                                "answer": "throws"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Try, Catch, and Do",
+                        "summary": "Use try inside do-catch blocks.\n\nExample:\n\n```swift\ndo {\n try readFile()\n} catch {\n print(error)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Catch block executes when:",
+                                "options": [
+                                    "Error is thrown",
+                                    "No error",
+                                    "Always",
+                                    "Once only"
+                                ],
+                                "answer": "Error is thrown"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Try? and Try!",
+                        "summary": "- try? returns optional\n- try! forces execution and crashes if error\n\nExample:\n\n```swift\nlet data = try? readFile()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "try? returns:",
+                                "options": [
+                                    "Optional",
+                                    "Value",
+                                    "Error",
+                                    "Nil"
+                                ],
+                                "answer": "Optional"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_22",
+                "title": "Module 22 — File I/O, JSON & Networking",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Reading/Writing Files",
+                        "summary": "Use FileManager and String for file operations.\n\nExample:\n\n```swift\nlet path = \"file.txt\"\ntry? \"Hello\".write(toFile: path, atomically: true, encoding: .utf8)\nlet content = try? String(contentsOfFile: path)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "FileManager is used to:",
+                                "options": [
+                                    "Read and write files",
+                                    "Manage memory",
+                                    "Handle UI",
+                                    "Define classes"
+                                ],
+                                "answer": "Read and write files"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "JSON Parsing",
+                        "summary": "Use Codable to encode/decode JSON.\n\nExample:\n\n```swift\nstruct User: Codable { var name: String }\nlet data = try JSONEncoder().encode(User(name:\"Alice\"))\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Codable is used for:",
+                                "options": [
+                                    "JSON encoding/decoding",
+                                    "UI layout",
+                                    "Concurrency",
+                                    "Loops"
+                                ],
+                                "answer": "JSON encoding/decoding"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Networking with URLSession",
+                        "summary": "Use URLSession to fetch remote data.\n\nExample:\n\n```swift\nlet url = URL(string:\"https://api.example.com\")!\nURLSession.shared.dataTask(with: url) { data, response, error in\n print(data)\n}.resume()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "URLSession is used for:",
+                                "options": [
+                                    "Networking",
+                                    "File I/O",
+                                    "UI Design",
+                                    "Data encoding"
+                                ],
+                                "answer": "Networking"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

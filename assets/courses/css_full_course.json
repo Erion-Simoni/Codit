@@ -1,0 +1,905 @@
+[
+    {
+        "id": "css_full_course",
+        "title": "Css",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on css_full_course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to CSS",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is CSS?",
+                        "summary": "CSS (Cascading Style Sheets) is a language used to style HTML documents.\n- Controls layout, colors, fonts, spacing, and responsive design.\n- Separates content (HTML) from presentation (CSS).\n\nExample:\n```html\n<p style='color:red;'>This text is red</p>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "CSS stands for:",
+                                "options": [
+                                    "Cascading Style Sheets",
+                                    "Colorful Style Syntax",
+                                    "Computer Style Sheet",
+                                    "Content Styling Script"
+                                ],
+                                "answer": "Cascading Style Sheets"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "How to Include CSS",
+                        "summary": "CSS can be added in three ways:\n1. Inline: `style` attribute in HTML tag\n2. Internal: `<style>` inside `<head>`\n3. External: separate `.css` file linked with `<link>`\n\nExample (external CSS):\n```html\n<link rel='stylesheet' href='styles.css'>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method uses a separate file for CSS?",
+                                "options": [
+                                    "External",
+                                    "Inline",
+                                    "Internal",
+                                    "Embedded"
+                                ],
+                                "answer": "External"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "CSS Syntax and Selectors",
+                        "summary": "Basic CSS structure:\n- Selector { property: value; }\n- Example:\n```css\np { color: blue; font-size: 16px; }\n``` \n\nSelectors:\n- Element selector: `p {}`\n- ID selector: `#header {}`\n- Class selector: `.menu {}`\n- Group selector: `h1, h2 {}`",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which selector targets an element by ID?",
+                                "options": [
+                                    "#id",
+                                    ".class",
+                                    "element",
+                                    "*"
+                                ],
+                                "answer": "#id"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — CSS Colors and Fonts",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Working with Colors",
+                        "summary": "CSS supports multiple ways to define colors:\n- Named colors: `red`, `blue`, `green`\n- Hexadecimal: `#FF0000`\n- RGB: `rgb(255,0,0)`\n- RGBA (with transparency): `rgba(255,0,0,0.5)`\n- HSL: `hsl(0,100%,50%)`\n\nExample:\n```css\nbody { background-color: #f0f0f0; color: rgb(50,50,50); }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which CSS function allows transparency?",
+                                "options": [
+                                    "rgba()",
+                                    "rgb()",
+                                    "hex",
+                                    "hsl()"
+                                ],
+                                "answer": "rgba()"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Fonts and Text Styling",
+                        "summary": "Control font family, size, weight, style, and spacing:\n- `font-family: Arial, sans-serif;`\n- `font-size: 16px;`\n- `font-weight: bold;`\n- `font-style: italic;`\n- `text-transform: uppercase;`\n- `text-decoration: underline;`\n\nExample:\n```css\nh1 { font-family: 'Verdana'; font-size: 24px; font-weight: bold; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property makes text italic?",
+                                "options": [
+                                    "font-style",
+                                    "font-weight",
+                                    "text-transform",
+                                    "text-decoration"
+                                ],
+                                "answer": "font-style"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Text Alignment and Spacing",
+                        "summary": "CSS text alignment and spacing:\n- `text-align: left|center|right|justify;`\n- `letter-spacing: 2px;`\n- `line-height: 1.5;`\n- `word-spacing: 5px;`\n\nExample:\n```css\np { text-align: justify; line-height: 1.6; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property controls spacing between lines of text?",
+                                "options": [
+                                    "line-height",
+                                    "letter-spacing",
+                                    "word-spacing",
+                                    "text-indent"
+                                ],
+                                "answer": "line-height"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — CSS Box Model",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Understanding the Box Model",
+                        "summary": "Every HTML element is a rectangular box with:\n- Content: actual text or image\n- Padding: space inside the box\n- Border: surrounding edge\n- Margin: space outside the box\n\nExample:\n```css\ndiv { width: 200px; padding: 10px; border: 2px solid black; margin: 20px; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which part of the box model is outside the border?",
+                                "options": [
+                                    "Margin",
+                                    "Padding",
+                                    "Content",
+                                    "Border"
+                                ],
+                                "answer": "Margin"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Width, Height, and Overflow",
+                        "summary": "CSS dimensions and content handling:\n- `width` and `height` define box size\n- `overflow`controls content overflow: visible, hidden, scroll, auto\n\nExample:\n```css\ndiv { width: 150px; height: 100px; overflow: scroll; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property handles content that exceeds box size?",
+                                "options": [
+                                    "overflow",
+                                    "margin",
+                                    "padding",
+                                    "display"
+                                ],
+                                "answer": "overflow"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Box Sizing",
+                        "summary": "By default, width/height applies to content only. Use `box-sizing` to include padding and border:\n- `box-sizing: content-box;` (default)\n- `box-sizing: border-box;` (includes padding & border)\n\nExample:\n```css\n* { box-sizing: border-box; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which box-sizing value includes padding and border in width?",
+                                "options": [
+                                    "border-box",
+                                    "content-box",
+                                    "auto",
+                                    "inherit"
+                                ],
+                                "answer": "border-box"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Display and Visibility",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Display Property",
+                        "summary": "Controls how an element is displayed:\n- `block`: element takes full width, starts on a new line\n- `inline`: element takes only necessary width, stays inline\n- `inline-block`: behaves like inline but accepts width/height\n- `none`: hides the element\n\nExample:\n```css\ndiv { display: block; }\nspan { display: inline; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which display value hides an element?",
+                                "options": [
+                                    "none",
+                                    "block",
+                                    "inline",
+                                    "inline-block"
+                                ],
+                                "answer": "none"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Visibility Property",
+                        "summary": "Controls element visibility without affecting layout:\n- `visible` (default)\n- `hidden` (invisible but occupies space)\n\nExample:\n```css\np { visibility: hidden; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which visibility value hides an element but keeps its space?",
+                                "options": [
+                                    "hidden",
+                                    "visible",
+                                    "collapse",
+                                    "none"
+                                ],
+                                "answer": "hidden"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Positioning Elements",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "CSS Position Property",
+                        "summary": "Positioning determines how elements are placed:\n- `static`: default, normal flow\n- `relative`: positioned relative to its normal position\n- `absolute`: positioned relative to nearest positioned ancestor\n- `fixed`: stays fixed in viewport\n- `sticky`: switches between relative and fixed\n\nExample:\n```css\ndiv { position: relative; top: 10px; left: 20px; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which position keeps an element fixed on the viewport?",
+                                "options": [
+                                    "fixed",
+                                    "relative",
+                                    "absolute",
+                                    "static"
+                                ],
+                                "answer": "fixed"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Z-Index and Stacking",
+                        "summary": "Controls stacking order of overlapping elements:\n- Higher `z-index` appears on top\n- Works with positioned elements (relative, absolute, fixed, sticky)\n\nExample:\n```css\ndiv { position: absolute; z-index: 10; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property controls stacking order?",
+                                "options": [
+                                    "z-index",
+                                    "opacity",
+                                    "position",
+                                    "display"
+                                ],
+                                "answer": "z-index"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Flexbox Layout",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Flexbox",
+                        "summary": "Flexbox provides a flexible layout for distributing space:\n- `display: flex;` on container\n- `flex-direction`: row, column, row-reverse, column-reverse\n- `justify-content`: start, center, space-between, space-around\n- `align-items`: stretch, start, center, baseline, end\n\nExample:\n```css\n.container { display: flex; justify-content: space-between; align-items: center; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which display value enables Flexbox?",
+                                "options": [
+                                    "flex",
+                                    "block",
+                                    "inline",
+                                    "grid"
+                                ],
+                                "answer": "flex"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Flex Items Properties",
+                        "summary": "Control individual items in a flex container:\n- `flex-grow`, `flex-shrink`, `flex-basis`\n- `align-self` overrides `align-items`\n- `order`changes visual order\n\nExample:\n```css\n.item { flex: 1 1 auto; align-self: center; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property changes a flex item’s order?",
+                                "options": [
+                                    "order",
+                                    "align-self",
+                                    "flex-grow",
+                                    "justify-content"
+                                ],
+                                "answer": "order"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — CSS Grid Layout",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Grid",
+                        "summary": "CSS Grid creates 2D layouts with rows and columns:\n- `display: grid;`\n- `grid-template-columns` and `grid-template-rows`\n- `grid-gap` for spacing\n\nExample:\n```css\n.container { display: grid; grid-template-columns: 1fr 2fr 1fr; grid-gap: 10px; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which display value enables Grid layout?",
+                                "options": [
+                                    "grid",
+                                    "flex",
+                                    "block",
+                                    "inline-block"
+                                ],
+                                "answer": "grid"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Grid Item Placement",
+                        "summary": "Position items within the grid:\n- `grid-column` and `grid-row`\n- `justify-self` and `align-self`\n- `grid-area` for complex layouts\n\nExample:\n```css\n.item { grid-column: 1 / 3; grid-row: 2 / 4; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property spans a grid item across multiple columns?",
+                                "options": [
+                                    "grid-column",
+                                    "grid-row",
+                                    "justify-self",
+                                    "align-self"
+                                ],
+                                "answer": "grid-column"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Backgrounds, Borders, and Shadows",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Backgrounds",
+                        "summary": "Control element backgrounds:\n- `background-color`: solid color\n- `background-image`: image URL\n- `background-repeat`: repeat, no-repeat\n- `background-size`: cover, contain, auto\n- `background-position`: top, center, bottom\n\nExample:\n```css\nbody { background-color: #f0f0f0; }\ndiv { background-image: url('image.jpg'); background-size: cover; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property sets a background image?",
+                                "options": [
+                                    "background-image",
+                                    "background-color",
+                                    "background-position",
+                                    "background-size"
+                                ],
+                                "answer": "background-image"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Borders and Border Radius",
+                        "summary": "Control borders around elements:\n- `border-width`, `border-style`, `border-color`\n- `border-radius` for rounded corners\n- Can set individual sides: `border-top`, `border-left`, etc.\n\nExample:\n```css\ndiv { border: 2px solid black; border-radius: 10px; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property rounds element corners?",
+                                "options": [
+                                    "border-radius",
+                                    "border-style",
+                                    "border-width",
+                                    "border-color"
+                                ],
+                                "answer": "border-radius"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Box Shadow",
+                        "summary": "Add shadows to elements:\n- `box-shadow: h-offset v-offset blur spread color;`\n- Multiple shadows separated by commas\n\nExample:\n```css\ndiv { box-shadow: 5px 5px 10px rgba(0,0,0,0.5); }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property creates a shadow around a box?",
+                                "options": [
+                                    "box-shadow",
+                                    "text-shadow",
+                                    "shadow",
+                                    "border-shadow"
+                                ],
+                                "answer": "box-shadow"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — CSS Transitions & Animations",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "CSS Transitions",
+                        "summary": "Transitions animate property changes smoothly:\n- `transition-property`, `transition-duration`, `transition-timing-function`, `transition-delay`\n\nExample:\n```css\nbutton { background-color: blue; transition: background-color 0.5s ease; }\nbutton:hover { background-color: red; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property defines which CSS property to animate?",
+                                "options": [
+                                    "transition-property",
+                                    "transition-duration",
+                                    "transition-delay",
+                                    "transition-timing-function"
+                                ],
+                                "answer": "transition-property"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Keyframe Animations",
+                        "summary": "Define complex animations using `@keyframes`:\n- Use `animation-name`, `animation-duration`, `animation-iteration-count`, `animation-timing-function`\n\nExample:\n```css\n@keyframes slide {\n  from { transform: translateX(0); }\n  to { transform: translateX(100px); }\n}\ndiv { animation: slide 2s linear infinite; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which rule defines keyframe animations?",
+                                "options": [
+                                    "@keyframes",
+                                    "@animation",
+                                    "@transition",
+                                    "@animate"
+                                ],
+                                "answer": "@keyframes"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Pseudo-classes and Pseudo-elements",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Pseudo-classes",
+                        "summary": "Pseudo-classes style elements based on state:\n- `:hover`, `:focus`, `:active`, `:first-child`, `:last-child`, `:nth-child(n)`\n\nExample:\n```css\na:hover { color: red; }\nli:first-child { font-weight: bold; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which pseudo-class styles an element when hovered?",
+                                "options": [
+                                    ":hover",
+                                    ":focus",
+                                    ":active",
+                                    ":first-child"
+                                ],
+                                "answer": ":hover"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Pseudo-elements",
+                        "summary": "Pseudo-elements style parts of elements:\n- `::before`, `::after` add content before/after element\n- `::first-letter`, `::first-line` for text styling\n\nExample:\n```css\np::first-letter { font-size: 2em; color: red; }\ndiv::before { content: 'Note: '; color: blue; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which pseudo-element styles the first letter?",
+                                "options": [
+                                    "::first-letter",
+                                    "::before",
+                                    "::after",
+                                    "::first-line"
+                                ],
+                                "answer": "::first-letter"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Responsive Design with Media Queries",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Media Queries",
+                        "summary": "Media queries apply CSS based on device conditions:\n- `@media (max-width: 768px) { ... }`\n- Can target width, height, orientation, resolution\n- Enables mobile-friendly responsive layouts\n\nExample:\n```css\n@media (max-width: 600px) {\n  body { background-color: lightblue; }\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which rule applies CSS only on certain screen widths?",
+                                "options": [
+                                    "@media",
+                                    "@keyframes",
+                                    "@import",
+                                    "@font-face"
+                                ],
+                                "answer": "@media"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Flexible Layouts with Percentage and Viewport Units",
+                        "summary": "Use relative units for responsive layouts:\n- `%`: relative to parent element\n- `vw`, `vh`: viewport width/height\n- `em`, `rem`: relative to font size\n\nExample:\n```css\n.container { width: 80%; height: 50vh; }\nh1 { font-size: 2rem; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which unit is relative to viewport height?",
+                                "options": [
+                                    "vh",
+                                    "vw",
+                                    "em",
+                                    "%"
+                                ],
+                                "answer": "vh"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — CSS Variables and Custom Properties",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to CSS Variables",
+                        "summary": "CSS variables (custom properties) allow reusable values:\n- Syntax: `--variable-name: value;`\n- Access: `var(--variable-name)`\n- Can define in `:root` for global scope\n\nExample:\n```css\n:root {\n  --main-color: #3498db;\n  --font-size: 16px;\n}\nbody {\n  color: var(--main-color);\n  font-size: var(--font-size);\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which syntax defines a CSS variable?",
+                                "options": [
+                                    "--variable-name: value;",
+                                    "$variable: value;",
+                                    "@variable: value;",
+                                    "variable-name: value;"
+                                ],
+                                "answer": "--variable-name: value;"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Scoped Variables",
+                        "summary": "Variables can be scoped to specific selectors:\n- Global: defined in `:root`\n- Local: defined inside a selector, affects only that selector and descendants\n\nExample:\n```css\n.card {\n  --card-padding: 20px;\n  padding: var(--card-padding);\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Where are scoped CSS variables accessible?",
+                                "options": [
+                                    "Inside the selector and descendants",
+                                    "Globally",
+                                    "Only in <head>",
+                                    "Only in media queries"
+                                ],
+                                "answer": "Inside the selector and descendants"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Advanced Selectors and Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Advanced Selectors",
+                        "summary": "Target elements more precisely:\n- Attribute selectors: `[type='text']`, `[href^='https']`\n- Combinators: `div > p` (child), `div p` (descendant), `div + p` (adjacent)\n- Pseudo-class functions: `:nth-child(n)`, `:not(selector)`\n\nExample:\n```css\ninput[type='text'] { border: 1px solid #ccc; }\ndiv > p { color: red; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which selector targets direct child elements?",
+                                "options": [
+                                    ">",
+                                    " ",
+                                    "+",
+                                    "~"
+                                ],
+                                "answer": ">"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "CSS Functions: calc(), min(), max(), clamp()",
+                        "summary": "Functions allow dynamic styling:\n- `calc()`: combine units `width: calc(100% - 50px);`\n- `min()`: select minimum value `font-size: min(2vw, 16px);`\n- `max()`: select maximum value `width: max(200px, 20%);`\n- `clamp()`: restrict value `font-size: clamp(14px, 2vw, 18px);`\n\nExample:\n```css\nh1 { font-size: clamp(1.5rem, 4vw, 2.5rem); }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which function restricts a value between a min and max?",
+                                "options": [
+                                    "clamp()",
+                                    "calc()",
+                                    "min()",
+                                    "max()"
+                                ],
+                                "answer": "clamp()"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Integrating CSS with HTML Projects",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Organizing CSS Files",
+                        "summary": "Best practices for large projects:\n- Use separate CSS files per feature: layout.css, typography.css, theme.css\n- Use a main file to import others: `@import 'file.css';`\n- Use comments for clarity\n\nExample:\n```css\n/* layout.css */\nheader, footer { display: flex; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "What is the purpose of splitting CSS into multiple files?",
+                                "options": [
+                                    "Organization and maintainability",
+                                    "Reduce HTML tags",
+                                    "Improve JavaScript",
+                                    "Disable unused CSS"
+                                ],
+                                "answer": "Organization and maintainability"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Applying Themes and Variables",
+                        "summary": "Use variables and classes for theme switching:\n- Light/dark mode\n- Dynamic color schemes\n- Reusable layout spacing\n\nExample:\n```css\n:root { --bg-color: white; --text-color: black; }\nbody.dark { --bg-color: black; --text-color: white; }\nbody { background-color: var(--bg-color); color: var(--text-color); }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which CSS feature makes dynamic theme switching easier?",
+                                "options": [
+                                    "Variables",
+                                    "Media Queries",
+                                    "Pseudo-elements",
+                                    "Animations"
+                                ],
+                                "answer": "Variables"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — Final Project & Master Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Final Project: Responsive Website",
+                        "summary": "Apply all CSS skills in a complete responsive website:\n- Layout using Flexbox & Grid\n- Typography, colors, spacing\n- Transitions and hover effects\n- Media queries for mobile, tablet, desktop\n- Variable-based theme (light/dark)\n\nExample Tasks:\n- Header with navigation\n- Hero section with image & overlay text\n- Multi-column content section\n- Footer with social icons",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "What should be included in a final CSS project?",
+                                "options": [
+                                    "Layouts, typography, colors, responsiveness",
+                                    "Only colors",
+                                    "Only text",
+                                    "Only media queries"
+                                ],
+                                "answer": "Layouts, typography, colors, responsiveness"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "CSS Master Quiz",
+                        "summary": "Covers **all CSS topics from basics to advanced**.\nIncludes selectors, box model, layouts, Flexbox, Grid, transitions, animations, pseudo-classes/elements, variables, functions, and responsive design.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which property rounds corners of an element?",
+                                "options": [
+                                    "border-radius",
+                                    "border-style",
+                                    "box-shadow",
+                                    "outline"
+                                ],
+                                "answer": "border-radius"
+                            },
+                            {
+                                "question": "Which display value enables Flexbox?",
+                                "options": [
+                                    "flex",
+                                    "block",
+                                    "grid",
+                                    "inline"
+                                ],
+                                "answer": "flex"
+                            },
+                            {
+                                "question": "Which property controls spacing between lines of text?",
+                                "options": [
+                                    "line-height",
+                                    "letter-spacing",
+                                    "word-spacing",
+                                    "padding"
+                                ],
+                                "answer": "line-height"
+                            },
+                            {
+                                "question": "Which pseudo-class applies style on hover?",
+                                "options": [
+                                    ":hover",
+                                    ":focus",
+                                    ":active",
+                                    ":first-child"
+                                ],
+                                "answer": ":hover"
+                            },
+                            {
+                                "question": "Which pseudo-element targets the first letter?",
+                                "options": [
+                                    "::first-letter",
+                                    "::before",
+                                    "::after",
+                                    "::first-line"
+                                ],
+                                "answer": "::first-letter"
+                            },
+                            {
+                                "question": "Which property controls stacking order?",
+                                "options": [
+                                    "z-index",
+                                    "position",
+                                    "display",
+                                    "opacity"
+                                ],
+                                "answer": "z-index"
+                            },
+                            {
+                                "question": "Which unit is relative to viewport width?",
+                                "options": [
+                                    "vw",
+                                    "vh",
+                                    "em",
+                                    "rem"
+                                ],
+                                "answer": "vw"
+                            },
+                            {
+                                "question": "Which function restricts a value between a min and max?",
+                                "options": [
+                                    "clamp()",
+                                    "calc()",
+                                    "min()",
+                                    "max()"
+                                ],
+                                "answer": "clamp()"
+                            },
+                            {
+                                "question": "Which rule applies CSS based on screen size?",
+                                "options": [
+                                    "@media",
+                                    "@keyframes",
+                                    "@import",
+                                    "@font-face"
+                                ],
+                                "answer": "@media"
+                            },
+                            {
+                                "question": "Which property sets a background image?",
+                                "options": [
+                                    "background-image",
+                                    "background-color",
+                                    "background-position",
+                                    "background-size"
+                                ],
+                                "answer": "background-image"
+                            },
+                            {
+                                "question": "Which property defines which CSS property to animate?",
+                                "options": [
+                                    "transition-property",
+                                    "transition-duration",
+                                    "transition-delay",
+                                    "transition-timing-function"
+                                ],
+                                "answer": "transition-property"
+                            },
+                            {
+                                "question": "Which rule defines keyframe animations?",
+                                "options": [
+                                    "@keyframes",
+                                    "@animation",
+                                    "@transition",
+                                    "@animate"
+                                ],
+                                "answer": "@keyframes"
+                            },
+                            {
+                                "question": "Which property makes an element hidden but keeps its space?",
+                                "options": [
+                                    "visibility",
+                                    "display",
+                                    "opacity",
+                                    "z-index"
+                                ],
+                                "answer": "visibility"
+                            },
+                            {
+                                "question": "Which property defines a Flex item’s order?",
+                                "options": [
+                                    "order",
+                                    "flex-grow",
+                                    "align-self",
+                                    "justify-content"
+                                ],
+                                "answer": "order"
+                            },
+                            {
+                                "question": "Which property in Grid spans an item across multiple columns?",
+                                "options": [
+                                    "grid-column",
+                                    "grid-row",
+                                    "justify-self",
+                                    "align-self"
+                                ],
+                                "answer": "grid-column"
+                            },
+                            {
+                                "question": "Which feature allows reusing values in CSS?",
+                                "options": [
+                                    "variables",
+                                    "transitions",
+                                    "pseudo-elements",
+                                    "animations"
+                                ],
+                                "answer": "variables"
+                            },
+                            {
+                                "question": "Which CSS function calculates a value combining units?",
+                                "options": [
+                                    "calc()",
+                                    "min()",
+                                    "max()",
+                                    "clamp()"
+                                ],
+                                "answer": "calc()"
+                            },
+                            {
+                                "question": "Which selector targets elements by attribute?",
+                                "options": [
+                                    "[attribute]",
+                                    "#id",
+                                    ".class",
+                                    "element"
+                                ],
+                                "answer": "[attribute]"
+                            },
+                            {
+                                "question": "Which pseudo-class selects all children except a specific one?",
+                                "options": [
+                                    ":not()",
+                                    "nth-child()",
+                                    "first-child",
+                                    "last-child"
+                                ],
+                                "answer": ":not()"
+                            },
+                            {
+                                "question": "Which property adds a shadow behind an element?",
+                                "options": [
+                                    "box-shadow",
+                                    "text-shadow",
+                                    "border-shadow",
+                                    "outline"
+                                ],
+                                "answer": "box-shadow"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

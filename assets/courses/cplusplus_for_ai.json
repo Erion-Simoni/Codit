@@ -1,0 +1,526 @@
+[
+    {
+        "id": "cpp_ai_specialization",
+        "title": "Cplusplus For Ai.Json",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on cpp_ai_specialization.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_7",
+                "title": "Module 7 — Advanced Neural Networks",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Deep Neural Networks (DNNs)",
+                        "summary": "Deep Neural Networks are neural networks with multiple hidden layers.\n\n- Each layer extracts higher-level features from inputs.\n- Used in image recognition, NLP, and complex tasks.\n\nC++ implementation can use raw matrices for layers or libraries like dlib or TensorFlow C++ API for efficiency.\n\nExample:\n\n```cpp\nHandwritten digit recognition using DNN with input, 2 hidden layers, and output layer.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Deep Neural Networks have:",
+                                "options": [
+                                    "multiple hidden layers",
+                                    "only one neuron",
+                                    "no layers",
+                                    "no activation functions"
+                                ],
+                                "answer": "multiple hidden layers"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Convolutional Neural Networks (CNNs)",
+                        "summary": "CNNs are specialized for image data:\n\n- Convolutional layers extract spatial features\n- Pooling layers reduce dimensionality\n- Fully connected layers combine features for classification\n\nC++ libraries like OpenCV, dlib, or TensorFlow C++ API provide optimized CNN implementations.\n\nExample:\n\n```cpp\nDetecting cats vs dogs in images using CNN layers.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "CNNs are mainly used for:",
+                                "options": [
+                                    "image recognition",
+                                    "text only",
+                                    "database storage",
+                                    "CPU scheduling"
+                                ],
+                                "answer": "image recognition"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Recurrent Neural Networks (RNNs)",
+                        "summary": "RNNs handle sequential data:\n\n- Each step depends on previous steps\n- Useful for text, speech, or time series\n- Variants: LSTM, GRU to handle long-term dependencies\n\nC++ implementation requires careful memory and state management for sequences.\n\nExample:\n\n```cpp\nPredicting next word in a sentence using LSTM cells implemented in C++.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "RNNs are best for:",
+                                "options": [
+                                    "sequential data like text or speech",
+                                    "static images only",
+                                    "random numbers",
+                                    "keyboard input"
+                                ],
+                                "answer": "sequential data like text or speech"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — AI Libraries and Tools in C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "TensorFlow C++ API",
+                        "summary": "TensorFlow provides a C++ API for high-performance AI applications:\n\n- Build graphs and execute models\n- Import models trained in Python\n- Optimize for CPU/GPU\n\nExample:\n\n```cpp\nLoad a pre-trained DNN model and run inference in C++ for real-time predictions.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "TensorFlow C++ API allows:",
+                                "options": [
+                                    "running pre-trained models in C++",
+                                    "changing CPU firmware",
+                                    "drawing UI only",
+                                    "compiling Python scripts only"
+                                ],
+                                "answer": "running pre-trained models in C++"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "dlib for C++ AI",
+                        "summary": "dlib is a modern C++ toolkit with machine learning and image processing:\n\n- Supports linear and deep learning models\n- Useful for face recognition, object detection\n- Provides easy-to-use API for matrices, vectors, and networks\n\nExample:\n\n```cpp\nUsing dlib to train a small feedforward neural network for digit recognition.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "dlib provides:",
+                                "options": [
+                                    "ML algorithms and image processing in C++",
+                                    "video editing tools",
+                                    "web servers",
+                                    "keyboard drivers"
+                                ],
+                                "answer": "ML algorithms and image processing in C++"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "OpenCV for AI",
+                        "summary": "OpenCV is a C++ library for computer vision:\n\n- Image processing, object detection, feature extraction\n- Can be combined with ML/DNN for AI tasks\n\nExample:\n\n```cpp\nUse OpenCV to preprocess images before feeding them into a CNN.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "OpenCV is mainly for:",
+                                "options": [
+                                    "computer vision and image processing",
+                                    "database queries",
+                                    "text editors",
+                                    "network protocols"
+                                ],
+                                "answer": "computer vision and image processing"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — AI Deployment and Optimization",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Optimizing AI in C++",
+                        "summary": "Optimization techniques for AI in C++:\n\n- Use fixed-size arrays when possible\n- Minimize memory allocations\n- Use multithreading for parallel computations\n- Leverage GPU with CUDA for heavy computations\n\nGoal: Reduce inference time and increase efficiency for real-time AI applications.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "One method to optimize AI in C++ is:",
+                                "options": [
+                                    "using fixed-size arrays and parallel computations",
+                                    "writing Python scripts only",
+                                    "compiling with no optimization",
+                                    "using only dynamic strings"
+                                ],
+                                "answer": "using fixed-size arrays and parallel computations"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Model Export and Inference",
+                        "summary": "After training models, export for C++ inference:\n\n- Export models from Python frameworks (TensorFlow, PyTorch)\n- Load in C++ for fast real-time predictions\n- Useful in games, robotics, or embedded devices\n\nExample:\n\n```cpp\nExport a CNN from Python TensorFlow, load in C++ for a camera-based object detection system.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Exporting AI models allows:",
+                                "options": [
+                                    "using trained models in C++ for fast inference",
+                                    "drawing random graphics",
+                                    "changing keyboard layouts",
+                                    "compiling other languages"
+                                ],
+                                "answer": "using trained models in C++ for fast inference"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": [
+            {
+                "question": "Artificial Intelligence (AI) aims to:",
+                "options": [
+                    "perform tasks requiring human intelligence",
+                    "compile C++ code automatically",
+                    "draw graphics",
+                    "increase RAM speed"
+                ],
+                "answer": "perform tasks requiring human intelligence"
+            },
+            {
+                "question": "Narrow AI is:",
+                "options": [
+                    "AI designed for specific tasks",
+                    "Human-level general intelligence",
+                    "Database optimization",
+                    "Network routing software"
+                ],
+                "answer": "AI designed for specific tasks"
+            },
+            {
+                "question": "Which programming language is often used for high-performance AI?",
+                "options": [
+                    "C++",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "answer": "C++"
+            },
+            {
+                "question": "Supervised learning requires:",
+                "options": [
+                    "labeled data",
+                    "unlabeled data",
+                    "random initialization",
+                    "GPU only"
+                ],
+                "answer": "labeled data"
+            },
+            {
+                "question": "Unsupervised learning is used to:",
+                "options": [
+                    "find patterns in unlabeled data",
+                    "predict stock prices directly",
+                    "draw UI elements",
+                    "compile programs"
+                ],
+                "answer": "find patterns in unlabeled data"
+            },
+            {
+                "question": "A vector in C++ AI represents:",
+                "options": [
+                    "1D array of features",
+                    "CPU instruction",
+                    "function pointer",
+                    "monitor resolution"
+                ],
+                "answer": "1D array of features"
+            },
+            {
+                "question": "A matrix in C++ AI represents:",
+                "options": [
+                    "2D array of data",
+                    "keyboard layout",
+                    "file pointer",
+                    "loop structure"
+                ],
+                "answer": "2D array of data"
+            },
+            {
+                "question": "Activation function ReLU outputs:",
+                "options": [
+                    "max(0, x)",
+                    "0 to 1 probability",
+                    "-1 to 1",
+                    "always 1"
+                ],
+                "answer": "max(0, x)"
+            },
+            {
+                "question": "Forward pass in neural networks:",
+                "options": [
+                    "computes outputs layer by layer",
+                    "updates weights",
+                    "draws graphs",
+                    "allocates RAM"
+                ],
+                "answer": "computes outputs layer by layer"
+            },
+            {
+                "question": "Backpropagation is used to:",
+                "options": [
+                    "update weights based on error",
+                    "initialize random numbers",
+                    "compile Python code",
+                    "draw UI"
+                ],
+                "answer": "update weights based on error"
+            },
+            {
+                "question": "Deep Neural Networks (DNNs) have:",
+                "options": [
+                    "multiple hidden layers",
+                    "only one neuron",
+                    "no activation functions",
+                    "no layers"
+                ],
+                "answer": "multiple hidden layers"
+            },
+            {
+                "question": "Convolutional Neural Networks (CNNs) are mainly used for:",
+                "options": [
+                    "image recognition",
+                    "text only",
+                    "random numbers",
+                    "keyboard input"
+                ],
+                "answer": "image recognition"
+            },
+            {
+                "question": "Recurrent Neural Networks (RNNs) are best for:",
+                "options": [
+                    "sequential data like text or speech",
+                    "static images",
+                    "database storage",
+                    "CPU instructions"
+                ],
+                "answer": "sequential data like text or speech"
+            },
+            {
+                "question": "LSTM is a variant of:",
+                "options": [
+                    "RNN",
+                    "CNN",
+                    "Linear Regression",
+                    "Decision Tree"
+                ],
+                "answer": "RNN"
+            },
+            {
+                "question": "TensorFlow C++ API allows:",
+                "options": [
+                    "running pre-trained models in C++",
+                    "compiling HTML",
+                    "drawing graphics only",
+                    "creating databases"
+                ],
+                "answer": "running pre-trained models in C++"
+            },
+            {
+                "question": "dlib provides:",
+                "options": [
+                    "ML algorithms and image processing in C++",
+                    "video editing tools",
+                    "web servers",
+                    "keyboard drivers"
+                ],
+                "answer": "ML algorithms and image processing in C++"
+            },
+            {
+                "question": "OpenCV is used for:",
+                "options": [
+                    "computer vision and image processing",
+                    "text formatting",
+                    "file compression",
+                    "network routing"
+                ],
+                "answer": "computer vision and image processing"
+            },
+            {
+                "question": "Random numbers in AI are used for:",
+                "options": [
+                    "weight initialization and simulations",
+                    "keyboard input",
+                    "file storage",
+                    "networking"
+                ],
+                "answer": "weight initialization and simulations"
+            },
+            {
+                "question": "Q-Learning is a method in:",
+                "options": [
+                    "Reinforcement Learning",
+                    "Supervised Learning",
+                    "Linear Regression",
+                    "Decision Trees"
+                ],
+                "answer": "Reinforcement Learning"
+            },
+            {
+                "question": "In RL, agent interacts with:",
+                "options": [
+                    "environment",
+                    "database",
+                    "compiler",
+                    "CPU"
+                ],
+                "answer": "environment"
+            },
+            {
+                "question": "RL agent aims to:",
+                "options": [
+                    "maximize cumulative reward",
+                    "minimize GPU usage",
+                    "increase RAM",
+                    "draw graphics"
+                ],
+                "answer": "maximize cumulative reward"
+            },
+            {
+                "question": "Environment loop in RL involves:",
+                "options": [
+                    "observe, act, receive reward, update",
+                    "draw UI",
+                    "compile code",
+                    "manage threads"
+                ],
+                "answer": "observe, act, receive reward, update"
+            },
+            {
+                "question": "C++ optimization for AI can include:",
+                "options": [
+                    "fixed-size arrays and multithreading",
+                    "using only dynamic strings",
+                    "writing Python scripts",
+                    "ignoring memory"
+                ],
+                "answer": "fixed-size arrays and multithreading"
+            },
+            {
+                "question": "Exporting AI models allows:",
+                "options": [
+                    "fast inference in C++",
+                    "drawing graphics",
+                    "keyboard input",
+                    "compile Python only"
+                ],
+                "answer": "fast inference in C++"
+            },
+            {
+                "question": "Linear Regression predicts:",
+                "options": [
+                    "numeric output from features",
+                    "categorical labels only",
+                    "text strings",
+                    "keyboard input"
+                ],
+                "answer": "numeric output from features"
+            },
+            {
+                "question": "Forward propagation calculates:",
+                "options": [
+                    "neuron outputs",
+                    "weight updates",
+                    "random numbers",
+                    "file writes"
+                ],
+                "answer": "neuron outputs"
+            },
+            {
+                "question": "Activation function Sigmoid outputs:",
+                "options": [
+                    "values between 0 and 1",
+                    "max(0, x)",
+                    "-1 to 1",
+                    "always 0"
+                ],
+                "answer": "values between 0 and 1"
+            },
+            {
+                "question": "Pooling layer in CNNs:",
+                "options": [
+                    "reduces dimensionality",
+                    "increases memory",
+                    "compiles code",
+                    "handles keyboard input"
+                ],
+                "answer": "reduces dimensionality"
+            },
+            {
+                "question": "Backpropagation computes:",
+                "options": [
+                    "gradients to update weights",
+                    "CPU usage",
+                    "random numbers",
+                    "screen resolution"
+                ],
+                "answer": "gradients to update weights"
+            },
+            {
+                "question": "Data in C++ AI is commonly represented as:",
+                "options": [
+                    "vectors and matrices",
+                    "strings only",
+                    "functions only",
+                    "threads only"
+                ],
+                "answer": "vectors and matrices"
+            },
+            {
+                "question": "Deep Learning is:",
+                "options": [
+                    "Neural networks with many layers",
+                    "Linear Regression",
+                    "Database query optimization",
+                    "Keyboard driver"
+                ],
+                "answer": "Neural networks with many layers"
+            },
+            {
+                "question": "In C++, multithreading in AI helps:",
+                "options": [
+                    "parallelize computations",
+                    "increase monitor size",
+                    "keyboard input",
+                    "draw images"
+                ],
+                "answer": "parallelize computations"
+            },
+            {
+                "question": "LSTM is designed to:",
+                "options": [
+                    "handle long-term dependencies in sequences",
+                    "optimize memory allocation",
+                    "compile C++ code faster",
+                    "draw graphics"
+                ],
+                "answer": "handle long-term dependencies in sequences"
+            },
+            {
+                "question": "C++ AI development is preferred when:",
+                "options": [
+                    "performance and memory efficiency matter",
+                    "rapid prototyping is not needed",
+                    "text formatting only",
+                    "keyboard input automation"
+                ],
+                "answer": "performance and memory efficiency matter"
+            },
+            {
+                "question": "CNN convolutional layers are for:",
+                "options": [
+                    "feature extraction from images",
+                    "weight initialization only",
+                    "random numbers",
+                    "compiling code"
+                ],
+                "answer": "feature extraction from images"
+            }
+        ]
+    }
+]

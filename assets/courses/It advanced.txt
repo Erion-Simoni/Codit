@@ -1,0 +1,3417 @@
+IT advanced 
+
+📦 Module 1: Advanced VLANs & Switching (APP CONTENT)
+🧩 LESSON 1 — Advanced VLAN Concepts
+
+📘 Content
+
+Title: VLAN Deep Dive (Advanced)
+
+Body:
+A VLAN (Virtual Local Area Network) is used to logically divide a physical network into multiple smaller networks.
+
+At an advanced level, VLANs are critical for:
+
+Network segmentation
+
+Security isolation
+
+Traffic control
+
+Scalability in enterprise networks
+
+Each VLAN creates its own broadcast domain. This means broadcast traffic stays inside the VLAN and does not affect others.
+
+Important Concepts:
+
+Default VLAN → VLAN 1
+
+Data VLAN → carries user traffic
+
+Voice VLAN → used for IP phones
+
+Management VLAN → used for device management
+
+Private VLANs (Advanced):
+
+Allow further segmentation inside the same VLAN
+
+Used in data centers for security
+
+Example:
+A company separates:
+
+VLAN 10 → Employees
+VLAN 20 → Guests
+VLAN 30 → VoIP phones
+
+This ensures guest users cannot access internal systems.
+
+❓ Quiz
+
+Q1: VLANs are used for:
+A. Physical separation
+B. Logical segmentation ✅
+
+Q2: Each VLAN is a:
+A. Collision domain
+B. Broadcast domain ✅
+
+Q3: Which VLAN is default?
+A. VLAN 0
+B. VLAN 1 ✅
+
+🧩 LESSON 2 — VLAN Configuration (CLI)
+
+📘 Content
+
+Title: Configuring VLANs on a Switch
+
+Body:
+To use VLANs, they must be created and assigned to switch ports.
+
+Basic VLAN Configuration:
+
+Create VLAN:
+
+vlan 10
+name HR
+
+Assign VLAN to a port:
+
+interface fastEthernet 0/1
+switchport mode access
+switchport access vlan 10
+
+Verify VLANs:
+
+show vlan brief
+
+Important:
+
+Access ports belong to one VLAN
+
+VLAN must exist before assigning
+
+❓ Quiz
+
+Q1: Command to create VLAN:
+A. create vlan
+B. vlan 10 ✅
+
+Q2: Access port carries:
+A. Multiple VLANs
+B. One VLAN ✅
+
+🧩 LESSON 3 — Trunking & 802.1Q
+
+📘 Content
+
+Title: Trunk Links and VLAN Tagging
+
+Body:
+Trunking allows multiple VLANs to travel across a single link between switches.
+
+Protocol used:
+👉 802.1Q (dot1q)
+
+It adds a VLAN tag to each frame.
+
+Trunk Configuration:
+
+interface gig0/1
+switchport mode trunk
+
+Important Concepts:
+
+Trunk port → carries multiple VLANs
+
+Allowed VLANs → control which VLANs pass
+
+Native VLAN → untagged VLAN (default VLAN 1)
+
+Example:
+Switch A and Switch B share VLAN 10, 20, 30 using a trunk link.
+
+❓ Quiz
+
+Q1: Trunk ports carry:
+A. One VLAN
+B. Multiple VLANs ✅
+
+Q2: 802.1Q is used for:
+A. Routing
+B. VLAN tagging ✅
+
+🧩 LESSON 4 — Inter-VLAN Routing
+
+📘 Content
+
+Title: Communication Between VLANs
+
+Body:
+Devices in different VLANs cannot communicate directly.
+
+A Layer 3 device is required:
+
+Router (Router-on-a-Stick)
+
+Layer 3 Switch (SVI)
+
+Router-on-a-Stick Example:
+
+interface gig0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+
+Each VLAN needs:
+
+A gateway IP address
+
+Routing enabled
+
+Layer 3 Switch Method:
+
+Create SVI (Switch Virtual Interface)
+
+interface vlan 10
+ip address 192.168.10.1 255.255.255.0
+
+❓ Quiz
+
+Q1: Inter-VLAN requires:
+A. Hub
+B. Router or Layer 3 switch ✅
+
+Q2: Each VLAN needs:
+A. MAC
+B. Gateway IP ✅
+
+🧩 LESSON 5 — Spanning Tree Protocol (STP)
+
+📘 Content
+
+Title: Preventing Switching Loops
+
+Body:
+In networks with multiple switches, loops can occur.
+
+Problems caused by loops:
+
+Broadcast storms
+
+Duplicate frames
+
+Network crashes
+
+STP (Spanning Tree Protocol) prevents loops by:
+
+Blocking redundant paths
+
+Selecting one active path
+
+Key Terms:
+
+Root Bridge → main switch
+
+Blocked Port → disabled to prevent loops
+
+Forwarding Port → active path
+
+STP automatically recalculates if a link fails.
+
+❓ Quiz
+
+Q1: STP prevents:
+A. IP conflicts
+B. Network loops ✅
+
+Q2: Root bridge is:
+A. Backup switch
+B. Main switch ✅
+
+🧩 LESSON 6 — Rapid STP (RSTP)
+
+📘 Content
+
+Title: Faster Convergence with RSTP
+
+Body:
+RSTP (Rapid Spanning Tree Protocol) improves STP performance.
+
+Benefits:
+
+Faster convergence
+
+Reduced downtime
+
+Quick recovery from failures
+
+Port States (RSTP simplified):
+
+Discarding
+
+Learning
+
+Forwarding
+
+RSTP is commonly used in modern networks.
+
+❓ Quiz
+
+Q1: RSTP is faster than:
+A. OSPF
+B. STP ✅
+
+🧩 LESSON 7 — EtherChannel
+
+📘 Content
+
+Title: Link Aggregation for Performance
+
+Body:
+EtherChannel combines multiple physical links into one logical link.
+
+Benefits:
+
+Increased bandwidth
+
+Redundancy
+
+Load balancing
+
+Protocols:
+
+LACP (IEEE standard)
+
+PAgP (Cisco)
+
+Example:
+4 × 1Gb links → act as 4Gb link
+
+Configuration Example:
+
+interface range g0/1 - 4
+channel-group 1 mode active
+
+❓ Quiz
+
+Q1: EtherChannel increases:
+A. Delay
+B. Bandwidth ✅
+
+Q2: LACP is:
+A. Cisco only
+B. Standard protocol ✅
+
+🧩 LESSON 8 — Switch Security (Advanced)
+
+📘 Content
+
+Title: Securing Switch Ports
+
+Body:
+Switches must be secured to prevent attacks.
+
+Common threats:
+
+MAC flooding
+
+Unauthorized access
+
+Port Security:
+
+Limits number of MAC addresses per port
+
+Example:
+
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+
+Other features:
+
+Disable unused ports
+
+Use strong passwords
+
+Use VLAN segmentation
+
+❓ Quiz
+
+Q1: Port security limits:
+A. IPs
+B. MAC addresses ✅
+
+Q2: Unused ports should be:
+A. Enabled
+B. Disabled ✅
+
+🧩 LESSON 9 — VLAN Troubleshooting
+
+📘 Content
+
+Title: Fixing VLAN Issues
+
+Body:
+Common VLAN problems:
+
+Wrong VLAN assignment
+
+Trunk misconfiguration
+
+Native VLAN mismatch
+
+Missing VLAN
+
+Troubleshooting commands:
+
+show vlan brief
+show interfaces trunk
+show running-config
+
+Steps:
+
+Check VLAN exists
+
+Check port assignment
+
+Check trunk links
+
+❓ Quiz
+
+Q1: Command to check VLANs:
+A. show ip route
+B. show vlan brief ✅
+
+Q2: VLAN issue cause:
+A. Wrong config ✅
+B. Monitor failure
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Office VLAN Implementation
+
+Body:
+Scenario:
+A company has 3 departments:
+
+HR
+
+IT
+
+Guests
+
+Solution:
+
+Create VLANs for each department
+
+Assign ports correctly
+
+Configure trunk between switches
+
+Add router for inter-VLAN communication
+
+Benefits:
+
+Better security
+
+Organized network
+
+Controlled access
+
+❓ Quiz
+
+Q1: VLANs improve:
+A. Screen size
+B. Security ✅
+
+Q2: Departments should be:
+A. Same VLAN
+B. Separate VLANs ✅
+
+📦 Module 2: Advanced Routing Protocols (APP CONTENT)
+🧩 LESSON 1 — Routing Deep Dive
+
+📘 Content
+
+Title: Advanced Routing Concepts
+
+Body:
+Routing is the process of selecting the best path for data to travel across networks.
+
+At an advanced level, routing decisions are based on:
+
+Routing tables
+
+Metrics
+
+Administrative distance
+
+Types of Routing:
+
+Static Routing:
+
+Manually configured
+
+No automatic updates
+
+Dynamic Routing:
+
+Automatically updates routes
+
+Adapts to network changes
+
+Key Concept:
+
+Routers choose the best route based on lowest metric and administrative distance.
+
+Administrative Distance (AD):
+
+Defines trustworthiness of a routing source
+
+Lower AD = more preferred
+
+Examples:
+
+Connected → 0
+Static → 1
+OSPF → 110
+RIP → 120
+
+❓ Quiz
+
+Q1: Lower administrative distance means:
+A. Worse route
+B. Better route ✅
+
+Q2: Static routing is:
+A. Automatic
+B. Manual ✅
+
+🧩 LESSON 2 — OSPF Fundamentals
+
+📘 Content
+
+Title: OSPF Basics (Link-State Routing)
+
+Body:
+OSPF (Open Shortest Path First) is a link-state routing protocol used in large networks.
+
+It calculates the shortest path using cost.
+
+Key Features:
+
+Fast convergence
+
+Scalable
+
+Uses areas for organization
+
+Important Terms:
+
+Router ID → unique identifier
+
+LSA (Link-State Advertisement)
+
+SPF Algorithm (Dijkstra)
+
+Backbone Area:
+
+Area 0 is required
+
+All areas must connect to Area 0
+
+❓ Quiz
+
+Q1: OSPF uses:
+A. Hop count
+B. Cost metric ✅
+
+Q2: Backbone area is:
+A. Area 1
+B. Area 0 ✅
+
+🧩 LESSON 3 — OSPF Configuration (CLI)
+
+📘 Content
+
+Title: Configuring OSPF
+
+Body:
+
+Basic OSPF configuration:
+
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+
+Explanation:
+
+"1" → process ID
+
+Network command defines participating interfaces
+
+Wildcard mask is inverse of subnet mask
+
+Example:
+
+255.255.255.0 → 0.0.0.255
+
+Verification:
+
+show ip ospf neighbor
+show ip route
+
+❓ Quiz
+
+Q1: OSPF command starts with:
+A. router rip
+B. router ospf 1 ✅
+
+Q2: Wildcard mask of /24 is:
+A. 255.255.255.0
+B. 0.0.0.255 ✅
+
+🧩 LESSON 4 — OSPF Advanced Concepts
+
+📘 Content
+
+Title: OSPF Areas and Optimization
+
+Body:
+
+OSPF uses areas to improve performance.
+
+Types of Areas:
+
+Backbone Area (0)
+
+Standard Area
+
+Stub Area
+
+Benefits of Areas:
+
+Reduces routing table size
+
+Improves efficiency
+
+Limits LSA flooding
+
+DR/BDR Concept:
+
+DR (Designated Router)
+
+BDR (Backup DR)
+
+Used in multi-access networks
+
+❓ Quiz
+
+Q1: OSPF areas improve:
+A. Speed and scalability ✅
+B. Screen resolution
+
+Q2: DR stands for:
+A. Data Router
+B. Designated Router ✅
+
+🧩 LESSON 5 — EIGRP Fundamentals
+
+📘 Content
+
+Title: Understanding EIGRP
+
+Body:
+EIGRP is a hybrid routing protocol (distance vector + link-state features).
+
+Key Features:
+
+Fast convergence
+
+Efficient updates
+
+Uses DUAL algorithm
+
+Metrics used:
+
+Bandwidth
+
+Delay
+
+Load (optional)
+
+Reliability (optional)
+
+❓ Quiz
+
+Q1: EIGRP is:
+A. Only link-state
+B. Hybrid protocol ✅
+
+Q2: EIGRP uses:
+A. DUAL algorithm ✅
+B. RIP
+
+🧩 LESSON 6 — EIGRP Configuration
+
+📘 Content
+
+Title: Configuring EIGRP
+
+Body:
+
+Basic configuration:
+
+router eigrp 100
+network 192.168.1.0
+no auto-summary
+
+Explanation:
+
+100 → AS number
+
+Network command enables EIGRP
+
+no auto-summary disables classful behavior
+
+Verification:
+
+show ip eigrp neighbors
+show ip route
+
+❓ Quiz
+
+Q1: EIGRP uses:
+A. Area ID
+B. AS number ✅
+
+Q2: no auto-summary does:
+A. Enables summarization
+B. Disables it ✅
+
+🧩 LESSON 7 — RIP (Advanced Overview)
+
+📘 Content
+
+Title: RIP Limitations and Use Cases
+
+Body:
+RIP (Routing Information Protocol) is a simple distance vector protocol.
+
+Key Characteristics:
+
+Uses hop count
+
+Max 15 hops
+
+Slow convergence
+
+RIP v1:
+
+Classful
+
+No subnet info
+
+RIP v2:
+
+Classless
+
+Supports authentication
+
+Why it's outdated:
+
+Not scalable
+
+Slow for modern networks
+
+❓ Quiz
+
+Q1: RIP max hops:
+A. 10
+B. 15 ✅
+
+Q2: RIP v2 supports:
+A. Subnetting ✅
+B. No routing
+
+🧩 LESSON 8 — Route Redistribution
+
+📘 Content
+
+Title: Connecting Different Routing Protocols
+
+Body:
+Route redistribution allows routers to share routes between different routing protocols.
+
+Example:
+
+OSPF network connected to EIGRP network
+
+Configuration (concept):
+
+Routes from one protocol are injected into another.
+
+Risks:
+
+Routing loops
+
+Metric mismatch
+
+Best Practice:
+
+Careful filtering and control
+
+❓ Quiz
+
+Q1: Redistribution connects:
+A. Same protocols
+B. Different protocols ✅
+
+Q2: Risk of redistribution:
+A. Faster internet
+B. Routing loops ✅
+
+🧩 LESSON 9 — Default Routes
+
+📘 Content
+
+Title: Gateway of Last Resort
+
+Body:
+A default route is used when no specific route is found.
+
+Configuration:
+
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+
+Used for:
+
+Internet access
+
+Unknown networks
+
+Also called:
+
+Gateway of last resort
+
+❓ Quiz
+
+Q1: Default route is:
+A. Specific route
+B. Catch-all route ✅
+
+Q2: 0.0.0.0 means:
+A. No network
+B. Any network ✅
+
+🧩 LESSON 10 — Routing Troubleshooting
+
+📘 Content
+
+Title: Fixing Routing Issues
+
+Body:
+
+Common Problems:
+
+Missing routes
+
+Wrong network statements
+
+Neighbor not forming
+
+Incorrect metrics
+
+Troubleshooting Commands:
+
+show ip route
+show ip protocols
+show ip ospf neighbor
+show ip eigrp neighbors
+
+Steps:
+
+Check routing table
+
+Verify neighbors
+
+Check configurations
+
+❓ Quiz
+
+Q1: Check routing table:
+A. show ip config
+B. show ip route ✅
+
+Q2: Routing issue cause:
+A. Wrong config ✅
+B. Monitor issue
+
+📦 Module 3: NAT, PAT & Advanced Address Translation (APP CONTENT)
+🧩 LESSON 1 — NAT Fundamentals (Advanced)
+
+📘 Content
+
+Title: Understanding NAT in Depth
+
+Body:
+NAT (Network Address Translation) allows private IP addresses to be translated into public IP addresses.
+
+It is used because:
+
+IPv4 addresses are limited
+
+Internal networks use private IPs
+
+NAT enables internet access
+
+Key NAT Terms:
+
+Inside Local → Private IP inside network
+Inside Global → Public IP assigned by ISP
+Outside Local → External device IP (as seen internally)
+Outside Global → Real external IP
+
+Example:
+
+PC → 192.168.1.10
+Router → translates to 8.8.8.8
+
+❓ Quiz
+
+Q1: NAT translates:
+A. MAC addresses
+B. IP addresses ✅
+
+Q2: Inside local is:
+A. Public IP
+B. Private IP ✅
+
+🧩 LESSON 2 — Static NAT
+
+📘 Content
+
+Title: One-to-One NAT Mapping
+
+Body:
+Static NAT maps one private IP to one public IP.
+
+Used when:
+
+Hosting servers (web, mail)
+
+External access is required
+
+Example:
+
+192.168.1.10 → 8.8.8.10
+
+Configuration Example:
+
+ip nat inside source static 192.168.1.10 8.8.8.10
+
+Advantages:
+
+Permanent mapping
+
+Accessible from internet
+
+Disadvantages:
+
+Uses more public IPs
+
+❓ Quiz
+
+Q1: Static NAT is:
+A. Many-to-one
+B. One-to-one ✅
+
+Q2: Used for:
+A. Internal traffic
+B. Servers accessible from internet ✅
+
+🧩 LESSON 3 — Dynamic NAT
+
+📘 Content
+
+Title: NAT Using IP Pools
+
+Body:
+Dynamic NAT maps private IPs to a pool of public IPs.
+
+Process:
+
+Device requests access
+
+Router assigns available public IP
+
+When session ends → IP returns to pool
+
+Example Pool:
+
+8.8.8.10 – 8.8.8.20
+
+Configuration Concept:
+
+ip nat pool MYPOOL 8.8.8.10 8.8.8.20 netmask 255.255.255.0
+
+❓ Quiz
+
+Q1: Dynamic NAT uses:
+A. Single IP
+B. Pool of IPs ✅
+
+Q2: IP is assigned:
+A. Permanently
+B. Temporarily ✅
+
+🧩 LESSON 4 — PAT (Port Address Translation)
+
+📘 Content
+
+Title: NAT Overload Explained
+
+Body:
+PAT allows multiple devices to share one public IP using port numbers.
+
+Also called:
+
+NAT overload
+
+Most common NAT type
+
+How it works:
+
+Each device gets a unique port
+
+Router tracks connections using port numbers
+
+Example:
+
+192.168.1.10 → 8.8.8.8:1001
+192.168.1.11 → 8.8.8.8:1002
+
+Configuration:
+
+ip nat inside source list 1 interface gig0/0 overload
+
+❓ Quiz
+
+Q1: PAT uses:
+A. IP only
+B. Ports ✅
+
+Q2: PAT allows:
+A. One device
+B. Many devices one IP ✅
+
+🧩 LESSON 5 — NAT Interfaces
+
+📘 Content
+
+Title: Inside and Outside Interfaces
+
+Body:
+For NAT to work, interfaces must be defined.
+
+Types:
+
+Inside interface → connected to private network
+
+Outside interface → connected to internet
+
+Configuration Example:
+
+interface gig0/0
+ip nat inside
+
+interface gig0/1
+ip nat outside
+
+Important:
+
+Wrong assignment = NAT failure
+
+❓ Quiz
+
+Q1: Inside interface connects to:
+A. Internet
+B. Local network ✅
+
+Q2: Outside interface connects to:
+A. LAN
+B. Internet ✅
+
+🧩 LESSON 6 — NAT ACL Configuration
+
+📘 Content
+
+Title: Controlling NAT with ACLs
+
+Body:
+ACLs define which traffic is translated.
+
+Example:
+
+access-list 1 permit 192.168.1.0 0.0.0.255
+
+Then applied to NAT:
+
+ip nat inside source list 1 interface gig0/0 overload
+
+Important:
+
+Only permitted traffic is translated
+
+❓ Quiz
+
+Q1: ACL in NAT defines:
+A. Speed
+B. Which traffic is translated ✅
+
+Q2: ACL uses:
+A. MAC
+B. IP rules ✅
+
+🧩 LESSON 7 — NAT Verification & Commands
+
+📘 Content
+
+Title: Checking NAT Operation
+
+Body:
+
+Useful commands:
+
+show ip nat translations
+show ip nat statistics
+
+What they show:
+
+Active translations
+
+Number of hits
+
+Errors
+
+Example Output:
+
+Inside → Outside mapping table
+
+❓ Quiz
+
+Q1: Check NAT translations:
+A. show ip route
+B. show ip nat translations ✅
+
+🧩 LESSON 8 — NAT Troubleshooting
+
+📘 Content
+
+Title: Fixing NAT Problems
+
+Body:
+
+Common Issues:
+
+Missing inside/outside config
+
+Wrong ACL
+
+No route to internet
+
+Incorrect interface
+
+Troubleshooting Steps:
+
+Check interfaces
+
+Check ACL
+
+Check routing
+
+Verify translations
+
+❓ Quiz
+
+Q1: NAT issue cause:
+A. Wrong config ✅
+B. Screen problem
+
+Q2: First check:
+A. Keyboard
+B. Interface config ✅
+
+🧩 LESSON 9 — NAT Limitations
+
+📘 Content
+
+Title: NAT Drawbacks
+
+Body:
+
+Problems with NAT:
+
+Breaks end-to-end connectivity
+
+Issues with some applications (VoIP, VPN)
+
+Adds processing overhead
+
+Not needed in IPv6
+
+❓ Quiz
+
+Q1: NAT problem:
+A. Improves routing
+B. Breaks end-to-end communication ✅
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Home & Enterprise NAT Setup
+
+Body:
+
+Scenario:
+
+Company has 100 devices but only 1 public IP.
+
+Solution:
+
+Use PAT (NAT overload)
+
+Steps:
+
+Configure inside/outside
+
+Create ACL
+
+Enable NAT overload
+
+Result:
+
+All devices access internet using one public IP
+
+❓ Quiz
+
+Q1: Best NAT for many users:
+A. Static
+B. PAT ✅
+
+Q2: PAT saves:
+A. Bandwidth
+B. Public IPs ✅
+
+📦 Module 4: Access Control Lists (ACLs) – Advanced (APP CONTENT)
+🧩 LESSON 1 — ACL Fundamentals (Advanced)
+
+📘 Content
+
+Title: Deep Understanding of ACLs
+
+Body:
+An Access Control List (ACL) is used to filter network traffic based on rules.
+
+ACLs control:
+
+Who can access the network
+
+What type of traffic is allowed
+
+Which services are permitted
+
+How ACLs work:
+
+Processed top → down
+
+Stops at first match
+
+Implicit "deny all" at the end
+
+Types of ACLs:
+
+Standard ACL
+
+Extended ACL
+
+Named ACL
+
+❓ Quiz
+
+Q1: ACL rules are processed:
+A. Bottom to top
+B. Top to bottom ✅
+
+Q2: Default action at end:
+A. Permit all
+B. Deny all ✅
+
+🧩 LESSON 2 — Standard ACLs
+
+📘 Content
+
+Title: Filtering by Source IP
+
+Body:
+Standard ACLs filter traffic based only on the source IP address.
+
+Example:
+
+access-list 10 permit 192.168.1.0 0.0.0.255
+
+Key Points:
+
+Numbers: 1–99
+
+Less control than extended ACLs
+
+Usually placed near destination
+
+❓ Quiz
+
+Q1: Standard ACL filters:
+A. Source only ✅
+B. Source and destination
+
+Q2: Standard ACL range:
+A. 1–99 ✅
+B. 100–199
+
+🧩 LESSON 3 — Extended ACLs
+
+📘 Content
+
+Title: Advanced Traffic Filtering
+
+Body:
+Extended ACLs provide more control by filtering:
+
+Source IP
+
+Destination IP
+
+Protocol (TCP, UDP, ICMP)
+
+Port numbers
+
+Example:
+
+access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80
+
+This allows HTTP traffic only.
+
+Key Range:
+
+100–199
+
+❓ Quiz
+
+Q1: Extended ACL filters:
+A. Only IP
+B. Multiple parameters ✅
+
+Q2: Port filtering is in:
+A. Standard
+B. Extended ✅
+
+🧩 LESSON 4 — Named ACLs
+
+📘 Content
+
+Title: Using Named ACLs
+
+Body:
+Named ACLs use names instead of numbers.
+
+Benefits:
+
+Easier to manage
+
+More readable
+
+Example:
+
+ip access-list extended WEB-TRAFFIC
+permit tcp any any eq 80
+
+You can edit rules without deleting ACL.
+
+❓ Quiz
+
+Q1: Named ACL uses:
+A. Numbers
+B. Names ✅
+
+Q2: Advantage:
+A. Hard to read
+B. Easier management ✅
+
+🧩 LESSON 5 — Applying ACLs
+
+📘 Content
+
+Title: Where and How to Apply ACLs
+
+Body:
+ACLs must be applied to interfaces to work.
+
+Directions:
+
+Inbound → entering interface
+
+Outbound → leaving interface
+
+Example:
+
+interface gig0/0
+ip access-group 100 in
+
+Important:
+
+Wrong direction = no effect
+
+❓ Quiz
+
+Q1: ACL applied using:
+A. ip route
+B. ip access-group ✅
+
+Q2: Inbound means:
+A. Leaving interface
+B. Entering interface ✅
+
+🧩 LESSON 6 — ACL Placement Rules
+
+📘 Content
+
+Title: Best Placement Practices
+
+Body:
+
+Standard ACL:
+
+Place near destination
+
+Extended ACL:
+
+Place near source
+
+Reason:
+
+Reduce unnecessary traffic
+
+Improve efficiency
+
+❓ Quiz
+
+Q1: Extended ACL placement:
+A. Near source ✅
+B. Near destination
+
+Q2: Standard ACL placement:
+A. Near destination ✅
+B. Near source
+
+🧩 LESSON 7 — Wildcard Masks
+
+📘 Content
+
+Title: Understanding Wildcard Masks
+
+Body:
+Wildcard masks are used in ACLs to define IP ranges.
+
+They are inverse of subnet masks.
+
+Example:
+
+Subnet mask: 255.255.255.0
+Wildcard: 0.0.0.255
+
+Meaning:
+
+0 = must match
+
+255 = ignore
+
+❓ Quiz
+
+Q1: Wildcard mask of /24:
+A. 255.255.255.0
+B. 0.0.0.255 ✅
+
+Q2: 0 means:
+A. Ignore
+B. Must match ✅
+
+🧩 LESSON 8 — ACL Troubleshooting
+
+📘 Content
+
+Title: Fixing ACL Problems
+
+Body:
+
+Common Issues:
+
+Wrong rule order
+
+Incorrect wildcard mask
+
+ACL not applied
+
+Wrong direction
+
+Troubleshooting Commands:
+
+show access-lists
+show running-config
+
+Steps:
+
+Check rules order
+
+Verify interface
+
+Test connectivity
+
+❓ Quiz
+
+Q1: ACL issue cause:
+A. Wrong order ✅
+B. Monitor issue
+
+Q2: Command to view ACLs:
+A. show ip route
+B. show access-lists ✅
+
+🧩 LESSON 9 — Advanced ACL Features
+
+📘 Content
+
+Title: Advanced Filtering Techniques
+
+Body:
+
+Features:
+
+Time-based ACLs
+
+Reflexive ACLs
+
+Dynamic ACLs
+
+Example Use:
+
+Allow access only during work hours
+
+Allow return traffic only
+
+Provides better security control
+
+❓ Quiz
+
+Q1: Time-based ACL controls:
+A. Speed
+B. Time access ✅
+
+Q2: Reflexive ACL allows:
+A. All traffic
+B. Return traffic only ✅
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Securing a Company Network with ACLs
+
+Body:
+
+Scenario:
+
+Company wants:
+
+Allow web traffic
+
+Block FTP
+
+Restrict guest access
+
+Solution:
+
+Create extended ACL
+
+Allow port 80/443
+
+Deny FTP (port 21)
+
+Apply ACL near source
+
+Result:
+
+Controlled and secure network traffic
+
+❓ Quiz
+
+Q1: FTP uses port:
+A. 80
+B. 21 ✅
+
+Q2: ACL improves:
+A. Screen quality
+B. Security ✅
+
+
+📦 Module 5: Network Security Fundamentals (APP CONTENT)
+🧩 LESSON 1 — Network Security Overview
+
+📘 Content
+
+Title: Introduction to Network Security
+
+Body:
+Network security protects systems, devices, and data from unauthorized access and attacks.
+
+Goals of security:
+
+Protect sensitive data
+
+Prevent unauthorized access
+
+Ensure network availability
+
+Core Concept (CIA Triad):
+
+Confidentiality → Data is private
+Integrity → Data is not altered
+Availability → Systems are accessible
+
+Example:
+Online banking must protect your data and always be available.
+
+❓ Quiz
+
+Q1: CIA stands for:
+A. Control Internet Access
+B. Confidentiality Integrity Availability ✅
+
+Q2: Security ensures:
+A. Faster screen
+B. Protection of data ✅
+
+🧩 LESSON 2 — Common Network Attacks
+
+📘 Content
+
+Title: Types of Cyber Attacks
+
+Body:
+
+DoS (Denial of Service):
+
+Overloads network to make it unavailable
+
+DDoS:
+
+Attack from multiple systems
+
+Phishing:
+
+Fake emails to steal information
+
+Man-in-the-Middle:
+
+Attacker intercepts communication
+
+Brute Force:
+
+Guessing passwords
+
+❓ Quiz
+
+Q1: DDoS attack does:
+A. Encrypt data
+B. Overload systems ✅
+
+Q2: Phishing is:
+A. Network cable
+B. Fake message attack ✅
+
+🧩 LESSON 3 — Firewalls
+
+📘 Content
+
+Title: Firewall Types and Functions
+
+Body:
+A firewall filters incoming and outgoing traffic.
+
+Types:
+
+Packet Filtering Firewall → basic filtering
+
+Stateful Firewall → tracks connections
+
+Next-Generation Firewall (NGFW):
+
+Deep inspection
+
+Application control
+
+Functions:
+
+Block unauthorized access
+
+Allow safe traffic
+
+❓ Quiz
+
+Q1: Firewall purpose:
+A. Speed internet
+B. Filter traffic ✅
+
+Q2: NGFW provides:
+A. Basic filtering
+B. Advanced inspection ✅
+
+🧩 LESSON 4 — IDS vs IPS
+
+📘 Content
+
+Title: Intrusion Detection and Prevention
+
+Body:
+
+IDS (Intrusion Detection System):
+
+Detects threats
+
+Sends alerts
+
+IPS (Intrusion Prevention System):
+
+Detects AND blocks attacks
+
+Difference:
+
+IDS = passive
+
+IPS = active
+
+❓ Quiz
+
+Q1: IDS does:
+A. Block attacks
+B. Detect only ✅
+
+Q2: IPS does:
+A. Detect and block ✅
+B. Monitor only
+
+🧩 LESSON 5 — VPN (Virtual Private Network)
+
+📘 Content
+
+Title: Secure Remote Access
+
+Body:
+A VPN creates a secure encrypted connection over the internet.
+
+Uses:
+
+Remote work
+
+Secure communication
+
+Types:
+
+Site-to-Site VPN
+
+Remote Access VPN
+
+Protocols:
+
+IPsec
+
+SSL
+
+❓ Quiz
+
+Q1: VPN provides:
+A. Storage
+B. Encryption ✅
+
+Q2: VPN is used for:
+A. Gaming only
+B. Secure remote access ✅
+
+🧩 LESSON 6 — Authentication Methods
+
+📘 Content
+
+Title: Verifying Identity
+
+Body:
+
+Authentication ensures users are who they claim to be.
+
+Methods:
+
+Password (something you know)
+
+Biometrics (something you are)
+
+Token/OTP (something you have)
+
+Multi-Factor Authentication (MFA):
+
+Combines multiple methods
+
+Most secure
+
+❓ Quiz
+
+Q1: MFA uses:
+A. One method
+B. Multiple methods ✅
+
+Q2: Fingerprint is:
+A. Password
+B. Biometric ✅
+
+🧩 LESSON 7 — Network Security Devices
+
+📘 Content
+
+Title: Security Hardware & Tools
+
+Body:
+
+Firewall → traffic control
+
+IDS/IPS → threat detection
+
+VPN gateway → secure tunnels
+
+Proxy server → hides internal network
+
+❓ Quiz
+
+Q1: Proxy hides:
+A. Screen
+B. Internal network ✅
+
+Q2: VPN gateway provides:
+A. Storage
+B. Secure connection ✅
+
+🧩 LESSON 8 — Wireless Security
+
+📘 Content
+
+Title: Securing Wi-Fi Networks
+
+Body:
+
+Security protocols:
+
+WEP → outdated (not secure)
+
+WPA2 → secure
+
+WPA3 → most secure
+
+Best practices:
+
+Strong password
+
+Disable SSID broadcast (optional)
+
+Use WPA3 if possible
+
+❓ Quiz
+
+Q1: Most secure Wi-Fi:
+A. WEP
+B. WPA3 ✅
+
+Q2: Weak Wi-Fi password causes:
+A. Faster internet
+B. Security risk ✅
+
+🧩 LESSON 9 — Security Best Practices
+
+📘 Content
+
+Title: Protecting Your Network
+
+Body:
+
+Use strong passwords
+
+Regular updates/patching
+
+Disable unused ports
+
+Use firewalls
+
+Monitor network activity
+
+Backup data
+
+❓ Quiz
+
+Q1: Good practice:
+A. Weak password
+B. Strong password ✅
+
+Q2: Updates are used to:
+A. Add bugs
+B. Fix vulnerabilities ✅
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Securing a Company Network
+
+Body:
+
+Scenario:
+
+Company faces cyber threats.
+
+Solution:
+
+Install firewall
+
+Enable IDS/IPS
+
+Use VPN for remote workers
+
+Apply ACL rules
+
+Use MFA
+
+Result:
+
+Secure and protected network
+
+❓ Quiz
+
+Q1: VPN is used for:
+A. Storage
+B. Secure remote access ✅
+
+Q2: Firewall blocks:
+A. Safe traffic
+B. Unauthorized access ✅
+
+
+📦 Module 6: Wireless Networking (Advanced) (APP CONTENT)
+🧩 LESSON 1 — Wireless Networking Overview
+
+📘 Content
+
+Title: Advanced Wireless Concepts
+
+Body:
+Wireless networking allows devices to communicate using radio waves instead of cables.
+
+In advanced networks, wireless design focuses on:
+
+Coverage
+
+Performance
+
+Security
+
+Scalability
+
+Key Components:
+
+Access Point (AP)
+
+Wireless Controller (WLC)
+
+Wireless Clients (phones, laptops)
+
+Frequencies:
+
+2.4 GHz → longer range, slower
+
+5 GHz → faster, shorter range
+
+❓ Quiz
+
+Q1: 5 GHz is:
+A. Slower
+B. Faster ✅
+
+Q2: Wireless uses:
+A. Cables
+B. Radio waves ✅
+
+🧩 LESSON 2 — Wireless Standards (802.11)
+
+📘 Content
+
+Title: Wi-Fi Standards Explained
+
+Body:
+
+Common standards:
+
+802.11n → medium speed
+
+802.11ac → high speed
+
+802.11ax (Wi-Fi 6) → very fast, efficient
+
+Differences:
+
+Speed
+
+Frequency support
+
+Capacity
+
+Wi-Fi 6 advantages:
+
+Better performance in crowded areas
+
+Lower latency
+
+❓ Quiz
+
+Q1: Wi-Fi 6 is:
+A. Slow
+B. Fast and efficient ✅
+
+Q2: 802.11ac uses:
+A. Modern standard ✅
+B. Old only
+
+🧩 LESSON 3 — Channels & Interference
+
+📘 Content
+
+Title: Managing Wireless Channels
+
+Body:
+Wireless networks use channels to transmit data.
+
+Problem:
+
+Interference from overlapping channels
+
+Solution:
+
+Use non-overlapping channels
+
+2.4 GHz:
+
+Channels 1, 6, 11 (recommended)
+
+5 GHz:
+
+More channels available → less interference
+
+❓ Quiz
+
+Q1: Recommended 2.4 GHz channels:
+A. 2, 4, 6
+B. 1, 6, 11 ✅
+
+Q2: Interference causes:
+A. Faster speed
+B. Poor performance ✅
+
+🧩 LESSON 4 — Wireless Security (Advanced)
+
+📘 Content
+
+Title: Securing Enterprise Wi-Fi
+
+Body:
+
+Security types:
+
+WPA2-Personal → password-based
+
+WPA2-Enterprise → uses authentication server
+
+WPA3 → latest and most secure
+
+Enterprise Security:
+
+Uses RADIUS server
+
+Each user has unique login
+
+Much more secure than shared passwords
+
+❓ Quiz
+
+Q1: Enterprise Wi-Fi uses:
+A. Shared password
+B. Authentication server ✅
+
+Q2: Most secure standard:
+A. WPA2
+B. WPA3 ✅
+
+🧩 LESSON 5 — Access Point Modes
+
+📘 Content
+
+Title: AP Operating Modes
+
+Body:
+
+Modes:
+
+Access Point Mode → normal Wi-Fi
+
+Repeater Mode → extends range
+
+Bridge Mode → connects networks
+
+Mesh Mode → multiple APs working together
+
+Used for:
+
+Large buildings
+
+Campuses
+
+❓ Quiz
+
+Q1: Repeater mode does:
+A. Block traffic
+B. Extend signal ✅
+
+Q2: Mesh is used for:
+A. Small networks
+B. Large coverage ✅
+
+🧩 LESSON 6 — Wireless Roaming
+
+📘 Content
+
+Title: Seamless Device Movement
+
+Body:
+Roaming allows devices to move between access points without losing connection.
+
+Example:
+
+Walking in office with phone → Wi-Fi stays connected
+
+Requirements:
+
+Multiple APs
+
+Same SSID
+
+Proper configuration
+
+Types:
+
+Layer 2 roaming
+
+Layer 3 roaming
+
+❓ Quiz
+
+Q1: Roaming allows:
+A. Disconnect
+B. Seamless movement ✅
+
+Q2: Same SSID is:
+A. Required ✅
+B. Optional
+
+🧩 LESSON 7 — Wireless Controllers (WLC)
+
+📘 Content
+
+Title: Centralized Wireless Management
+
+Body:
+A Wireless LAN Controller (WLC) manages multiple access points.
+
+Functions:
+
+Central configuration
+
+Security enforcement
+
+Traffic management
+
+Benefits:
+
+Easy management
+
+Scalability
+
+Consistent policies
+
+❓ Quiz
+
+Q1: WLC manages:
+A. Routers
+B. Access points ✅
+
+Q2: Benefit of WLC:
+A. Hard management
+B. Central control ✅
+
+🧩 LESSON 8 — Site Survey & Design
+
+📘 Content
+
+Title: Planning Wireless Networks
+
+Body:
+A site survey is used to design wireless coverage.
+
+Goals:
+
+Identify coverage areas
+
+Avoid interference
+
+Optimize AP placement
+
+Tools:
+
+Signal analyzers
+
+Heatmaps
+
+Important factors:
+
+Walls
+
+Distance
+
+Interference sources
+
+❓ Quiz
+
+Q1: Site survey helps:
+A. Gaming
+B. Network design ✅
+
+Q2: Walls affect:
+A. Signal strength ✅
+B. IP address
+
+🧩 LESSON 9 — Wireless Troubleshooting
+
+📘 Content
+
+Title: Fixing Wi-Fi Issues
+
+Body:
+
+Common Problems:
+
+Weak signal
+
+Interference
+
+Wrong channel
+
+Authentication failure
+
+Solutions:
+
+Change channel
+
+Move AP
+
+Check security settings
+
+❓ Quiz
+
+Q1: Weak signal fix:
+A. Move AP closer ✅
+B. Restart monitor
+
+Q2: Interference causes:
+A. Better speed
+B. Poor connection ✅
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Office Wireless Deployment
+
+Body:
+
+Scenario:
+
+Company needs full Wi-Fi coverage.
+
+Solution:
+
+Install multiple APs
+
+Use non-overlapping channels
+
+Configure WPA3 security
+
+Enable roaming
+
+Use WLC
+
+Result:
+
+Stable, secure, high-performance wireless network
+
+❓ Quiz
+
+Q1: Best security:
+A. WEP
+B. WPA3 ✅
+
+Q2: Multiple APs provide:
+A. Less coverage
+B. Better coverage ✅
+
+📦 Module 7: WAN Technologies (APP CONTENT)
+🧩 LESSON 1 — WAN Overview (Advanced)
+
+📘 Content
+
+Title: Understanding WAN Architecture
+
+Body:
+A WAN (Wide Area Network) connects networks over large geographic areas.
+
+Unlike LANs, WANs rely on service providers (ISPs).
+
+Key Characteristics:
+
+High latency compared to LAN
+
+Lower speed than LAN (generally)
+
+Uses public or private infrastructure
+
+Examples:
+
+Internet
+
+Corporate branch connections
+
+❓ Quiz
+
+Q1: WAN connects:
+A. Single room
+B. Distant networks ✅
+
+Q2: WAN uses:
+A. Switch only
+B. Service providers ✅
+
+🧩 LESSON 2 — Traditional WAN Technologies
+
+📘 Content
+
+Title: Legacy WAN Technologies
+
+Body:
+
+Older WAN technologies include:
+
+Leased Lines:
+
+Dedicated connection
+
+Reliable but expensive
+
+Frame Relay:
+
+Packet-switched network (now outdated)
+
+ATM (Asynchronous Transfer Mode):
+
+Cell-based switching
+
+Why outdated:
+
+Expensive
+
+Less flexible
+
+Replaced by modern solutions
+
+❓ Quiz
+
+Q1: Leased line is:
+A. Shared
+B. Dedicated ✅
+
+Q2: Frame Relay is:
+A. Modern
+B. Legacy ✅
+
+🧩 LESSON 3 — MPLS
+
+📘 Content
+
+Title: Multi-Protocol Label Switching
+
+Body:
+MPLS improves speed by using labels instead of IP lookups.
+
+How it works:
+
+Packets are assigned labels
+
+Routers forward based on labels
+
+Benefits:
+
+Faster routing
+
+Better performance
+
+Traffic engineering
+
+Used in enterprise networks
+
+❓ Quiz
+
+Q1: MPLS uses:
+A. IP lookup
+B. Labels ✅
+
+Q2: MPLS improves:
+A. Speed ✅
+B. Screen resolution
+
+🧩 LESSON 4 — VPN Technologies
+
+📘 Content
+
+Title: WAN VPN Types
+
+Body:
+
+VPNs create secure tunnels over public networks.
+
+Types:
+
+Site-to-Site VPN:
+
+Connects offices
+
+Remote Access VPN:
+
+Connects users
+
+Protocols:
+
+IPsec
+
+SSL
+
+Benefits:
+
+Encryption
+
+Cost-effective
+
+Secure communication
+
+❓ Quiz
+
+Q1: Site-to-site VPN connects:
+A. Users
+B. Networks ✅
+
+Q2: VPN provides:
+A. Storage
+B. Security ✅
+
+🧩 LESSON 5 — SD-WAN
+
+📘 Content
+
+Title: Software-Defined WAN
+
+Body:
+SD-WAN is a modern WAN solution that uses software to manage traffic.
+
+Features:
+
+Centralized control
+
+Uses multiple connections (MPLS + Internet)
+
+Intelligent routing
+
+Benefits:
+
+Lower cost
+
+Better performance
+
+Flexibility
+
+❓ Quiz
+
+Q1: SD-WAN uses:
+A. Hardware only
+B. Software control ✅
+
+Q2: Benefit of SD-WAN:
+A. Higher cost
+B. Flexibility ✅
+
+🧩 LESSON 6 — Internet Architecture
+
+📘 Content
+
+Title: How the Internet Works
+
+Body:
+
+The Internet is a global WAN made of:
+
+ISPs
+
+Routers
+
+Data centers
+
+Traffic flows through multiple networks.
+
+Key Concept:
+
+BGP (Border Gateway Protocol)
+
+Used between ISPs
+
+Controls internet routing
+
+❓ Quiz
+
+Q1: Internet routing protocol:
+A. OSPF
+B. BGP ✅
+
+Q2: Internet is a:
+A. LAN
+B. WAN ✅
+
+🧩 LESSON 7 — WAN Interfaces
+
+📘 Content
+
+Title: WAN Connection Types
+
+Body:
+
+Common WAN interfaces:
+
+Serial connections
+
+Ethernet WAN
+
+Fiber connections
+
+Used to connect:
+
+Router → ISP
+
+Important:
+
+Correct configuration required
+
+❓ Quiz
+
+Q1: WAN connects to:
+A. Printer
+B. ISP ✅
+
+Q2: Fiber is:
+A. Slow
+B. Fast ✅
+
+🧩 LESSON 8 — QoS (Quality of Service)
+
+📘 Content
+
+Title: Managing Network Traffic
+
+Body:
+QoS prioritizes important traffic.
+
+Example:
+
+Voice traffic > file downloads
+
+Key Concepts:
+
+Classification
+
+Marking
+
+Queuing
+
+Prevents:
+
+Delay
+
+Packet loss
+
+❓ Quiz
+
+Q1: QoS prioritizes:
+A. Traffic ✅
+B. Hardware
+
+Q2: Voice traffic needs:
+A. Low priority
+B. High priority ✅
+
+🧩 LESSON 9 — WAN Troubleshooting
+
+📘 Content
+
+Title: Fixing WAN Issues
+
+Body:
+
+Common Problems:
+
+ISP issues
+
+Misconfiguration
+
+High latency
+
+Link failure
+
+Tools:
+
+Ping
+
+Traceroute
+
+Show commands
+
+Steps:
+
+Check physical link
+
+Verify config
+
+Test connectivity
+
+❓ Quiz
+
+Q1: WAN issue cause:
+A. ISP problem ✅
+B. Screen issue
+
+Q2: Ping tests:
+A. Connectivity ✅
+B. Storage
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Enterprise WAN Design
+
+Body:
+
+Scenario:
+
+Company has multiple branches worldwide.
+
+Solution:
+
+Use MPLS for reliability
+
+Use SD-WAN for flexibility
+
+Use VPN for remote users
+
+Apply QoS for voice traffic
+
+Result:
+
+Efficient and scalable WAN
+
+❓ Quiz
+
+Q1: Best modern WAN:
+A. Frame Relay
+B. SD-WAN ✅
+
+Q2: QoS improves:
+A. Traffic quality ✅
+B. Screen size
+
+📦 Module 8: Network Automation (APP CONTENT)
+🧩 LESSON 1 — Introduction to Network Automation
+
+📘 Content
+
+Title: What is Network Automation?
+
+Body:
+Network automation uses software and scripts to configure, manage, and monitor network devices automatically.
+
+Instead of manual CLI configuration, automation allows:
+
+Faster deployments
+
+Fewer human errors
+
+Consistent configurations
+
+Why it matters:
+
+Modern networks are large and complex
+
+Manual work does not scale
+
+❓ Quiz
+
+Q1: Automation reduces:
+A. Errors ✅
+B. Security
+
+Q2: Automation replaces:
+A. Manual configuration ✅
+B. Hardware
+
+🧩 LESSON 2 — Software-Defined Networking (SDN)
+
+📘 Content
+
+Title: SDN Architecture
+
+Body:
+SDN separates the network into:
+
+Control Plane → makes decisions
+
+Data Plane → forwards traffic
+
+A centralized controller manages the network.
+
+Benefits:
+
+Central control
+
+Programmability
+
+Flexibility
+
+❓ Quiz
+
+Q1: SDN separates:
+A. Hardware
+B. Control and data planes ✅
+
+Q2: SDN provides:
+A. Manual control
+B. Centralized control ✅
+
+🧩 LESSON 3 — APIs in Networking
+
+📘 Content
+
+Title: Using APIs for Network Control
+
+Body:
+API (Application Programming Interface) allows communication between software and network devices.
+
+Types:
+
+REST APIs (most common)
+
+Used for:
+
+Configuring devices
+
+Retrieving data
+
+Automating tasks
+
+Example:
+
+Sending request to router to change configuration
+
+❓ Quiz
+
+Q1: API allows:
+A. Hardware repair
+B. Software communication ✅
+
+Q2: Most common API:
+A. FTP
+B. REST ✅
+
+🧩 LESSON 4 — Introduction to Python
+
+📘 Content
+
+Title: Python for Networking
+
+Body:
+Python is widely used for network automation.
+
+Why Python:
+
+Easy to learn
+
+Powerful
+
+Large community
+
+Basic Example:
+
+print("Hello Network")
+
+Used for:
+
+Automation scripts
+
+Device configuration
+
+Data analysis
+
+❓ Quiz
+
+Q1: Python is used for:
+A. Cabling
+B. Automation ✅
+
+Q2: Python is:
+A. Hard
+B. Easy to learn ✅
+
+🧩 LESSON 5 — Python Libraries for Networking
+
+📘 Content
+
+Title: Automation Tools
+
+Body:
+
+Popular libraries:
+
+Netmiko → connect to devices
+
+Paramiko → SSH connections
+
+NAPALM → multi-vendor automation
+
+What they do:
+
+Send commands
+
+Retrieve outputs
+
+Automate configs
+
+❓ Quiz
+
+Q1: Netmiko is used for:
+A. Gaming
+B. Network automation ✅
+
+Q2: Paramiko uses:
+A. HTTP
+B. SSH ✅
+
+🧩 LESSON 6 — Automating Device Configuration
+
+📘 Content
+
+Title: Automating CLI Tasks
+
+Body:
+Automation scripts can configure multiple devices at once.
+
+Example:
+
+Configure 100 routers automatically
+
+Instead of manual CLI
+
+Benefits:
+
+Saves time
+
+Reduces mistakes
+
+❓ Quiz
+
+Q1: Automation helps:
+A. Slow work
+B. Fast configuration ✅
+
+🧩 LESSON 7 — Configuration Management
+
+📘 Content
+
+Title: Managing Network Configurations
+
+Body:
+
+Tools:
+
+Ansible
+
+Puppet
+
+Chef
+
+Functions:
+
+Push configurations
+
+Maintain consistency
+
+Version control
+
+Example:
+
+Update all switches at once
+
+❓ Quiz
+
+Q1: Ansible is used for:
+A. Storage
+B. Automation ✅
+
+🧩 LESSON 8 — Infrastructure as Code (IaC)
+
+📘 Content
+
+Title: Treating Network as Code
+
+Body:
+IaC means managing infrastructure using code.
+
+Benefits:
+
+Repeatable deployments
+
+Version control
+
+Automation
+
+Example:
+
+Deploy network configs using scripts
+
+❓ Quiz
+
+Q1: IaC uses:
+A. Manual work
+B. Code ✅
+
+🧩 LESSON 9 — Monitoring & Telemetry
+
+📘 Content
+
+Title: Automated Monitoring
+
+Body:
+
+Modern networks use:
+
+Telemetry (real-time data)
+
+Monitoring tools
+
+SNMP (Simple Network Management Protocol)
+
+Purpose:
+
+Track performance
+
+Detect issues early
+
+❓ Quiz
+
+Q1: SNMP is used for:
+A. Monitoring ✅
+B. Routing
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Automating a Large Network
+
+Body:
+
+Scenario:
+
+Company manages 500 devices.
+
+Solution:
+
+Use Python scripts
+
+Use Ansible
+
+Use APIs
+
+Result:
+
+Fast deployment
+
+Centralized control
+
+Fewer errors
+
+❓ Quiz
+
+Q1: Best tool for automation:
+A. Manual CLI
+B. Scripts ✅
+
+📦 Module 9: Troubleshooting Methodologies (APP CONTENT)
+🧩 LESSON 1 — Troubleshooting Overview
+
+📘 Content
+
+Title: Structured Troubleshooting
+
+Body:
+Troubleshooting is a step-by-step method to identify and fix problems.
+
+Why important:
+
+Minimizes downtime
+
+Ensures reliability
+
+Saves time
+
+❓ Quiz
+
+Q1: Troubleshooting is:
+A. Random
+B. Structured process ✅
+
+🧩 LESSON 2 — Troubleshooting Models
+
+📘 Content
+
+Title: Common Troubleshooting Methods
+
+Body:
+
+Top-down:
+
+Start from application layer
+
+Bottom-up:
+
+Start from physical layer
+
+Divide and conquer:
+
+Test middle point
+
+❓ Quiz
+
+Q1: Bottom-up starts at:
+A. Application
+B. Physical layer ✅
+
+🧩 LESSON 3 — OSI-Based Troubleshooting
+
+📘 Content
+
+Title: Using OSI Model
+
+Body:
+
+Layer 1 → cables
+
+Layer 2 → switching
+
+Layer 3 → routing
+
+Layer 4 → ports
+
+Helps isolate issues quickly
+
+❓ Quiz
+
+Q1: Cable issue is:
+A. Layer 1 ✅
+B. Layer 3
+
+🧩 LESSON 4 — Common Network Problems
+
+📘 Content
+
+Title: Frequent Issues
+
+Body:
+
+IP misconfiguration
+
+DNS failure
+
+Routing issues
+
+ACL blocking traffic
+
+Hardware failure
+
+❓ Quiz
+
+Q1: DNS issue affects:
+A. Names resolving ✅
+B. Power
+
+🧩 LESSON 5 — Troubleshooting Tools
+
+📘 Content
+
+Title: Essential Tools
+
+Body:
+
+Ping → connectivity
+
+Traceroute → path
+
+show commands → device status
+
+❓ Quiz
+
+Q1: Ping tests:
+A. Speed
+B. Connectivity ✅
+
+🧩 LESSON 6 — CLI Troubleshooting Commands
+
+📘 Content
+
+Title: Cisco Troubleshooting Commands
+
+Body:
+
+show ip route
+show ip interface brief
+show running-config
+
+Used to:
+
+Check routes
+
+Verify interfaces
+
+View config
+
+❓ Quiz
+
+Q1: show ip route shows:
+A. Files
+B. Routing table ✅
+
+🧩 LESSON 7 — Network Performance Issues
+
+📘 Content
+
+Title: Identifying Performance Problems
+
+Body:
+
+Causes:
+
+Congestion
+
+High latency
+
+Packet loss
+
+Solutions:
+
+QoS
+
+Upgrade bandwidth
+
+Optimize routing
+
+❓ Quiz
+
+Q1: Latency means:
+A. Delay ✅
+B. Speed
+
+🧩 LESSON 8 — Troubleshooting VLAN & Routing
+
+📘 Content
+
+Title: Advanced Issue Detection
+
+Body:
+
+Check VLAN assignment
+
+Check trunk links
+
+Verify routing tables
+
+Check gateway
+
+❓ Quiz
+
+Q1: VLAN issue cause:
+A. Wrong assignment ✅
+B. Screen
+
+🧩 LESSON 9 — Troubleshooting Security Issues
+
+📘 Content
+
+Title: Fixing Security Problems
+
+Body:
+
+Blocked by ACL
+
+Firewall rules
+
+VPN failure
+
+Authentication issues
+
+❓ Quiz
+
+Q1: ACL can:
+A. Allow/deny traffic ✅
+B. Increase speed
+
+🧩 LESSON 10 — Real-World Scenario
+
+📘 Content
+
+Title: Full Network Failure Case
+
+Body:
+
+Scenario:
+
+Users cannot access internet.
+
+Steps:
+
+Check cables
+
+Check IP
+
+Ping gateway
+
+Check routing
+
+Check DNS
+
+Result:
+
+Problem identified and fixed systematically
+
+❓ Quiz
+
+Q1: First step:
+A. Replace monitor
+B. Check basics ✅
+
+
+IT Advanced Course — Final Quiz (25 Qs)
+
+Instructions:
+
+Each question has four options (A–D).
+
+Correct answer = 1 point
+
+Total points = 25
+
+Passing = 19/25 (75%)
+
+Quiz Questions
+
+Q1: VLANs are used for:
+A. Physical separation
+B. Logical segmentation ✅
+C. Faster cabling
+D. Only voice traffic
+
+Q2: Trunk ports carry:
+A. One VLAN
+B. Multiple VLANs ✅
+C. Only native VLAN
+D. Only VLAN 1
+
+Q3: Inter-VLAN communication requires:
+A. Hub
+B. Router or Layer 3 switch ✅
+C. Access port
+D. VLAN 1
+
+Q4: STP prevents:
+A. IP conflicts
+B. Network loops ✅
+C. VLAN mismatch
+D. Latency issues
+
+Q5: EtherChannel increases:
+A. Delay
+B. Bandwidth ✅
+C. Loop prevention
+D. Packet loss
+
+Q6: Lower administrative distance means:
+A. Worse route
+B. Better route ✅
+C. Slower convergence
+D. Less secure
+
+Q7: OSPF uses:
+A. Hop count
+B. Cost metric ✅
+C. Bandwidth only
+D. Latency
+
+Q8: EIGRP is:
+A. Only link-state
+B. Hybrid protocol ✅
+C. Distance vector only
+D. RIP-based
+
+Q9: RIP max hops:
+A. 10
+B. 15 ✅
+C. 20
+D. 30
+
+Q10: NAT translates:
+A. MAC addresses
+B. IP addresses ✅
+C. VLANs
+D. Ports only
+
+Q11: PAT allows:
+A. One device
+B. Many devices one IP ✅
+C. Only servers
+D. Only dynamic NAT
+
+Q12: Inside interface in NAT connects to:
+A. Internet
+B. Local network ✅
+C. VPN only
+D. Router loopback
+
+Q13: ACL rules are processed:
+A. Bottom to top
+B. Top to bottom ✅
+C. Randomly
+D. By subnet
+
+Q14: Extended ACL filters:
+A. Only source IP
+B. Source, destination, protocol, ports ✅
+C. Only ports
+D. VLAN tags
+
+Q15: Firewall purpose:
+A. Speed internet
+B. Filter traffic ✅
+C. Backup data
+D. Assign IP addresses
+
+Q16: VPN provides:
+A. Storage
+B. Encryption ✅
+C. Faster speed
+D. Public IP
+
+Q17: Most secure Wi-Fi standard:
+A. WEP
+B. WPA2
+C. WPA3 ✅
+D. WPA
+
+Q18: QoS prioritizes:
+A. Traffic ✅
+B. Hardware
+C. VLAN
+D. Users
+
+Q19: SD-WAN provides:
+A. Higher cost
+B. Centralized software control ✅
+C. Only MPLS
+D. Manual routing
+
+Q20: Automation reduces:
+A. Errors ✅
+B. Security
+C. Bandwidth
+D. IP addresses
+
+Q21: Python for networking is:
+A. Difficult
+B. Automation ✅
+C. Cabling
+D. Outdated
+
+Q22: Wireless roaming requires:
+A. Different SSIDs
+B. Same SSID ✅
+C. One AP only
+D. Wired backup
+
+Q23: MPLS improves:
+A. Labels ✅
+B. Routing table size
+C. Switch ports
+D. Subnetting
+
+Q24: Troubleshooting using OSI model:
+A. Start at application for top-down
+B. Layer 1 = cables ✅
+C. Layer 3 = switches
+D. Layer 4 = routing table
+
+Q25: First step in network troubleshooting:
+A. Replace monitor
+B. Check basics (cables, IP, connectivity) ✅
+C. Ping external site only
+D. Change VLAN
+
+✅ Scoring
+
+Total questions: 25
+
+1 point per correct answer
+
+Passing: 19 points / 75%

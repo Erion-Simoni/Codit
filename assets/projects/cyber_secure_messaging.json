@@ -1,0 +1,67 @@
+{
+  "id": "proj_cyber_secure_messaging",
+  "title": "Build a Secure Messaging Suite",
+  "description": "Implement military-grade encryption to protect your communications. Use the Advanced Encryption Standard (AES) to build a tool that can encrypt and decrypt files and messages, ensuring that only the person with the key can read them.",
+  "category": "Cybersecurity",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 75,
+  "xpReward": 150,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 6,
+  "iconPath": "assets/icons/cybersecurity beginner course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Understanding Symmetric Encryption",
+      "objective": "Install the Cryptography library and generate a secure encryption key.",
+      "why": "The Caesar Cipher was easy to break because it only had 26 keys. AES-256 is 'symmetric', meaning the same key encrypts and decrypts, but it has 2^256 possible keys. This is the same encryption used by the US government to protect Top Secret information.",
+      "instruction": "Install the library: `pip install cryptography`. Create `secure_msg.py`. Use the `Fernet` module to generate and save a secure key.",
+      "codeSnippet": "from cryptography.fernet import Fernet\n\ndef generate_key():\n    # Generate a random 256-bit key\n    key = Fernet.generate_key()\n    with open('secret.key', 'wb') as key_file:\n        key_file.write(key)\n    print('New encryption key generated and saved to secret.key.')\n\nif __name__ == '__main__':\n    generate_key()",
+      "expectedOutput": "New encryption key generated and saved to secret.key.",
+      "hint": "Treat 'secret.key' like a physical house key. If you lose it, your data is gone forever. If someone steals it, they can read everything.",
+      "conceptsTaught": ["AES fundamentals", "Key generation", "Binary file I/O", "Cryptography libraries"]
+    },
+    {
+      "id": "step_2",
+      "title": "Encrypting a Message",
+      "objective": "Transform a plain text message into an unreadable string of ciphertext.",
+      "why": "Encryption works by taking your data and a key, then performing complex mathematical operations (substitutions, rotations, and mixing) so that the output looks like random noise. Without the key, even a supercomputer would take billions of years to guess the original message.",
+      "instruction": "Load the key you generated. Write an `encrypt_message` function that takes a string, converts it to bytes, and encrypts it.",
+      "codeSnippet": "def encrypt_message(message):\n    # Load the key\n    with open('secret.key', 'rb') as f:\n        key = f.read()\n    \n    f = Fernet(key)\n    # Convert string to bytes and encrypt\n    encrypted_data = f.encrypt(message.encode())\n    return encrypted_data\n\n# Test it\nmsg = \"Meet me at the park at midnight.\"\ncipher = encrypt_message(msg)\nprint(f'Encrypted: {cipher}')",
+      "expectedOutput": "Encrypted: b'gAAAAABm...'",
+      "hint": "The 'b' prefix in the output means 'bytes'. In modern cryptography, we always work with bytes because they can represent anything (text, images, videos).",
+      "conceptsTaught": ["Data encoding", "Ciphertext generation", "Bytes vs Strings", "Encryption logic"]
+    },
+    {
+      "id": "step_3",
+      "title": "Decrypting the Ciphertext",
+      "objective": "Reverse the process to recover the original message from the ciphertext.",
+      "why": "Decryption is the proof that your encryption worked. If you can't get the data back, you've just deleted it! In a real app, the sender encrypts the message, and the receiver uses their copy of the same key to decrypt it.",
+      "instruction": "Write a `decrypt_message` function. It should use the same key to turn the byte-string back into the original readable text.",
+      "codeSnippet": "def decrypt_message(encrypted_data):\n    with open('secret.key', 'rb') as f:\n        key = f.read()\n    \n    f = Fernet(key)\n    # Decrypt and convert bytes back to string\n    decrypted_data = f.decrypt(encrypted_data)\n    return decrypted_data.decode()\n\n# Test it\noriginal = decrypt_message(cipher)\nprint(f'Decrypted: {original}')",
+      "expectedOutput": "Decrypted: Meet me at the park at midnight.",
+      "hint": "If you try to decrypt with the wrong key, the library will raise an 'InvalidToken' error. This is a security feature that prevents hackers from guessing the key.",
+      "conceptsTaught": ["Decryption", "Data decoding", "Integrity checks", "Error handling in crypto"]
+    },
+    {
+      "id": "step_4",
+      "title": "Encrypting Whole Files",
+      "objective": "Extend your tool to protect entire files (like .txt or .pdf).",
+      "why": "Secure messaging isn't just about text. You often need to protect documents, passwords, or private photos. The logic is identical: read the file as bytes, encrypt the bytes, and write them back to a new file.",
+      "instruction": "Write a function that reads a file named `my_secrets.txt`, encrypts its contents, and saves it as `my_secrets.encrypted`.",
+      "codeSnippet": "def encrypt_file(filename):\n    with open('secret.key', 'rb') as f:\n        key = f.read()\n    f = Fernet(key)\n\n    with open(filename, 'rb') as file:\n        file_data = file.read()\n    \n    encrypted_data = f.encrypt(file_data)\n    \n    with open(filename + '.encrypted', 'wb') as file:\n        file.write(encrypted_data)\n    print(f'File {filename} is now protected!')",
+      "expectedOutput": "File my_secrets.txt is now protected!",
+      "hint": "After encrypting, you should securely delete the original file. If the original stays on your disk, the encryption was pointless!",
+      "conceptsTaught": ["File security", "Binary operations", "Data protection workflows", "Safe file handling"]
+    }
+  ],
+  "completionSummary": "You've built a professional security tool! You mastered the implementation of AES symmetric encryption, learned how to manage secret keys, and created a system that can protect both individual messages and entire files. This is the core technology behind apps like WhatsApp, Signal, and Bitwarden.",
+  "skillsLearned": [
+    "Symmetric encryption with AES (Fernet)",
+    "Secure key management and storage",
+    "Binary data processing and file handling",
+    "Data encoding (UTF-8) and byte manipulation",
+    "Building real-world security utilities"
+  ],
+  "nextProjectSuggestion": "proj_cyber_sql_lab"
+}

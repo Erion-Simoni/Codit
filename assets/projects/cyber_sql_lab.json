@@ -1,0 +1,67 @@
+{
+  "id": "proj_cyber_sql_lab",
+  "title": "SQL Injection Vulnerability Lab",
+  "description": "Learn the #1 most dangerous web vulnerability. Build a vulnerable login system, demonstrate how a hacker can bypass it with a single string, and then implement the 'Prepared Statement' defense used by top tech companies.",
+  "category": "Cybersecurity",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 120,
+  "xpReward": 250,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 5,
+  "iconPath": "assets/icons/cybersecurity advanced course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Creating the Vulnerable Database",
+      "objective": "Set up a local SQLite database with user accounts and a 'hidden' secrets table.",
+      "why": "To understand how to protect data, you first need data to protect. We'll use SQLite — a lightweight database used in billions of mobile apps — to simulate a real-world server environment.",
+      "instruction": "Create `vulnerable_app.py`. Use the `sqlite3` module to create a table for `users` and a table for `bank_accounts`. Insert some dummy data.",
+      "codeSnippet": "import sqlite3\n\ndef setup_database():\n    conn = sqlite3.connect(':memory:')\n    cursor = conn.cursor()\n    \n    # Create tables\n    cursor.execute('CREATE TABLE users (id INT, username TEXT, password TEXT)')\n    cursor.execute('CREATE TABLE bank_accounts (user_id INT, balance REAL)')\n    \n    # Add dummy users\n    cursor.execute(\"INSERT INTO users VALUES (1, 'admin', 'SuperSecret123')\")\n    cursor.execute(\"INSERT INTO users VALUES (2, 'alice', 'password123')\")\n    cursor.execute(\"INSERT INTO bank_accounts VALUES (1, 999999.00)\")\n    \n    return conn",
+      "expectedOutput": "Database initialized in memory.",
+      "hint": "Using ':memory:' creates a database that lives only in RAM — perfect for a security lab because it leaves no trace on your hard drive when you close the program.",
+      "conceptsTaught": ["SQLite fundamentals", "Schema design", "In-memory databases", "Data seeding"]
+    },
+    {
+      "id": "step_2",
+      "title": "The Vulnerable Login Logic",
+      "objective": "Write a login function that uses 'String Formatting' to build SQL queries — a fatal mistake.",
+      "why": "This is how most SQL injection bugs happen. By combining user input directly into a query string, you allow the user to 'finish' the SQL command in ways you never intended. This is known as 'Improper Input Validation'.",
+      "instruction": "Write a function that takes a username and password and checks the database using an f-string or `.format()`. This is deliberately insecure!",
+      "codeSnippet": "def insecure_login(conn, username, password):\n    cursor = conn.cursor()\n    # DANGEROUS: User input is injected directly into the string\n    query = f\"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'\"\n    print(f'Executing Query: {query}')\n    \n    cursor.execute(query)\n    user = cursor.fetchone()\n    \n    if user:\n        print(f'✅ Login Successful! Welcome {user[1]}')\n        return True\n    else:\n        print('❌ Invalid credentials.')\n        return False",
+      "expectedOutput": "Logic defined. Ready for exploitation.",
+      "hint": "The single quotes around {username} are where the trouble starts. If a user types a single quote in their input, they can 'break out' of the string.",
+      "conceptsTaught": ["SQL syntax", "String formatting risks", "Improper input validation", "Authentication logic"]
+    },
+    {
+      "id": "step_3",
+      "title": "Exploitation: The Bypass Attack",
+      "objective": "Use the 'OR 1=1' payload to bypass the login without knowing the password.",
+      "why": "A hacker doesn't need your password if they can change the logic of the query. By inputting `' OR '1'='1`, the query becomes `SELECT * FROM users WHERE username = 'admin' AND password = '' OR '1'='1'`. Since 1=1 is always true, the database grants access to the first user it finds — usually the Admin.",
+      "instruction": "Test your login function with a normal password, then test it with the malicious payload. Observe how the query logic changes.",
+      "codeSnippet": "conn = setup_database()\n\nprint('\\n--- Normal Attempt ---')\ninsecure_login(conn, 'admin', 'wrong_password')\n\nprint('\\n--- SQL Injection Attack ---')\n# The payload: ' OR '1'='1\nattack_payload = \"' OR '1'='1\"\ninsecure_login(conn, 'admin', attack_payload)",
+      "expectedOutput": "✅ Login Successful! Welcome admin",
+      "hint": "This is why you should never trust user input. The database didn't know the password was 'wrong'; it just saw a command that evaluated to TRUE.",
+      "conceptsTaught": ["SQL Injection payloads", "Boolean logic bypass", "Authentication bypass", "Adversarial mindset"]
+    },
+    {
+      "id": "step_4",
+      "title": "Defense: Prepared Statements",
+      "objective": "Rewrite the login function using Parameterized Queries (Prepared Statements).",
+      "why": "This is the industry-standard defense. Instead of mixing input and code, you send the SQL template and the user data separately to the database engine. The engine then treats the user data as 'literal values' only, meaning no matter what the user types, it can never be executed as a command.",
+      "instruction": "Update your code to use the `?` placeholder in the query and pass the user input as a separate tuple in the `.execute()` method.",
+      "codeSnippet": "def secure_login(conn, username, password):\n    cursor = conn.cursor()\n    # SECURE: Using placeholders (?)\n    query = \"SELECT * FROM users WHERE username = ? AND password = ?\"\n    \n    # The data is passed separately. SQL Injection is now impossible.\n    cursor.execute(query, (username, password))\n    user = cursor.fetchone()\n    \n    if user:\n        print(f'✅ Secure Login Successful: {user[1]}')\n    else:\n        print('❌ Secure Login: Access Denied.')",
+      "expectedOutput": "❌ Secure Login: Access Denied. (Attack Failed!)",
+      "hint": "Most modern frameworks (like Django, Rails, or Spring) use prepared statements by default, but understanding how they work is vital for any security professional.",
+      "conceptsTaught": ["Parameterized queries", "Prepared statements", "Secure coding patterns", "Separation of code and data"]
+    }
+  ],
+  "completionSummary": "You've mastered the most critical web security concept! You demonstrated a complete 'Exploit and Patch' cycle: building a vulnerable system, exploiting it with a malicious payload, and implementing a professional-grade defense. These skills are the foundation of any application security role.",
+  "skillsLearned": [
+    "Understanding SQL query construction",
+    "Identifying SQL Injection vulnerabilities",
+    "Crafting boolean-based injection payloads",
+    "Implementing Prepared Statements for defense",
+    "Secure database interaction patterns"
+  ],
+  "nextProjectSuggestion": "proj_cyber_secure_messaging"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "proj_web_node_api",
+  "title": "Build a REST API with Node.js & Express",
+  "description": "Go beyond the browser and build the 'brain' of an application. Create a professional backend service that can store, retrieve, update, and delete data (CRUD). This is how modern apps like Instagram or Spotify manage their data.",
+  "category": "Web Development",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 120,
+  "xpReward": 175,
+  "prerequisiteCourseId": "node_js_full_course",
+  "prerequisiteModuleIndex": 3,
+  "iconPath": "assets/icons/Node.js icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Server Setup with Express",
+      "objective": "Initialize a Node.js project and set up a basic web server using the Express framework.",
+      "why": "Express is the most popular backend framework for Node.js. It simplifies the complex task of handling HTTP requests, routing, and middleware, allowing you to focus on your app's logic instead of low-level networking.",
+      "instruction": "Create a directory, run `npm init -y`, and install express: `npm install express`. Create a file named `server.js` and set up a basic server listening on port 3000.",
+      "codeSnippet": "const express = require('express');\nconst app = express();\nconst PORT = 3000;\n\n// Middleware to parse JSON bodies\napp.use(express.json());\n\napp.get('/', (req, res) => {\n    res.send('API is running...');\n});\n\napp.listen(PORT, () => {\n    console.log(`Server running on http://localhost:${PORT}`);\n});",
+      "expectedOutput": "Server running on http://localhost:3000",
+      "hint": "Middleware functions are like 'checkpoints' that every request passes through before reaching your routes. express.json() is essential for handling data sent from the frontend.",
+      "conceptsTaught": ["Node.js environment", "NPM basics", "Express framework", "Server listening", "Middleware"]
+    },
+    {
+      "id": "step_2",
+      "title": "Designing the Data Model",
+      "objective": "Define how your data (e.g., a list of books) will look and store it in memory.",
+      "why": "Before you can build an API, you need to know what data you're serving. In this project, we'll build a 'Bookstore API'. We'll use a simple array of objects for now, which mimics how a database would store information.",
+      "instruction": "Define a starting array of 'books' with unique IDs, titles, and authors.",
+      "codeSnippet": "let books = [\n    { id: 1, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald' },\n    { id: 2, title: '1984', author: 'George Orwell' }\n];",
+      "expectedOutput": "Data structure defined and ready for use in routes.",
+      "hint": "In a production app, you would use a database like MongoDB or PostgreSQL, but using an array is a perfect way to learn the logic first.",
+      "conceptsTaught": ["Data modeling", "In-memory storage", "JSON objects", "Unique identifiers"]
+    },
+    {
+      "id": "step_3",
+      "title": "Implementing GET Routes",
+      "objective": "Create endpoints that allow users to 'Read' your data.",
+      "why": "GET requests are for retrieving data. You'll create one route to get ALL books and another to get a specific book by its ID. This teaches you about 'route parameters'.",
+      "instruction": "Add two `app.get()` routes. One for `/api/books` and one for `/api/books/:id`.",
+      "codeSnippet": "// Get all books\napp.get('/api/books', (req, res) => {\n    res.json(books);\n});\n\n// Get a single book by ID\napp.get('/api/books/:id', (req, res) => {\n    const book = books.find(b => b.id === parseInt(req.params.id));\n    if (!book) return res.status(404).send('Book not found.');\n    res.json(book);\n});",
+      "expectedOutput": "Visiting /api/books in the browser shows your list of books in JSON format.",
+      "hint": "req.params.id comes from the URL as a string. You must use parseInt() to convert it to a number before comparing it to our numeric IDs.",
+      "conceptsTaught": ["HTTP GET method", "RESTful routing", "URL parameters", "JSON responses"]
+    },
+    {
+      "id": "step_4",
+      "title": "Creating Data with POST",
+      "objective": "Create an endpoint that allows users to 'Create' new data.",
+      "why": "POST requests are used to send data to the server to create a new resource. This is how 'Add to Cart' or 'Sign Up' functions work. You'll learn how to read the 'request body'.",
+      "instruction": "Add an `app.post()` route for `/api/books`. Extract the title and author from `req.body`, create a new book object, and push it to your array.",
+      "codeSnippet": "app.post('/api/books', (req, res) => {\n    const newBook = {\n        id: books.length + 1,\n        title: req.body.title,\n        author: req.body.author\n    };\n    \n    if (!newBook.title || !newBook.author) {\n        return res.status(400).send('Title and Author are required.');\n    }\n    \n    books.push(newBook);\n    res.status(201).json(newBook);\n});",
+      "expectedOutput": "Sending a POST request (via Postman or curl) adds a new book to the list.",
+      "hint": "Status code 201 means 'Created' — always use the correct status codes to make your API professional and predictable.",
+      "conceptsTaught": ["HTTP POST method", "Request body parsing", "Data validation", "Success status codes"]
+    },
+    {
+      "id": "step_5",
+      "title": "Updating & Deleting Data",
+      "objective": "Implement the final parts of CRUD: Update (PUT) and Delete (DELETE).",
+      "why": "A complete API must allow users to manage their data fully. PUT is for modifying existing data, and DELETE is for removing it. You'll learn how to find items, modify them, or filter them out of an array.",
+      "instruction": "Add `app.put()` and `app.delete()` routes. Use `.findIndex()` to locate the book and either update its properties or use `.splice()` to remove it.",
+      "codeSnippet": "// Update a book\napp.put('/api/books/:id', (req, res) => {\n    const index = books.findIndex(b => b.id === parseInt(req.params.id));\n    if (index === -1) return res.status(404).send('Book not found.');\n    \n    books[index] = { ...books[index], ...req.body };\n    res.json(books[index]);\n});\n\n// Delete a book\napp.delete('/api/books/:id', (req, res) => {\n    const index = books.findIndex(b => b.id === parseInt(req.params.id));\n    if (index === -1) return res.status(404).send('Book not found.');\n    \n    const deleted = books.splice(index, 1);\n    res.json(deleted);\n});",
+      "expectedOutput": "Your API is now fully functional! You can Create, Read, Update, and Delete books.",
+      "hint": "The spread operator (...) is a modern JavaScript way to 'merge' the existing book data with the new data from the request body.",
+      "conceptsTaught": ["HTTP PUT & DELETE", "Array manipulation (splice, findIndex)", "Object merging", "Complete CRUD lifecycle"]
+    }
+  ],
+  "completionSummary": "You've built a professional-grade REST API! You mastered the core principles of backend development: routing, middleware, CRUD operations, and status codes. This is the exact architecture used to power mobile apps, websites, and cloud services worldwide.",
+  "skillsLearned": [
+    "Backend development with Node.js and Express",
+    "Designing and implementing RESTful architectures",
+    "Handling all 4 CRUD operations (Create, Read, Update, Delete)",
+    "Request/Response lifecycle and status codes",
+    "Input validation and server-side logic"
+  ],
+  "nextProjectSuggestion": "proj_web_weather_dashboard"
+}

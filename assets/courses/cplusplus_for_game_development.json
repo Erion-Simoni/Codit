@@ -1,0 +1,1149 @@
+[
+    {
+        "id": "cpp_game_development",
+        "title": "C++ Game Development",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on C++ Game Development.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to C++ for Games",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Why C++ for Game Development?",
+                        "summary": "C++ is the most widely used language for game development due to its performance, memory control, and compatibility with game engines like Unreal Engine.\n\nKey Points:\n- High performance for real-time games\n- Direct memory and hardware control\n- Large ecosystem of game libraries and engines\n- Used in AAA games and engines\n\nExample:\n\n```cpp\nMany major games like Fortnite, PUBG, and AAA titles are built with C++.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "C++ is popular in game development because:",
+                                "options": [
+                                    "It offers high performance and memory control",
+                                    "It has automatic graphics rendering",
+                                    "It is interpreted like Python",
+                                    "It is used only for web games"
+                                ],
+                                "answer": "It offers high performance and memory control"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Setting Up Your Development Environment",
+                        "summary": "To develop C++ games, you need:\n- IDE: Visual Studio, CLion, or VS Code\n- Compiler: MSVC, GCC, or Clang\n- Game libraries: SDL, SFML, or OpenGL for graphics\n- Debugging tools: built-in IDE debuggers or Valgrind\n\nExample:\n\n```cpp\nInstalling Visual Studio and creating a simple C++ console game project.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which library is commonly used for C++ game graphics?",
+                                "options": [
+                                    "SDL or SFML",
+                                    "NumPy",
+                                    "Pandas",
+                                    "TensorFlow"
+                                ],
+                                "answer": "SDL or SFML"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Basic C++ Concepts Refresher",
+                        "summary": "Key C++ concepts for game development:\n- Variables and data types (int, float, bool, string)\n- Control structures (if, switch, loops)\n- Functions and modular code\n- Object-Oriented Programming (OOP): classes, objects, inheritance\n\nExample:\n\n```cpp\nCreate a Player class with attributes like health, score, and position.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In C++, a class is used to:",
+                                "options": [
+                                    "define objects and their behaviors",
+                                    "compile the program",
+                                    "store graphics only",
+                                    "render textures"
+                                ],
+                                "answer": "define objects and their behaviors"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Basic Game Structures",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Game Loops",
+                        "summary": "The game loop is the core of any game:\n\n1. Process input\n2. Update game state\n3. Render graphics\n4. Repeat until exit\n\nExample: A simple console game loop in C++:\n```cpp\nwhile(gameRunning) {\n  processInput();\n  update();\n  render();\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "The main purpose of a game loop is:",
+                                "options": [
+                                    "to repeatedly update and render the game",
+                                    "compile code faster",
+                                    "store variables in memory",
+                                    "debug the game only"
+                                ],
+                                "answer": "to repeatedly update and render the game"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Events and Input Handling",
+                        "summary": "Games respond to player input via events:\n- Keyboard, mouse, or controller inputs\n- Event-driven programming or polling\n- Libraries like SDL/SFML provide easy input handling\n\nExample: Detect key press to move a character:\n```cpp\nif (sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {\n  player.moveUp();\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Input handling in games is used to:",
+                                "options": [
+                                    "control player actions",
+                                    "compile C++ code",
+                                    "increase memory",
+                                    "optimize graphics"
+                                ],
+                                "answer": "control player actions"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Sprites and Rendering",
+                        "summary": "Sprites are 2D images representing characters or objects.\n- Load sprite images from files\n- Draw them on screen at positions\n- Animate by switching frames\n\nExample using SFML:\n```cpp\nsf::Texture texture;\ntexture.loadFromFile(\"player.png\");\nsf::Sprite playerSprite(texture);\nwindow.draw(playerSprite);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In 2D games, a sprite is:",
+                                "options": [
+                                    "an image representing a character or object",
+                                    "a type of CPU",
+                                    "a memory buffer",
+                                    "a compiler instruction"
+                                ],
+                                "answer": "an image representing a character or object"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Object-Oriented Game Design",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Classes for Game Entities",
+                        "summary": "In games, everything is an object: players, enemies, bullets, etc.\n\n- Use classes to define attributes (health, position, speed) and methods (move, attack).\n- Example: Enemy class\n```cpp\nclass Enemy {\npublic:\n  int health;\n  float x, y;\n  void move(float dx, float dy) { x += dx; y += dy; }\n};\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Game entities like players or enemies are best represented using:",
+                                "options": [
+                                    "classes",
+                                    "arrays only",
+                                    "functions only",
+                                    "strings"
+                                ],
+                                "answer": "classes"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Inheritance and Polymorphism in Games",
+                        "summary": "Inheritance allows creating specialized classes from base classes:\n- Base class: GameObject (position, render)\n- Derived classes: Player, Enemy, Bullet\n\nPolymorphism allows calling derived methods via base pointers.\n\nExample:\n```cpp\nclass GameObject { virtual void update() {} };\nclass Player : public GameObject { void update() override {} };\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Inheritance in game design allows:",
+                                "options": [
+                                    "creating specialized classes from base classes",
+                                    "compiling faster",
+                                    "drawing textures automatically",
+                                    "handling audio only"
+                                ],
+                                "answer": "creating specialized classes from base classes"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Collisions & Physics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Collision Detection Basics",
+                        "summary": "Collision detection ensures objects interact correctly.\n- Axis-Aligned Bounding Box (AABB) for rectangles\n- Circle collision for round objects\n- Pixel-perfect collision for advanced detection\n\nExample: Check if two rectangles collide:\n```cpp\nbool checkCollision(Rect a, Rect b) {\n  return (a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y);\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "AABB is used for:",
+                                "options": [
+                                    "rectangle collision detection",
+                                    "audio processing",
+                                    "text rendering",
+                                    "networking"
+                                ],
+                                "answer": "rectangle collision detection"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Simple Physics in Games",
+                        "summary": "Physics simulates motion and forces:\n- Position = Position + Velocity * deltaTime\n- Velocity = Velocity + Acceleration * deltaTime\n- Gravity, friction, and bouncing can be applied\n\nExample: Apply gravity to a player:\n```cpp\nplayer.y += player.velocityY * dt;\nplayer.velocityY += gravity * dt;\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Physics in games helps to:",
+                                "options": [
+                                    "simulate motion and forces",
+                                    "compile code faster",
+                                    "draw textures",
+                                    "manage input events"
+                                ],
+                                "answer": "simulate motion and forces"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Animation and Audio",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "2D Sprite Animation",
+                        "summary": "Animate sprites by changing frames over time:\n- Use texture atlas or sprite sheet\n- Update frame based on time or action\n\nExample using SFML:\n```cpp\nint frame = (int)(elapsedTime / frameTime) % totalFrames;\nsprite.setTextureRect(sf::IntRect(frame * width, 0, width, height));\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Sprite animation in 2D games is done by:",
+                                "options": [
+                                    "switching frames over time",
+                                    "drawing circles",
+                                    "compiling multiple times",
+                                    "input polling"
+                                ],
+                                "answer": "switching frames over time"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Adding Audio to Games",
+                        "summary": "Audio adds immersion:\n- Use SFML, SDL_mixer, or OpenAL\n- Load sound effects and music\n- Play, pause, or stop sounds based on events\n\nExample using SFML:\n```cpp\nsf::SoundBuffer buffer;\nbuffer.loadFromFile(\"jump.wav\");\nsf::Sound sound(buffer);\nsound.play();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Audio in games is usually handled with:",
+                                "options": [
+                                    "libraries like SFML or SDL_mixer",
+                                    "compilers",
+                                    "databases",
+                                    "keyboard input"
+                                ],
+                                "answer": "libraries like SFML or SDL_mixer"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Camera, Viewport, and Level Design",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "2D Camera Basics",
+                        "summary": "Cameras control what the player sees on the screen:\n- Adjust camera position based on player or events\n- Prevent the camera from leaving the level bounds\n- Useful for scrolling games\n\nExample using SFML:\n```cpp\nsf::View camera;\ncamera.setCenter(player.x, player.y);\nwindow.setView(camera);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A camera in a 2D game is used to:",
+                                "options": [
+                                    "control the visible portion of the level",
+                                    "render audio",
+                                    "compile sprites",
+                                    "store player data"
+                                ],
+                                "answer": "control the visible portion of the level"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Tile Maps for Levels",
+                        "summary": "Tile maps allow efficient level design:\n- Each tile is a small image or sprite\n- Combine tiles to form levels\n- Useful for platformers or top-down games\n\nExample:\n\n```cpp\nUse a 2D array to represent a map and render tiles based on array values.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Tile maps are used to:",
+                                "options": [
+                                    "efficiently design game levels",
+                                    "handle audio",
+                                    "simulate physics only",
+                                    "compile code faster"
+                                ],
+                                "answer": "efficiently design game levels"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Level Boundaries and Scrolling",
+                        "summary": "Keep players within level bounds:\n- Check player position against map size\n- Implement scrolling by moving camera instead of player\n\nExample:\n\n```cpp\nHorizontal scrolling platformer where camera follows player only within level limits.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Scrolling in a 2D game usually involves:",
+                                "options": [
+                                    "moving the camera instead of the player",
+                                    "resizing the window",
+                                    "changing memory allocation",
+                                    "rendering audio"
+                                ],
+                                "answer": "moving the camera instead of the player"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Particle Systems and Special Effects",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Particle Systems",
+                        "summary": "Particle systems simulate effects like fire, smoke, and explosions:\n- Each particle has position, velocity, lifespan\n- Update and render particles every frame\n- Can combine with collisions and physics\n\nExample:\n\n```cpp\nSimple explosion using 50 particles with random velocities.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Particle systems are used to:",
+                                "options": [
+                                    "simulate effects like fire or smoke",
+                                    "compile code",
+                                    "draw sprites only",
+                                    "handle input"
+                                ],
+                                "answer": "simulate effects like fire or smoke"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Optimizing Particle Effects",
+                        "summary": "High particle counts can slow games:\n- Reuse dead particles instead of creating new ones\n- Limit particle count per effect\n- Use GPU acceleration if available\n\nExample:\n\n```cpp\nPool of 100 particles reused for multiple explosions.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "To optimize particle effects:",
+                                "options": [
+                                    "reuse particles and limit count",
+                                    "increase memory usage",
+                                    "disable physics",
+                                    "render off-screen only"
+                                ],
+                                "answer": "reuse particles and limit count"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Special Effects Integration",
+                        "summary": "Combine particles with audio, lighting, and collisions:\n- Explosion triggers sound\n- Smoke reacts to wind or player movement\n- Visual feedback improves game feel",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Combining particles with audio and lighting:",
+                                "options": [
+                                    "improves game immersion",
+                                    "compiles code faster",
+                                    "increases keyboard input speed",
+                                    "reduces file size"
+                                ],
+                                "answer": "improves game immersion"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Advanced Particle Animations",
+                        "summary": "Animate particles with textures, rotation, and scaling:\n- Rotate each particle for dynamic effect\n- Scale particles over lifespan for fading effects\n- Use texture atlases for varied visuals",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Particle animation can include:",
+                                "options": [
+                                    "rotation, scaling, texture changes",
+                                    "compiling shaders only",
+                                    "memory allocation",
+                                    "audio playback"
+                                ],
+                                "answer": "rotation, scaling, texture changes"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Introduction to 3D Graphics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "3D Coordinates and Transformations",
+                        "summary": "3D games use x, y, z coordinates:\n- Translate, rotate, and scale objects using matrices\n- Use right-handed or left-handed coordinate systems\n- Example: Move a cube in OpenGL\n```cpp\nglm::mat4 model = glm::translate(glm::mat4(1.0f), glm::vec3(x, y, z));\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "In 3D graphics, coordinates are usually:",
+                                "options": [
+                                    "x, y, z",
+                                    "width and height only",
+                                    "color channels",
+                                    "keyboard inputs"
+                                ],
+                                "answer": "x, y, z"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Basic 3D Rendering Pipeline",
+                        "summary": "Steps to render a 3D scene:\n1. Model vertices\n2. Apply transformations\n3. Project onto 2D screen\n4. Rasterize triangles\n5. Apply textures and lighting\n\nExample:\n\n```cpp\nUse OpenGL to draw a textured cube.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "The 3D rendering pipeline includes:",
+                                "options": [
+                                    "vertex transformation, projection, rasterization",
+                                    "audio playback only",
+                                    "collision detection only",
+                                    "sprite animation only"
+                                ],
+                                "answer": "vertex transformation, projection, rasterization"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Lighting and Shading",
+                        "summary": "Lighting makes 3D objects realistic:\n- Ambient, diffuse, and specular lighting\n- Use shaders for advanced effects\n- Example:\n\n```cpp\nBasic Phong lighting in OpenGL\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Phong lighting includes:",
+                                "options": [
+                                    "ambient, diffuse, specular",
+                                    "only ambient",
+                                    "only diffuse",
+                                    "sprite animation"
+                                ],
+                                "answer": "ambient, diffuse, specular"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Textures and Materials",
+                        "summary": "Textures map images onto 3D models:\n- Use UV coordinates to position textures\n- Materials define how surfaces react to light\n- Combine textures and materials for realistic objects",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Textures in 3D graphics are:",
+                                "options": [
+                                    "images mapped onto 3D surfaces",
+                                    "keyboard inputs",
+                                    "audio signals",
+                                    "collision maps"
+                                ],
+                                "answer": "images mapped onto 3D surfaces"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — 3D Physics and Collision Detection",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Rigid Body Physics Basics",
+                        "summary": "Rigid bodies are solid objects with mass and velocity:\n- Track position, velocity, acceleration, and rotation\n- Apply forces like gravity and impulses\n- Integrate motion each frame\n\nExample:\n```cpp\nposition += velocity * dt;\nvelocity += acceleration * dt;\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Rigid body physics tracks:",
+                                "options": [
+                                    "position, velocity, acceleration, rotation",
+                                    "only textures",
+                                    "keyboard input",
+                                    "audio playback"
+                                ],
+                                "answer": "position, velocity, acceleration, rotation"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "3D Collision Detection Techniques",
+                        "summary": "Common 3D collision methods:\n- Bounding spheres for fast approximation\n- Axis-Aligned Bounding Boxes (AABB)\n- Oriented Bounding Boxes (OBB) for rotated objects\n- Mesh collisions for precise detection\n\nExample: Sphere-sphere collision:\n```cpp\nbool checkCollision(Sphere a, Sphere b) {\n  return (distance(a.center, b.center) < (a.radius + b.radius));\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Bounding spheres in 3D collision are used for:",
+                                "options": [
+                                    "fast approximation",
+                                    "precise mesh detection only",
+                                    "audio processing",
+                                    "texture mapping"
+                                ],
+                                "answer": "fast approximation"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Collision Response and Physics Integration",
+                        "summary": "Once collisions are detected:\n- Adjust positions to prevent overlap\n- Apply forces and impulses to simulate bounce\n- Integrate with physics engine like Bullet or PhysX\n\nExample:\n\n```cpp\nSimple bounce effect after collision with velocity inversion.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Collision response typically involves:",
+                                "options": [
+                                    "adjusting positions and applying forces",
+                                    "rendering sprites",
+                                    "playing audio",
+                                    "compiling shaders"
+                                ],
+                                "answer": "adjusting positions and applying forces"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — 3D Camera Systems",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "First-Person Camera",
+                        "summary": "First-person camera simulates player eyes:\n- Track player position and orientation\n- Rotate with mouse input\n- Adjust view matrix\n\nExample using OpenGL:\n```cpp\nview = glm::lookAt(position, position + front, up);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A first-person camera tracks:",
+                                "options": [
+                                    "player position and orientation",
+                                    "sprite frames",
+                                    "audio signals",
+                                    "tile maps"
+                                ],
+                                "answer": "player position and orientation"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Third-Person Camera",
+                        "summary": "Third-person camera follows the player from behind:\n- Offset position behind and above player\n- Smooth camera movement with interpolation\n- Avoid clipping through objects\n\nExample:\n\n```cpp\nUsing vector offset from player position and lerp for smoothness.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Third-person camera usually:",
+                                "options": [
+                                    "follows the player with an offset",
+                                    "stays fixed at origin",
+                                    "renders only audio",
+                                    "disables physics"
+                                ],
+                                "answer": "follows the player with an offset"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Camera Collision and Clipping",
+                        "summary": "Prevent camera from going inside walls:\n- Raycast from player to camera\n- Adjust camera distance if collision detected\n- Improves player experience in 3D worlds",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Camera collision ensures:",
+                                "options": [
+                                    "the camera doesn’t go inside walls",
+                                    "textures are optimized",
+                                    "physics doesn’t run",
+                                    "audio is paused"
+                                ],
+                                "answer": "the camera doesn’t go inside walls"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — 3D Models and Animation",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Loading 3D Models",
+                        "summary": "Use formats like .OBJ, .FBX, or .GLTF:\n- Import vertices, textures, normals\n- Libraries: Assimp for model loading\n- Store meshes, materials, and bones for animation",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "3D models in games are often loaded using:",
+                                "options": [
+                                    "Assimp or similar libraries",
+                                    "SFML only",
+                                    "keyboard input",
+                                    "audio buffers"
+                                ],
+                                "answer": "Assimp or similar libraries"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Skeleton Animation and Skinning",
+                        "summary": "Animate characters using skeletons:\n- Bones define hierarchy and rotations\n- Mesh vertices are weighted to bones (skinning)\n- Allows smooth movement like walking or running\n\nExample:\n\n```cpp\nApply bone rotations to mesh for animation.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Skeleton animation uses:",
+                                "options": [
+                                    "bones and skinning for smooth movement",
+                                    "tile maps",
+                                    "sprites only",
+                                    "audio playback"
+                                ],
+                                "answer": "bones and skinning for smooth movement"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Animating Multiple Characters",
+                        "summary": "For multiple characters:\n- Each character stores own skeleton and animation state\n- Update all characters in game loop\n- Can blend animations for realism",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Multiple character animations require:",
+                                "options": [
+                                    "tracking each character’s skeleton and animation state",
+                                    "drawing sprites only",
+                                    "playing audio only",
+                                    "tile maps only"
+                                ],
+                                "answer": "tracking each character’s skeleton and animation state"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Basic AI for Enemies and NPCs",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Finite State Machines (FSM)",
+                        "summary": "FSM is the simplest AI for enemies:\n- Define states: Idle, Patrol, Attack, Flee\n- Switch states based on conditions\n\nExample:\n\n```cpp\nEnemy switches from Patrol to Attack if player is near.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "FSM in games is used for:",
+                                "options": [
+                                    "basic enemy or NPC behavior",
+                                    "rendering graphics",
+                                    "loading models",
+                                    "playing audio"
+                                ],
+                                "answer": "basic enemy or NPC behavior"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Pathfinding with A*",
+                        "summary": "Enemies navigate complex levels:\n- Represent level as grid or graph\n- Use A* to find shortest path to target\n- Combine with FSM for intelligent movement",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A* pathfinding helps enemies:",
+                                "options": [
+                                    "find shortest path to target",
+                                    "animate sprites",
+                                    "play audio",
+                                    "detect collisions only"
+                                ],
+                                "answer": "find shortest path to target"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Behavior Trees (Advanced AI)",
+                        "summary": "Behavior Trees allow modular AI behaviors:\n- Nodes represent tasks or conditions\n- Combine sequences, selectors, and decorators\n- Used in modern games for complex NPC logic",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Behavior Trees are used to:",
+                                "options": [
+                                    "create complex modular AI behaviors",
+                                    "compile shaders",
+                                    "render textures",
+                                    "handle input"
+                                ],
+                                "answer": "create complex modular AI behaviors"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Full Game Projects",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "2D Platformer Project",
+                        "summary": "Create a complete 2D platformer:\n- Use tile maps for levels\n- Player movement with gravity and collisions\n- Enemies with simple AI (FSM)\n- Sprites, animations, and sound effects\n\nExample:\n\n```cpp\n1. Load map from 2D array\n2. Render tiles and sprites\n3. Apply gravity to player\n4. Detect collisions with tiles and enemies\n5. Play sounds on jumps, attacks, and death\n```\n\n",
+                        "resources": [],
+                        "quiz": []
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "3D Adventure Game Project",
+                        "summary": "Create a simple 3D game:\n- Import 3D models for environment and characters\n- Apply physics for player movement and collisions\n- Implement first-person camera\n- Animate characters using skeletons\n- Add basic enemy AI with pathfinding\n- Use lighting and textures for realism",
+                        "resources": [],
+                        "quiz": []
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Master Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "C++ Game Development Master Quiz",
+                        "summary": "Comprehensive quiz covering all modules from beginner C++ concepts to advanced 3D and AI.\n- 40 questions\n- Multiple choice\n- Mix of theory, coding, and game design principles",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "C++ is popular for game development because:",
+                                "options": [
+                                    "High performance and memory control",
+                                    "Automatic rendering",
+                                    "Interpreted language",
+                                    "Only used for web"
+                                ],
+                                "answer": "High performance and memory control"
+                            },
+                            {
+                                "question": "Which library is commonly used for 2D game graphics in C++?",
+                                "options": [
+                                    "SDL or SFML",
+                                    "NumPy",
+                                    "Pandas",
+                                    "TensorFlow"
+                                ],
+                                "answer": "SDL or SFML"
+                            },
+                            {
+                                "question": "The core of any game is the:",
+                                "options": [
+                                    "Game loop",
+                                    "Audio engine",
+                                    "Database",
+                                    "Physics engine"
+                                ],
+                                "answer": "Game loop"
+                            },
+                            {
+                                "question": "Which C++ concept allows creating objects with attributes and behaviors?",
+                                "options": [
+                                    "Class",
+                                    "Function",
+                                    "Array",
+                                    "Pointer"
+                                ],
+                                "answer": "Class"
+                            },
+                            {
+                                "question": "In a game loop, the step where the game state changes is called:",
+                                "options": [
+                                    "Update",
+                                    "Render",
+                                    "Input",
+                                    "Compile"
+                                ],
+                                "answer": "Update"
+                            },
+                            {
+                                "question": "Collision detection for rectangles is often done using:",
+                                "options": [
+                                    "AABB",
+                                    "Sphere",
+                                    "Shader",
+                                    "Audio buffer"
+                                ],
+                                "answer": "AABB"
+                            },
+                            {
+                                "question": "In 2D animation, a sprite is:",
+                                "options": [
+                                    "An image representing a character or object",
+                                    "A sound effect",
+                                    "A compiler directive",
+                                    "A tile map"
+                                ],
+                                "answer": "An image representing a character or object"
+                            },
+                            {
+                                "question": "Finite State Machines (FSM) in games are used for:",
+                                "options": [
+                                    "Enemy AI",
+                                    "Rendering textures",
+                                    "Loading models",
+                                    "Playing audio"
+                                ],
+                                "answer": "Enemy AI"
+                            },
+                            {
+                                "question": "In 3D graphics, coordinates are usually:",
+                                "options": [
+                                    "x, y, z",
+                                    "width, height",
+                                    "RGB",
+                                    "Keyboard input"
+                                ],
+                                "answer": "x, y, z"
+                            },
+                            {
+                                "question": "Phong lighting includes:",
+                                "options": [
+                                    "Ambient, diffuse, specular",
+                                    "Texture mapping only",
+                                    "Collision detection",
+                                    "Particle animation"
+                                ],
+                                "answer": "Ambient, diffuse, specular"
+                            },
+                            {
+                                "question": "First-person camera tracks:",
+                                "options": [
+                                    "Player position and orientation",
+                                    "Sprite frames",
+                                    "Tile maps",
+                                    "Audio"
+                                ],
+                                "answer": "Player position and orientation"
+                            },
+                            {
+                                "question": "Third-person camera usually:",
+                                "options": [
+                                    "Follows the player with an offset",
+                                    "Stays fixed at origin",
+                                    "Plays audio",
+                                    "Disables physics"
+                                ],
+                                "answer": "Follows the player with an offset"
+                            },
+                            {
+                                "question": "Particle systems simulate:",
+                                "options": [
+                                    "Effects like fire, smoke, explosions",
+                                    "Keyboard input",
+                                    "Audio signals",
+                                    "Tile maps"
+                                ],
+                                "answer": "Effects like fire, smoke, explosions"
+                            },
+                            {
+                                "question": "Skeleton animation uses:",
+                                "options": [
+                                    "Bones and skinning",
+                                    "Tile maps",
+                                    "Sprites only",
+                                    "Audio buffers"
+                                ],
+                                "answer": "Bones and skinning"
+                            },
+                            {
+                                "question": "A* pathfinding helps enemies:",
+                                "options": [
+                                    "Find shortest path to target",
+                                    "Animate sprites",
+                                    "Play audio",
+                                    "Render textures"
+                                ],
+                                "answer": "Find shortest path to target"
+                            },
+                            {
+                                "question": "Behavior Trees are used to:",
+                                "options": [
+                                    "Create modular AI",
+                                    "Render audio",
+                                    "Load textures",
+                                    "Handle input"
+                                ],
+                                "answer": "Create modular AI"
+                            },
+                            {
+                                "question": "In physics, position is updated using:",
+                                "options": [
+                                    "Position + Velocity * deltaTime",
+                                    "Velocity + DeltaTime",
+                                    "Texture + Position",
+                                    "Audio + Speed"
+                                ],
+                                "answer": "Position + Velocity * deltaTime"
+                            },
+                            {
+                                "question": "Bounding spheres are used in collision for:",
+                                "options": [
+                                    "Fast approximation",
+                                    "Precise mesh only",
+                                    "Audio processing",
+                                    "Tile maps"
+                                ],
+                                "answer": "Fast approximation"
+                            },
+                            {
+                                "question": "To optimize particle effects, one should:",
+                                "options": [
+                                    "Reuse particles and limit count",
+                                    "Increase memory usage",
+                                    "Disable physics",
+                                    "Render off-screen only"
+                                ],
+                                "answer": "Reuse particles and limit count"
+                            },
+                            {
+                                "question": "Tile maps are used to:",
+                                "options": [
+                                    "Efficiently design game levels",
+                                    "Play audio",
+                                    "Simulate physics",
+                                    "Compile code"
+                                ],
+                                "answer": "Efficiently design game levels"
+                            },
+                            {
+                                "question": "Camera collision ensures:",
+                                "options": [
+                                    "Camera doesn’t go inside walls",
+                                    "Sprites render correctly",
+                                    "Audio plays smoothly",
+                                    "Physics stops"
+                                ],
+                                "answer": "Camera doesn’t go inside walls"
+                            },
+                            {
+                                "question": "In inheritance, a base class allows:",
+                                "options": [
+                                    "Derived classes to reuse code",
+                                    "Compile shaders",
+                                    "Play audio",
+                                    "Draw tiles"
+                                ],
+                                "answer": "Derived classes to reuse code"
+                            },
+                            {
+                                "question": "Polymorphism allows:",
+                                "options": [
+                                    "Calling derived methods via base pointers",
+                                    "Rendering sprites",
+                                    "Playing music",
+                                    "Collision detection"
+                                ],
+                                "answer": "Calling derived methods via base pointers"
+                            },
+                            {
+                                "question": "FPS (Frames Per Second) in games indicates:",
+                                "options": [
+                                    "Smoothness of rendering",
+                                    "Player health",
+                                    "Audio volume",
+                                    "Tile count"
+                                ],
+                                "answer": "Smoothness of rendering"
+                            },
+                            {
+                                "question": "OpenGL and DirectX are used for:",
+                                "options": [
+                                    "Rendering 2D and 3D graphics",
+                                    "Playing sounds",
+                                    "Handling input",
+                                    "Database management"
+                                ],
+                                "answer": "Rendering 2D and 3D graphics"
+                            },
+                            {
+                                "question": "Delta time in a game loop ensures:",
+                                "options": [
+                                    "Consistent movement across different frame rates",
+                                    "Faster compilation",
+                                    "Sprite animation",
+                                    "Audio playback"
+                                ],
+                                "answer": "Consistent movement across different frame rates"
+                            },
+                            {
+                                "question": "Textures in 3D graphics:",
+                                "options": [
+                                    "Are images mapped onto surfaces",
+                                    "Play audio",
+                                    "Store AI states",
+                                    "Draw tile maps"
+                                ],
+                                "answer": "Are images mapped onto surfaces"
+                            },
+                            {
+                                "question": "Sprites are mostly used in:",
+                                "options": [
+                                    "2D games",
+                                    "3D games",
+                                    "AI logic",
+                                    "Physics simulation"
+                                ],
+                                "answer": "2D games"
+                            },
+                            {
+                                "question": "Animation blending is used to:",
+                                "options": [
+                                    "Smoothly transition between animations",
+                                    "Compile code faster",
+                                    "Optimize memory",
+                                    "Render audio"
+                                ],
+                                "answer": "Smoothly transition between animations"
+                            },
+                            {
+                                "question": "Gravity in games affects:",
+                                "options": [
+                                    "Velocity over time",
+                                    "Tile maps",
+                                    "Textures",
+                                    "Audio"
+                                ],
+                                "answer": "Velocity over time"
+                            },
+                            {
+                                "question": "View matrix in 3D graphics defines:",
+                                "options": [
+                                    "Camera position and orientation",
+                                    "Sprite position",
+                                    "Audio volume",
+                                    "Physics forces"
+                                ],
+                                "answer": "Camera position and orientation"
+                            },
+                            {
+                                "question": "Enemy AI switching from patrol to attack is an example of:",
+                                "options": [
+                                    "FSM",
+                                    "Shader",
+                                    "Particle system",
+                                    "Tile map"
+                                ],
+                                "answer": "FSM"
+                            },
+                            {
+                                "question": "Collision response may involve:",
+                                "options": [
+                                    "Adjusting positions and applying forces",
+                                    "Rendering audio",
+                                    "Playing textures",
+                                    "Updating tile maps"
+                                ],
+                                "answer": "Adjusting positions and applying forces"
+                            },
+                            {
+                                "question": "In 2D platformers, gravity is applied to:",
+                                "options": [
+                                    "Player and movable objects",
+                                    "Tile maps",
+                                    "Sprites only",
+                                    "Audio"
+                                ],
+                                "answer": "Player and movable objects"
+                            },
+                            {
+                                "question": "Assimp library is used to:",
+                                "options": [
+                                    "Load 3D models",
+                                    "Play sounds",
+                                    "Handle input",
+                                    "Render 2D sprites"
+                                ],
+                                "answer": "Load 3D models"
+                            },
+                            {
+                                "question": "FPS camera movement uses:",
+                                "options": [
+                                    "Mouse input and orientation",
+                                    "Tile maps",
+                                    "Audio playback",
+                                    "Particle systems"
+                                ],
+                                "answer": "Mouse input and orientation"
+                            },
+                            {
+                                "question": "Sprite sheets are used for:",
+                                "options": [
+                                    "2D animations",
+                                    "3D lighting",
+                                    "Physics",
+                                    "AI"
+                                ],
+                                "answer": "2D animations"
+                            },
+                            {
+                                "question": "Delta time ensures:",
+                                "options": [
+                                    "Frame-independent movement",
+                                    "Faster audio",
+                                    "Animation blending",
+                                    "Tile map rendering"
+                                ],
+                                "answer": "Frame-independent movement"
+                            },
+                            {
+                                "question": "Behavior Trees are more advanced than FSM because:",
+                                "options": [
+                                    "They allow modular, hierarchical AI",
+                                    "They render textures",
+                                    "They play audio",
+                                    "They detect collisions"
+                                ],
+                                "answer": "They allow modular, hierarchical AI"
+                            },
+                            {
+                                "question": "Tile maps store:",
+                                "options": [
+                                    "Level data as 2D arrays",
+                                    "AI states",
+                                    "Audio buffers",
+                                    "Sprites"
+                                ],
+                                "answer": "Level data as 2D arrays"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

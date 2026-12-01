@@ -1,0 +1,1558 @@
+[
+  {
+    "id": "cybersecurity_advanced",
+    "title": "Cybersecurity Advanced",
+    "path": "Cybersecurity",
+    "level": "Advanced",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Advanced Cybersecurity Fundamentals",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Advanced Cyber Threats",
+            "summary": "Cybersecurity threats are constantly evolving. Knowing the landscape helps organizations defend themselves effectively.\n\nTypes of Advanced Threats:\n\nAdvanced Persistent Threats (APT):\n\nLong-term, targeted attacks by skilled adversaries.\n\nOften aimed at stealing sensitive information.\n\nExample: A hacker group targeting a bank to extract financial data over months.\n\nZero-Day Exploits:\n\nVulnerabilities unknown to software vendors.\n\nExploited before a patch is released.\n\nExample: Exploit in Windows before Microsoft releases a fix.\n\nPolymorphic Malware:\n\nMalware that changes its code to avoid detection.\n\nExample: Virus that alters its signature every time it spreads.\n\nFileless Malware:\n\nMalware that runs in memory without leaving files on disk.\n\nHarder to detect using traditional antivirus.\n\nKey Terms:\n\nAPT: Stealthy, targeted cyber attack\n\nZero-Day: Vulnerability unknown to vendors\n\nPolymorphic: Constantly changing code\n\nFileless Malware: Malware that doesn’t write files to disk\n\nExample Scenario:\n\nA government agency detects unusual network activity, later traced to a zero-day exploit used by a foreign hacker group.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "APT stands for:",
+                "options": [
+                  "Automatic Protection Tool",
+                  "Advanced Persistent Threat",
+                  "Access Point Technology",
+                  "Active Protocol Tracker"
+                ],
+                "answer": "Advanced Persistent Threat"
+              },
+              {
+                "question": "Zero-Day exploits are dangerous because:",
+                "options": [
+                  "They are patched immediately",
+                  "No one knows about them",
+                  "They are harmless",
+                  "They are only on old computers"
+                ],
+                "answer": "No one knows about them"
+              },
+              {
+                "question": "Polymorphic malware:",
+                "options": [
+                  "Changes its code to avoid detection",
+                  "Deletes files automatically",
+                  "Encrypts traffic",
+                  "Is always fileless"
+                ],
+                "answer": "Changes its code to avoid detection"
+              },
+              {
+                "question": "Fileless malware:",
+                "options": [
+                  "Runs in memory",
+                  "Writes files to disk",
+                  "Requires USB",
+                  "Is easily detected"
+                ],
+                "answer": "Runs in memory"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Policies, Compliance, and Cyber Governance",
+            "summary": "Organizations need rules and procedures to ensure cybersecurity. Governance provides structure and accountability.\n\nKey Areas:\n\nSecurity Policies: Guidelines for safe behavior and technology use.\n\nExample: Password policies requiring complex passwords.\n\nCompliance Standards: Regulations organizations must follow.\n\nExamples: GDPR, HIPAA, ISO 27001\n\nRisk Management: Identifying and mitigating cyber risks.\n\nExample: Regular vulnerability scanning to prevent breaches.\n\nIncident Reporting: Procedures to report and respond to security events.\n\nKey Terms:\n\nPolicy: Rules to follow for security\n\nCompliance: Meeting legal or regulatory requirements\n\nGovernance: Framework for managing cybersecurity\n\nRisk Management: Identifying and mitigating threats\n\nExample Scenario:\n\nA hospital implements HIPAA-compliant procedures to protect patient data and trains staff on phishing awareness.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Security policy defines:",
+                "options": [
+                  "Rules for safe behavior",
+                  "Network topology",
+                  "Hardware configurations",
+                  "Software licensing"
+                ],
+                "answer": "Rules for safe behavior"
+              },
+              {
+                "question": "GDPR is an example of:",
+                "options": [
+                  "Risk management tool",
+                  "Compliance regulation",
+                  "Antivirus software",
+                  "Firewall rule"
+                ],
+                "answer": "Compliance regulation"
+              },
+              {
+                "question": "Governance ensures:",
+                "options": [
+                  "Unlimited internet access",
+                  "Structured cybersecurity management",
+                  "Faster downloads",
+                  "Malware protection only"
+                ],
+                "answer": "Structured cybersecurity management"
+              },
+              {
+                "question": "Risk management includes:",
+                "options": [
+                  "Ignoring threats",
+                  "Identifying and mitigating threats",
+                  "Installing more software",
+                  "Hiring more employees"
+                ],
+                "answer": "Identifying and mitigating threats"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Cryptography in Cybersecurity",
+            "summary": "Cryptography is the art of protecting information by converting it into unreadable formats.\n\nTypes of Cryptography:\n\nSymmetric Encryption:\n\nSame key for encryption and decryption.\n\nExample: AES (Advanced Encryption Standard)\n\nAsymmetric Encryption:\n\nUses a public key (encrypt) and private key (decrypt).\n\nExample: RSA for secure email communication\n\nHashing:\n\nConverts data into a fixed-length string, irreversible.\n\nExample: SHA-256 used to verify file integrity\n\nKey Terms:\n\nEncryption: Converting data to unreadable form\n\nDecryption: Converting encrypted data back to readable form\n\nHashing: Unique representation of data\n\nAES, RSA, SHA-256: Common algorithms used in cybersecurity\n\nExample Scenario:\n\nSending a confidential email encrypted with the recipient’s public key ensures only they can read it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Symmetric encryption uses:",
+                "options": [
+                  "Two keys",
+                  "Same key",
+                  "No key",
+                  "Hash only"
+                ],
+                "answer": "Same key"
+              },
+              {
+                "question": "Asymmetric encryption uses:",
+                "options": [
+                  "Public and private keys",
+                  "Password only",
+                  "MAC addresses",
+                  "IP addresses"
+                ],
+                "answer": "Public and private keys"
+              },
+              {
+                "question": "Hashing is:",
+                "options": [
+                  "Reversible",
+                  "Irreversible",
+                  "Encryption method",
+                  "Firewall technique"
+                ],
+                "answer": "Irreversible"
+              },
+              {
+                "question": "AES is a type of:",
+                "options": [
+                  "Symmetric encryption",
+                  "Asymmetric encryption",
+                  "Hashing",
+                  "Malware"
+                ],
+                "answer": "Symmetric encryption"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Advanced Network Security Concepts",
+            "summary": "Network security protects the integrity, confidentiality, and availability of data in transit.\n\nKey Concepts:\n\nFirewalls: Control incoming/outgoing traffic\n\nIntrusion Detection Systems (IDS): Monitors for suspicious activity\n\nIntrusion Prevention Systems (IPS): Detects and stops attacks automatically\n\nVirtual Private Networks (VPNs): Secure encrypted tunnels over public networks\n\nSegmentation: Dividing networks into zones to limit attack impact\n\nKey Terms:\n\nIDS/IPS: Tools for monitoring and preventing network attacks\n\nVPN: Secure connection over the internet\n\nSegmentation: Limiting network exposure\n\nExample Scenario:\n\nA corporate network uses firewalls, IDS, and VPNs to ensure remote employees access resources securely.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "IDS is used to:",
+                "options": [
+                  "Encrypt files",
+                  "Monitor network activity",
+                  "Block traffic",
+                  "Backup servers"
+                ],
+                "answer": "Monitor network activity"
+              },
+              {
+                "question": "IPS:",
+                "options": [
+                  "Monitors only",
+                  "Detects and stops attacks",
+                  "Encrypts emails",
+                  "Routes packets"
+                ],
+                "answer": "Detects and stops attacks"
+              },
+              {
+                "question": "VPN:",
+                "options": [
+                  "Unsecured internet",
+                  "Secure tunnel",
+                  "Malware scanner",
+                  "Password manager"
+                ],
+                "answer": "Secure tunnel"
+              },
+              {
+                "question": "Segmentation helps:",
+                "options": [
+                  "Increase malware spread",
+                  "Limit attack impact",
+                  "Backup data faster",
+                  "Encrypt emails"
+                ],
+                "answer": "Limit attack impact"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "Offensive Security & Ethical Hacking",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Ethical Hacking?",
+            "summary": "Ethical hacking is the authorized practice of probing systems to find vulnerabilities before malicious hackers do. It’s legal, controlled, and essential for security.\n\nKey Concepts:\n\nWhite Hat Hackers:\n\nProfessionals hired to test security legally.\n\nBlack Hat Hackers:\n\nMalicious hackers exploiting vulnerabilities for personal gain.\n\nGray Hat Hackers:\n\nHackers who may violate laws but without malicious intent.\n\nWhy Ethical Hacking Matters:\n\nIdentifies vulnerabilities before attackers do\n\nImproves security posture\n\nSupports compliance with regulations\n\nKey Terms:\n\nPenetration Testing (Pen Testing): Simulated attack to find vulnerabilities\n\nVulnerability Assessment: Identifying weaknesses without exploiting them\n\nExploit: Method to take advantage of a vulnerability\n\nExample Scenario:\n\nA company hires ethical hackers to test their online banking system. They find a SQL injection vulnerability and patch it before a real attack occurs.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Ethical hacking is:",
+                "options": [
+                  "Illegal hacking",
+                  "Authorized security testing",
+                  "Ignoring threats",
+                  "Virus writing"
+                ],
+                "answer": "Authorized security testing"
+              },
+              {
+                "question": "White Hat hackers:",
+                "options": [
+                  "Malicious attackers",
+                  "Authorized security testers",
+                  "Government spies",
+                  "Script kiddies"
+                ],
+                "answer": "Authorized security testers"
+              },
+              {
+                "question": "Pen testing is:",
+                "options": [
+                  "Writing software",
+                  "Simulated attack to find vulnerabilities",
+                  "Network segmentation",
+                  "Encrypting files"
+                ],
+                "answer": "Simulated attack to find vulnerabilities"
+              },
+              {
+                "question": "Exploit means:",
+                "options": [
+                  "Using a vulnerability to attack",
+                  "Backing up data",
+                  "Installing firewall",
+                  "Scanning IP addresses"
+                ],
+                "answer": "Using a vulnerability to attack"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Gathering Information About Targets",
+            "summary": "Reconnaissance is the first step in hacking: gathering information about a target without touching their systems directly.\n\nTypes of Reconnaissance:\n\nPassive Recon:\n\nCollect information without interacting directly with the target.\n\nExample: Searching domain WHOIS records, social media.\n\nActive Recon:\n\nInteracting with the target to gather data.\n\nExample: Ping sweeps, port scans, network mapping\n\nTechniques:\n\nFootprinting: Mapping the target’s network, systems, and services\n\nOSINT (Open-Source Intelligence): Using public sources to gather info\n\nKey Terms:\n\nPing Sweep: Identifies live hosts on a network\n\nPort Scan: Detects open ports and services\n\nOSINT: Gathering publicly available data\n\nExample Scenario:\n\nA hacker maps a company’s network via public DNS records, LinkedIn profiles, and social media posts before attempting penetration tests.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Passive recon involves:",
+                "options": [
+                  "Directly scanning target",
+                  "Gathering information without touching target",
+                  "Writing malware",
+                  "Brute-forcing passwords"
+                ],
+                "answer": "Gathering information without touching target"
+              },
+              {
+                "question": "Active recon example:",
+                "options": [
+                  "Searching LinkedIn",
+                  "Ping sweep",
+                  "Social media monitoring",
+                  "Reading news articles"
+                ],
+                "answer": "Ping sweep"
+              },
+              {
+                "question": "Footprinting is:",
+                "options": [
+                  "Erasing logs",
+                  "Mapping network & services",
+                  "Encrypting traffic",
+                  "Blocking ports"
+                ],
+                "answer": "Mapping network & services"
+              },
+              {
+                "question": "OSINT uses:",
+                "options": [
+                  "Private hacking tools",
+                  "Publicly available information",
+                  "Virus injection",
+                  "Physical access only"
+                ],
+                "answer": "Publicly available information"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Discovering Systems and Weaknesses",
+            "summary": "After reconnaissance, ethical hackers scan systems to discover vulnerabilities and enumerate details.\n\nScanning Tools & Techniques:\n\nNetwork Scanning: Detects live hosts and open ports\n\nTools: Nmap, Advanced IP Scanner\n\nVulnerability Scanning: Detects weaknesses in systems\n\nTools: Nessus, OpenVAS\n\nEnumeration: Extracting information from systems, users, and services\n\nExample: Gathering usernames, shares, or software versions\n\nKey Terms:\n\nPort: A communication endpoint on a device\n\nService: Application running on a port\n\nEnumeration: Detailed info gathering for attack planning\n\nExample Scenario:\n\nEthical hacker scans a network, finds open port 80 (HTTP), and enumerates web server details to check for outdated software.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Scanning is used to:",
+                "options": [
+                  "Install software",
+                  "Discover live systems & open ports",
+                  "Encrypt files",
+                  "Backup data"
+                ],
+                "answer": "Discover live systems & open ports"
+              },
+              {
+                "question": "Enumeration extracts:",
+                "options": [
+                  "IP addresses only",
+                  "Detailed system, user, & service info",
+                  "Firewall rules",
+                  "Antivirus logs"
+                ],
+                "answer": "Detailed system, user, & service info"
+              },
+              {
+                "question": "Nmap is a tool for:",
+                "options": [
+                  "Password cracking",
+                  "Network scanning",
+                  "Hashing",
+                  "File encryption"
+                ],
+                "answer": "Network scanning"
+              },
+              {
+                "question": "Vulnerability scanner example:",
+                "options": [
+                  "Nessus",
+                  "Nmap",
+                  "SSH",
+                  "Wireshark"
+                ],
+                "answer": "Nessus"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Exploiting Vulnerabilities Safely",
+            "summary": "Exploitation involves using a vulnerability to gain access or demonstrate a risk. Ethical hackers exploit systems under strict authorization.\n\nCommon Techniques:\n\nBuffer Overflow: Writing more data than memory can handle to execute malicious code\n\nSQL Injection: Injecting malicious SQL queries to access or manipulate databases\n\nCross-Site Scripting (XSS): Injecting scripts into web pages viewed by others\n\nPassword Attacks: Brute force, dictionary, or credential stuffing\n\nKey Terms:\n\nExploit: Method used to attack a vulnerability\n\nPayload: Code executed after exploiting a vulnerability\n\nPrivilege Escalation: Gaining higher access rights on a system\n\nExample Scenario:\n\nA penetration tester uses SQL injection on a test website to retrieve a sample database safely, documenting the vulnerability for patching.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Exploit means:",
+                "options": [
+                  "Fix vulnerability",
+                  "Attack vulnerability",
+                  "Scan ports",
+                  "Encrypt traffic"
+                ],
+                "answer": "Attack vulnerability"
+              },
+              {
+                "question": "Buffer overflow affects:",
+                "options": [
+                  "Network cables",
+                  "Memory of a program",
+                  "Hard drive sectors",
+                  "User passwords"
+                ],
+                "answer": "Memory of a program"
+              },
+              {
+                "question": "SQL Injection targets:",
+                "options": [
+                  "Email systems",
+                  "Databases",
+                  "Firewalls",
+                  "VPNs"
+                ],
+                "answer": "Databases"
+              },
+              {
+                "question": "Privilege escalation is:",
+                "options": [
+                  "Reducing access rights",
+                  "Gaining higher access rights",
+                  "Scanning network",
+                  "Encrypting data"
+                ],
+                "answer": "Gaining higher access rights"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_3",
+        "title": "Defensive Security & Threat Mitigation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Defensive Security?",
+            "summary": "Defensive security focuses on protecting systems, networks, and data from cyber attacks. While offensive security identifies weaknesses, defensive security prevents attacks and mitigates risks.\n\nKey Concepts:\n\nDefense-in-Depth: Using multiple layers of security to protect assets\n\nPreventive Measures: Firewalls, antivirus, access controls\n\nDetective Measures: Intrusion detection systems, monitoring, logging\n\nCorrective Measures: Patching vulnerabilities, restoring backups\n\nKey Terms:\n\nFirewall: Device or software controlling traffic between networks\n\nIDS (Intrusion Detection System): Monitors network for suspicious activity\n\nIPS (Intrusion Prevention System): Detects and actively blocks attacks\n\nPatch Management: Regularly updating software to fix vulnerabilities\n\nExample Scenario:\n\nA company installs a firewall, IDS, and keeps all software updated. When attackers attempt a port scan, the IDS alerts security personnel, preventing compromise.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Defensive security focuses on:",
+                "options": [
+                  "Exploiting systems",
+                  "Protecting systems",
+                  "Phishing attacks",
+                  "Pen testing"
+                ],
+                "answer": "Protecting systems"
+              },
+              {
+                "question": "Defense-in-depth means:",
+                "options": [
+                  "Single security tool",
+                  "Multiple layers of security",
+                  "Only firewalls",
+                  "Only antivirus"
+                ],
+                "answer": "Multiple layers of security"
+              },
+              {
+                "question": "IDS stands for:",
+                "options": [
+                  "Intrusion Detection System",
+                  "Internal Database Security",
+                  "Internet Defense Software",
+                  "Information Delivery Service"
+                ],
+                "answer": "Intrusion Detection System"
+              },
+              {
+                "question": "Patch management involves:",
+                "options": [
+                  "Ignoring updates",
+                  "Updating software to fix vulnerabilities",
+                  "Removing firewalls",
+                  "Disabling antivirus"
+                ],
+                "answer": "Updating software to fix vulnerabilities"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Security Devices and Their Functions",
+            "summary": "Firewalls, IDS, and IPS are core components of defensive security.\n\nFirewall:\n\nFilters incoming/outgoing traffic based on rules\n\nCan be hardware or software\n\nTypes: Packet-filtering, Stateful, Application-layer\n\nIDS (Intrusion Detection System):\n\nMonitors network for suspicious activity\n\nSends alerts but doesn’t block traffic\n\nIPS (Intrusion Prevention System):\n\nSimilar to IDS but actively blocks malicious traffic\n\nPrevents attacks in real time\n\nExample Scenario:\n\nA firewall blocks access to known malicious IPs. IDS detects unusual traffic patterns. IPS automatically blocks traffic from attacking IPs.\n\nKey Terms:\n\nStateful Inspection: Tracks connections to make smarter filtering decisions\n\nSignature-based Detection: Uses known attack patterns to detect threats\n\nAnomaly-based Detection: Detects unusual behavior in traffic",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Firewall primary function:",
+                "options": [
+                  "Detect malware",
+                  "Filter network traffic",
+                  "Encrypt data",
+                  "Scan ports"
+                ],
+                "answer": "Filter network traffic"
+              },
+              {
+                "question": "IDS differs from IPS because:",
+                "options": [
+                  "IDS blocks traffic",
+                  "IDS only alerts",
+                  "IDS is a virus",
+                  "IDS encrypts traffic"
+                ],
+                "answer": "IDS only alerts"
+              },
+              {
+                "question": "Stateful inspection:",
+                "options": [
+                  "Tracks network connections",
+                  "Deletes files",
+                  "Sends alerts",
+                  "Installs patches"
+                ],
+                "answer": "Tracks network connections"
+              },
+              {
+                "question": "Signature-based detection relies on:",
+                "options": [
+                  "Unknown behavior",
+                  "Known attack patterns",
+                  "Firewall rules",
+                  "Network cable types"
+                ],
+                "answer": "Known attack patterns"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Managing User and System Security",
+            "summary": "Security policies and access controls define what users and systems can do, protecting data and systems.\n\nTypes of Access Controls:\n\nDiscretionary Access Control (DAC): Owners decide who can access files\n\nMandatory Access Control (MAC): Central authority enforces rules\n\nRole-Based Access Control (RBAC): Access based on user role\n\nKey Security Policies:\n\nPassword Policy: Strong, unique passwords, regular changes\n\nAcceptable Use Policy: Defines how systems can be used\n\nIncident Response Policy: Procedures for handling security events\n\nExample Scenario:\n\nA company uses RBAC: HR staff can access personnel files, but not financial data. Security policy enforces complex passwords and logs access attempts.\n\nKey Terms:\n\nAuthentication: Verifying identity (username/password, biometrics)\n\nAuthorization: Determining access rights\n\nLeast Privilege: Users get minimum access needed for tasks",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "RBAC stands for:",
+                "options": [
+                  "Random Base Access Control",
+                  "Role-Based Access Control",
+                  "Resource Binary Access",
+                  "Remote Backup Access"
+                ],
+                "answer": "Role-Based Access Control"
+              },
+              {
+                "question": "Principle of Least Privilege:",
+                "options": [
+                  "Users have maximum access",
+                  "Users have minimum access",
+                  "Passwords are optional",
+                  "All systems open"
+                ],
+                "answer": "Users have minimum access"
+              },
+              {
+                "question": "Authentication verifies:",
+                "options": [
+                  "Access rights",
+                  "Identity",
+                  "Network speed",
+                  "Firewall rules"
+                ],
+                "answer": "Identity"
+              },
+              {
+                "question": "Mandatory Access Control is:",
+                "options": [
+                  "Owner decides access",
+                  "Central authority enforces rules",
+                  "Random assignment",
+                  "Only for admins"
+                ],
+                "answer": "Central authority enforces rules"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Protecting Devices from Threats",
+            "summary": "Endpoint security ensures devices like PCs, laptops, and servers are secure. Anti-malware solutions protect endpoints from viruses, ransomware, spyware, and other threats.\n\nComponents:\n\nAntivirus / Anti-Malware: Detects and removes malicious software\n\nEndpoint Detection & Response (EDR): Monitors endpoints for suspicious behavior\n\nPatch Management: Keeps software updated to prevent exploits\n\nDevice Hardening: Removing unnecessary services, changing default passwords\n\nKey Terms:\n\nMalware: Malicious software (virus, worm, Trojan)\n\nRansomware: Malware that encrypts data and demands payment\n\nSpyware: Software that collects data secretly\n\nZero-Day Vulnerability: Unknown vulnerability with no patch\n\nExample Scenario:\n\nA laptop receives a ransomware email. Antivirus blocks it, EDR alerts IT, and patching prevents exploitation of the vulnerability.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Endpoint security protects:",
+                "options": [
+                  "Only servers",
+                  "All devices",
+                  "Network cables",
+                  "USB drives only"
+                ],
+                "answer": "All devices"
+              },
+              {
+                "question": "Ransomware does:",
+                "options": [
+                  "Deletes files",
+                  "Encrypts files and demands payment",
+                  "Steals passwords only",
+                  "Scans network"
+                ],
+                "answer": "Encrypts files and demands payment"
+              },
+              {
+                "question": "EDR stands for:",
+                "options": [
+                  "Endpoint Detection & Response",
+                  "External Data Recovery",
+                  "Electronic Device Repair",
+                  "Event Data Report"
+                ],
+                "answer": "Endpoint Detection & Response"
+              },
+              {
+                "question": "Zero-Day vulnerability:",
+                "options": [
+                  "Already patched",
+                  "Unknown vulnerability with no patch",
+                  "Old malware",
+                  "Network misconfiguration"
+                ],
+                "answer": "Unknown vulnerability with no patch"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_4",
+        "title": "Advanced Cybersecurity Techniques & Real-World Scenarios",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Ethical Hacking",
+            "summary": "Ethical hacking involves legally testing systems for vulnerabilities before attackers can exploit them. Organizations hire ethical hackers (white hats) to improve security.\n\nKey Concepts:\n\nTypes of Hackers:\n\nWhite Hat: Legal, authorized testing ✅\n\nBlack Hat: Malicious, illegal hacking\n\nGray Hat: May test without authorization but no malicious intent\n\nPenetration Testing (Pen Testing):\n\nSimulated attacks on networks, applications, or systems\n\nIdentifies vulnerabilities\n\nReports findings with recommendations\n\nPhases of Pen Testing:\n\nReconnaissance: Gather info on target\n\nScanning: Identify open ports, services, weaknesses\n\nExploitation: Attempt to breach security\n\nReporting: Document vulnerabilities and fixes\n\nExample Scenario:\n\nAn ethical hacker performs a pen test on a company’s web application. They find an SQL injection vulnerability and report it so the developers can patch it.\n\nKey Terms:\n\nExploit: Code or technique used to take advantage of a vulnerability\n\nVulnerability Assessment: Identifying and prioritizing weaknesses\n\nZero-Day Exploit: Exploit targeting an unknown vulnerability",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "White hat hackers are:",
+                "options": [
+                  "Malicious",
+                  "Legal testers",
+                  "Random users",
+                  "Malware creators"
+                ],
+                "answer": "Legal testers"
+              },
+              {
+                "question": "Phase where info about target is collected:",
+                "options": [
+                  "Exploitation",
+                  "Reconnaissance",
+                  "Reporting",
+                  "Patching"
+                ],
+                "answer": "Reconnaissance"
+              },
+              {
+                "question": "Penetration testing aims to:",
+                "options": [
+                  "Destroy systems",
+                  "Identify vulnerabilities",
+                  "Hack illegally",
+                  "Block users"
+                ],
+                "answer": "Identify vulnerabilities"
+              },
+              {
+                "question": "Zero-Day exploit targets:",
+                "options": [
+                  "Known vulnerabilities",
+                  "Unknown vulnerabilities",
+                  "Firewall rules",
+                  "Antivirus software"
+                ],
+                "answer": "Unknown vulnerabilities"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Identifying and Analyzing Threats",
+            "summary": "Advanced malware includes complex threats that evade traditional security. Threat analysis identifies and mitigates these risks.\n\nTypes of Advanced Malware:\n\nPolymorphic Malware: Changes code to avoid detection\n\nFileless Malware: Runs in memory, no files written to disk\n\nRansomware-as-a-Service (RaaS): Malware sold to other attackers\n\nThreat Analysis Steps:\n\nIdentify suspicious behavior\n\nCollect samples or logs\n\nAnalyze in sandbox or virtual environment\n\nDetermine impact and mitigation steps\n\nExample Scenario:\n\nA polymorphic virus infects a network. Security team detects unusual traffic patterns, analyzes logs, and blocks malicious communication.\n\nKey Terms:\n\nSandboxing: Isolating files to analyze malware safely\n\nIndicators of Compromise (IoC): Evidence of an attack\n\nCommand & Control (C2): Remote servers attackers use to control malware",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Polymorphic malware:",
+                "options": [
+                  "Stays the same",
+                  "Changes to avoid detection",
+                  "Deletes itself",
+                  "Only affects mobile"
+                ],
+                "answer": "Changes to avoid detection"
+              },
+              {
+                "question": "Fileless malware:",
+                "options": [
+                  "Writes files to disk",
+                  "Runs in memory",
+                  "Uses antivirus",
+                  "Is harmless"
+                ],
+                "answer": "Runs in memory"
+              },
+              {
+                "question": "Sandbox is used to:",
+                "options": [
+                  "Block users",
+                  "Safely analyze malware",
+                  "Encrypt data",
+                  "Patch software"
+                ],
+                "answer": "Safely analyze malware"
+              },
+              {
+                "question": "IoC stands for:",
+                "options": [
+                  "Indicators of Compromise",
+                  "Internal Operation Control",
+                  "Internet of Computers",
+                  "Initial Online Connection"
+                ],
+                "answer": "Indicators of Compromise"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Detecting and Responding to Attacks",
+            "summary": "Security monitoring continuously observes networks and systems to detect attacks. Incident response ensures proper handling of security events.\n\nSecurity Monitoring Tools:\n\nSIEM (Security Information & Event Management)\n\nLog analysis\n\nNetwork traffic monitoring\n\nIncident Response Steps:\n\nPreparation: Policies, playbooks, and tools ready\n\nIdentification: Detect suspicious activity\n\nContainment: Limit impact\n\nEradication: Remove threat\n\nRecovery: Restore systems\n\nLessons Learned: Improve security\n\nExample Scenario:\n\nAn employee clicks a phishing email. SIEM alerts IT. The team isolates the affected device, removes malware, and restores backup.\n\nKey Terms:\n\nSIEM: Aggregates logs and detects patterns of attacks\n\nPhishing: Fake messages designed to steal credentials\n\nContainment: Stopping the attack from spreading",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "SIEM is used for:",
+                "options": [
+                  "Gaming",
+                  "Security monitoring",
+                  "Backup",
+                  "Network cabling"
+                ],
+                "answer": "Security monitoring"
+              },
+              {
+                "question": "First step in incident response:",
+                "options": [
+                  "Recovery",
+                  "Preparation",
+                  "Eradication",
+                  "Containment"
+                ],
+                "answer": "Preparation"
+              },
+              {
+                "question": "Containment means:",
+                "options": [
+                  "Restore systems",
+                  "Limit attack impact",
+                  "Delete users",
+                  "Patch devices"
+                ],
+                "answer": "Limit attack impact"
+              },
+              {
+                "question": "Phishing aims to:",
+                "options": [
+                  "Encrypt files",
+                  "Steal credentials",
+                  "Monitor network",
+                  "Scan ports"
+                ],
+                "answer": "Steal credentials"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Applying Knowledge in Real Situations",
+            "summary": "Practical application is crucial for advanced cybersecurity. Real-world scenarios help understand attacker tactics and response strategies.\n\nScenario Examples:\n\nRansomware Attack: Critical files encrypted, ransom demanded\n\nResponse: Isolate systems, restore backups, notify authorities\n\nPhishing Campaign: Multiple employees targeted\n\nResponse: Educate users, block sender domains, monitor for compromise\n\nDDoS Attack: Network flooded to disrupt services\n\nResponse: Traffic filtering, rate limiting, ISP collaboration\n\nKey Lessons:\n\nAlways follow incident response plans\n\nPrioritize high-risk threats\n\nContinuously improve monitoring and defense\n\nKey Terms:\n\nDDoS (Distributed Denial of Service): Attack using multiple sources to overwhelm systems\n\nThreat Intelligence: Data about emerging attacks to prepare defenses\n\nSecurity Playbook: Step-by-step guide for handling incidents",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "DDoS attacks aim to:",
+                "options": [
+                  "Steal data",
+                  "Overwhelm systems",
+                  "Encrypt files",
+                  "Monitor users"
+                ],
+                "answer": "Overwhelm systems"
+              },
+              {
+                "question": "First step when ransomware hits:",
+                "options": [
+                  "Pay ransom",
+                  "Isolate systems",
+                  "Ignore",
+                  "Scan Wi-Fi"
+                ],
+                "answer": "Isolate systems"
+              },
+              {
+                "question": "Security playbooks are:",
+                "options": [
+                  "Games",
+                  "Step-by-step incident guides",
+                  "Antivirus software",
+                  "Firewall settings"
+                ],
+                "answer": "Step-by-step incident guides"
+              },
+              {
+                "question": "Threat intelligence helps to:",
+                "options": [
+                  "Prepare defenses",
+                  "Encrypt data",
+                  "Delete logs",
+                  "Scan network cables"
+                ],
+                "answer": "Prepare defenses"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Network Security & Architecture",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Network Segmentation?",
+            "summary": "Network segmentation is the practice of dividing a network into smaller, isolated sections called segments. This improves security, reduces the attack surface, and improves traffic management.\n\nWhy it matters:\n\nLimits an attacker’s movement in the network.\n\nImproves performance by reducing congestion.\n\nHelps in compliance with regulations by isolating sensitive data.\n\nExamples of Segmentation:\n\nHR systems separated from guest Wi-Fi.\n\nProduction servers isolated from testing environments.\n\nVLANs (Virtual Local Area Networks) used to divide logical networks.\n\nKey Terms:\n\nVLAN: A virtual network within a physical network.\n\nDMZ (Demilitarized Zone): A segment exposed to external traffic while keeping internal networks secure.\n\nSubnetting: Dividing a larger network into smaller, manageable networks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Network segmentation helps to:",
+                "options": [
+                  "Make internet faster",
+                  "Limit attacker movement",
+                  "Remove all passwords",
+                  "Replace firewalls"
+                ],
+                "answer": "Limit attacker movement"
+              },
+              {
+                "question": "VLAN stands for:",
+                "options": [
+                  "Virtual Local Area Network",
+                  "Very Large Access Node",
+                  "Virtual Link Access Node",
+                  "Variable LAN"
+                ],
+                "answer": "Virtual Local Area Network"
+              },
+              {
+                "question": "DMZ is used to:",
+                "options": [
+                  "Expose internal servers to internet safely",
+                  "Connect laptops to Wi-Fi",
+                  "Encrypt emails",
+                  "Replace a firewall"
+                ],
+                "answer": "Expose internal servers to internet safely"
+              }
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Firewalls and Intrusion Detection/Prevention Systems",
+            "summary": "Firewalls, IDS (Intrusion Detection Systems), and IPS (Intrusion Prevention Systems) are critical for network defense.\n\nFirewalls:\n\nAct as a barrier between internal and external networks.\n\nFilter traffic based on rules.\n\nTypes: Packet-filtering, Stateful, Application-layer, Next-gen.\n\nIDS:\n\nMonitors network traffic for suspicious activity.\n\nGenerates alerts for potential threats.\n\nIPS:\n\nMonitors and actively blocks malicious traffic.\n\nExample:\n\nA firewall blocks an incoming SSH connection from an untrusted IP.\n\nIDS detects unusual traffic from a malware-infected device.\n\nKey Terms:\n\nPacket Filtering: Checking each data packet against rules.\n\nStateful Inspection: Tracks the state of active connections for better filtering.\n\nNext-Gen Firewall (NGFW): Combines traditional firewall with application awareness and threat prevention.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A firewall’s main job is to:",
+                "options": [
+                  "Store files",
+                  "Filter network traffic",
+                  "Encrypt emails",
+                  "Scan hard drives"
+                ],
+                "answer": "Filter network traffic"
+              },
+              {
+                "question": "IDS is different from IPS because:",
+                "options": [
+                  "IDS only detects, IPS can block",
+                  "IDS stores data",
+                  "IDS increases speed",
+                  "IDS replaces a firewall"
+                ],
+                "answer": "IDS only detects, IPS can block"
+              },
+              {
+                "question": "Next-Gen Firewalls can:",
+                "options": [
+                  "Play videos",
+                  "Block malware and understand apps",
+                  "Replace switches",
+                  "Encrypt all traffic"
+                ],
+                "answer": "Block malware and understand apps"
+              }
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Designing Secure Networks",
+            "summary": "A secure network design ensures that critical resources are protected, and attacks are contained.\n\nBest Practices:\n\nUse DMZ for public-facing servers.\n\nSeparate internal networks from guest or contractor networks.\n\nApply least privilege principle: devices/users only get necessary access.\n\nUse firewalls, IDS/IPS, and segmentation together.\n\nExample Design:\n\nPublic web server in DMZ → accessible from internet.\n\nDatabase servers in internal network → not directly accessible externally.\n\nAdmin VLAN → only IT staff can access sensitive systems.\n\nKey Terms:\n\nLeast Privilege: Users or devices get only the access they need.\n\nDefense in Depth: Layered security strategy using multiple tools.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "In a secure network, public servers are usually placed in:",
+                "options": [
+                  "Internal network",
+                  "DMZ",
+                  "Guest Wi-Fi",
+                  "VLAN only"
+                ],
+                "answer": "DMZ"
+              },
+              {
+                "question": "Least privilege principle means:",
+                "options": [
+                  "Users get maximum access",
+                  "Users get only necessary access",
+                  "All devices are blocked",
+                  "Firewalls are removed"
+                ],
+                "answer": "Users get only necessary access"
+              },
+              {
+                "question": "Defense in Depth is:",
+                "options": [
+                  "Single firewall setup",
+                  "Multiple layers of security",
+                  "Only antivirus on computers",
+                  "Encrypting one file"
+                ],
+                "answer": "Multiple layers of security"
+              }
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Zero Trust Security Model",
+            "summary": "Zero Trust means “never trust, always verify.” No device or user is trusted by default, even inside the network.\n\nPrinciples:\n\nVerify every device and user before granting access.\n\nMonitor and log all traffic continuously.\n\nApply micro-segmentation: each network segment has strict access rules.\n\nExample:\n\nEven a company laptop must authenticate every time it accesses the HR server.\n\nVPN access requires multi-factor authentication and device checks.\n\nKey Terms:\n\nMicro-Segmentation: Dividing network into very small, secure zones.\n\nMFA (Multi-Factor Authentication): Using more than one method to verify identity.\n\nLeast Access: Granting minimum permissions.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Zero Trust assumes:",
+                "options": [
+                  "All internal users are trusted",
+                  "Never trust, always verify",
+                  "Firewalls are unnecessary",
+                  "Encryption is optional"
+                ],
+                "answer": "Never trust, always verify"
+              },
+              {
+                "question": "MFA stands for:",
+                "options": [
+                  "Multi-Factor Authentication",
+                  "Maximum Firewall Access",
+                  "Multi-Firewall Application",
+                  "Managed File Access"
+                ],
+                "answer": "Multi-Factor Authentication"
+              },
+              {
+                "question": "Micro-segmentation is used to:",
+                "options": [
+                  "Combine networks",
+                  "Create small secure network zones",
+                  "Replace firewalls",
+                  "Increase internet speed"
+                ],
+                "answer": "Create small secure network zones"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_6",
+        "title": "Cryptography & Data Protection",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Cryptography?",
+            "summary": "Cryptography is the science of protecting information by transforming it into unreadable formats that can only be accessed by authorized parties.\n\nPurpose:\n\nConfidentiality: Keep data secret.\n\nIntegrity: Ensure data isn’t altered.\n\nAuthentication: Verify identities of users or devices.\n\nNon-repudiation: Ensure actions cannot be denied.\n\nTypes of Cryptography:\n\nSymmetric Key Cryptography: Same key for encryption and decryption. Fast but key must remain secret. Example: AES (Advanced Encryption Standard).\n\nAsymmetric Key Cryptography: Uses a public key to encrypt and a private key to decrypt. Example: RSA. Slower but more secure key distribution.\n\nHashing: One-way function turning data into a fixed-length string. Example: SHA-256. Cannot be reversed.\n\nKey Terms:\n\nPlaintext: Original readable data.\n\nCiphertext: Encrypted, unreadable data.\n\nKey: Secret used for encryption/decryption.\n\nDigital Signature: Verifies authenticity and integrity of data.\n\n❓ Mini Quiz\n\nQ1: Cryptography is used to:\n\nA. Increase internet speed\n\nB. Protect and verify data ✅\n\nC. Replace firewalls\n\nD. Monitor network traffic\n\nQ2: Symmetric cryptography uses:\n\nA. Two keys\n\nB. One key ✅\n\nC. Hash only\n\nD. No keys\n\nQ3: Hashing is:\n\nA. Reversible encryption\n\nB. One-way function ✅\n\nC. Key distribution method\n\nD. Firewall type",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Understanding Symmetric Encryption",
+            "summary": "Symmetric encryption uses one shared key to encrypt and decrypt data.\n\nHow it works:\n\nSender and receiver agree on a secret key.\n\nSender encrypts the message using the key.\n\nReceiver decrypts the ciphertext using the same key.\n\nExample Algorithms:\n\nAES (Advanced Encryption Standard) – widely used, secure.\n\nDES (Data Encryption Standard) – older, less secure.\n\n3DES (Triple DES) – more secure than DES but slower.\n\nPros:\n\nFast and efficient.\n\nSimple to implement.\n\nCons:\n\nKey distribution problem: securely sharing the key is challenging.\n\nIf the key is compromised, all data is at risk.\n\nUse Cases:\n\nEncrypting files on a hard drive.\n\nSecuring VPN connections.\n\n❓ Mini Quiz\n\nQ1: Symmetric encryption uses:\n\nA. Public/private key pair\n\nB. One secret key ✅\n\nC. No keys\n\nD. Hash functions\n\nQ2: Which is an example of symmetric encryption?\n\nA. AES ✅\n\nB. RSA\n\nC. SHA-256\n\nD. ECC\n\nQ3: Main challenge of symmetric encryption:\n\nA. Slow encryption\n\nB. Key distribution ✅\n\nC. Too secure\n\nD. Requires multiple devices",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Understanding Asymmetric Encryption",
+            "summary": "Asymmetric encryption uses two keys: a public key to encrypt and a private key to decrypt.\n\nHow it works:\n\nSender encrypts data using the recipient’s public key.\n\nOnly the recipient’s private key can decrypt it.\n\nCan also be used for digital signatures: sender signs with private key, recipient verifies with public key.\n\nExample Algorithms:\n\nRSA (Rivest–Shamir–Adleman) – widely used.\n\nECC (Elliptic Curve Cryptography) – efficient and secure for small devices.\n\nPros:\n\nSolves the key distribution problem.\n\nEnables digital signatures for authentication.\n\nCons:\n\nSlower than symmetric encryption.\n\nRequires more computing power.\n\nUse Cases:\n\nSecure email (PGP/GPG).\n\nHTTPS connections on websites.\n\nDigital signatures for software verification.\n\n❓ Mini Quiz\n\nQ1: Asymmetric encryption uses:\n\nA. One key\n\nB. Two keys ✅\n\nC. Only hash\n\nD. No encryption\n\nQ2: Public key encrypts, private key:\n\nA. Encrypts\n\nB. Decrypts ✅\n\nC. Hashes\n\nD. Signs\n\nQ3: Asymmetric encryption is slower than symmetric because:\n\nA. It uses more computing power ✅\n\nB. Keys are shorter\n\nC. No keys are needed\n\nD. Encryption is optional",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Hashing and Data Integrity",
+            "summary": "Hashing transforms data into a fixed-length string (hash) using a one-way function.\n\nPurpose:\n\nVerify integrity: detect if data was altered.\n\nStore passwords securely.\n\nCreate unique digital fingerprints for files.\n\nPopular Hash Algorithms:\n\nMD5 – outdated, collisions possible.\n\nSHA-1 – better but still deprecated.\n\nSHA-256 – widely used and secure.\n\nExample:\n\nA file has SHA-256 hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n\nIf the file changes even slightly, the hash changes drastically.\n\nKey Terms:\n\nCollision: Two different inputs produce the same hash (undesirable).\n\nChecksum: Simple hash for error detection.\n\n❓ Mini Quiz\n\nQ1: Hashing is used to:\n\nA. Encrypt data for transmission\n\nB. Verify data integrity ✅\n\nC. Replace passwords\n\nD. Encrypt using public key\n\nQ2: SHA-256 is:\n\nA. Symmetric key\n\nB. Hash function ✅\n\nC. Asymmetric key\n\nD. Firewall type\n\nQ3: Collision occurs when:\n\nA. Encryption is too fast\n\nB. Two different inputs produce same hash ✅\n\nC. Keys are lost\n\nD. Data is compressed",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_5",
+            "title": "Digital Signatures and Certificates",
+            "summary": "Digital signatures are used to verify authenticity and integrity of digital messages or documents. Certificates are used to confirm a public key belongs to a trusted entity.\n\nHow Digital Signatures Work:\n\nSender creates hash of the message.\n\nSender encrypts hash with private key → digital signature.\n\nRecipient decrypts signature using sender’s public key and compares hash.\n\nCertificates (X.509):\n\nContain public key and identity info of entity.\n\nIssued by Certificate Authorities (CAs).\n\nUsed in HTTPS for secure website connections.\n\nUse Cases:\n\nSigning software to prevent tampering.\n\nHTTPS websites for secure communication.\n\nSecure emails (S/MIME).\n\nKey Terms:\n\nPKI (Public Key Infrastructure): System for managing keys, certificates, and trust.\n\nCertificate Authority (CA): Trusted entity issuing certificates.\n\n❓ Mini Quiz\n\nQ1: Digital signatures ensure:\n\nA. Confidentiality only\n\nB. Authenticity and integrity ✅\n\nC. Firewall security\n\nD. Password strength\n\nQ2: Certificates are issued by:\n\nA. Any user\n\nB. Certificate Authority ✅\n\nC. Firewall\n\nD. Router\n\nQ3: PKI manages:\n\nA. Encryption only\n\nB. Keys, certificates, and trust ✅\n\nC. Firewall rules\n\nD. Hash collisions",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_7",
+        "title": "Ethical Hacking & Penetration Testing",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Ethical Hacking?",
+            "summary": "Ethical hacking is the practice of intentionally probing systems, networks, and applications to find vulnerabilities before malicious hackers do.\n\nPurpose:\n\nIdentify security weaknesses.\n\nPrevent cyber attacks.\n\nImprove overall cybersecurity posture.\n\nKey Points:\n\nEthical hackers are authorized to test systems.\n\nTheir goal is protection, not exploitation.\n\nThey follow rules and legal boundaries.\n\nTypes of Hackers:\n\nWhite Hat – Authorized ethical hackers ✅\n\nBlack Hat – Malicious, illegal hackers\n\nGray Hat – Sometimes unauthorized, but not fully malicious\n\nSkills Required:\n\nNetworking knowledge\n\nOS knowledge (Windows, Linux)\n\nProgramming and scripting (Python, Bash)\n\nUnderstanding of security tools\n\n❓ Mini Quiz\n\nQ1: Ethical hacking is done to:\n\nA. Steal data\n\nB. Identify vulnerabilities ✅\n\nC. Slow networks\n\nD. Encrypt files\n\nQ2: Authorized ethical hackers are called:\n\nA. Black Hat\n\nB. White Hat ✅\n\nC. Gray Hat\n\nD. Script Kiddies\n\nQ3: Gray Hat hackers:\n\nA. Always malicious\n\nB. Sometimes unauthorized, not fully malicious ✅\n\nC. Only protect systems\n\nD. Ignore networks",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Understanding Penetration Testing",
+            "summary": "Penetration testing (Pen Test) simulates real-world attacks to evaluate system security.\n\nSteps in Pen Testing:\n\nPlanning & Reconnaissance – Gather info about target.\n\nScanning – Identify live hosts, open ports, and vulnerabilities.\n\nGaining Access – Exploit vulnerabilities to enter the system.\n\nMaintaining Access – Test if attacker could stay hidden.\n\nAnalysis & Reporting – Document findings and suggest fixes.\n\nTypes of Pen Tests:\n\nBlack Box: Tester knows nothing about system.\n\nWhite Box: Tester has full knowledge.\n\nGray Box: Tester has partial knowledge.\n\nTools Commonly Used:\n\nNmap – Network scanning\n\nMetasploit – Exploitation framework\n\nBurp Suite – Web app testing\n\n❓ Mini Quiz\n\nQ1: Penetration testing is:\n\nA. Defensive only\n\nB. Simulated attack to test security ✅\n\nC. Legal hacking prohibited\n\nD. Firewall setup\n\nQ2: Reconnaissance step involves:\n\nA. Exploiting vulnerabilities\n\nB. Gathering information ✅\n\nC. Reporting findings\n\nD. Encrypting data\n\nQ3: Black box pen test means:\n\nA. Tester knows nothing ✅\n\nB. Tester knows everything\n\nC. Tester has partial info\n\nD. Tester encrypts data",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Recognizing Cyber Attacks",
+            "summary": "Understanding attacks is essential for defending systems.\n\nTypes of Attacks:\n\nPhishing: Tricking users into revealing credentials.\n\nSQL Injection: Attacker manipulates databases via input fields.\n\nCross-Site Scripting (XSS): Injecting malicious scripts into websites.\n\nBrute Force: Trying many passwords to gain access.\n\nDenial of Service (DoS/DDoS): Overloading systems to make them unavailable.\n\nKey Terms:\n\nExploit: Technique used to attack a vulnerability.\n\nPayload: Malicious code delivered to target.\n\nVulnerability: Weakness that can be exploited.\n\nUse Cases for Ethical Hackers:\n\nTest company web apps\n\nAssess network security\n\nSimulate attacks for training\n\n❓ Mini Quiz\n\nQ1: Phishing attacks target:\n\nA. Networks\n\nB. Users ✅\n\nC. Firewalls\n\nD. Encryption\n\nQ2: SQL Injection exploits:\n\nA. Network hardware\n\nB. Database inputs ✅\n\nC. Emails\n\nD. Certificates\n\nQ3: Brute force attack is:\n\nA. Social engineering\n\nB. Trying many passwords ✅\n\nC. SQL queries\n\nD. DNS manipulation",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Finding Weaknesses in Systems",
+            "summary": "Vulnerability assessment identifies security gaps without exploiting them.\n\nDifference from Pen Test:\n\nAssessment = discover weaknesses only.\n\nPen Test = discover + exploit to test impact.\n\nSteps in Vulnerability Assessment:\n\nIdentify assets (servers, apps, devices).\n\nScan for vulnerabilities using tools.\n\nPrioritize risks based on severity.\n\nRecommend fixes or mitigation strategies.\n\nCommon Tools:\n\nNessus – Vulnerability scanner\n\nOpenVAS – Open-source scanner\n\nQualys – Cloud vulnerability management\n\nKey Terms:\n\nPatch: Software update fixing security flaw.\n\nCVSS Score: Common Vulnerability Scoring System – ranks severity.\n\n❓ Mini Quiz\n\nQ1: Vulnerability assessment focuses on:\n\nA. Exploiting systems\n\nB. Finding weaknesses ✅\n\nC. Encrypting data\n\nD. Launching attacks\n\nQ2: CVSS is used to:\n\nA. Scan networks\n\nB. Rank severity of vulnerabilities ✅\n\nC. Encrypt emails\n\nD. Simulate DDoS\n\nQ3: Patch means:\n\nA. Weakness in system\n\nB. Update fixing security flaw ✅\n\nC. Hacking tool\n\nD. Firewall rule",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_5",
+            "title": "Documenting Findings & Fixing Issues",
+            "summary": "After tests, ethical hackers must report vulnerabilities and suggest remediation.\n\nReporting Should Include:\n\nDescription of vulnerabilities\n\nRisk level\n\nSteps to reproduce\n\nRecommended mitigation\n\nRemediation Strategies:\n\nApply patches and updates\n\nImprove configurations\n\nImplement multi-factor authentication\n\nTrain users against phishing\n\nImportance:\n\nHelps organizations secure systems\n\nEnsures accountability and compliance\n\nGuides future security improvements\n\n❓ Mini Quiz\n\nQ1: Reporting vulnerabilities should include:\n\nA. Only successes\n\nB. Vulnerability description, risk, mitigation ✅\n\nC. Only tools used\n\nD. Encrypted passwords\n\nQ2: Remediation may involve:\n\nA. Patching systems ✅\n\nB. Ignoring findings\n\nC. Brute force attacks\n\nD. Deleting logs\n\nQ3: Why report findings?\n\nA. To train hackers\n\nB. To help secure systems ✅\n\nC. To confuse admins\n\nD. To slow networks",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_8",
+        "title": "Security Monitoring & Incident Response",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Security Monitoring?",
+            "summary": "Security monitoring is the continuous observation of networks, systems, and applications to detect suspicious activity, vulnerabilities, or potential breaches.\n\nPurpose:\n\nIdentify threats before they cause damage\n\nDetect unusual behavior or anomalies\n\nEnsure compliance with security policies\n\nKey Concepts:\n\nLogs: Records of system activity (login attempts, file access)\n\nSIEM (Security Information and Event Management): Tool that aggregates, analyzes, and alerts on security events\n\nAlerts: Notifications triggered by suspicious activity\n\nExamples:\n\nDetecting repeated failed login attempts\n\nMonitoring traffic spikes that could indicate DDoS attacks\n\n❓ Mini Quiz\n\nQ1: Security monitoring helps to:\n\nA. Increase internet speed\n\nB. Detect threats ✅\n\nC. Delete files\n\nD. Build software\n\nQ2: SIEM tools are used for:\n\nA. Writing code\n\nB. Aggregating and analyzing security events ✅\n\nC. Encrypting emails\n\nD. Configuring routers\n\nQ3: Logs contain:\n\nA. User activity and system events ✅\n\nB. Only passwords\n\nC. Network cables\n\nD. Firewall rules",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "What is Incident Response?",
+            "summary": "Incident response is the structured approach for handling security breaches, attacks, or threats.\n\nGoals:\n\nMinimize damage\n\nInvestigate the attack\n\nRecover systems safely\n\nPrevent future incidents\n\nIncident Response Lifecycle (NIST):\n\nPreparation: Policies, tools, training\n\nIdentification: Detect and verify the incident\n\nContainment: Limit the impact\n\nEradication: Remove the cause of the incident\n\nRecovery: Restore systems to normal\n\nLessons Learned: Review and improve processes\n\nKey Terms:\n\nBreach: Unauthorized access to systems or data\n\nForensics: Investigation of attack evidence\n\nMitigation: Actions to reduce impact\n\n❓ Mini Quiz\n\nQ1: Incident response aims to:\n\nA. Maximize damage\n\nB. Minimize damage ✅\n\nC. Encrypt emails\n\nD. Install malware\n\nQ2: Containment step means:\n\nA. Remove attack\n\nB. Limit impact ✅\n\nC. Report logs\n\nD. Patch software\n\nQ3: Forensics is:\n\nA. Training users\n\nB. Investigating evidence of attack ✅\n\nC. Network monitoring\n\nD. Encrypting data",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Tools for Monitoring & Response",
+            "summary": "Advanced security monitoring relies on specialized tools to detect, analyze, and respond to threats.\n\nCommon Tools:\n\nFirewalls: Filter malicious traffic\n\nIntrusion Detection Systems (IDS): Detect suspicious activity\n\nIntrusion Prevention Systems (IPS): Actively block attacks\n\nEndpoint Detection and Response (EDR): Monitors devices for threats\n\nSIEM Platforms: Aggregate and correlate logs from multiple sources\n\nKey Concepts:\n\nAlerts vs. Events: Event = any logged action; Alert = event flagged as suspicious\n\nFalse Positives: Alerts triggered by harmless activity\n\nThreat Intelligence: Information about current threats used to improve monitoring\n\n❓ Mini Quiz\n\nQ1: IDS is used to:\n\nA. Block attacks\n\nB. Detect suspicious activity ✅\n\nC. Encrypt files\n\nD. Backup data\n\nQ2: EDR tools monitor:\n\nA. Routers only\n\nB. Devices/endpoints ✅\n\nC. Cables\n\nD. Emails only\n\nQ3: False positive means:\n\nA. Correct alert\n\nB. Harmless activity flagged as threat ✅\n\nC. Breach detected\n\nD. Firewall failure",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Managing Incidents Effectively",
+            "summary": "Once an incident is detected, it must be managed carefully to reduce impact and restore operations.\n\nSteps:\n\nAlert Verification: Confirm the incident is real\n\nImpact Assessment: Determine affected systems and data\n\nContainment Strategy: Isolate affected systems to prevent spread\n\nCommunication: Inform stakeholders and authorities if needed\n\nEradication & Recovery: Remove malicious code and restore services\n\nPost-Incident Analysis: Document findings and update defenses\n\nBest Practices:\n\nMaintain incident response plan\n\nTrain staff regularly\n\nAutomate monitoring where possible\n\nKeep forensic evidence intact for investigations\n\n❓ Mini Quiz\n\nQ1: First step after detection is:\n\nA. Recovery\n\nB. Alert verification ✅\n\nC. Delete logs\n\nD. Encrypt devices\n\nQ2: Containment strategy involves:\n\nA. Isolating affected systems ✅\n\nB. Ignoring alerts\n\nC. Writing code\n\nD. Changing passwords only\n\nQ3: Post-incident analysis helps to:\n\nA. Prevent future incidents ✅\n\nB. Encrypt emails\n\nC. Install malware\n\nD. Monitor internet speed",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_5",
+            "title": "Proactive Security with Threat Hunting",
+            "summary": "Threat hunting is actively searching for hidden threats that may not trigger alerts.\n\nPurpose:\n\nDetect stealthy attackers\n\nImprove incident readiness\n\nIdentify vulnerabilities before exploitation\n\nKey Techniques:\n\nAnalyze logs for anomalies\n\nMonitor unusual network behavior\n\nExamine endpoint activity\n\nUse threat intelligence feeds\n\nBenefits:\n\nReduced dwell time of attackers\n\nImproved detection capabilities\n\nBetter understanding of attacker tactics\n\n❓ Mini Quiz\n\nQ1: Threat hunting is:\n\nA. Reacting to alerts only\n\nB. Proactively searching for threats ✅\n\nC. Installing software\n\nD. Updating routers\n\nQ2: Key technique includes:\n\nA. Ignoring anomalies\n\nB. Analyzing logs for unusual behavior ✅\n\nC. Brute force passwords\n\nD. Installing malware\n\nQ3: Benefit of threat hunting:\n\nA. Increase network speed\n\nB. Reduced attacker dwell time ✅\n\nC. Delete backups\n\nD. Encrypt traffic",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_9",
+        "title": "Malware Analysis & Reverse Engineering",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is Malware?",
+            "summary": "Malware (malicious software) is any program designed to harm, exploit, or infiltrate a computer system without consent.\n\nTypes of Malware:\n\nVirus: Attaches to files and spreads when files are shared\n\nWorm: Self-replicates and spreads across networks\n\nTrojan: Appears legitimate but contains malicious payload\n\nRansomware: Encrypts files and demands payment\n\nSpyware: Collects user data without permission\n\nAdware: Displays unwanted ads\n\nKey Terms:\n\nPayload: The harmful action malware performs\n\nInfection Vector: How malware enters the system (email, USB, download)\n\nPersistence: Ability to remain active after reboot\n\nExamples:\n\nWannaCry ransomware encrypting files globally\n\nZeus Trojan stealing banking credentials\n\n❓ Mini Quiz\n\nQ1: Malware is designed to:\n\nA. Improve system speed\n\nB. Harm or exploit systems ✅\n\nC. Backup files\n\nD. Update software\n\nQ2: Ransomware does:\n\nA. Deletes emails\n\nB. Encrypts files and demands payment ✅\n\nC. Monitors traffic only\n\nD. Brings software updates\n\nQ3: Worms:\n\nA. Attach to files\n\nB. Self-replicate across networks ✅\n\nC. Encrypt files\n\nD. Only spy on users\n\nQ4: Infection vector means:\n\nA. How malware enters the system ✅\n\nB. How to delete malware\n\nC. Type of antivirus\n\nD. Network speed",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Understanding Malware Behavior",
+            "summary": "Malware analysis is the process of studying malware to understand its purpose, functionality, and impact.\n\nGoals:\n\nIdentify infection methods\n\nDetect payload behavior\n\nDetermine mitigation strategies\n\nTypes of Analysis:\n\nStatic Analysis: Examine malware without running it (files, code, strings)\n\nDynamic Analysis: Run malware in a safe environment to observe behavior\n\nKey Tools:\n\nDisassemblers (IDA Pro, Ghidra)\n\nSandboxes (Cuckoo Sandbox)\n\nHex editors\n\nNetwork monitoring tools\n\nBest Practices:\n\nAlways analyze malware in isolated environments\n\nAvoid using production systems\n\nDocument findings\n\n❓ Mini Quiz\n\nQ1: Static analysis is:\n\nA. Running malware on your PC\n\nB. Examining malware without execution ✅\n\nC. Deleting malware\n\nD. Encrypting files\n\nQ2: Dynamic analysis involves:\n\nA. Observing behavior in a safe environment ✅\n\nB. Only reading text\n\nC. Ignoring malware\n\nD. Updating firewall\n\nQ3: Safe malware analysis should be done:\n\nA. On production servers\n\nB. In isolated environments ✅\n\nC. On user laptops\n\nD. On cloud storage\n\nQ4: Tools like IDA Pro and Ghidra are used for:\n\nA. Firewall configuration\n\nB. Reverse engineering malware ✅\n\nC. Updating software\n\nD. Encrypting traffic",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "What is Reverse Engineering?",
+            "summary": "Reverse engineering is the process of analyzing software to understand its internal structure, often used for malware analysis or security research.\n\nGoals:\n\nIdentify how malware works\n\nExtract code and behavior insights\n\nDevelop detection and mitigation strategies\n\nKey Concepts:\n\nDisassembly: Converting binary code into human-readable instructions\n\nDebugging: Step-by-step execution to monitor program behavior\n\nObfuscation: Techniques malware uses to hide its true functionality\n\nApplications:\n\nAntivirus signature creation\n\nVulnerability assessment\n\nSecurity research\n\n❓ Mini Quiz\n\nQ1: Reverse engineering is used to:\n\nA. Encrypt data\n\nB. Understand software/malware internals ✅\n\nC. Speed up networks\n\nD. Install antivirus\n\nQ2: Disassembly converts:\n\nA. Files to backup\n\nB. Binary code to readable instructions ✅\n\nC. Logs to reports\n\nD. Malware to network traffic\n\nQ3: Obfuscation means:\n\nA. Hiding malware functionality ✅\n\nB. Scanning files\n\nC. Encrypting emails\n\nD. Updating firewall rules\n\nQ4: Debugging is:\n\nA. Monitoring program execution step by step ✅\n\nB. Deleting malware\n\nC. Encrypting files\n\nD. Writing software",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "How to Detect Malware",
+            "summary": "Detecting malware is critical for preventing damage and breaches.\n\nDetection Methods:\n\nSignature-Based: Compare files against known malware signatures\n\nHeuristic Analysis: Detect unknown malware based on behavior patterns\n\nBehavioral Analysis: Monitor running programs for suspicious activity\n\nAnomaly Detection: Identify deviations from normal system behavior\n\nTools:\n\nAntivirus and endpoint protection\n\nSIEM logs analysis\n\nNetwork traffic inspection\n\nKey Tips:\n\nKeep signatures updated\n\nCombine multiple detection methods for higher accuracy\n\nInvestigate anomalies promptly\n\n❓ Mini Quiz\n\nQ1: Signature-based detection relies on:\n\nA. Known malware patterns ✅\n\nB. Network speed\n\nC. Disk space\n\nD. Encryption\n\nQ2: Heuristic analysis is used for:\n\nA. Known malware only\n\nB. Detecting unknown malware based on behavior ✅\n\nC. User training\n\nD. Backup\n\nQ3: Behavioral analysis monitors:\n\nA. File sizes\n\nB. Program actions ✅\n\nC. CPU temperature\n\nD. Memory usage\n\nQ4: Anomaly detection finds:\n\nA. Normal activity\n\nB. Deviations from expected system behavior ✅\n\nC. Software updates\n\nD. Logs only",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_5",
+            "title": "Reducing Malware Risks",
+            "summary": "Mitigation strategies reduce the impact of malware, and prevention avoids infections altogether.\n\nMitigation Steps:\n\nIsolate infected systems\n\nRemove malicious files\n\nRestore backups\n\nUpdate security patches\n\nPrevention Techniques:\n\nRegular system updates\n\nStrong passwords & MFA\n\nNetwork segmentation\n\nEmployee security training\n\nEndpoint protection\n\nBest Practices:\n\nBackup critical data regularly\n\nMonitor logs for early detection\n\nStay informed on new malware threats\n\n❓ Mini Quiz\n\nQ1: First step in mitigation is:\n\nA. Restore backups\n\nB. Isolate infected systems ✅\n\nC. Update software\n\nD. Ignore alerts\n\nQ2: Prevention includes:\n\nA. Strong passwords ✅\n\nB. Leaving software unpatched\n\nC. Sharing credentials\n\nD. Disabling firewalls\n\nQ3: Employee training helps:\n\nA. Improve productivity\n\nB. Reduce malware risk ✅\n\nC. Backup data\n\nD. Encrypt files\n\nQ4: Endpoint protection refers to:\n\nA. Monitoring users only\n\nB. Protecting devices from malware ✅\n\nC. Speeding network\n\nD. Logging activity",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_10",
+        "title": "Advanced Network & Web Security",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Introduction to Web Application Security",
+            "summary": "Web application security focuses on protecting websites and web apps from attacks that exploit vulnerabilities in code, configuration, or design.\n\nKey Concepts:\n\nVulnerability: Weakness in software that can be exploited\n\nExploit: Code or method used to take advantage of a vulnerability\n\nAttack Surface: All points where an attacker can try to enter\n\nCommon Web Vulnerabilities:\n\nSQL Injection (SQLi): Attackers manipulate database queries\n\nCross-Site Scripting (XSS): Inject malicious scripts into webpages\n\nCross-Site Request Forgery (CSRF): Force a user to perform actions they didn’t intend\n\nInsecure Direct Object References (IDOR): Unauthorized access to objects\n\nBest Practices:\n\nInput validation\n\nProper authentication & session management\n\nRegular security testing (pen testing, code review)\n\n❓ Mini Quiz\n\nQ1: Vulnerability is:\n\nA. Strong security measure\n\nB. Weakness in software ✅\n\nC. Backup file\n\nD. Firewall\n\nQ2: SQL Injection affects:\n\nA. Network cables\n\nB. Databases ✅\n\nC. DNS servers\n\nD. Web servers only\n\nQ3: XSS attacks:\n\nA. Modify database structure\n\nB. Inject scripts into webpages ✅\n\nC. Block traffic\n\nD. Encrypt files\n\nQ4: Attack surface means:\n\nA. Number of firewalls\n\nB. All points an attacker can enter ✅\n\nC. Only login forms\n\nD. Database tables",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Protecting Network Infrastructure",
+            "summary": "Network security protects devices, data, and services from unauthorized access or attacks.\n\nCore Components:\n\nFirewalls: Block unauthorized access while allowing legitimate traffic\n\nIntrusion Detection Systems (IDS): Detect suspicious network activity\n\nIntrusion Prevention Systems (IPS): Block detected threats\n\nNetwork Segmentation: Divide network into secure zones\n\nKey Practices:\n\nMonitor traffic continuously\n\nApply access control policies\n\nKeep firmware and software updated\n\nEncrypt sensitive data in transit\n\nExample Scenario:\n\nSegmenting office network into HR, IT, and Guest networks prevents malware from spreading across departments\n\n❓ Mini Quiz\n\nQ1: Firewall is used to:\n\nA. Increase bandwidth\n\nB. Control network traffic ✅\n\nC. Backup files\n\nD. Monitor employees\n\nQ2: IDS stands for:\n\nA. Internet Data System\n\nB. Intrusion Detection System ✅\n\nC. Internal DNS Server\n\nD. Integrated Device Security\n\nQ3: Network segmentation:\n\nA. Combines networks\n\nB. Divides networks for security ✅\n\nC. Encrypts emails\n\nD. Deletes malware\n\nQ4: Encryption in transit protects:\n\nA. Data while moving across network ✅\n\nB. Data at rest only\n\nC. Backup files\n\nD. Device configuration",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Understanding Network & Web Attacks",
+            "summary": "Advanced cybersecurity professionals must know common attack types and defense strategies.\n\nAttack Types:\n\nDDoS (Distributed Denial of Service): Floods target to cause downtime\n\nMan-in-the-Middle (MITM): Intercepts communications\n\nBrute Force: Repeatedly guessing passwords\n\nPhishing: Tricks users into giving credentials\n\nDefense Strategies:\n\nUse firewalls and IDS/IPS\n\nEnforce strong passwords & MFA\n\nRegular patching & updates\n\nSecurity awareness training\n\nImplement HTTPS & secure protocols\n\nKey Tools:\n\nWireshark (network monitoring)\n\nBurp Suite (web app testing)\n\nMetasploit (pen testing)\n\n❓ Mini Quiz\n\nQ1: DDoS attack aims to:\n\nA. Steal credentials\n\nB. Overwhelm systems ✅\n\nC. Encrypt files\n\nD. Modify websites\n\nQ2: MITM attack:\n\nA. Backs up data\n\nB. Intercepts communication ✅\n\nC. Encrypts messages\n\nD. Updates software\n\nQ3: Phishing targets:\n\nA. Systems only\n\nB. Users to steal credentials ✅\n\nC. Network switches\n\nD. Routers\n\nQ4: MFA stands for:\n\nA. Multi-Factor Authentication ✅\n\nB. Main Firewall Access\n\nC. Malware File Analyzer\n\nD. Multi-Firewall Architecture",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Ethical Hacking & Security Testing",
+            "summary": "Penetration testing (pen testing) evaluates security by simulating attacks on systems.\n\nGoals:\n\nIdentify vulnerabilities\n\nTest defense mechanisms\n\nImprove overall security posture\n\nPen Testing Steps:\n\nReconnaissance: Gather information about target\n\nScanning: Identify live systems and open ports\n\nExploitation: Attempt to exploit vulnerabilities\n\nPost-Exploitation: Analyze what data or access was obtained\n\nReporting: Document findings and recommend fixes\n\nTools Used:\n\nNmap (network scanning)\n\nBurp Suite (web testing)\n\nMetasploit (exploitation)\n\nNessus (vulnerability scanning)\n\nEthical Considerations:\n\nAlways have permission before testing\n\nFollow legal and professional standards\n\nProtect sensitive data during testing\n\n❓ Mini Quiz\n\nQ1: Pen testing is:\n\nA. Writing software\n\nB. Simulating attacks to test security ✅\n\nC. Installing antivirus\n\nD. Network monitoring\n\nQ2: Reconnaissance in pen testing means:\n\nA. Exploiting systems\n\nB. Gathering information about the target ✅\n\nC. Encrypting files\n\nD. Blocking traffic\n\nQ3: Exploitation step involves:\n\nA. Fixing vulnerabilities\n\nB. Attempting to use vulnerabilities ✅\n\nC. Logging activity only\n\nD. Installing software\n\nQ4: Ethical hacking requires:\n\nA. Permission ✅\n\nB. Ignoring laws\n\nC. Malware creation\n\nD. Social engineering without consent",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_11",
+        "title": "Cloud & Endpoint Security",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Cloud Security",
+            "summary": "Cloud computing allows businesses to store, manage, and process data on remote servers rather than local machines.\n\nKey Concepts:\n\nCloud Service Models:\n\nIaaS (Infrastructure as a Service): Virtual servers, storage, networking\n\nPaaS (Platform as a Service): Platforms for developing applications\n\nSaaS (Software as a Service): Applications accessed via the cloud\n\nPublic, Private, Hybrid Clouds:\n\nPublic: Shared resources, accessible via internet\n\nPrivate: Dedicated resources for a single organization\n\nHybrid: Mix of both\n\nCloud Security Challenges:\n\nData breaches\n\nMisconfigurations\n\nUnauthorized access\n\nInsider threats\n\nBest Practices:\n\nStrong authentication & MFA\n\nEncryption of data at rest and in transit\n\nRegular security audits\n\nCompliance with standards (e.g., ISO 27001, SOC 2)\n\n❓ Mini Quiz\n\nQ1: IaaS provides:\n\nA. Virtual servers and storage ✅\n\nB. Only applications\n\nC. Networking hardware only\n\nD. Firewalls only\n\nQ2: Hybrid cloud:\n\nA. Public only\n\nB. Private only\n\nC. Mix of public and private ✅\n\nD. Offline servers\n\nQ3: Data breaches are:\n\nA. Unauthorized access to data ✅\n\nB. Backup process\n\nC. Firewall settings\n\nD. Cloud service plan\n\nQ4: MFA helps to:\n\nA. Encrypt files\n\nB. Strengthen authentication ✅\n\nC. Monitor users\n\nD. Delete malware",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Securing Devices in a Network",
+            "summary": "Endpoints are devices that connect to a network, including laptops, desktops, smartphones, and IoT devices.\n\nRisks for Endpoints:\n\nMalware infections\n\nUnauthorized access\n\nData leakage\n\nVulnerable software\n\nEndpoint Security Measures:\n\nAntivirus & anti-malware tools\n\nEndpoint Detection & Response (EDR)\n\nDevice encryption\n\nPatch management\n\nAccess control policies\n\nExample Scenario:\n\nA company ensures all laptops have disk encryption, antivirus, and are regularly updated.\n\n❓ Mini Quiz\n\nQ1: Endpoint security protects:\n\nA. Servers only\n\nB. Devices connecting to network ✅\n\nC. Only cloud data\n\nD. Firewall configurations\n\nQ2: EDR stands for:\n\nA. Endpoint Detection & Response ✅\n\nB. Encrypted Data Repository\n\nC. Enterprise Device Routing\n\nD. External Data Recovery\n\nQ3: Patch management ensures:\n\nA. Devices are painted\n\nB. Software updates fix vulnerabilities ✅\n\nC. Only network cables work\n\nD. Firewall is disabled\n\nQ4: Device encryption:\n\nA. Makes data readable\n\nB. Secures data on devices ✅\n\nC. Slows down network only\n\nD. Backups files automatically",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Protecting Mobile Devices & IoT",
+            "summary": "Mobile devices and IoT (Internet of Things) devices are increasingly targeted due to weak security.\n\nCommon Threats:\n\nMalware apps\n\nUnauthorized device access\n\nData interception over Wi-Fi\n\nPoor default configurations\n\nSecurity Measures:\n\nStrong passwords & biometrics\n\nDevice management policies (MDM/EMM)\n\nRegular firmware updates\n\nNetwork segmentation for IoT\n\nExample:\n\nSmart cameras in an office network are isolated from critical servers to prevent compromise.\n\n❓ Mini Quiz\n\nQ1: IoT stands for:\n\nA. Internet of Technology\n\nB. Internet of Things ✅\n\nC. Internal Online Tracker\n\nD. Integrated Operations Tool\n\nQ2: MDM is used for:\n\nA. Managing mobile devices ✅\n\nB. Monitoring network traffic only\n\nC. Encrypting emails\n\nD. Configuring cloud services\n\nQ3: Weak default passwords:\n\nA. Are secure\n\nB. Pose security risks ✅\n\nC. Only affect desktops\n\nD. Are encrypted automatically\n\nQ4: IoT devices should be:\n\nA. Segmented from critical networks ✅\n\nB. Open to all users\n\nC. Unencrypted\n\nD. Disabled permanently",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Regulations & Policies in Cloud Security",
+            "summary": "Cloud environments must comply with regulations and internal security policies.\n\nKey Regulations & Standards:\n\nGDPR: Protects personal data in EU\n\nHIPAA: Protects health information\n\nISO 27001: Security management standard\n\nSOC 2: Controls for service organizations\n\nBest Practices:\n\nMonitor cloud access & activity\n\nUse logging & auditing\n\nImplement strong identity management\n\nData classification & handling policies\n\nExample:\n\nEnsuring all cloud-stored customer data is encrypted and access is logged for compliance.\n\n❓ Mini Quiz\n\nQ1: GDPR regulates:\n\nA. Financial transactions only\n\nB. Personal data protection ✅\n\nC. Server hardware\n\nD. Malware detection\n\nQ2: SOC 2 focuses on:\n\nA. Service organization controls ✅\n\nB. Endpoint security only\n\nC. Cloud pricing\n\nD. Network cables\n\nQ3: Logging & auditing help:\n\nA. Track user actions ✅\n\nB. Delete files\n\nC. Increase CPU speed\n\nD. Update applications\n\nQ4: Data classification ensures:\n\nA. Proper access & handling ✅\n\nB. Faster internet\n\nC. Firewall protection only\n\nD. Backup speed",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_12",
+        "title": "Cyber Threat Intelligence & SOC Operations",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding Cyber Threat Intelligence (CTI)",
+            "summary": "Cyber Threat Intelligence is the process of collecting, analyzing, and using information about potential or current cyber threats.\n\nWhy it Matters:\n\nHelps organizations anticipate attacks\n\nGuides security strategies\n\nReduces risk exposure\n\nTypes of Threat Intelligence:\n\nStrategic: High-level trends and risks for leadership\n\nTactical: Techniques, tactics, and procedures (TTPs) used by attackers\n\nOperational: Specific threats targeting an organization\n\nTechnical: Indicators of compromise (IP addresses, domains, malware hashes)\n\nExample:\n\nA phishing campaign targeting a company’s employees is detected and analyzed to prevent future attacks.\n\n❓ Mini Quiz\n\nQ1: Cyber Threat Intelligence helps to:\n\nA. Predict and prevent attacks ✅\n\nB. Build websites\n\nC. Install antivirus only\n\nD. Monitor weather\n\nQ2: Tactical threat intelligence includes:\n\nA. Hacker techniques and methods ✅\n\nB. Board-level risk reports\n\nC. Cloud pricing\n\nD. Firewall configurations\n\nQ3: Indicators of compromise (IoCs) are:\n\nA. Malware signatures, malicious IPs ✅\n\nB. Network cables\n\nC. Office layout\n\nD. Encrypted files only\n\nQ4: Strategic intelligence is aimed at:\n\nA. IT staff\n\nB. Leadership and decision-makers ✅\n\nC. Only endpoints\n\nD. Encryption keys",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "What is a SOC?",
+            "summary": "A Security Operations Center (SOC) is a centralized team responsible for monitoring, detecting, and responding to cybersecurity threats.\n\nKey Functions of a SOC:\n\nReal-time monitoring of security events\n\nIncident detection & response\n\nThreat analysis\n\nLog collection & correlation\n\nCompliance reporting\n\nSOC Roles:\n\nSOC Analyst (Tier 1–3): Monitor alerts, escalate incidents, investigate threats\n\nSOC Manager: Oversees operations, manages incidents\n\nThreat Hunter: Proactively searches for threats in the network\n\nExample Scenario:\n\nA SOC detects unusual traffic from a server, investigates, and blocks a ransomware attack.\n\n❓ Mini Quiz\n\nQ1: SOC stands for:\n\nA. Security Operations Center ✅\n\nB. System Organizational Control\n\nC. Secure Online Cloud\n\nD. Server Operations Cluster\n\nQ2: Tier 1 SOC analysts:\n\nA. Monitor alerts ✅\n\nB. Manage the entire SOC\n\nC. Only update software\n\nD. Design firewalls\n\nQ3: Threat hunters:\n\nA. Wait for alerts\n\nB. Proactively search for threats ✅\n\nC. Install servers\n\nD. Manage cloud storage\n\nQ4: SOC’s main purpose is:\n\nA. Monitor and respond to threats ✅\n\nB. Build hardware\n\nC. Print reports only\n\nD. Encrypt files automatically",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Managing Cybersecurity Incidents",
+            "summary": "Incident Response is a structured approach to handling security breaches or attacks.\n\nPhases of Incident Response:\n\nPreparation: Policies, tools, and training\n\nIdentification: Detect and confirm incidents\n\nContainment: Limit the impact\n\nEradication: Remove the threat\n\nRecovery: Restore systems to normal operation\n\nLessons Learned: Improve processes for future attacks\n\nExample:\n\nRansomware detected → isolate infected devices → remove malware → restore backups → update defenses.\n\n❓ Mini Quiz\n\nQ1: First phase of incident response:\n\nA. Containment\n\nB. Preparation ✅\n\nC. Recovery\n\nD. Eradication\n\nQ2: Containment aims to:\n\nA. Delete data\n\nB. Limit impact of attack ✅\n\nC. Encrypt files\n\nD. Scan emails\n\nQ3: Lessons learned:\n\nA. Ignore the incident\n\nB. Improve future security ✅\n\nC. Only delete malware\n\nD. Close the SOC\n\nQ4: Identification phase involves:\n\nA. Detecting and confirming incidents ✅\n\nB. Restoring backups\n\nC. Encrypting traffic\n\nD. Installing software",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Using CTI for Effective SOC Monitoring",
+            "summary": "SOC teams use threat intelligence to enhance detection and response.\n\nApplications of CTI in SOC:\n\nDetecting advanced persistent threats (APTs)\n\nEnriching alerts with context\n\nPrioritizing incidents\n\nBlocking known malicious indicators\n\nExample:\n\nSOC receives alert about a phishing domain → checks CTI feed → identifies attacker IP → blocks access.\n\n❓ Mini Quiz\n\nQ1: SOC uses threat intelligence to:\n\nA. Enhance detection and response ✅\n\nB. Print reports only\n\nC. Build applications\n\nD. Encrypt files\n\nQ2: APT stands for:\n\nA. Advanced Persistent Threat ✅\n\nB. Active Protection Tool\n\nC. Automated Patch Tracker\n\nD. Anonymous Protocol Test\n\nQ3: CTI helps SOC analysts to:\n\nA. Prioritize incidents ✅\n\nB. Monitor printers\n\nC. Only back up data\n\nD. Install firewalls\n\nQ4: Blocking known malicious indicators is:\n\nA. A preventive measure ✅\n\nB. A recovery phase\n\nC. Ignored in SOC\n\nD. Only for cloud servers",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_13",
+        "title": "Security Automation & DevSecOps",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Why Security Automation Matters",
+            "summary": "Security Automation is the use of software tools and scripts to perform cybersecurity tasks automatically.\n\nBenefits:\n\nFaster response to threats\n\nReduces human error\n\nFrees up analysts for complex tasks\n\nImproves consistency and compliance\n\nExamples of Automation:\n\nAutomatically blocking malicious IPs\n\nRunning routine vulnerability scans\n\nGenerating security alerts\n\nKey Terms:\n\nSOAR (Security Orchestration, Automation, and Response): Platform that integrates security tools, automates responses, and coordinates actions.\n\nPlaybook: Predefined sequence of automated tasks to handle security events.\n\n❓ Mini Quiz\n\nQ1: Security automation helps:\n\nA. Reduce human error ✅\n\nB. Increase manual workload\n\nC. Build websites\n\nD. Replace all security staff\n\nQ2: SOAR stands for:\n\nA. Security Orchestration, Automation, and Response ✅\n\nB. Secure Online Access Routine\n\nC. Software Optimization and Response\n\nD. System Operation Automated Registry\n\nQ3: Playbooks are:\n\nA. Guidelines for building firewalls\n\nB. Automated sequences for handling security events ✅\n\nC. Backup schedules\n\nD. Password policies\n\nQ4: A routine vulnerability scan is:\n\nA. Manual only\n\nB. Can be automated ✅\n\nC. Optional for SOC\n\nD. Only done yearly",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "DevSecOps: Integrating Security in DevOps",
+            "summary": "DevSecOps integrates security into the DevOps process, ensuring security is applied at every stage of software development.\n\nWhy DevSecOps:\n\nSecurity is not an afterthought\n\nFaster development with built-in security\n\nContinuous monitoring and testing\n\nKey Practices:\n\nShift-left security: Implement security checks early in development\n\nContinuous Integration/Continuous Deployment (CI/CD): Automate code testing, building, and deployment\n\nAutomated security testing: Static Application Security Testing (SAST), Dynamic Application Security Testing (DAST)\n\nExample:\n\nCode is pushed → Automated security scan → Vulnerabilities fixed before deployment → Deployed safely\n\n❓ Mini Quiz\n\nQ1: DevSecOps ensures:\n\nA. Security is applied only after deployment\n\nB. Security is integrated at all stages ✅\n\nC. Only network security is considered\n\nD. Manual coding only\n\nQ2: Shift-left security means:\n\nA. Security checks happen early in development ✅\n\nB. Security checks happen after production\n\nC. Only physical security\n\nD. Password rotation\n\nQ3: CI/CD pipelines:\n\nA. Automate code building and testing ✅\n\nB. Only update OS\n\nC. Replace SOC analysts\n\nD. Encrypt databases only\n\nQ4: DAST refers to:\n\nA. Dynamic Application Security Testing ✅\n\nB. Data Analysis Secure Transfer\n\nC. Digital Authentication Standard Tool\n\nD. Device Access Security Technique",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Popular Tools for Security Automation",
+            "summary": "Automation tools help SOC teams handle large-scale security events efficiently.\n\nExamples:\n\nSplunk Phantom: SOAR platform for alert management and response\n\nAnsible / Puppet / Chef: Automate system and network configurations\n\nOpenVAS / Nessus: Automated vulnerability scanning\n\nELK Stack (Elasticsearch, Logstash, Kibana): Centralized logging and alerting\n\nUse Case:\n\nAn alert for a suspicious IP triggers a playbook in Splunk Phantom that automatically blocks it in the firewall and notifies SOC analysts.\n\n❓ Mini Quiz\n\nQ1: Splunk Phantom is used for:\n\nA. Logging only\n\nB. SOAR / automated response ✅\n\nC. Hardware monitoring\n\nD. Code development\n\nQ2: OpenVAS is:\n\nA. Vulnerability scanner ✅\n\nB. Firewall software\n\nC. Encryption tool\n\nD. Cloud provider\n\nQ3: Ansible / Puppet / Chef are used to:\n\nA. Automate system/network configuration ✅\n\nB. Encrypt traffic\n\nC. Monitor logs only\n\nD. Scan for malware\n\nQ4: ELK Stack helps with:\n\nA. Centralized logging and alerting ✅\n\nB. Creating phishing attacks\n\nC. Installing operating systems\n\nD. Physical security",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "How Automation Enhances Incident Response",
+            "summary": "Automated incident response reduces the time to detect and mitigate attacks.\n\nSteps in Automated Response:\n\nAlert triggered (SIEM detects suspicious activity)\n\nPlaybook executed (block IP, isolate device)\n\nSOC analysts notified\n\nIncident logged and reported\n\nExample Scenario:\n\nMalware detected on endpoint → Automated script isolates device → Scan runs → SOC reviews → Threat neutralized\n\nBenefits:\n\nFaster containment\n\nLess damage\n\nAnalysts can focus on complex threats\n\n❓ Mini Quiz\n\nQ1: Automated incident response improves:\n\nA. Response speed ✅\n\nB. Printing speed\n\nC. Wi-Fi coverage\n\nD. Encryption\n\nQ2: SIEM stands for:\n\nA. Security Information and Event Management ✅\n\nB. Secure Internet Event Monitoring\n\nC. Software Integration Event Model\n\nD. System Internal Endpoint Module\n\nQ3: First step in automated response:\n\nA. Notify SOC\n\nB. Alert triggered ✅\n\nC. Log report\n\nD. Scan endpoint only\n\nQ4: Isolation of a device prevents:\n\nA. Malware spreading ✅\n\nB. Printing errors\n\nC. Network speed decrease\n\nD. User login",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "module_14",
+        "title": "Advanced Cyber Labs & Real-World Simulations",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Why Practical Labs Are Essential",
+            "summary": "Theory alone is not enough to master cybersecurity. Hands-on labs allow learners to:\n\nApply concepts in real environments\n\nUnderstand attack and defense mechanisms\n\nBuild confidence before facing real-world threats\n\nKey Concepts:\n\nVirtual Labs: Simulated networks and systems for practice\n\nSandbox Environments: Isolated environments to test malware safely\n\nScenarios: Simulate incidents like ransomware attacks, phishing, or network breaches\n\nExample:\n\nSimulating a phishing attack to understand social engineering techniques\n\nTesting firewall rules in a virtual lab before applying them to production\n\n❓ Mini Quiz\n\nQ1: Practical labs help:\n\nA. Only memorize terms\n\nB. Apply concepts and gain experience ✅\n\nC. Skip theory\n\nD. Speed up internet\n\nQ2: Sandbox environment is:\n\nA. A production network\n\nB. An isolated safe environment ✅\n\nC. A gaming network\n\nD. Only for cloud computing\n\nQ3: Virtual labs can simulate:\n\nA. Phishing attacks ✅\n\nB. Keyboard shortcuts\n\nC. Word processing\n\nD. Office printing\n\nQ4: Theory without practice:\n\nA. Fully sufficient\n\nB. Not enough for real-world skills ✅\n\nC. Replaces labs\n\nD. Makes you an expert automatically",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Building Your Own Lab",
+            "summary": "A cyber lab can be physical, virtual, or hybrid.\n\nSteps to Set Up a Lab:\n\nChoose Environment: Virtual (VMware, VirtualBox) or physical machines\n\nInstall OS & Tools: Windows, Linux, security tools (Wireshark, Metasploit, Kali Linux)\n\nCreate Network Topology: Simulate LAN, WAN, DMZ\n\nImplement Vulnerabilities: Deliberately configure vulnerable systems for learning\n\nDocument & Test: Keep logs of activities and results\n\nKey Tools:\n\nKali Linux: Penetration testing OS\n\nMetasploit: Exploit testing\n\nWireshark: Network packet analysis\n\nVagrant / Docker: Rapid environment setup\n\n❓ Mini Quiz\n\nQ1: Kali Linux is used for:\n\nA. Office work\n\nB. Penetration testing ✅\n\nC. Web design\n\nD. Gaming\n\nQ2: Wireshark helps to:\n\nA. Edit videos\n\nB. Analyze network traffic ✅\n\nC. Encrypt emails\n\nD. Build servers\n\nQ3: Vulnerable systems in labs are:\n\nA. Real production systems\n\nB. Deliberately insecure for learning ✅\n\nC. Not necessary\n\nD. Illegal to use\n\nQ4: Vagrant/Docker help to:\n\nA. Rapidly set up lab environments ✅\n\nB. Encrypt passwords\n\nC. Hack networks automatically\n\nD. Scan for malware",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Understanding Attack and Defense Roles",
+            "summary": "Red Team exercises simulate attacks to test defenses, while Blue Team defends the network.\n\nRed Team:\n\nOffensive security\n\nSimulates hackers\n\nTests vulnerabilities\n\nBlue Team:\n\nDefensive security\n\nMonitors and mitigates attacks\n\nImplements policies and controls\n\nCombined Exercise:\n\nRed Team attacks a simulated network\n\nBlue Team responds and mitigates threats\n\nPost-exercise review identifies gaps\n\nKey Terms:\n\nPurple Team: Collaboration between Red and Blue teams to strengthen security\n\n❓ Mini Quiz\n\nQ1: Red Team focuses on:\n\nA. Defending networks\n\nB. Attacking networks to find weaknesses ✅\n\nC. Writing reports only\n\nD. Updating software\n\nQ2: Blue Team focuses on:\n\nA. Offensive attacks\n\nB. Defense and mitigation ✅\n\nC. Phishing\n\nD. Coding exploits\n\nQ3: Purple Team:\n\nA. Reduces collaboration\n\nB. Facilitates Red-Blue cooperation ✅\n\nC. Only audits firewalls\n\nD. Focuses on physical security\n\nQ4: Purpose of Red vs Blue exercises:\n\nA. Simulate real attacks and defenses ✅\n\nB. Learn networking only\n\nC. Test coding skills\n\nD. Speed up internet",
+            "resources": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "From Lab to Real World",
+            "summary": "Simulations prepare learners for actual incidents by combining multiple skills.\n\nExample Scenario:\n\nRansomware detected on endpoint\n\nBlue Team isolates affected machine\n\nRed Team reports weaknesses in patching and user awareness\n\nIncident documented and reviewed\n\nLessons applied to improve security posture\n\nKey Skills Developed:\n\nThreat detection and mitigation\n\nIncident response coordination\n\nVulnerability management\n\nCommunication and reporting\n\n❓ Mini Quiz\n\nQ1: Real-world simulations help learners:\n\nA. Practice skills in a safe environment ✅\n\nB. Replace production systems\n\nC. Ignore policies\n\nD. Learn coding only\n\nQ2: Blue Team first step in ransomware scenario:\n\nA. Delete files\n\nB. Isolate affected machine ✅\n\nC. Contact ISP only\n\nD. Change passwords\n\nQ3: Documentation of incidents is:\n\nA. Optional\n\nB. Critical for learning and improvement ✅\n\nC. Only for compliance\n\nD. Unnecessary in labs\n\nQ4: Combining Red & Blue Team skills develops:\n\nA. Only technical skills\n\nB. Realistic response capability ✅\n\nC. Manual dexterity\n\nD. Faster coding",
+            "resources": [],
+            "quiz": []
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_advanced_final_module",
+        "title": "Course Final Quiz",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_final_lesson",
+            "title": "Cybersecurity Advanced Course Quiz",
+            "summary": "Final Course Quiz. Please complete the following questions to finish the course.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the main purpose of network security?",
+                "options": [
+                  "Increase internet speed",
+                  "Protect network resources from unauthorized access",
+                  "Reduce hardware costs",
+                  "Improve user interface"
+                ],
+                "answer": "Protect network resources from unauthorized access"
+              },
+              {
+                "question": "A DMZ in network security is:",
+                "options": [
+                  "A type of malware",
+                  "A subnet isolated to host public services",
+                  "A network cable",
+                  "An encryption method"
+                ],
+                "answer": "A subnet isolated to host public services"
+              },
+              {
+                "question": "Which device inspects traffic and blocks unauthorized access?",
+                "options": [
+                  "Switch",
+                  "Firewall",
+                  "Router",
+                  "Modem"
+                ],
+                "answer": "Firewall"
+              },
+              {
+                "question": "VLANs are used to:",
+                "options": [
+                  "Create separate virtual networks on the same physical network",
+                  "Encrypt internet traffic",
+                  "Monitor user passwords",
+                  "Speed up applications"
+                ],
+                "answer": "Create separate virtual networks on the same physical network"
+              },
+              {
+                "question": "Symmetric encryption uses:",
+                "options": [
+                  "Two different keys",
+                  "One key for both encryption and decryption",
+                  "No key",
+                  "Only hashes"
+                ],
+                "answer": "One key for both encryption and decryption"
+              },
+              {
+                "question": "Public key cryptography uses:",
+                "options": [
+                  "One key",
+                  "Two keys: public and private",
+                  "No key",
+                  "Random numbers only"
+                ],
+                "answer": "Two keys: public and private"
+              },
+              {
+                "question": "Hashing is used to:",
+                "options": [
+                  "Encrypt data for recovery",
+                  "Verify data integrity",
+                  "Improve internet speed",
+                  "Compress files"
+                ],
+                "answer": "Verify data integrity"
+              },
+              {
+                "question": "SSL/TLS ensures:",
+                "options": [
+                  "Faster download",
+                  "Secure communication between clients and servers",
+                  "Network segmentation",
+                  "Virus scanning"
+                ],
+                "answer": "Secure communication between clients and servers"
+              },
+              {
+                "question": "The first step in penetration testing is:",
+                "options": [
+                  "Exploitation",
+                  "Reconnaissance",
+                  "Reporting",
+                  "Patching"
+                ],
+                "answer": "Reconnaissance"
+              },
+              {
+                "question": "Social engineering attacks target:",
+                "options": [
+                  "Network cables",
+                  "Human behavior",
+                  "IP addresses",
+                  "Operating systems"
+                ],
+                "answer": "Human behavior"
+              },
+              {
+                "question": "Metasploit is primarily used for:",
+                "options": [
+                  "Network monitoring",
+                  "Exploitation testing",
+                  "Encryption",
+                  "Creating VLANs"
+                ],
+                "answer": "Exploitation testing"
+              },
+              {
+                "question": "Which is an example of a vulnerability scanner?",
+                "options": [
+                  "Nmap",
+                  "Wireshark",
+                  "Kali Linux",
+                  "PuTTY"
+                ],
+                "answer": "Nmap"
+              },
+              {
+                "question": "Ransomware primarily:",
+                "options": [
+                  "Deletes files automatically",
+                  "Encrypts files and demands payment",
+                  "Monitors network traffic",
+                  "Improves system performance"
+                ],
+                "answer": "Encrypts files and demands payment"
+              },
+              {
+                "question": "A Trojan horse:",
+                "options": [
+                  "Self-replicates like a virus",
+                  "Appears legitimate but contains malicious code",
+                  "Encrypts files only",
+                  "Blocks users from accessing websites"
+                ],
+                "answer": "Appears legitimate but contains malicious code"
+              },
+              {
+                "question": "Keylogger malware is used to:",
+                "options": [
+                  "Monitor and record keystrokes",
+                  "Encrypt files",
+                  "Scan networks",
+                  "Backup data"
+                ],
+                "answer": "Monitor and record keystrokes"
+              },
+              {
+                "question": "The first step in incident response is:",
+                "options": [
+                  "Containment",
+                  "Eradication",
+                  "Detection",
+                  "Recovery"
+                ],
+                "answer": "Containment"
+              },
+              {
+                "question": "Blue Team exercises focus on:",
+                "options": [
+                  "Exploiting vulnerabilities",
+                  "Defending networks",
+                  "Social engineering",
+                  "Hacking servers"
+                ],
+                "answer": "Defending networks"
+              },
+              {
+                "question": "Purple Team activities involve:",
+                "options": [
+                  "Only Red Team",
+                  "Only Blue Team",
+                  "Collaboration between Red and Blue teams",
+                  "Malware analysis"
+                ],
+                "answer": "Collaboration between Red and Blue teams"
+              },
+              {
+                "question": "Wireshark is primarily used for:",
+                "options": [
+                  "Encryption",
+                  "Network packet analysis",
+                  "Firewall configuration",
+                  "IP assignment"
+                ],
+                "answer": "Network packet analysis"
+              },
+              {
+                "question": "Kali Linux is designed for:",
+                "options": [
+                  "Web design",
+                  "Penetration testing",
+                  "Network switching",
+                  "File storage"
+                ],
+                "answer": "Penetration testing"
+              },
+              {
+                "question": "Sandbox environments are:",
+                "options": [
+                  "Production servers",
+                  "Isolated environments for testing malware",
+                  "VPNs",
+                  "Network routers"
+                ],
+                "answer": "Isolated environments for testing malware"
+              },
+              {
+                "question": "Vagrant/Docker in labs help to:",
+                "options": [
+                  "Encrypt data",
+                  "Quickly set up lab environments",
+                  "Patch vulnerabilities automatically",
+                  "Monitor users"
+                ],
+                "answer": "Quickly set up lab environments"
+              },
+              {
+                "question": "Automation in cybersecurity helps to:",
+                "options": [
+                  "Replace human analysts completely",
+                  "Reduce repetitive tasks and improve response",
+                  "Write malware",
+                  "Hack faster"
+                ],
+                "answer": "Reduce repetitive tasks and improve response"
+              },
+              {
+                "question": "Real-world lab simulations are used to:",
+                "options": [
+                  "Memorize theory",
+                  "Practice attacks and defenses in a safe environment",
+                  "Delete malware from production servers",
+                  "Test office printers"
+                ],
+                "answer": "Practice attacks and defenses in a safe environment"
+              },
+              {
+                "question": "In a ransomware simulation, Blue Team should first:",
+                "options": [
+                  "Delete all files",
+                  "Isolate affected machines",
+                  "Ignore the attack",
+                  "Scan emails"
+                ],
+                "answer": "Isolate affected machines"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

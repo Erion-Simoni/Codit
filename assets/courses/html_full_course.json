@@ -1,0 +1,925 @@
+[
+    {
+        "id": "html_full_course",
+        "title": "HTML Full Course",
+        "path": "Web Development",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on HTML Full Course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to HTML",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is HTML?",
+                        "summary": "HTML (HyperText Markup Language) is the standard language for creating web pages. It defines the structure and content of a webpage using elements and tags.\n\nKey Points:\n- HTML is not a programming language; it is a markup language\n- Elements are enclosed in angle brackets: `<tag>`\n- HTML documents have a hierarchical structure\n\nExample:\n```html\n<!DOCTYPE html>\n<html>\n  <head>\n    <title>My First Page</title>\n  </head>\n  <body>\n    <h1>Hello, world!</h1>\n  </body>\n</html>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "HTML stands for:",
+                                "options": [
+                                    "HyperText Markup Language",
+                                    "High-level Text Machine Language",
+                                    "Hyperlinks and Text Mode Language",
+                                    "Home Tool Markup Language"
+                                ],
+                                "answer": "HyperText Markup Language"
+                            },
+                            {
+                                "question": "Which tag represents the main heading?",
+                                "options": [
+                                    "<h1>",
+                                    "<p>",
+                                    "<div>",
+                                    "<span>"
+                                ],
+                                "answer": "<h1>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "HTML Document Structure",
+                        "summary": "Every HTML page follows a basic structure:\n- `<!DOCTYPE html>`: Declares HTML version\n- `<html>`: Root element\n- `<head>`: Contains meta information, title, links to CSS/JS\n- `<body>`: Page content\n\nExample:\n```html\n<!DOCTYPE html>\n<html>\n<head>\n  <title>Page Title</title>\n</head>\n<body>\n  <p>Paragraph content</p>\n</body>\n</html>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which element contains the page content?",
+                                "options": [
+                                    "<body>",
+                                    "<head>",
+                                    "<title>",
+                                    "<html>"
+                                ],
+                                "answer": "<body>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "HTML Elements and Attributes",
+                        "summary": "Elements can have attributes to provide additional info:\n- Example:\n\n```html\n`<a href='https://example.com'>Link</a>`\n- Common attributes: `id`, `class`, `src`, `alt`, `href`, `title`\n- Attributes modify behavior or provide metadata\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute specifies a link URL?",
+                                "options": [
+                                    "href",
+                                    "src",
+                                    "alt",
+                                    "title"
+                                ],
+                                "answer": "href"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Text Formatting & Lists",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Headings, Paragraphs, and Text",
+                        "summary": "HTML provides elements to format text:\n- Headings: `<h1>` to `<h6>`\n- Paragraphs: `<p>`\n- Bold/Strong: `<b>` / `<strong>`\n- Italic/Emphasis: `<i>` / `<em>`\n- Line breaks: `<br>`\n\nExample:\n```html\n<h1>Main Heading</h1>\n<p>This is a <strong>bold</strong> word and <em>italic</em> word.</p>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which tag makes text italic?",
+                                "options": [
+                                    "<em>",
+                                    "<strong>",
+                                    "<b>",
+                                    "<h1>"
+                                ],
+                                "answer": "<em>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Lists in HTML",
+                        "summary": "HTML supports two main types of lists:\n- Ordered lists `<ol>` (numbered)\n- Unordered lists `<ul>` (bulleted)\n- List items: `<li>`\n\nExample:\n```html\n<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n</ul>\n<ol>\n  <li>First</li>\n  <li>Second</li>\n</ol>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which tag represents a list item?",
+                                "options": [
+                                    "<li>",
+                                    "<ul>",
+                                    "<ol>",
+                                    "<list>"
+                                ],
+                                "answer": "<li>"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Links, Images, and Media",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Hyperlinks",
+                        "summary": "Links are created using the `<a>` tag:\n- Attribute: `href` for URL\n- Can open in new tab: `target='_blank'`\n\nExample:\n```html\n<a href='https://example.com' target='_blank'>Visit Example</a>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute opens a link in a new tab?",
+                                "options": [
+                                    "target",
+                                    "href",
+                                    "alt",
+                                    "src"
+                                ],
+                                "answer": "target"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Images",
+                        "summary": "Images are added with the `<img>` tag:\n- Attributes: `src` (source), `alt` (alternative text), `width`, `height`\n- Self-closing tag\n\nExample:\n```html\n<img src='image.jpg' alt='Sample Image' width='200'>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute provides alternative text for an image?",
+                                "options": [
+                                    "alt",
+                                    "src",
+                                    "title",
+                                    "href"
+                                ],
+                                "answer": "alt"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Audio and Video",
+                        "summary": "Embed media using `<audio>` and `<video>`:\n- Attributes: `controls`, `autoplay`, `loop`\n- Source can be multiple formats using `<source>`\n\nExample:\n```html\n<audio controls>\n  <source src='song.mp3' type='audio/mpeg'>\n</audio>\n<video width='400' controls>\n  <source src='movie.mp4' type='video/mp4'>\n</video>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute shows media controls?",
+                                "options": [
+                                    "controls",
+                                    "src",
+                                    "alt",
+                                    "href"
+                                ],
+                                "answer": "controls"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Tables in HTML",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating Tables",
+                        "summary": "Tables organize data in rows and columns:\n- `<table>`: main table container\n- `<tr>`: table row\n- `<th>`: header cell\n- `<td>`: data cell\n\nExample:\n```html\n<table border='1'>\n  <tr>\n    <th>Name</th>\n    <th>Age</th>\n  </tr>\n  <tr>\n    <td>John</td>\n    <td>25</td>\n  </tr>\n</table>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which tag defines a table row?",
+                                "options": [
+                                    "<tr>",
+                                    "<td>",
+                                    "<th>",
+                                    "<table>"
+                                ],
+                                "answer": "<tr>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Table Attributes and Styling",
+                        "summary": "Tables can be styled and enhanced:\n- `border`, `cellpadding`, `cellspacing` attributes\n- CSS for colors, fonts, borders, hover effects\n\nExample:\n```html\n<table style='border:1px solid black;'>\n  <tr><td>Styled Cell</td></tr>\n</table>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute adds spacing inside table cells?",
+                                "options": [
+                                    "cellpadding",
+                                    "border",
+                                    "width",
+                                    "height"
+                                ],
+                                "answer": "cellpadding"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — HTML Forms and Input Elements",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Forms",
+                        "summary": "Forms collect user input:\n- `<form>`: container for inputs\n- `action` attribute: URL where form data is sent\n- `method` attribute: GET or POST\n\nExample:\n```html\n<form action='/submit' method='post'>\n  <input type='text' name='username'>\n  <input type='submit'>\n</form>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which element is used to create a form?",
+                                "options": [
+                                    "<form>",
+                                    "<input>",
+                                    "<textarea>",
+                                    "<button>"
+                                ],
+                                "answer": "<form>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Input Types and Attributes",
+                        "summary": "HTML5 introduces many input types:\n- Text, password, email, number, date, range, color, checkbox, radio, file\n- Attributes: `placeholder`, `required`, `min`, `max`\n\nExample:\n```html\n<input type='email' placeholder='Enter email' required>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which input type validates an email automatically?",
+                                "options": [
+                                    "email",
+                                    "text",
+                                    "password",
+                                    "number"
+                                ],
+                                "answer": "email"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Textareas, Select, and Buttons",
+                        "summary": "Additional form elements:\n- `<textarea>`: multi-line input\n- `<select>` and `<option>`: dropdowns\n- `<button>`: clickable button\n\nExample:\n```html\n<textarea name='message'></textarea>\n<select name='options'>\n  <option>Option 1</option>\n</select>\n<button type='submit'>Send</button>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which tag creates a dropdown menu?",
+                                "options": [
+                                    "<select>",
+                                    "<textarea>",
+                                    "<input>",
+                                    "<button>"
+                                ],
+                                "answer": "<select>"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Semantic HTML5 Elements",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Semantic HTML",
+                        "summary": "Semantic elements describe meaning and structure:\n- Improves accessibility and SEO\n- Examples: `<header>`, `<footer>`, `<article>`, `<section>`, `<aside>`, `<nav>`\n\nExample:\n```html\n<header>\n  <h1>Website Title</h1>\n</header>\n<nav>\n  <a href='/home'>Home</a>\n</nav>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which element represents navigation links?",
+                                "options": [
+                                    "<nav>",
+                                    "<footer>",
+                                    "<section>",
+                                    "<article>"
+                                ],
+                                "answer": "<nav>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Sections, Articles, and Asides",
+                        "summary": "Organize content with semantic tags:\n- `<section>`: thematic grouping\n- `<article>`: independent content piece (blog post)\n- `<aside>`: sidebar or related content\n\nExample:\n```html\n<article>\n  <h2>Blog Post</h2>\n  <p>Content here</p>\n</article>\n<aside>\n  <p>Related info</p>\n</aside>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which tag is suitable for a sidebar?",
+                                "options": [
+                                    "<aside>",
+                                    "<header>",
+                                    "<footer>",
+                                    "<section>"
+                                ],
+                                "answer": "<aside>"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — HTML5 Multimedia & Canvas",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "HTML5 Audio & Video API",
+                        "summary": "Modern browsers support native audio and video playback:\n- `<audio>` and `<video>` tags\n- Attributes: `controls`, `autoplay`, `loop`, `muted`\n- Multiple source formats for browser compatibility\n\nExample:\n```html\n<video width='400' controls>\n  <source src='movie.mp4' type='video/mp4'>\n</video>\n<audio controls>\n  <source src='music.mp3' type='audio/mpeg'>\n</audio>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute shows media controls?",
+                                "options": [
+                                    "controls",
+                                    "autoplay",
+                                    "loop",
+                                    "muted"
+                                ],
+                                "answer": "controls"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Canvas for 2D Graphics",
+                        "summary": "The `<canvas>` element allows drawing graphics dynamically with JavaScript:\n- `getContext('2d')` for 2D rendering\n- Draw shapes, images, and text\n- Example: Draw a rectangle and circle\n```html\n<canvas id='myCanvas' width='400' height='200'></canvas>\n<script>\n  const c = document.getElementById('myCanvas').getContext('2d');\n  c.fillStyle = 'red';\n  c.fillRect(20, 20, 100, 50);\n  c.beginPath();\n  c.arc(150, 75, 50, 0, 2*Math.PI);\n  c.stroke();\n</script>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method draws a filled rectangle on canvas?",
+                                "options": [
+                                    "fillRect()",
+                                    "strokeRect()",
+                                    "beginPath()",
+                                    "arc()"
+                                ],
+                                "answer": "fillRect()"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Meta Tags & SEO Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Understanding Meta Tags",
+                        "summary": "Meta tags provide information about the page:\n- `<meta charset='UTF-8'>` for encoding\n- `<meta name='description' content='...'>` for SEO\n- `<meta name='viewport' content='width=device-width, initial-scale=1.0'>` for responsive design\n\nExample:\n```html\n<head>\n  <meta charset='UTF-8'>\n  <meta name='description' content='Learn HTML from scratch'>\n  <meta name='viewport' content='width=device-width, initial-scale=1.0'>\n</head>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which meta tag sets character encoding?",
+                                "options": [
+                                    "charset",
+                                    "description",
+                                    "viewport",
+                                    "author"
+                                ],
+                                "answer": "charset"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "SEO Best Practices",
+                        "summary": "Improve search engine rankings:\n- Use semantic HTML (`<header>`, `<footer>`, `<article>`)\n- Add descriptive `<title>` and `<meta description>`\n- Use alt attributes for images\n- Proper heading hierarchy (`<h1>` to `<h6>`)\n\nExample:\n```html\n<img src='logo.png' alt='Company Logo'>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute improves SEO for images?",
+                                "options": [
+                                    "alt",
+                                    "src",
+                                    "href",
+                                    "title"
+                                ],
+                                "answer": "alt"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Accessibility with HTML",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "ARIA Attributes and Accessibility",
+                        "summary": "Accessible Rich Internet Applications (ARIA) improves usability for screen readers:\n- `role` defines purpose of elements\n- `aria-label`, `aria-hidden`, `aria-live` provide additional info\n- Example:\n\n```html\n`<button aria-label='Close'>X</button>`\n- Semantic HTML also improves accessibility\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute provides text description for screen readers?",
+                                "options": [
+                                    "aria-label",
+                                    "aria-hidden",
+                                    "role",
+                                    "tabindex"
+                                ],
+                                "answer": "aria-label"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Keyboard Navigation and Focus",
+                        "summary": "Ensure your webpage is navigable by keyboard:\n- `tabindex`controls tab order\n- Focusable elements: links, buttons, inputs\n- Skip links and landmarks improve navigation\n\nExample:\n```html\n<a href='#main' tabindex='1'>Skip to content</a>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute controls tab order for keyboard navigation?",
+                                "options": [
+                                    "tabindex",
+                                    "role",
+                                    "aria-label",
+                                    "alt"
+                                ],
+                                "answer": "tabindex"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — HTML5 Form Validation",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Client-Side Validation with HTML5",
+                        "summary": "HTML5 allows built-in form validation without JavaScript:\n- Attributes: `required`, `pattern`, `min`, `max`, `type=email/number/url` \n- Invalid inputs prevent form submission\n\nExample:\n```html\n<form>\n  <input type='email' placeholder='Enter email' required>\n  <input type='number' min='1' max='100' required>\n  <button type='submit'>Submit</button>\n</form>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute makes a form input mandatory?",
+                                "options": [
+                                    "required",
+                                    "pattern",
+                                    "min",
+                                    "max"
+                                ],
+                                "answer": "required"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Custom Patterns with Regex",
+                        "summary": "The `pattern` attribute enforces specific input formats using regular expressions:\n\nExample:\n```html\n<input type='text' pattern='[A-Za-z]{3,}' title='At least 3 letters'>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute validates input with a regex pattern?",
+                                "options": [
+                                    "pattern",
+                                    "required",
+                                    "minlength",
+                                    "maxlength"
+                                ],
+                                "answer": "pattern"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Drag & Drop and Geolocation APIs",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Drag & Drop API",
+                        "summary": "HTML5 supports drag & drop functionality:\n- Use `draggable='true'` on elements\n- Events: `dragstart`, `dragover`, `drop`\n- Works with JavaScript to move elements dynamically\n\nExample:\n```html\n<div draggable='true' id='drag'>Drag me</div>\n<div id='drop'>Drop here</div>\n<script>\n  const drag = document.getElementById('drag');\n  const drop = document.getElementById('drop');\n  drag.addEventListener('dragstart', e => e.dataTransfer.setData('text', e.target.id));\n  drop.addEventListener('dragover', e => e.preventDefault());\n  drop.addEventListener('drop', e => {\n    const id = e.dataTransfer.getData('text');\n    e.target.appendChild(document.getElementById(id));\n  });\n</script>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute makes an element draggable?",
+                                "options": [
+                                    "draggable",
+                                    "dropzone",
+                                    "contenteditable",
+                                    "tabindex"
+                                ],
+                                "answer": "draggable"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Geolocation API",
+                        "summary": "The Geolocation API fetches the user's location:\n- `navigator.geolocation.getCurrentPosition(success, error)`\n- Returns latitude, longitude, and accuracy\n\nExample:\n```html\n<button onclick='getLocation()'>Get Location</button>\n<script>\nfunction getLocation() {\n  navigator.geolocation.getCurrentPosition(p => alert(`Lat: ${p.coords.latitude}, Lon: ${p.coords.longitude}`));\n}\n</script>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which object provides geolocation information?",
+                                "options": [
+                                    "navigator.geolocation",
+                                    "window.location",
+                                    "document.location",
+                                    "navigator.location"
+                                ],
+                                "answer": "navigator.geolocation"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Microdata & Structured Data",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Microdata",
+                        "summary": "Microdata adds structured information to HTML for SEO:\n- `itemscope` and `itemtype` define the type of item\n- `itemprop` defines properties\n- Search engines use this for rich results\n\nExample:\n```html\n<div itemscope itemtype='http://schema.org/Person'>\n  <span itemprop='name'>John Doe</span>\n  <span itemprop='jobTitle'>Developer</span>\n</div>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute defines a property in Microdata?",
+                                "options": [
+                                    "itemprop",
+                                    "itemscope",
+                                    "itemtype",
+                                    "content"
+                                ],
+                                "answer": "itemprop"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Structured Data for SEO",
+                        "summary": "Structured data improves search engine understanding:\n- Use JSON-LD or Microdata\n- Types: Product, Event, Recipe, Article\n- Helps display rich snippets in search results\n\nExample with JSON-LD:\n```html\n<script type='application/ld+json'>\n{\n  '@context':'http://schema.org',\n  '@type':'Recipe',\n  'name':'Pancakes',\n  'cookTime':'PT20M'\n}\n</script>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Structured data helps search engines by:",
+                                "options": [
+                                    "Understanding page content",
+                                    "Styling CSS",
+                                    "Playing video",
+                                    "Handling input forms"
+                                ],
+                                "answer": "Understanding page content"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Final Project: Build a Complete Website",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Planning the Website",
+                        "summary": "Before coding, plan your website:\n- Define purpose and audience\n- List pages: Home, About, Contact, Blog, etc.\n- Decide structure: header, footer, nav, main sections\n- Include interactive elements: forms, media, tables\n\nExample Plan:\n- Header with logo and nav\n- Home page with welcome message\n- Blog section with articles (semantic `<article>`)\n- Contact form with validation\n- Footer with social links\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which element is suitable for main navigation links?",
+                                "options": [
+                                    "<nav>",
+                                    "<header>",
+                                    "<section>",
+                                    "<aside>"
+                                ],
+                                "answer": "<nav>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Building the Website Structure",
+                        "summary": "Start coding the HTML structure:\n- Use `<!DOCTYPE html>` and `<html>` root\n- Add `<head>` with meta tags, title, and CSS links\n- Structure `<body>` with header, nav, main, footer\n- Use semantic HTML for accessibility\n\nExample:\n```html\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset='UTF-8'>\n  <title>My Website</title>\n</head>\n<body>\n  <header><h1>Website Title</h1></header>\n  <nav><a href='#'>Home</a></nav>\n  <main>\n    <section>Content goes here</section>\n  </main>\n  <footer>Footer info</footer>\n</body>\n</html>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which element represents the main content of a page?",
+                                "options": [
+                                    "<main>",
+                                    "<section>",
+                                    "<article>",
+                                    "<footer>"
+                                ],
+                                "answer": "<main>"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Adding Interactive Features",
+                        "summary": "Enhance your website with forms, tables, media, and canvas:\n- Contact form with validation (`required`, `pattern`)\n- Blog table or schedule with `<table>`\n- Images, audio, video with controls\n- Optional canvas for graphics or charts\n\nExample:\n```html\n<form>\n  <input type='text' required>\n  <input type='submit'>\n</form>\n<canvas id='chart'></canvas>\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which attribute makes a form input mandatory?",
+                                "options": [
+                                    "required",
+                                    "pattern",
+                                    "min",
+                                    "max"
+                                ],
+                                "answer": "required"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Master Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "HTML Master Quiz",
+                        "summary": "This quiz covers **all modules from beginner to advanced**. Test your knowledge of HTML basics, forms, tables, media, semantic elements, APIs, and accessibility.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "HTML stands for:",
+                                "options": [
+                                    "HyperText Markup Language",
+                                    "High-level Text Machine Language",
+                                    "Hyperlinks and Text Mode Language",
+                                    "Home Tool Markup Language"
+                                ],
+                                "answer": "HyperText Markup Language"
+                            },
+                            {
+                                "question": "Which tag represents the main heading?",
+                                "options": [
+                                    "<h1>",
+                                    "<p>",
+                                    "<div>",
+                                    "<span>"
+                                ],
+                                "answer": "<h1>"
+                            },
+                            {
+                                "question": "Which element contains the page content?",
+                                "options": [
+                                    "<body>",
+                                    "<head>",
+                                    "<title>",
+                                    "<html>"
+                                ],
+                                "answer": "<body>"
+                            },
+                            {
+                                "question": "Which attribute specifies a link URL?",
+                                "options": [
+                                    "href",
+                                    "src",
+                                    "alt",
+                                    "title"
+                                ],
+                                "answer": "href"
+                            },
+                            {
+                                "question": "Which tag makes text italic?",
+                                "options": [
+                                    "<em>",
+                                    "<strong>",
+                                    "<b>",
+                                    "<h1>"
+                                ],
+                                "answer": "<em>"
+                            },
+                            {
+                                "question": "Which tag represents a list item?",
+                                "options": [
+                                    "<li>",
+                                    "<ul>",
+                                    "<ol>",
+                                    "<list>"
+                                ],
+                                "answer": "<li>"
+                            },
+                            {
+                                "question": "Which attribute shows media controls?",
+                                "options": [
+                                    "controls",
+                                    "src",
+                                    "alt",
+                                    "href"
+                                ],
+                                "answer": "controls"
+                            },
+                            {
+                                "question": "Which tag defines a table row?",
+                                "options": [
+                                    "<tr>",
+                                    "<td>",
+                                    "<th>",
+                                    "<table>"
+                                ],
+                                "answer": "<tr>"
+                            },
+                            {
+                                "question": "Which attribute adds spacing inside table cells?",
+                                "options": [
+                                    "cellpadding",
+                                    "border",
+                                    "width",
+                                    "height"
+                                ],
+                                "answer": "cellpadding"
+                            },
+                            {
+                                "question": "Which element is used to create a form?",
+                                "options": [
+                                    "<form>",
+                                    "<input>",
+                                    "<textarea>",
+                                    "<button>"
+                                ],
+                                "answer": "<form>"
+                            },
+                            {
+                                "question": "Which input type validates an email automatically?",
+                                "options": [
+                                    "email",
+                                    "text",
+                                    "password",
+                                    "number"
+                                ],
+                                "answer": "email"
+                            },
+                            {
+                                "question": "Which tag creates a dropdown menu?",
+                                "options": [
+                                    "<select>",
+                                    "<textarea>",
+                                    "<input>",
+                                    "<button>"
+                                ],
+                                "answer": "<select>"
+                            },
+                            {
+                                "question": "Which element represents navigation links?",
+                                "options": [
+                                    "<nav>",
+                                    "<footer>",
+                                    "<section>",
+                                    "<article>"
+                                ],
+                                "answer": "<nav>"
+                            },
+                            {
+                                "question": "Which tag is suitable for a sidebar?",
+                                "options": [
+                                    "<aside>",
+                                    "<header>",
+                                    "<footer>",
+                                    "<section>"
+                                ],
+                                "answer": "<aside>"
+                            },
+                            {
+                                "question": "Which method draws a filled rectangle on canvas?",
+                                "options": [
+                                    "fillRect()",
+                                    "strokeRect()",
+                                    "beginPath()",
+                                    "arc()"
+                                ],
+                                "answer": "fillRect()"
+                            },
+                            {
+                                "question": "Which meta tag sets character encoding?",
+                                "options": [
+                                    "charset",
+                                    "description",
+                                    "viewport",
+                                    "author"
+                                ],
+                                "answer": "charset"
+                            },
+                            {
+                                "question": "Which attribute provides text description for screen readers?",
+                                "options": [
+                                    "aria-label",
+                                    "aria-hidden",
+                                    "role",
+                                    "tabindex"
+                                ],
+                                "answer": "aria-label"
+                            },
+                            {
+                                "question": "Which attribute controls tab order for keyboard navigation?",
+                                "options": [
+                                    "tabindex",
+                                    "role",
+                                    "aria-label",
+                                    "alt"
+                                ],
+                                "answer": "tabindex"
+                            },
+                            {
+                                "question": "Which attribute validates input with a regex pattern?",
+                                "options": [
+                                    "pattern",
+                                    "required",
+                                    "minlength",
+                                    "maxlength"
+                                ],
+                                "answer": "pattern"
+                            },
+                            {
+                                "question": "Which object provides geolocation information?",
+                                "options": [
+                                    "navigator.geolocation",
+                                    "window.location",
+                                    "document.location",
+                                    "navigator.location"
+                                ],
+                                "answer": "navigator.geolocation"
+                            },
+                            {
+                                "question": "Which attribute defines a property in Microdata?",
+                                "options": [
+                                    "itemprop",
+                                    "itemscope",
+                                    "itemtype",
+                                    "content"
+                                ],
+                                "answer": "itemprop"
+                            },
+                            {
+                                "question": "Structured data helps search engines by:",
+                                "options": [
+                                    "Understanding page content",
+                                    "Styling CSS",
+                                    "Playing video",
+                                    "Handling input forms"
+                                ],
+                                "answer": "Understanding page content"
+                            },
+                            {
+                                "question": "Which element represents the main content of a page?",
+                                "options": [
+                                    "<main>",
+                                    "<section>",
+                                    "<article>",
+                                    "<footer>"
+                                ],
+                                "answer": "<main>"
+                            },
+                            {
+                                "question": "Which attribute makes a form input mandatory?",
+                                "options": [
+                                    "required",
+                                    "pattern",
+                                    "min",
+                                    "max"
+                                ],
+                                "answer": "required"
+                            },
+                            {
+                                "question": "Which attribute makes an element draggable?",
+                                "options": [
+                                    "draggable",
+                                    "dropzone",
+                                    "contenteditable",
+                                    "tabindex"
+                                ],
+                                "answer": "draggable"
+                            },
+                            {
+                                "question": "Which input type restricts numeric values?",
+                                "options": [
+                                    "number",
+                                    "text",
+                                    "email",
+                                    "password"
+                                ],
+                                "answer": "number"
+                            },
+                            {
+                                "question": "Which semantic element is used for an independent blog post?",
+                                "options": [
+                                    "<article>",
+                                    "<section>",
+                                    "<aside>",
+                                    "<div>"
+                                ],
+                                "answer": "<article>"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

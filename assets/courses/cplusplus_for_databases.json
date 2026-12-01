@@ -1,0 +1,988 @@
+[
+    {
+        "id": "cpp_databases_specialization",
+        "title": "C++ for Databases",
+        "path": "C++ Specialization",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on C++ for Databases.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Database Fundamentals",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Database?",
+                        "summary": "A database is a structured system used to store and manage information electronically. Instead of keeping data in random files or documents, databases organize information in a way that makes it easy to search, update, and analyze.\n\nImagine a large spreadsheet that stores thousands or millions of records. Each row represents an item, and each column represents a property of that item.\n\nExample database uses:\n\nWebsites store user accounts\n\nGames store player progress\n\nOnline stores store products and orders\n\nBanks store transactions\n\nHospitals store patient records\n\nWhy databases are important:\n\nData is organized and structured\n\nData can be searched quickly\n\nMultiple users can access data\n\nData can be updated safely\n\nLarge amounts of information can be handled efficiently\n\nCore concepts:\n\nTable — a structure that holds data (similar to spreadsheet)\n\nRow — a single record in the table\n\nColumn — a specific attribute of data\n\nSchema — structure definition of the database\n\nExample table Users:\n\nID | Name | Email\n\n1 | Alice | alice@email.com\n\n2 | Bob | bob@email.com",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "A database is used to:",
+                                "options": [
+                                    "store structured information",
+                                    "compile programs",
+                                    "draw graphics",
+                                    "run operating system"
+                                ],
+                                "answer": "store structured information"
+                            },
+                            {
+                                "question": "A row represents:",
+                                "options": [
+                                    "one record",
+                                    "many databases",
+                                    "a compiler",
+                                    "a CPU core"
+                                ],
+                                "answer": "one record"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Relational Databases",
+                        "summary": "Relational databases store data in multiple tables that can be connected using relationships. Relationships help organize complex information logically.\n\nExample:\n\n```cpp\nUsers table stores user data\nOrders table stores purchases\n\nEach order belongs to a user.\n\nUsers table:\n\nID | Name\n\n1 | Alice\n\n2 | Bob\n\nOrders table:\n\nOrderID | UserID | Product\n\n101 | 1 | Laptop\n\n102 | 2 | Phone\n\nUserID connects the order to the user.\n\nImportant terms:\n\nPrimary Key — unique identifier for each row\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Primary key must be:",
+                                "options": [
+                                    "unique",
+                                    "random",
+                                    "empty",
+                                    "duplicated"
+                                ],
+                                "answer": "unique"
+                            },
+                            {
+                                "question": "Foreign key connects:",
+                                "options": [
+                                    "tables",
+                                    "loops",
+                                    "functions",
+                                    "variables"
+                                ],
+                                "answer": "tables"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "SQL Basics",
+                        "summary": "SQL (Structured Query Language) is the language used to communicate with relational databases. Using SQL, we can store, retrieve, update, and delete data.\n\nBasic SQL commands:\n\nSELECT — retrieve data\nINSERT — add new data\nUPDATE — modify existing data\nDELETE — remove data\n\nExamples:\n\nSELECT * FROM Users;\n\nReturns all rows from Users table.\n\nINSERT INTO Users(Name) VALUES('Alice');\n\nAdds new user.\n\nUPDATE Users SET Name='Bob' WHERE ID=1;\n\nChanges name.\n\nDELETE FROM Users WHERE ID=2;\n\nRemoves user.\n\nSQL is very important because C++ programs send SQL commands to databases.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "SELECT command is used to:",
+                                "options": [
+                                    "retrieve data",
+                                    "delete database",
+                                    "compile program",
+                                    "create loops"
+                                ],
+                                "answer": "retrieve data"
+                            },
+                            {
+                                "question": "INSERT command:",
+                                "options": [
+                                    "adds data",
+                                    "removes CPU",
+                                    "creates pointer",
+                                    "runs compiler"
+                                ],
+                                "answer": "adds data"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — SQLite with C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is SQLite?",
+                        "summary": "SQLite is a lightweight database engine stored inside a single file. It does not require installation of a server.\n\nAdvantages:\n\nEasy to use\n\nFast\n\nPortable\n\nUsed in mobile apps\n\nUsed in desktop apps\n\nUsed in browsers\n\nExample file:\n\ndata.db\n\nApplication reads and writes directly to this file.\n\nSQLite is great for beginners because setup is simple.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "SQLite stores database in:",
+                                "options": [
+                                    "single file",
+                                    "RAM only",
+                                    "GPU",
+                                    "BIOS"
+                                ],
+                                "answer": "single file"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Connecting SQLite in C++",
+                        "summary": "To use SQLite in C++, we use sqlite3 library.\n\nSteps:\n\nInclude sqlite3 header\n\nOpen database\n\nExecute SQL\n\nClose database\n\nExample code:\n\nsqlite3* db;\nsqlite3_open(\"data.db\", &db);\n\nIf database does not exist, SQLite creates it automatically.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "sqlite3_open does:",
+                                "options": [
+                                    "opens database",
+                                    "deletes pointer",
+                                    "compiles program",
+                                    "creates thread"
+                                ],
+                                "answer": "opens database"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Executing Queries",
+                        "summary": "SQL queries are executed using sqlite3_exec function.\n\nExample:\n\n```cpp\nsqlite3_exec(db, \"CREATE TABLE Users(ID INT, Name TEXT);\", 0,0,0);\n\nThis creates table Users.\n\nQueries allow application to store and retrieve information dynamically.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "sqlite3_exec runs:",
+                                "options": [
+                                    "SQL commands",
+                                    "loops",
+                                    "classes",
+                                    "threads"
+                                ],
+                                "answer": "SQL commands"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — MySQL with C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "MySQL Overview",
+                        "summary": "MySQL is one of the most popular relational database systems used in web development, applications, and enterprise software.\n\nMySQL stores structured data in tables.\n\nUsed by:\n\nWebsites\n\nAPIs\n\nEnterprise software\n\nCloud systems\n\nAdvantages:\n\nFast\n\nReliable\n\nWidely supported",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "MySQL is used for:",
+                                "options": [
+                                    "data storage",
+                                    "drawing images",
+                                    "running GPU",
+                                    "creating hardware"
+                                ],
+                                "answer": "data storage"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Connecting MySQL",
+                        "summary": "MySQL Connector/C++ allows C++ programs to communicate with MySQL databases.\n\nSteps:\n\nInstall connector\n\nProvide credentials\n\nConnect using host, username, password\n\nExample connection parameters:\n\nlocalhost\n\nroot\n\npassword",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Connector enables:",
+                                "options": [
+                                    "communication with database",
+                                    "RAM increase",
+                                    "CPU speed",
+                                    "GPU rendering"
+                                ],
+                                "answer": "communication with database"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Running Queries",
+                        "summary": "Queries executed using prepared statements.\n\nPrepared statements separate SQL logic from user data.\n\nBenefits:\n\nMore secure\n\nPrevents SQL injection\n\nImproves performance",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Prepared statements improve:",
+                                "options": [
+                                    "security",
+                                    "screen brightness",
+                                    "keyboard speed",
+                                    "mouse DPI"
+                                ],
+                                "answer": "security"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — PostgreSQL with C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "PostgreSQL Overview",
+                        "summary": "PostgreSQL is powerful open-source database known for reliability and advanced features.\n\nSupports:\n\nlarge datasets\n\ncomplex queries\n\nhigh performance systems",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "PostgreSQL is:",
+                                "options": [
+                                    "database",
+                                    "compiler",
+                                    "GPU driver",
+                                    "OS"
+                                ],
+                                "answer": "database"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "libpq Library",
+                        "summary": "libpq is official C library used to connect C++ programs to PostgreSQL.\n\nFunctions:\n\nconnect\n\nsend query\n\nreceive results",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "libpq allows:",
+                                "options": [
+                                    "database connection",
+                                    "thread creation",
+                                    "memory allocation",
+                                    "loop execution"
+                                ],
+                                "answer": "database connection"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Executing Commands",
+                        "summary": "Queries are executed using PQexec function.\n\nExample:\n\n```cpp\nPQexec(conn, \"SELECT * FROM Users\");\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "PQexec executes:",
+                                "options": [
+                                    "SQL query",
+                                    "thread",
+                                    "loop",
+                                    "pointer"
+                                ],
+                                "answer": "SQL query"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — ODBC Connectivity",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is ODBC?",
+                        "summary": "ODBC (Open Database Connectivity) is a standard interface that allows programs written in C++ to connect to many different database systems using a unified API.\n\nNormally, each database has its own connection method. ODBC solves this by providing a standard way to communicate with databases such as:\n\nMySQL\nPostgreSQL\nSQL Server\nSQLite\nOracle\n\nWhy ODBC is useful:\n\nYou can switch databases without rewriting major parts of your program\n\nEnterprise software often supports multiple database vendors\n\nCode becomes more portable\n\nImportant components:\n\nDriver — software that communicates with database\n\nDriver Manager — manages multiple drivers\n\nDSN (Data Source Name) — configuration for connection\n\nConnection String — text containing login information\n\nExample connection string:\n\nDSN=CompanyDB;UID=admin;PWD=password",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ODBC provides:",
+                                "options": [
+                                    "standard database interface",
+                                    "graphics engine",
+                                    "CPU driver",
+                                    "network cable"
+                                ],
+                                "answer": "standard database interface"
+                            },
+                            {
+                                "question": "ODBC allows switching:",
+                                "options": [
+                                    "databases",
+                                    "keyboards",
+                                    "monitors",
+                                    "GPU fans"
+                                ],
+                                "answer": "databases"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "ODBC Connection Example",
+                        "summary": "To connect using ODBC in C++:\n\nStep 1 — allocate environment handle\n\nStep 2 — allocate connection handle\n\nStep 3 — connect using SQLDriverConnect\n\nStep 4 — execute SQL queries\n\nExample simplified flow:\n\nSQLAllocHandle\nSQLConnect\nSQLExecDirect\nSQLDisconnect\n\nHandles represent resources used by ODBC.\n\nTypes of handles:\n\nenvironment handle\n\nconnection handle\n\nstatement handle\n\nEach handle helps manage database communication safely.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ODBC uses handles to:",
+                                "options": [
+                                    "manage connections",
+                                    "draw graphics",
+                                    "increase CPU",
+                                    "compile code"
+                                ],
+                                "answer": "manage connections"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Advantages of ODBC",
+                        "summary": "ODBC makes applications flexible because developers do not need to change code significantly when switching database providers.\n\nAdvantages:\n\nSupports many database types\n\nCommon API structure\n\nWidely used in enterprise systems\n\nStable technology\n\nDisadvantages:\n\nExtra layer may slightly reduce performance\n\nConfiguration may be complex for beginners\n\nDespite this, ODBC is still very popular for cross-platform database support.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ODBC is commonly used in:",
+                                "options": [
+                                    "enterprise applications",
+                                    "video cards",
+                                    "BIOS settings",
+                                    "mouse drivers"
+                                ],
+                                "answer": "enterprise applications"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Transactions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Transaction?",
+                        "summary": "A transaction is a group of database operations executed together as one unit of work. Transactions ensure that data remains correct even if errors occur.\n\nExample scenario:\n\nBank transfer between accounts\n\nStep 1 — remove money from account A\n\nStep 2 — add money to account B\n\nIf Step 2 fails, Step 1 must also be undone.\n\nTransactions protect against data corruption.\n\nACID properties:\n\nAtomicity — all operations succeed or fail together\n\nConsistency — database remains valid\n\nIsolation — transactions do not interfere with each other\n\nDurability — completed transactions are saved permanently",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Transaction ensures:",
+                                "options": [
+                                    "data reliability",
+                                    "GPU speed",
+                                    "screen resolution",
+                                    "keyboard layout"
+                                ],
+                                "answer": "data reliability"
+                            },
+                            {
+                                "question": "Atomicity means:",
+                                "options": [
+                                    "all operations succeed or fail together",
+                                    "data stored in atoms",
+                                    "CPU optimization",
+                                    "loop performance"
+                                ],
+                                "answer": "all operations succeed or fail together"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Commit and Rollback",
+                        "summary": "Commit saves all changes made during a transaction.\n\nRollback cancels changes if something goes wrong.\n\nExample:\n\n```cpp\nBEGIN TRANSACTION\nINSERT INTO Users VALUES(1,'Alice')\nCOMMIT\n\nIf error occurs:\n\nROLLBACK\n\nRollback returns database to previous state.\n\nTransactions prevent partial updates.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Commit does:",
+                                "options": [
+                                    "save changes",
+                                    "delete database",
+                                    "increase RAM",
+                                    "compile program"
+                                ],
+                                "answer": "save changes"
+                            },
+                            {
+                                "question": "Rollback does:",
+                                "options": [
+                                    "undo changes",
+                                    "increase CPU speed",
+                                    "draw graphics",
+                                    "install drivers"
+                                ],
+                                "answer": "undo changes"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Isolation Levels",
+                        "summary": "Isolation level determines how visible data changes are between different transactions.\n\nLow isolation may allow faster performance but risks inconsistent data.\n\nHigh isolation ensures strong consistency but may reduce performance.\n\nIsolation levels:\n\nRead Uncommitted — allows reading uncommitted data\n\nRead Committed — reads only committed changes\n\nRepeatable Read — same query returns consistent result\n\nSerializable — highest safety level\n\nSerializable prevents conflicts between transactions.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Highest isolation level:",
+                                "options": [
+                                    "Serializable",
+                                    "Read committed",
+                                    "Read uncommitted",
+                                    "Repeatable read"
+                                ],
+                                "answer": "Serializable"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Query Optimization",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Why Optimize Queries?",
+                        "summary": "Query optimization improves performance when working with large databases.\n\nPoor queries may take seconds or minutes to execute.\n\nOptimized queries can execute in milliseconds.\n\nBenefits:\n\nFaster applications\n\nLower server load\n\nBetter user experience\n\nExample problem:\n\nSearching 1 million rows without index is slow.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Optimization improves:",
+                                "options": [
+                                    "performance",
+                                    "keyboard brightness",
+                                    "screen size",
+                                    "mouse speed"
+                                ],
+                                "answer": "performance"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Indexes",
+                        "summary": "Index is a special structure that allows database to find data faster.\n\nExample without index:\n\nDatabase scans entire table.\n\nExample with index:\n\nDatabase jumps directly to location.\n\nExample SQL:\n\nCREATE INDEX idx_name ON Users(Name);\n\nIndexes greatly improve search performance.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Index improves:",
+                                "options": [
+                                    "search speed",
+                                    "monitor size",
+                                    "GPU power",
+                                    "keyboard layout"
+                                ],
+                                "answer": "search speed"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Query Execution Plans",
+                        "summary": "Execution plan shows how database executes query internally.\n\nDatabase decides:\n\nwhich index to use\n\nwhich join method to use\n\nhow to filter rows\n\nDevelopers analyze execution plans to improve performance.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Execution plan shows:",
+                                "options": [
+                                    "query processing steps",
+                                    "CPU architecture",
+                                    "monitor resolution",
+                                    "keyboard firmware"
+                                ],
+                                "answer": "query processing steps"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — ORM Concepts",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is ORM?",
+                        "summary": "ORM (Object Relational Mapping) allows developers to work with database data using C++ objects instead of writing raw SQL.\n\nExample:\n\n```cpp\nclass User\n{\n int id;\n string name;\n};\n\nORM maps this class to database table.\n\nBenefits:\n\nCleaner code\n\nLess SQL writing\n\nEasier maintenance\n\nImproved readability\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ORM maps:",
+                                "options": [
+                                    "objects to tables",
+                                    "loops to pointers",
+                                    "threads to CPU",
+                                    "RAM to disk"
+                                ],
+                                "answer": "objects to tables"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "ORM Advantages",
+                        "summary": "ORM reduces repetitive code and simplifies database interactions.\n\nAdvantages:\n\nFaster development\n\nReadable code\n\nLess errors\n\nBetter structure\n\nDisadvantages:\n\nLess control over raw SQL\n\nPossible performance overhead",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ORM improves:",
+                                "options": [
+                                    "code structure",
+                                    "monitor resolution",
+                                    "GPU speed",
+                                    "keyboard size"
+                                ],
+                                "answer": "code structure"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Connection Pooling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Connection Pooling Concept",
+                        "summary": "Opening database connections takes time. Connection pooling reuses existing connections instead of creating new ones each time.\n\nBenefits:\n\nFaster performance\n\nReduced overhead\n\nEfficient resource usage\n\nCommon in web servers and enterprise applications.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Pooling reduces:",
+                                "options": [
+                                    "connection creation time",
+                                    "monitor brightness",
+                                    "GPU speed",
+                                    "keyboard clicks"
+                                ],
+                                "answer": "connection creation time"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Pool Implementation",
+                        "summary": "Connection pool stores multiple active connections ready to use.\n\nWhen application needs database access, it borrows connection from pool.\n\nAfter use, connection returns to pool.\n\nPool size can be configured.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Pool manages:",
+                                "options": [
+                                    "connections",
+                                    "threads",
+                                    "loops",
+                                    "variables"
+                                ],
+                                "answer": "connections"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Database Security",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "SQL Injection",
+                        "summary": "SQL Injection is a security vulnerability where attacker inserts malicious SQL code into application input fields.\n\nExample dangerous input:\n\n' OR 1=1 --\n\nThis may bypass login system.\n\nRisks:\n\nData theft\n\nUnauthorized access\n\nDatabase modification",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "SQL injection is:",
+                                "options": [
+                                    "security vulnerability",
+                                    "CPU optimization",
+                                    "GPU driver",
+                                    "RAM upgrade"
+                                ],
+                                "answer": "security vulnerability"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Prepared Statements Security",
+                        "summary": "Prepared statements separate SQL logic from user input, preventing attackers from inserting malicious SQL.\n\nPrepared statements treat input as data, not code.\n\nHighly recommended security practice.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Prepared statements prevent:",
+                                "options": [
+                                    "SQL injection",
+                                    "screen flickering",
+                                    "CPU overheating",
+                                    "mouse lag"
+                                ],
+                                "answer": "SQL injection"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Data Encryption",
+                        "summary": "Encryption converts readable data into unreadable format.\n\nUsed to protect:\n\npasswords\n\ncredit cards\n\npersonal data\n\nExample:\n\n```cpp\nHTTPS encrypts communication.\n\nEncryption ensures only authorized users can read sensitive information.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Encryption protects:",
+                                "options": [
+                                    "sensitive data",
+                                    "monitor size",
+                                    "keyboard color",
+                                    "GPU fans"
+                                ],
+                                "answer": "sensitive data"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": [
+            {
+                "question": "A database is primarily used to:",
+                "options": [
+                    "store structured information",
+                    "draw images",
+                    "compile C++ code",
+                    "run operating system"
+                ],
+                "answer": "store structured information"
+            },
+            {
+                "question": "Which structure organizes data in rows and columns?",
+                "options": [
+                    "Table",
+                    "Pointer",
+                    "Function",
+                    "Thread"
+                ],
+                "answer": "Table"
+            },
+            {
+                "question": "Primary key must be:",
+                "options": [
+                    "unique",
+                    "empty",
+                    "duplicated",
+                    "random"
+                ],
+                "answer": "unique"
+            },
+            {
+                "question": "Foreign key is used to:",
+                "options": [
+                    "connect tables",
+                    "increase RAM",
+                    "compile program",
+                    "create loops"
+                ],
+                "answer": "connect tables"
+            },
+            {
+                "question": "SQL stands for:",
+                "options": [
+                    "Structured Query Language",
+                    "Simple Queue Logic",
+                    "System Quality Layer",
+                    "Standard Question Language"
+                ],
+                "answer": "Structured Query Language"
+            },
+            {
+                "question": "Which SQL command retrieves data?",
+                "options": [
+                    "SELECT",
+                    "DELETE",
+                    "DROP",
+                    "INSERT"
+                ],
+                "answer": "SELECT"
+            },
+            {
+                "question": "Which SQL command adds new data?",
+                "options": [
+                    "INSERT",
+                    "REMOVE",
+                    "GET",
+                    "PUSH"
+                ],
+                "answer": "INSERT"
+            },
+            {
+                "question": "SQLite database is stored as:",
+                "options": [
+                    "single file",
+                    "multiple servers",
+                    "RAM only",
+                    "GPU memory"
+                ],
+                "answer": "single file"
+            },
+            {
+                "question": "Function used to open SQLite database:",
+                "options": [
+                    "sqlite3_open",
+                    "open_db",
+                    "connect_sql",
+                    "db_start"
+                ],
+                "answer": "sqlite3_open"
+            },
+            {
+                "question": "sqlite3_exec is used to:",
+                "options": [
+                    "execute SQL commands",
+                    "compile program",
+                    "draw graphics",
+                    "create threads"
+                ],
+                "answer": "execute SQL commands"
+            },
+            {
+                "question": "MySQL is a:",
+                "options": [
+                    "relational database",
+                    "graphics engine",
+                    "compiler",
+                    "operating system"
+                ],
+                "answer": "relational database"
+            },
+            {
+                "question": "MySQL Connector/C++ allows:",
+                "options": [
+                    "communication with MySQL",
+                    "CPU overclocking",
+                    "GPU rendering",
+                    "thread scheduling"
+                ],
+                "answer": "communication with MySQL"
+            },
+            {
+                "question": "Prepared statements improve:",
+                "options": [
+                    "security",
+                    "monitor resolution",
+                    "keyboard layout",
+                    "GPU speed"
+                ],
+                "answer": "security"
+            },
+            {
+                "question": "PostgreSQL is:",
+                "options": [
+                    "open-source database",
+                    "graphics library",
+                    "CPU driver",
+                    "BIOS tool"
+                ],
+                "answer": "open-source database"
+            },
+            {
+                "question": "libpq library is used to:",
+                "options": [
+                    "connect PostgreSQL",
+                    "draw windows",
+                    "compile code",
+                    "create threads"
+                ],
+                "answer": "connect PostgreSQL"
+            },
+            {
+                "question": "ODBC stands for:",
+                "options": [
+                    "Open Database Connectivity",
+                    "Object Data Binary Code",
+                    "Open Device Base Control",
+                    "Output Data Buffer Class"
+                ],
+                "answer": "Open Database Connectivity"
+            },
+            {
+                "question": "ODBC provides:",
+                "options": [
+                    "standard database interface",
+                    "GPU acceleration",
+                    "RAM upgrade",
+                    "keyboard driver"
+                ],
+                "answer": "standard database interface"
+            },
+            {
+                "question": "Transaction is:",
+                "options": [
+                    "group of database operations",
+                    "loop structure",
+                    "pointer type",
+                    "CPU instruction"
+                ],
+                "answer": "group of database operations"
+            },
+            {
+                "question": "ACID property ensuring all steps succeed or fail together:",
+                "options": [
+                    "Atomicity",
+                    "Isolation",
+                    "Durability",
+                    "Consistency"
+                ],
+                "answer": "Atomicity"
+            },
+            {
+                "question": "Commit operation:",
+                "options": [
+                    "saves changes",
+                    "deletes database",
+                    "creates loop",
+                    "increases RAM"
+                ],
+                "answer": "saves changes"
+            },
+            {
+                "question": "Rollback operation:",
+                "options": [
+                    "undo changes",
+                    "increase CPU",
+                    "install drivers",
+                    "create pointer"
+                ],
+                "answer": "undo changes"
+            },
+            {
+                "question": "Highest isolation level:",
+                "options": [
+                    "Serializable",
+                    "Repeatable read",
+                    "Read committed",
+                    "Read uncommitted"
+                ],
+                "answer": "Serializable"
+            },
+            {
+                "question": "Query optimization improves:",
+                "options": [
+                    "performance",
+                    "monitor size",
+                    "GPU fans",
+                    "keyboard speed"
+                ],
+                "answer": "performance"
+            },
+            {
+                "question": "Index helps database:",
+                "options": [
+                    "find data faster",
+                    "increase RAM",
+                    "draw images",
+                    "run threads"
+                ],
+                "answer": "find data faster"
+            },
+            {
+                "question": "Execution plan shows:",
+                "options": [
+                    "how query runs",
+                    "CPU temperature",
+                    "screen resolution",
+                    "mouse sensitivity"
+                ],
+                "answer": "how query runs"
+            },
+            {
+                "question": "ORM maps:",
+                "options": [
+                    "objects to tables",
+                    "threads to CPU",
+                    "RAM to GPU",
+                    "loops to pointers"
+                ],
+                "answer": "objects to tables"
+            },
+            {
+                "question": "ORM advantage:",
+                "options": [
+                    "cleaner code",
+                    "larger monitor",
+                    "faster keyboard",
+                    "GPU cooling"
+                ],
+                "answer": "cleaner code"
+            },
+            {
+                "question": "Connection pooling improves:",
+                "options": [
+                    "performance",
+                    "screen brightness",
+                    "GPU power",
+                    "keyboard layout"
+                ],
+                "answer": "performance"
+            },
+            {
+                "question": "Connection pool stores:",
+                "options": [
+                    "database connections",
+                    "loops",
+                    "functions",
+                    "variables"
+                ],
+                "answer": "database connections"
+            },
+            {
+                "question": "SQL Injection is:",
+                "options": [
+                    "security vulnerability",
+                    "loop optimization",
+                    "memory feature",
+                    "graphics algorithm"
+                ],
+                "answer": "security vulnerability"
+            },
+            {
+                "question": "Prepared statements protect against:",
+                "options": [
+                    "SQL injection",
+                    "GPU overheating",
+                    "RAM failure",
+                    "monitor flickering"
+                ],
+                "answer": "SQL injection"
+            },
+            {
+                "question": "Encryption is used to:",
+                "options": [
+                    "protect sensitive data",
+                    "increase CPU speed",
+                    "draw UI",
+                    "create pointers"
+                ],
+                "answer": "protect sensitive data"
+            },
+            {
+                "question": "Which is example of relational database?",
+                "options": [
+                    "MySQL",
+                    "Photoshop",
+                    "Chrome",
+                    "Linux kernel"
+                ],
+                "answer": "MySQL"
+            },
+            {
+                "question": "SQL command used to remove data:",
+                "options": [
+                    "DELETE",
+                    "ADD",
+                    "CREATE",
+                    "SELECT"
+                ],
+                "answer": "DELETE"
+            },
+            {
+                "question": "Database schema defines:",
+                "options": [
+                    "structure of database",
+                    "CPU architecture",
+                    "keyboard layout",
+                    "GPU drivers"
+                ],
+                "answer": "structure of database"
+            }
+        ]
+    }
+]

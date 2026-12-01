@@ -1,0 +1,67 @@
+{
+  "id": "proj_python_ml_iris",
+  "title": "Build an AI Iris Flower Classifier",
+  "description": "Enter the world of Artificial Intelligence. Use the Scikit-Learn library to build a machine learning model that can identify flower species based on their physical measurements. This is the 'Hello World' of Data Science.",
+  "category": "Python",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 90,
+  "xpReward": 200,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 8,
+  "iconPath": "assets/icons/Python full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Setting Up the AI Environment",
+      "objective": "Install necessary data science libraries and load the Iris dataset.",
+      "why": "AI requires specialized tools. Libraries like NumPy handle complex math, Pandas manages data tables, and Scikit-Learn provides the 'brains' (the algorithms). The Iris dataset is the world's most famous dataset for teaching AI how to categorize things.",
+      "instruction": "Install libraries using `pip install pandas scikit-learn`. Create `iris_classifier.py` and import the Iris dataset from scikit-learn's built-in collection.",
+      "codeSnippet": "import pandas as pd\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_with_split\n\n# Load the dataset\niris = load_iris()\ndf = pd.DataFrame(iris.data, columns=iris.feature_names)\ndf['species'] = iris.target\n\nprint('Dataset Preview:')\nprint(df.head())\nprint(f'\\nSpecies to predict: {iris.target_names}')",
+      "expectedOutput": "Dataset Preview:\n   sepal length (cm)  sepal width (cm)  ...  species\n0                5.1               3.5  ...        0\n...",
+      "hint": "Pandas DataFrames are like Excel spreadsheets for Python — they make it easy to view and clean your data before feeding it to an AI.",
+      "conceptsTaught": ["Data Science libraries", "Dataset loading", "Pandas DataFrames", "AI terminology"]
+    },
+    {
+      "id": "step_2",
+      "title": "Splitting Data for Training",
+      "objective": "Divide your data into a 'Training Set' and a 'Test Set'.",
+      "why": "How do you know if an AI is actually smart or just memorizing? You keep some data hidden from it during training (the Test Set). Later, you ask the AI to predict results for that hidden data to see how well it learned to generalize.",
+      "instruction": "Separate your features (measurements) from your labels (species). Use `train_test_split` to reserve 20% of the data for testing.",
+      "codeSnippet": "X = iris.data  # Features: length, width\ny = iris.target  # Labels: species type\n\n# Split: 80% for training, 20% for testing\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nprint(f'Training samples: {len(X_train)}')\nprint(f'Testing samples: {len(X_test)}')",
+      "expectedOutput": "Training samples: 120\nTesting samples: 30",
+      "hint": "Setting random_state=42 ensures your 'random' split is the same every time you run the code, making your results reproducible.",
+      "conceptsTaught": ["Training vs Testing", "Feature extraction", "Data splitting", "Reproducibility"]
+    },
+    {
+      "id": "step_3",
+      "title": "Training the AI Model",
+      "objective": "Choose an algorithm and let it 'learn' from your training data.",
+      "why": "The K-Nearest Neighbors (KNN) algorithm is a great starting point for classification. It works by looking at the 'closest' known data points in a multidimensional space to guess the species of a new, unknown flower.",
+      "instruction": "Import the `KNeighborsClassifier`, create an instance of the model, and call the `.fit()` method to start the learning process.",
+      "codeSnippet": "from sklearn.neighbors import KNeighborsClassifier\n\n# Create the AI model\nmodel = KNeighborsClassifier(n_neighbors=3)\n\n# Train the model!\nmodel.fit(X_train, y_train)\n\nprint('Model training complete. The AI is now ready.')",
+      "expectedOutput": "Model training complete. The AI is now ready.",
+      "hint": "The 'K' in KNN stands for how many neighbors the AI looks at. In this case, it checks the 3 closest matches to make its decision.",
+      "conceptsTaught": ["KNN Algorithm", "Model instantiation", "Supervised Learning", "The .fit() method"]
+    },
+    {
+      "id": "step_4",
+      "title": "Evaluating Accuracy",
+      "objective": "Measure how accurate your AI is using the hidden test data.",
+      "why": "Accuracy is the most basic metric for an AI model. An accuracy of 0.95 means the AI correctly identified the species 95% of the time. This tells you if your model is ready for the real world or needs more training.",
+      "instruction": "Use the `.score()` method on your test set to calculate the accuracy percentage.",
+      "codeSnippet": "accuracy = model.score(X_test, y_test)\nprint(f'Model Accuracy: {accuracy * 100:.2f}%')\n\n# Make a real prediction\nsample = [[5.1, 3.5, 1.4, 0.2]] # Measurements of an unknown flower\nprediction = model.predict(sample)\nprint(f'\\nPrediction for sample {sample}: {iris.target_names[prediction[0]]}')",
+      "expectedOutput": "Model Accuracy: 100.00%\nPrediction for sample [[5.1, 3.5, 1.4, 0.2]]: setosa",
+      "hint": "Don't worry if you don't get 100% every time — in real-world messy data, anything above 80% is often considered a great success!",
+      "conceptsTaught": ["Accuracy metrics", "Prediction logic", "Model evaluation", "Inference"]
+    }
+  ],
+  "completionSummary": "You've built your first Artificial Intelligence! You learned how to handle data with Pandas, split data for honest testing, and train a K-Nearest Neighbors classifier. You are now officially a junior data scientist.",
+  "skillsLearned": [
+    "Machine Learning workflow (Load, Split, Train, Test)",
+    "Data manipulation with Pandas",
+    "Understanding classification algorithms (KNN)",
+    "Model evaluation and accuracy metrics",
+    "Artificial Intelligence fundamentals"
+  ],
+  "nextProjectSuggestion": "proj_python_stock_visualizer"
+}

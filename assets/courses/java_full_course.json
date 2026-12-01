@@ -1,0 +1,941 @@
+[
+    {
+        "id": "java_full_course",
+        "title": "Java Full Course",
+        "path": "Java",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on Java Full Course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction & Setup",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Java?",
+                        "summary": "Java is a high-level, object-oriented programming language developed by Sun Microsystems in 1995. It runs on the Java Virtual Machine (JVM), making it platform-independent. Java is widely used in enterprise applications, web development, Android apps, and more.\n\nKey Points:\n- Object-Oriented Programming (OOP) language.\n- Strongly typed and secure.\n- Platform-independent due to JVM.\n\nExample:\n\n```java\nJava can be used to develop desktop apps, mobile apps, and backend server applications.\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Java is platform-independent because it runs on:",
+                                "options": [
+                                    "JVM",
+                                    "Windows",
+                                    "Linux",
+                                    "Python Interpreter"
+                                ],
+                                "answer": "JVM"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Installing Java and IDE Setup",
+                        "summary": "Steps to set up a Java development environment:\n1. Install JDK (Java Development Kit) from Oracle or OpenJDK.\n2. Install an IDE like IntelliJ IDEA, Eclipse, or VS Code with Java extensions.\n3. Configure environment variables:\n   - `JAVA_HOME` to the JDK directory.\n   - Add `bin` directory to `PATH`.\n\nExample:\n\n```java\nOn Windows: Add `C:\\Program Files\\Java\\jdk-XX\\bin` to PATH.\nOn Linux/Mac: export JAVA_HOME=/usr/lib/jvm/java-XX; export PATH=$JAVA_HOME/bin:$PATH\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which kit is needed to compile Java code?",
+                                "options": [
+                                    "JDK",
+                                    "JRE",
+                                    "JVM",
+                                    "Python"
+                                ],
+                                "answer": "JDK"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Hello World Program",
+                        "summary": "Writing your first Java program:\n```java\npublic class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}\n```\nExplanation:\n- `public class HelloWorld` defines a class.\n- `public static void main` is the entry point.\n- `System.out.println` prints text to the console.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method is the entry point of a Java program?",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "run",
+                                    "execute"
+                                ],
+                                "answer": "main"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Java Basics & Data Types",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Variables and Data Types",
+                        "summary": "Variables store data in memory. Java is strongly typed.\n\nPrimitive Data Types:\n- `int` (integer)\n- `double` (decimal)\n- `char` (single character)\n- `boolean` (true/false)\n- `long`, `short`, `byte`, `float`\n\nReference Types:\n- `String`, Arrays, Objects\n\nExample:\n```java\nint age = 25;\ndouble price = 99.99;\nchar grade = 'A';\nboolean isActive = true;\nString name = \"Lucian\";\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which of these is a primitive type?",
+                                "options": [
+                                    "int",
+                                    "String",
+                                    "ArrayList",
+                                    "Object"
+                                ],
+                                "answer": "int"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Operators in Java",
+                        "summary": "Java operators:\n- Arithmetic: `+ - * / %`\n- Assignment: `= += -=`\n- Comparison: `== != > < >= <=`\n- Logical: `&& || !`\n- Increment/Decrement: `++ --`\n\nExample:\n```java\nint a = 5, b = 3;\nSystem.out.println(a + b); // 8\nSystem.out.println(a > b && b > 0); // true\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which operator checks equality in Java?",
+                                "options": [
+                                    "==",
+                                    "=",
+                                    "!=",
+                                    "==="
+                                ],
+                                "answer": "=="
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Type Casting",
+                        "summary": "Convert between data types:\n- Implicit Casting (widening): smaller → larger type\n- Explicit Casting (narrowing): larger → smaller type\n\nExample:\n```java\nint x = 10;\ndouble y = x; // implicit\nint b = (int) 9.78; // explicit\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which casting requires explicit syntax?",
+                                "options": [
+                                    "narrowing",
+                                    "widening",
+                                    "automatic",
+                                    "none"
+                                ],
+                                "answer": "narrowing"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Control Flow",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "If-Else Statements",
+                        "summary": "Conditional execution:\n```java\nint score = 75;\nif(score >= 90) {\n    System.out.println(\"A grade\");\n} else if(score >= 75) {\n    System.out.println(\"B grade\");\n} else {\n    System.out.println(\"C grade\");\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword is used for alternative conditions?",
+                                "options": [
+                                    "else if",
+                                    "elseif",
+                                    "elsif",
+                                    "otherwise"
+                                ],
+                                "answer": "else if"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Switch Statement",
+                        "summary": "Select from multiple choices:\n```java\nint day = 3;\nswitch(day) {\n    case 1: System.out.println(\"Monday\"); break;\n    case 2: System.out.println(\"Tuesday\"); break;\n    case 3: System.out.println(\"Wednesday\"); break;\n    default: System.out.println(\"Invalid day\");\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword provides a default case in switch?",
+                                "options": [
+                                    "default",
+                                    "else",
+                                    "final",
+                                    "otherwise"
+                                ],
+                                "answer": "default"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Loops: for, while, do-while",
+                        "summary": "Loops execute repeated code:\n- `for`: known iterations\n- `while`: condition-checked before loop\n- `do-while`: executes at least once\n\nExample:\n```java\nfor(int i=0;i<5;i++) System.out.println(i);\nint j = 0;\nwhile(j<5){ System.out.println(j); j++; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which loop executes at least once regardless of condition?",
+                                "options": [
+                                    "do-while",
+                                    "while",
+                                    "for",
+                                    "foreach"
+                                ],
+                                "answer": "do-while"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Methods & Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Defining and Calling Methods",
+                        "summary": "Methods are reusable blocks of code that perform a specific task. They help organize your program, avoid repetition, and make code easier to read.\n\nSyntax:\n```java\nreturnType methodName(parameters) {\n    // code here\n}\n```\n\nExample:\n```java\npublic class Calculator {\n    int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        Calculator calc = new Calculator();\n        int result = calc.add(5, 3);\n        System.out.println(result); // 8\n    }\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "How do you call a method from an object?",
+                                "options": [
+                                    "object.methodName()",
+                                    "methodName()",
+                                    "call method()",
+                                    "run method()"
+                                ],
+                                "answer": "object.methodName()"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Method Parameters and Return Types",
+                        "summary": "Methods can accept parameters and return values:\n- **Parameters**: Allow passing data into the method.\n- **Return type**: Specifies what the method outputs. Use `void` if it returns nothing.\n\nExample:\n```java\nint multiply(int x, int y){\n    return x * y;\n}\nint result = multiply(4, 5); // 20\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword specifies what a method returns?",
+                                "options": [
+                                    "return type",
+                                    "void",
+                                    "method",
+                                    "output"
+                                ],
+                                "answer": "return type"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Method Overloading",
+                        "summary": "Multiple methods can have the same name but different parameters. This is called **method overloading**.\n\nExample:\n```java\nint add(int a, int b){ return a+b; }\ndouble add(double a, double b){ return a+b; }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Having multiple methods with same name but different parameters is called?",
+                                "options": [
+                                    "overloading",
+                                    "overriding",
+                                    "hiding",
+                                    "shadowing"
+                                ],
+                                "answer": "overloading"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Arrays & Strings",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arrays in Java",
+                        "summary": "Arrays store multiple values of the same type.\n- **Declaration:** `int[] arr = new int[5];`\n- **Initialization:** `int[] arr = {1,2,3,4,5};`\n- **Access:** `arr[0]` (first element)\n\nExample:\n```java\nint[] numbers = {1,2,3,4};\nfor(int n: numbers) {\n    System.out.println(n);\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "How do you access the first element of an array?",
+                                "options": [
+                                    "arr[0]",
+                                    "arr[1]",
+                                    "arr.first",
+                                    "arr.get(0)"
+                                ],
+                                "answer": "arr[0]"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "String Manipulation",
+                        "summary": "Strings are objects in Java:\n- Concatenate with `+` operator.\n- `length()` returns the number of characters.\n- Common methods: `substring()`, `charAt()`, `toUpperCase()`, `toLowerCase()`, `replace()`\n\nExample:\n```java\nString name = \"Lucian\";\nSystem.out.println(name.toUpperCase()); // LUCIAN\nSystem.out.println(name.charAt(0)); // L\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method returns the number of characters in a string?",
+                                "options": [
+                                    "length()",
+                                    "size()",
+                                    "count()",
+                                    "getLength()"
+                                ],
+                                "answer": "length()"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Object-Oriented Programming (OOP) Basics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Classes and Objects",
+                        "summary": "Classes are blueprints for objects. Objects are instances of classes.\n- **Fields:** variables that hold object data.\n- **Methods:** behaviors of the object.\n\nExample:\n```java\nclass Car {\n    String color;\n    void drive() {\n        System.out.println(\"Driving\");\n    }\n}\nCar myCar = new Car();\nmyCar.color = \"Red\";\nmyCar.drive();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "What is an instance of a class called?",
+                                "options": [
+                                    "object",
+                                    "class",
+                                    "method",
+                                    "variable"
+                                ],
+                                "answer": "object"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Constructors",
+                        "summary": "Constructors initialize objects. They have the same name as the class and can be overloaded.\n\nExample:\n```java\nclass Car {\n    String color;\n    Car(String c){\n        color = c;\n    }\n}\nCar myCar = new Car(\"Blue\");\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method initializes an object automatically?",
+                                "options": [
+                                    "constructor",
+                                    "method",
+                                    "initializer",
+                                    "setter"
+                                ],
+                                "answer": "constructor"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Encapsulation",
+                        "summary": "Encapsulation hides internal state using private fields and public getters/setters.\n\nExample:\n```java\nclass Person {\n    private String name;\n    public void setName(String n){ name = n; }\n    public String getName(){ return name; }\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which access modifier is commonly used for encapsulation?",
+                                "options": [
+                                    "private",
+                                    "public",
+                                    "protected",
+                                    "default"
+                                ],
+                                "answer": "private"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Advanced Object-Oriented Programming",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Inheritance",
+                        "summary": "Inheritance allows a class to acquire properties and methods of another class.\n- **Superclass (Parent):** Provides common behavior.\n- **Subclass (Child):** Inherits and can add or override behavior.\n\nExample:\n```java\nclass Animal {\n    void eat() { System.out.println(\"Eating\"); }\n}\nclass Dog extends Animal {\n    void bark() { System.out.println(\"Barking\"); }\n}\nDog d = new Dog();\nd.eat(); // Inherited method\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword is used for inheritance?",
+                                "options": [
+                                    "extends",
+                                    "implements",
+                                    "inherits",
+                                    "super"
+                                ],
+                                "answer": "extends"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Polymorphism",
+                        "summary": "Polymorphism means 'many forms'.\n- **Compile-time (Method Overloading)**: Same method name, different parameters.\n- **Run-time (Method Overriding)**: Subclass provides a specific implementation.\n\nExample:\n```java\nclass Animal { void sound() { System.out.println(\"Some sound\"); } }\nclass Dog extends Animal { void sound() { System.out.println(\"Bark\"); } }\nAnimal a = new Dog();\na.sound(); // Bark\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which polymorphism occurs at runtime?",
+                                "options": [
+                                    "Method overriding",
+                                    "Method overloading",
+                                    "Constructor overloading",
+                                    "Operator overloading"
+                                ],
+                                "answer": "Method overriding"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Abstraction & Interfaces",
+                        "summary": "Abstraction hides implementation details. Achieved with **abstract classes** and **interfaces**.\n\n- **Abstract Class:** Can have both abstract and concrete methods.\n- **Interface:** Defines a contract, classes must implement all methods.\n\nExample:\n```java\nabstract class Shape { abstract void draw(); }\nclass Circle extends Shape { void draw() { System.out.println(\"Circle\"); } }\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword is used to define an abstract class?",
+                                "options": [
+                                    "abstract",
+                                    "interface",
+                                    "implements",
+                                    "extends"
+                                ],
+                                "answer": "abstract"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Exception Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Try-Catch-Finally",
+                        "summary": "Exception handling manages runtime errors to prevent program crashes.\n\n- **try:** Code that may cause an exception.\n- **catch:** Handle the exception.\n- **finally:** Optional, executes regardless.\n\nExample:\n```java\ntry {\n    int result = 10 / 0;\n} catch(ArithmeticException e) {\n    System.out.println(\"Cannot divide by zero\");\n} finally {\n    System.out.println(\"Execution complete\");\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which block executes regardless of exception?",
+                                "options": [
+                                    "finally",
+                                    "catch",
+                                    "try",
+                                    "throw"
+                                ],
+                                "answer": "finally"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Throwing Exceptions",
+                        "summary": "You can throw exceptions manually using `throw`.\n\nExample:\n```java\nvoid checkAge(int age) {\n    if(age < 18) throw new IllegalArgumentException(\"Age must be 18+\");\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword is used to manually throw an exception?",
+                                "options": [
+                                    "throw",
+                                    "throws",
+                                    "try",
+                                    "catch"
+                                ],
+                                "answer": "throw"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Collections & Generics",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Java Collections Framework",
+                        "summary": "Collections store and manipulate groups of objects.\n\n- **List:** Ordered, allows duplicates (ArrayList, LinkedList)\n- **Set:** Unordered, no duplicates (HashSet, TreeSet)\n- **Map:** Key-value pairs (HashMap, TreeMap)\n\nExample:\n```java\nArrayList<String> names = new ArrayList<>();\nnames.add(\"Lucian\");\nnames.add(\"Alice\");\nSystem.out.println(names.get(0)); // Lucian\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which collection does not allow duplicates?",
+                                "options": [
+                                    "Set",
+                                    "List",
+                                    "Map",
+                                    "ArrayList"
+                                ],
+                                "answer": "Set"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Generics",
+                        "summary": "Generics allow classes/methods to operate on objects of any type safely.\n\nExample:\n```java\nArrayList<Integer> numbers = new ArrayList<>();\nnumbers.add(10);\n// numbers.add(\"Hello\"); // Error\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Generics help to ensure:",
+                                "options": [
+                                    "Type safety",
+                                    "Faster execution",
+                                    "Memory optimization",
+                                    "Inheritance"
+                                ],
+                                "answer": "Type safety"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — File Input/Output",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Reading Files",
+                        "summary": "Java provides classes to read files:\n- `FileReader` and `BufferedReader` for text files.\n\nExample:\n```java\nimport java.io.*;\n\nBufferedReader reader = new BufferedReader(new FileReader(\"data.txt\"));\nString line;\nwhile((line = reader.readLine()) != null){\n    System.out.println(line);\n}\nreader.close();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which class is commonly used to read text files line by line?",
+                                "options": [
+                                    "BufferedReader",
+                                    "FileWriter",
+                                    "Scanner",
+                                    "PrintWriter"
+                                ],
+                                "answer": "BufferedReader"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Writing Files",
+                        "summary": "Java provides `FileWriter` and `BufferedWriter` to write text files.\n\nExample:\n```java\nimport java.io.*;\n\nBufferedWriter writer = new BufferedWriter(new FileWriter(\"output.txt\"));\nwriter.write(\"Hello, World!\");\nwriter.newLine();\nwriter.close();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which class is commonly used to write text files efficiently?",
+                                "options": [
+                                    "BufferedWriter",
+                                    "FileReader",
+                                    "Scanner",
+                                    "BufferedReader"
+                                ],
+                                "answer": "BufferedWriter"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Multithreading & Concurrency",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating Threads",
+                        "summary": "Threads allow concurrent execution. Two ways to create a thread:\n1. Extend `Thread`class.\n2. Implement `Runnable` interface.\n\nExample:\n```java\nclass MyThread extends Thread {\n    public void run() {\n        System.out.println(\"Thread is running\");\n    }\n}\nMyThread t = new MyThread();\nt.start();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method starts a thread's execution?",
+                                "options": [
+                                    "start()",
+                                    "run()",
+                                    "execute()",
+                                    "init()"
+                                ],
+                                "answer": "start()"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Synchronization",
+                        "summary": "Synchronization ensures that only one thread can access critical code at a time.\n\nExample:\n```java\nclass Counter {\n    int count = 0;\n    synchronized void increment(){ count++; }\n}\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which keyword ensures thread-safe access to a method?",
+                                "options": [
+                                    "synchronized",
+                                    "volatile",
+                                    "static",
+                                    "transient"
+                                ],
+                                "answer": "synchronized"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Lambda Expressions & Functional Interfaces",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Lambda Expressions",
+                        "summary": "Lambda expressions provide a concise way to represent a method as an object.\n\nExample:\n```java\n// Traditional approach\nRunnable r1 = new Runnable() { public void run(){ System.out.println(\"Hello\"); } };\n// Lambda approach\nRunnable r2 = () -> System.out.println(\"Hello\");\nr2.run();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Lambda expressions are used to implement:",
+                                "options": [
+                                    "Functional Interfaces",
+                                    "Classes",
+                                    "Threads",
+                                    "Arrays"
+                                ],
+                                "answer": "Functional Interfaces"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Functional Interfaces",
+                        "summary": "A functional interface has exactly one abstract method. Examples: `Runnable`, `Callable`, `Comparator`.\n\nExample:\n```java\ninterface MyFunc { void execute(); }\nMyFunc f = () -> System.out.println(\"Executing\");\nf.execute();\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "How many abstract methods does a functional interface have?",
+                                "options": [
+                                    "One",
+                                    "Two",
+                                    "None",
+                                    "Multiple"
+                                ],
+                                "answer": "One"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Streams API",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Introduction to Streams",
+                        "summary": "Streams allow processing collections of objects in a functional style.\n\nExample:\n```java\nimport java.util.*;\nList<Integer> numbers = Arrays.asList(1,2,3,4,5);\nnumbers.stream().filter(n -> n%2==0).forEach(System.out::println);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method creates a stream from a collection?",
+                                "options": [
+                                    "stream()",
+                                    "filter()",
+                                    "map()",
+                                    "collect()"
+                                ],
+                                "answer": "stream()"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Common Stream Operations",
+                        "summary": "Streams support operations like:\n- `filter()`: keep elements meeting a condition\n- `map()`: transform elements\n- `forEach()`: iterate\n- `collect()`: gather results into a collection\n\nExample:\n```java\nList<String> names = Arrays.asList(\"Lucian\", \"Alice\", \"Bob\");\nnames.stream().map(String::toUpperCase).forEach(System.out::println);\n```",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which stream operation transforms elements?",
+                                "options": [
+                                    "map()",
+                                    "filter()",
+                                    "forEach()",
+                                    "collect()"
+                                ],
+                                "answer": "map()"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Java Final Master Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Comprehensive Quiz",
+                        "summary": "Final quiz covering all modules from beginner to advanced concepts.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which method is the entry point in Java?",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "run",
+                                    "execute"
+                                ],
+                                "answer": "main"
+                            },
+                            {
+                                "question": "Which keyword is used for inheritance?",
+                                "options": [
+                                    "extends",
+                                    "implements",
+                                    "super",
+                                    "inherits"
+                                ],
+                                "answer": "extends"
+                            },
+                            {
+                                "question": "Which type does not allow duplicates?",
+                                "options": [
+                                    "Set",
+                                    "List",
+                                    "Map",
+                                    "ArrayList"
+                                ],
+                                "answer": "Set"
+                            },
+                            {
+                                "question": "What keyword is used to handle exceptions?",
+                                "options": [
+                                    "try",
+                                    "catch",
+                                    "throw",
+                                    "finally"
+                                ],
+                                "answer": "try"
+                            },
+                            {
+                                "question": "Which operator checks equality?",
+                                "options": [
+                                    "==",
+                                    "=",
+                                    "!=",
+                                    "==="
+                                ],
+                                "answer": "=="
+                            },
+                            {
+                                "question": "Which loop executes at least once?",
+                                "options": [
+                                    "do-while",
+                                    "while",
+                                    "for",
+                                    "foreach"
+                                ],
+                                "answer": "do-while"
+                            },
+                            {
+                                "question": "How do you call a method from an object?",
+                                "options": [
+                                    "object.methodName()",
+                                    "methodName()",
+                                    "call method()",
+                                    "run method()"
+                                ],
+                                "answer": "object.methodName()"
+                            },
+                            {
+                                "question": "Which method returns number of characters in a String?",
+                                "options": [
+                                    "length()",
+                                    "size()",
+                                    "count()",
+                                    "getLength()"
+                                ],
+                                "answer": "length()"
+                            },
+                            {
+                                "question": "Which keyword is used to define an abstract class?",
+                                "options": [
+                                    "abstract",
+                                    "interface",
+                                    "implements",
+                                    "extends"
+                                ],
+                                "answer": "abstract"
+                            },
+                            {
+                                "question": "How many abstract methods does a functional interface have?",
+                                "options": [
+                                    "One",
+                                    "Two",
+                                    "None",
+                                    "Multiple"
+                                ],
+                                "answer": "One"
+                            },
+                            {
+                                "question": "Which class is used for reading text files line by line?",
+                                "options": [
+                                    "BufferedReader",
+                                    "FileWriter",
+                                    "Scanner",
+                                    "PrintWriter"
+                                ],
+                                "answer": "BufferedReader"
+                            },
+                            {
+                                "question": "Which keyword ensures thread-safe access to a method?",
+                                "options": [
+                                    "synchronized",
+                                    "volatile",
+                                    "static",
+                                    "transient"
+                                ],
+                                "answer": "synchronized"
+                            },
+                            {
+                                "question": "Which stream operation transforms elements?",
+                                "options": [
+                                    "map()",
+                                    "filter()",
+                                    "forEach()",
+                                    "collect()"
+                                ],
+                                "answer": "map()"
+                            },
+                            {
+                                "question": "Which casting requires explicit syntax?",
+                                "options": [
+                                    "narrowing",
+                                    "widening",
+                                    "automatic",
+                                    "none"
+                                ],
+                                "answer": "narrowing"
+                            },
+                            {
+                                "question": "What is an instance of a class called?",
+                                "options": [
+                                    "object",
+                                    "class",
+                                    "method",
+                                    "variable"
+                                ],
+                                "answer": "object"
+                            },
+                            {
+                                "question": "Which block executes regardless of exception?",
+                                "options": [
+                                    "finally",
+                                    "catch",
+                                    "try",
+                                    "throw"
+                                ],
+                                "answer": "finally"
+                            },
+                            {
+                                "question": "Having multiple methods with the same name but different parameters is called?",
+                                "options": [
+                                    "overloading",
+                                    "overriding",
+                                    "hiding",
+                                    "shadowing"
+                                ],
+                                "answer": "overloading"
+                            },
+                            {
+                                "question": "Which keyword is used to manually throw an exception?",
+                                "options": [
+                                    "throw",
+                                    "throws",
+                                    "try",
+                                    "catch"
+                                ],
+                                "answer": "throw"
+                            },
+                            {
+                                "question": "Which method starts a thread's execution?",
+                                "options": [
+                                    "start()",
+                                    "run()",
+                                    "execute()",
+                                    "init()"
+                                ],
+                                "answer": "start()"
+                            },
+                            {
+                                "question": "Generics help to ensure:",
+                                "options": [
+                                    "Type safety",
+                                    "Faster execution",
+                                    "Memory optimization",
+                                    "Inheritance"
+                                ],
+                                "answer": "Type safety"
+                            },
+                            {
+                                "question": "Which keyword provides a default case in switch?",
+                                "options": [
+                                    "default",
+                                    "else",
+                                    "final",
+                                    "otherwise"
+                                ],
+                                "answer": "default"
+                            },
+                            {
+                                "question": "Which access modifier is commonly used for encapsulation?",
+                                "options": [
+                                    "private",
+                                    "public",
+                                    "protected",
+                                    "default"
+                                ],
+                                "answer": "private"
+                            },
+                            {
+                                "question": "Which polymorphism occurs at runtime?",
+                                "options": [
+                                    "Method overriding",
+                                    "Method overloading",
+                                    "Constructor overloading",
+                                    "Operator overloading"
+                                ],
+                                "answer": "Method overriding"
+                            },
+                            {
+                                "question": "Which keyword specifies what a method returns?",
+                                "options": [
+                                    "return type",
+                                    "void",
+                                    "method",
+                                    "output"
+                                ],
+                                "answer": "return type"
+                            },
+                            {
+                                "question": "Which collection stores key-value pairs?",
+                                "options": [
+                                    "Map",
+                                    "List",
+                                    "Set",
+                                    "ArrayList"
+                                ],
+                                "answer": "Map"
+                            },
+                            {
+                                "question": "Which class is used to write text files efficiently?",
+                                "options": [
+                                    "BufferedWriter",
+                                    "FileReader",
+                                    "Scanner",
+                                    "BufferedReader"
+                                ],
+                                "answer": "BufferedWriter"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

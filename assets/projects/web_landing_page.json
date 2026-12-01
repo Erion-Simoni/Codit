@@ -1,0 +1,78 @@
+{
+  "id": "proj_web_landing_page",
+  "title": "Build a Responsive Product Landing Page",
+  "description": "Create a high-converting, professional landing page using modern CSS techniques like Flexbox, Grid, and Media Queries. This is the most common project for freelance web developers.",
+  "category": "Web Development",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 60,
+  "xpReward": 100,
+  "prerequisiteCourseId": "html_css_full_course",
+  "prerequisiteModuleIndex": 3,
+  "iconPath": "assets/icons/Html full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Semantic HTML Skeleton",
+      "objective": "Build the structural foundation of the page using meaningful HTML5 tags.",
+      "why": "Search engines and screen readers rely on semantic tags like <header>, <main>, <section>, and <footer> to understand your content. Writing semantic HTML is a key difference between a beginner and a professional developer.",
+      "instruction": "Create an `index.html` file. Use HTML5 semantic elements to define the major parts of your landing page: a navigation bar, a hero section, features section, and a footer.",
+      "codeSnippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>SaaS Product - Launch Faster</title>\n</head>\n<body>\n    <header>\n        <nav>...</nav>\n    </header>\n    <main>\n        <section id=\"hero\">...</section>\n        <section id=\"features\">...</section>\n    </main>\n    <footer>...</footer>\n</body>\n</html>",
+      "expectedOutput": "A blank page with a proper title in the browser tab.",
+      "hint": "The <meta name=\"viewport\"> tag is critical — without it, your 'responsive' design will look tiny and broken on actual mobile phones.",
+      "conceptsTaught": ["Semantic HTML5", "Viewport meta tag", "Document structure", "SEO basics"]
+    },
+    {
+      "id": "step_2",
+      "title": "Modern Navigation with Flexbox",
+      "objective": "Create a responsive navigation bar that looks great on any screen size.",
+      "why": "Flexbox is the go-to tool for 1-dimensional layouts like navbars. It allows you to align items perfectly and distribute space between them automatically, which was incredibly difficult to do in the old days of web development.",
+      "instruction": "Create a `style.css` file. Use `display: flex` on your <nav> element. Use `justify-content: space-between` to push the logo to the left and links to the right. Add some padding and hover effects.",
+      "codeSnippet": "nav {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding: 1rem 5%;\n    background: #fff;\n    box-shadow: 0 2px 10px rgba(0,0,0,0.1);\n}\n\n.nav-links {\n    display: flex;\n    list-style: none;\n    gap: 2rem;\n}\n\n.nav-links a {\n    text-decoration: none;\n    color: #333;\n    font-weight: 500;\n    transition: color 0.3s;\n}\n\n.nav-links a:hover {\n    color: #3b82f6;\n}",
+      "expectedOutput": "A clean navbar with a logo on the left and interactive links on the right.",
+      "hint": "The 'gap' property is a modern way to add space between flex items without using messy margins on every child.",
+      "conceptsTaught": ["Flexbox basics", "Alignment", "Box shadows", "CSS transitions"]
+    },
+    {
+      "id": "step_3",
+      "title": "High-Impact Hero Section",
+      "objective": "Design the 'above-the-fold' section that grabs user attention immediately.",
+      "why": "Users decide to stay or leave in less than 3 seconds. The hero section must be visually stunning and have a clear Call to Action (CTA). This is where you use bold typography and high-contrast buttons.",
+      "instruction": "Style the `#hero` section. Use a large font size for the <h1>, a descriptive paragraph, and a prominent 'Get Started' button with a gradient background.",
+      "codeSnippet": "#hero {\n    padding: 100px 5%;\n    text-align: center;\n    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);\n}\n\n#hero h1 {\n    font-size: 3.5rem;\n    color: #1e293b;\n    margin-bottom: 1.5rem;\n}\n\n.cta-btn {\n    display: inline-block;\n    padding: 1rem 2.5rem;\n    background: #3b82f6;\n    color: white;\n    border-radius: 50px;\n    font-weight: bold;\n    text-decoration: none;\n    transition: transform 0.2s;\n}\n\n.cta-btn:hover {\n    transform: scale(1.05);",
+      "expectedOutput": "A large, professional hero section with a centered title and an inviting button.",
+      "hint": "Linear gradients add depth and a 'premium' feel to backgrounds that flat colors can't achieve.",
+      "conceptsTaught": ["Typography", "Gradients", "Buttons", "Hover animations"]
+    },
+    {
+      "id": "step_4",
+      "title": "Feature Cards with CSS Grid",
+      "objective": "Display product benefits in a clean, multi-column grid layout.",
+      "why": "While Flexbox is for rows or columns, CSS Grid is for 2-dimensional layouts. It's the most powerful tool for creating card layouts that automatically rearrange themselves as the screen shrinks.",
+      "instruction": "Use `display: grid` for your features container. Define columns using the `repeat()` and `minmax()` functions to make them automatically responsive without many media queries.",
+      "codeSnippet": ".features-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n    gap: 2rem;\n    padding: 50px 0;\n}\n\n.card {\n    padding: 2rem;\n    background: white;\n    border-radius: 12px;\n    border: 1px solid #e2e8f0;\n    transition: box-shadow 0.3s;\n}\n\n.card:hover {\n    box-shadow: 0 10px 25px rgba(0,0,0,0.05);\n}",
+      "expectedOutput": "A row of cards that wraps into multiple rows on smaller screens.",
+      "hint": "'auto-fit' and 'minmax' are the secret sauce for 'no-media-query' responsiveness. They tell the browser: 'fit as many cards as you can, provided they are at least 300px wide.'",
+      "conceptsTaught": ["CSS Grid", "Card layouts", "Responsive without media queries", "Box model"]
+    },
+    {
+      "id": "step_5",
+      "title": "Mobile-First Media Queries",
+      "objective": "Finalize the responsiveness so the page looks perfect on iPhones and Androids.",
+      "why": "Over 60% of web traffic is mobile. Professionals build 'mobile-first', meaning they write styles for small screens first and then use Media Queries to add complexity as the screen gets wider.",
+      "instruction": "Add a `@media` query for screens smaller than 768px. You might want to stack the navbar links vertically or reduce the large font sizes for mobile comfort.",
+      "codeSnippet": "@media (max-width: 768px) {\n    #hero h1 {\n        font-size: 2.5rem;\n    }\n    \n    .nav-links {\n        display: none; /* In a real app, you'd add a hamburger menu */\n    }\n    \n    nav {\n        justify-content: center;\n    }\n}",
+      "expectedOutput": "The page remains readable and usable when you resize the browser window to a phone size.",
+      "hint": "Always test your site using the 'Inspect' tool in Chrome (F12) and toggling the device toolbar to see how it looks on specific phone models.",
+      "conceptsTaught": ["Media Queries", "Mobile-first design", "Breakpoints", "Browser dev tools"]
+    }
+  ],
+  "completionSummary": "Congratulations! You've built a professional, responsive landing page. You mastered the 'Big Three' of modern CSS: Flexbox, Grid, and Media Queries. These skills form the backbone of almost everything you'll build as a front-end developer.",
+  "skillsLearned": [
+    "Semantic HTML5 for SEO and accessibility",
+    "Flexbox for 1D navigation layouts",
+    "CSS Grid for 2D responsive card layouts",
+    "Advanced CSS properties like gradients and transitions",
+    "Responsive design with mobile-first media queries"
+  ],
+  "nextProjectSuggestion": "proj_web_weather_dashboard"
+}

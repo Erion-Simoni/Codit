@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_python_sniffer",
+  "title": "Build a Network Packet Sniffer",
+  "description": "Go deep into the network layer. Build a tool that captures raw data packets passing through your network card, parses their headers, and displays the details of IP, TCP, and UDP traffic. This is the foundation of network debugging and cybersecurity.",
+  "category": "Systems & Languages",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 90,
+  "xpReward": 200,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 7,
+  "iconPath": "assets/icons/it_advanced_icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Opening a Raw Socket",
+      "objective": "Create a socket that can capture raw network traffic instead of just connecting to a specific server.",
+      "why": "Standard sockets connect to an IP and Port to send data. A 'Raw Socket' listens to everything coming through the network interface, regardless of the destination. This is how tools like Wireshark work. In Windows/Linux, this requires Administrator/Root privileges because it's a powerful and sensitive operation.",
+      "instruction": "Create `sniffer.py`. Import the `socket` and `struct` modules. Define a raw socket and set it to capture all traffic (using `socket.AF_INET` and `socket.SOCK_RAW`).",
+      "codeSnippet": "import socket\nimport struct\n\ndef main():\n    # Create a raw socket (requires admin privileges)\n    conn = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_IP)\n    \n    # Bind to your local IP address\n    # (Replace '192.168.1.1' with your actual local IP)\n    conn.bind(('192.168.1.1', 0))\n    \n    # Include IP headers in the capture\n    conn.setsockopt(socket.IPPROTO_IP, socket.IP_HDRINCL, 1)\n    \n    print('Sniffer started... Listening for packets.')\n    \n    while True:\n        raw_data, addr = conn.recvfrom(65535)\n        print(f'Captured packet from {addr}')",
+      "expectedOutput": "Sniffer started... Listening for packets.\nCaptured packet from ('192.168.1.1', 0)",
+      "hint": "On Windows, you also need to enable 'Promiscuous Mode' using `conn.ioctl(socket.SIO_RCVALL, socket.RCVALL_ON)` to see all traffic.",
+      "conceptsTaught": ["Raw Sockets", "Network interfaces", "Address families (AF_INET)", "Promiscuous mode"]
+    },
+    {
+      "id": "step_2",
+      "title": "Unpacking the IP Header",
+      "objective": "Use the 'struct' module to parse the raw bytes of the IP header into readable fields.",
+      "why": "Network packets are just a stream of bytes. To understand them, you need to know which bytes represent the Version, the TTL (Time to Live), the Protocol (TCP/UDP), and the Source/Destination IPs. This is called 'binary parsing' or 'unpacking'.",
+      "instruction": "The IP header is the first 20 bytes. Use `struct.unpack` with the format string `!BBHHHBBH4s4s` to extract the fields. Convert the binary IP addresses into readable strings.",
+      "codeSnippet": "def parse_ip_header(raw_data):\n    # Extract the first 20 bytes (IP header)\n    ip_header = raw_data[:20]\n    iph = struct.unpack('!BBHHHBBH4s4s', ip_header)\n\n    version_ihl = iph[0]\n    version = version_ihl >> 4\n    ihl = version_ihl & 0xF\n    protocol = iph[6]\n    s_addr = socket.inet_ntoa(iph[8])\n    d_addr = socket.inet_ntoa(iph[9])\n\n    return version, ihl, protocol, s_addr, d_addr",
+      "expectedOutput": "Version: 4, Protocol: 6 (TCP), Source: 192.168.1.5, Dest: 8.8.8.8",
+      "hint": "The '!' in the format string tells Python to use 'Network Byte Order' (Big-Endian), which is how all networking equipment sends numbers over the wire.",
+      "conceptsTaught": ["Binary parsing (struct)", "Network Byte Order", "IP Header structure", "Bitwise operations"]
+    },
+    {
+      "id": "step_3",
+      "title": "Identifying Protocols (TCP/UDP/ICMP)",
+      "objective": "Determine what kind of traffic is inside the IP packet.",
+      "why": "The IP header has a 'Protocol' field. A value of 6 means it's carrying a TCP packet (web traffic, email), 17 means UDP (streaming, gaming), and 1 means ICMP (ping). By identifying the protocol, your sniffer can know which parser to use next.",
+      "instruction": "Create a conditional block that checks the protocol number and prints a human-readable name for the most common ones.",
+      "codeSnippet": "def get_protocol_name(proto_num):\n    protocols = {1: 'ICMP', 6: 'TCP', 17: 'UDP'}\n    return protocols.get(proto_num, 'OTHER')\n\n# Inside your loop:\nversion, ihl, protocol, src, dest = parse_ip_header(raw_data)\nprint(f'[{get_protocol_name(protocol)}] {src} -> {dest}')",
+      "expectedOutput": "[TCP] 192.168.1.1 -> 142.250.190.46\n[UDP] 192.168.1.1 -> 8.8.8.8",
+      "hint": "The most common protocol you'll see is 6 (TCP), which handles almost all web browsing (HTTP/HTTPS) and data transfers.",
+      "conceptsTaught": ["Network protocols", "Protocol numbers", "Mapping data", "Traffic analysis"]
+    },
+    {
+      "id": "step_4",
+      "title": "Displaying Payload Data",
+      "objective": "Extract and display the actual message or data (the payload) being sent.",
+      "why": "The 'Payload' is the actual data being sent after all the headers are stripped away. In unencrypted traffic (like old HTTP or Telnet), you can see exactly what the user is typing or viewing. This is why HTTPS and encryption are so important!",
+      "instruction": "The payload starts after the IP header (and the TCP/UDP header). For this step, simply calculate the header size and print the remaining bytes as text (if possible).",
+      "codeSnippet": "def get_payload(raw_data, ihl):\n    # ihl is the number of 32-bit words in the header\n    header_size = ihl * 4\n    payload = raw_data[header_size:]\n    return payload\n\n# Print as hex or attempt string\n# print(f'Payload: {payload.hex()}')",
+      "expectedOutput": "Payload: 48656c6c6f20576f726c64 (Hex representation of data)",
+      "hint": "Most modern traffic is encrypted (SSL/TLS), so the payload will look like random gibberish. This is a good thing — it means the sniffer can't see your passwords!",
+      "conceptsTaught": ["Packet payloads", "Hexadecimal representation", "Data privacy", "Encapsulation"]
+    }
+  ],
+  "completionSummary": "You've built a window into the invisible world of networking! You mastered raw sockets, binary data parsing, and protocol analysis. You now understand exactly how data travels across the internet and why cybersecurity professionals use sniffers to debug and defend networks.",
+  "skillsLearned": [
+    "Raw socket programming and network capture",
+    "Decoding binary headers with the struct module",
+    "Understanding the OSI model and packet encapsulation",
+    "Analyzing IP, TCP, and UDP protocols",
+    "Hexadecimal data representation and analysis"
+  ],
+  "nextProjectSuggestion": "proj_sys_c_shell"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "proj_python_stock_visualizer",
+  "title": "Build a Stock Market Data Visualizer",
+  "description": "Create a professional financial tool that fetches live stock market prices and generates interactive charts. Learn how to handle time-series data and communicate complex information through beautiful visualizations.",
+  "category": "Python",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 60,
+  "xpReward": 125,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 5,
+  "iconPath": "assets/icons/Python full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Fetching Live Market Data",
+      "objective": "Use the yfinance library to download real-time stock data from Yahoo Finance.",
+      "why": "In finance, data changes by the second. Instead of downloading static CSV files, professional tools use APIs to stream the latest prices directly into their code. `yfinance` is the industry standard for Python developers.",
+      "instruction": "Install the library: `pip install yfinance matplotlib`. Create `stock_view.py`. Write code to download 1 year of data for a specific ticker (like 'AAPL' for Apple).",
+      "codeSnippet": "import yfinance as yf\nimport matplotlib.pyplot as plt\n\ndef get_stock_data(ticker):\n    print(f'Fetching data for {ticker}...')\n    stock = yf.Ticker(ticker)\n    # Get historical market data (1 year)\n    data = stock.history(period='1y')\n    return data\n\nif __name__ == '__main__':\n    ticker_symbol = 'AAPL'\n    df = get_stock_data(ticker_symbol)\n    print(df.tail())",
+      "expectedOutput": "Date   Open   High   Low   Close   Volume\n2026-05-01 ...",
+      "hint": "Market data is often messy on weekends and holidays when the exchange is closed. `yfinance` handles these gaps for you automatically.",
+      "conceptsTaught": ["API integration", "Financial data structures", "Library management", "Time-series data"]
+    },
+    {
+      "id": "step_2",
+      "title": "Calculating Moving Averages",
+      "objective": "Apply technical analysis indicators (20-day and 50-day moving averages) to the data.",
+      "why": "Stock prices are 'noisy' (they jump up and down randomly). Moving averages 'smooth out' the price line, helping investors see the long-term trend. When a short-term average crosses above a long-term one, it's a famous signal called a 'Golden Cross'.",
+      "instruction": "Use Pandas' `.rolling()` and `.mean()` methods to calculate the 20-day and 50-day averages and add them as new columns in your DataFrame.",
+      "codeSnippet": "def add_technical_indicators(df):\n    # Calculate moving averages\n    df['MA20'] = df['Close'].rolling(window=20).mean()\n    df['MA50'] = df['Close'].rolling(window=50).mean()\n    return df",
+      "expectedOutput": "New columns MA20 and MA50 added to the DataFrame.",
+      "hint": "The first 49 days of your MA50 column will be 'NaN' (Not a Number) because there isn't enough data yet to calculate a 50-day average. This is normal!",
+      "conceptsTaught": ["Technical analysis", "Pandas rolling windows", "Smoothing algorithms", "Data enrichment"]
+    },
+    {
+      "id": "step_3",
+      "title": "Creating the Multi-Line Chart",
+      "objective": "Use Matplotlib to plot the Closing Price against the Moving Averages.",
+      "why": "A picture is worth a thousand data points. Visualization allows you to see patterns (like support and resistance levels) that are impossible to spot in a raw table of numbers. This is a core skill for any data-focused developer.",
+      "instruction": "Set up a Matplotlib figure. Plot the 'Close' price in a bold color and the 'MA' lines in subtle colors. Add a legend and titles.",
+      "codeSnippet": "def plot_stock(df, ticker):\n    plt.figure(figsize=(12, 6))\n    plt.plot(df['Close'], label='Close Price', color='black', linewidth=1.5)\n    plt.plot(df['MA20'], label='20 Day MA', color='blue', linestyle='--')\n    plt.plot(df['MA50'], label='50 Day MA', color='red', linestyle='--')\n    \n    plt.title(f'{ticker} Stock Price & Moving Averages')\n    plt.xlabel('Date')\n    plt.ylabel('Price (USD)')\n    plt.legend()\n    plt.grid(True, alpha=0.3)\n    plt.show()",
+      "expectedOutput": "A professional-looking window opens showing a clear line chart of the stock price.",
+      "hint": "The 'figsize=(12, 6)' ensures your chart is wide enough to see a full year of daily data clearly without it looking squashed.",
+      "conceptsTaught": ["Data visualization", "Plotting time-series", "Line styling", "Chart aesthetics"]
+    },
+    {
+      "id": "step_4",
+      "title": "Saving to PDF Report",
+      "objective": "Export your chart and a summary of the stock's performance to a PDF file.",
+      "why": "In a professional environment, you often need to share your findings. Instead of just showing a window on your screen, generating a PDF allows you to automate the creation of daily or weekly market reports.",
+      "instruction": "Use `plt.savefig()` to export the chart as an image, and then use basic file I/O to create a text summary of the final price and MA values.",
+      "codeSnippet": "def save_report(df, ticker):\n    plt.savefig(f'{ticker}_chart.png')\n    last_price = df['Close'].iloc[-1]\n    \n    with open(f'{ticker}_report.txt', 'w') as f:\n        f.write(f'--- {ticker} PERFORMANCE REPORT ---\\n')\n        f.write(f'Final Price: ${last_price:.2f}\\n')\n        f.write(f'20-Day MA:   ${df[\"MA20\"].iloc[-1]:.2f}\\n')\n        print(f'Report saved: {ticker}_report.txt')",
+      "expectedOutput": "Report saved: AAPL_report.txt",
+      "hint": ".iloc[-1] is the standard way to grab the 'last' (most recent) item in a Pandas series or list.",
+      "conceptsTaught": ["Exporting visuals", "Automated reporting", "Final price extraction", "File persistence"]
+    }
+  ],
+  "completionSummary": "You've built a real-world financial analytics tool! You mastered live API data fetching, implemented technical indicators using Pandas, and created professional-grade visualizations. These skills are highly sought after in Fintech and Data Science industries.",
+  "skillsLearned": [
+    "Integrating with financial APIs (yfinance)",
+    "Time-series data analysis with Pandas",
+    "Implementing technical indicators (Moving Averages)",
+    "Professional plotting with Matplotlib",
+    "Automated report generation"
+  ],
+  "nextProjectSuggestion": "proj_python_ml_iris"
+}

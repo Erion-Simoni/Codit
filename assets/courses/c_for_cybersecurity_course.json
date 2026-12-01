@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "c_cybersecurity",
+    "title": "C for Cybersecurity",
+    "description": "Specialized course focused on using the C language for cybersecurity applications including vulnerability discovery, exploit development, reverse engineering, malware analysis, and secure coding practices.",
+    "path": "Cybersecurity",
+    "level": "Advanced",
+    "imagePath": "assets/icons/c courses icon.png",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Memory Corruption Fundamentals",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Process Memory Layout Review",
+            "quiz": [
+              {
+                "question": "Which memory segment stores local variables?",
+                "options": [
+                  "stack",
+                  "heap",
+                  "text",
+                  "bss"
+                ],
+                "answer": "stack"
+              },
+              {
+                "question": "Which segment stores compiled machine instructions?",
+                "options": [
+                  "text",
+                  "heap",
+                  "stack",
+                  "bss"
+                ],
+                "answer": "text"
+              }
+            ],
+            "summary": "Typical process memory layout:\n\nText Segment\nExecutable instructions\nRead-only\n\nData Segment\nInitialized global variables\nStatic variables\n\nBSS Segment\nUninitialized globals\nSet to zero at runtime\n\nHeap\nDynamic memory allocation\nmalloc calloc realloc free\n\nStack\nFunction calls\nLocal variables\nReturn addresses\n\nAttackers target stack and heap to modify execution flow.\n\nUnderstanding layout helps identify vulnerabilities.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Stack Frames Deep Dive",
+            "quiz": [
+              {
+                "question": "What is stored in a stack frame?",
+                "options": [
+                  "return address",
+                  "GPU instructions",
+                  "disk sectors",
+                  "network packets"
+                ],
+                "answer": "return address"
+              }
+            ],
+            "summary": "Each function call creates a stack frame.\n\nStack frame contains:\n\nreturn address\nsaved base pointer\nlocal variables\nfunction parameters\n\nStack grows downward in memory.\n\nUnderstanding stack frames allows locating return addresses and detecting overflow targets.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Buffer Overflow Basics",
+            "quiz": [
+              {
+                "question": "Buffer overflow can overwrite:",
+                "options": [
+                  "return address",
+                  "cpu clock",
+                  "gpu shader",
+                  "monitor settings"
+                ],
+                "answer": "return address"
+              },
+              {
+                "question": "Overflow occurs when:",
+                "options": [
+                  "input exceeds buffer size",
+                  "variable equals zero",
+                  "function returns value",
+                  "loop ends"
+                ],
+                "answer": "input exceeds buffer size"
+              }
+            ],
+            "summary": "Buffer overflow happens when writing more data than buffer capacity.\n\nExample:\n\nchar buffer[8];\ngets(buffer);\n\nInput larger than 8 bytes overwrites adjacent memory.\n\nTargets:\n\nreturn addresses\nfunction pointers\nvariables\n\nImpact:\n\ncrashes\ncode execution\nprivilege escalation",
+            "resources": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Integer Overflow Vulnerabilities",
+            "quiz": [
+              {
+                "question": "Integer overflow results in:",
+                "options": [
+                  "wrap around value",
+                  "kernel panic always",
+                  "automatic fix",
+                  "compile error"
+                ],
+                "answer": "wrap around value"
+              }
+            ],
+            "summary": "Integer overflow occurs when value exceeds storage size.\n\nExample:\n\nunsigned char x = 255;\nx = x + 1;\n\nResult wraps to 0.\n\nConsequences:\n\nincorrect buffer allocation\nsecurity bypass\nmemory corruption",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_2",
+        "title": "Stack Exploitation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Overwriting Return Addresses",
+            "quiz": [
+              {
+                "question": "Return address controls:",
+                "options": [
+                  "where execution continues",
+                  "cpu temperature",
+                  "file permissions",
+                  "compiler flags"
+                ],
+                "answer": "where execution continues"
+              }
+            ],
+            "summary": "Overflowing buffer allows overwriting return address.\n\nAttacker replaces return address with malicious code location.\n\nProgram jumps to attacker controlled instructions.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Shellcode Fundamentals",
+            "quiz": [
+              {
+                "question": "Shellcode is:",
+                "options": [
+                  "machine code payload",
+                  "text file",
+                  "compiler error",
+                  "debug log"
+                ],
+                "answer": "machine code payload"
+              }
+            ],
+            "summary": "Shellcode is small machine code payload.\n\nCharacteristics:\n\nsmall\nposition independent\nno null bytes\n\nCommon payloads:\n\nspawn shell\nread file\nreverse connection",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "NOP Sled Technique",
+            "quiz": [
+              {
+                "question": "NOP instruction does:",
+                "options": [
+                  "nothing",
+                  "delete memory",
+                  "compile code",
+                  "encrypt file"
+                ],
+                "answer": "nothing"
+              }
+            ],
+            "summary": "NOP instruction does nothing.\n\nSequence of NOP instructions increases exploit reliability.\n\nCPU lands anywhere on sled then slides to shellcode.",
+            "resources": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Stack Protections",
+            "quiz": [
+              {
+                "question": "ASLR randomizes:",
+                "options": [
+                  "memory addresses",
+                  "keyboard layout",
+                  "cpu speed",
+                  "file names"
+                ],
+                "answer": "memory addresses"
+              }
+            ],
+            "summary": "Modern protections:\n\nstack canaries\nASLR\nNX bit\nPIE\n\nThese make exploitation harder.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_3",
+        "title": "Heap Exploitation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Heap Memory Structure",
+            "quiz": [
+              {
+                "question": "Heap is used for:",
+                "options": [
+                  "dynamic memory",
+                  "function calls",
+                  "cpu registers",
+                  "assembly instructions"
+                ],
+                "answer": "dynamic memory"
+              }
+            ],
+            "summary": "Heap stores dynamically allocated memory.\n\nmalloc allocates blocks.\n\nHeap metadata tracks size and status.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Use After Free",
+            "quiz": [
+              {
+                "question": "Use-after-free involves:",
+                "options": [
+                  "using freed memory",
+                  "using stack only",
+                  "using kernel space only",
+                  "using gpu memory"
+                ],
+                "answer": "using freed memory"
+              }
+            ],
+            "summary": "Use-after-free happens when program accesses memory after freeing it.\n\nMemory may be reused for attacker controlled data.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Double Free Vulnerability",
+            "quiz": [
+              {
+                "question": "Double free causes:",
+                "options": [
+                  "heap corruption",
+                  "network timeout",
+                  "disk formatting",
+                  "cpu reset"
+                ],
+                "answer": "heap corruption"
+              }
+            ],
+            "summary": "Double free occurs when free() called twice on same pointer.\n\nLeads to heap corruption.",
+            "resources": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Heap Spraying",
+            "quiz": [
+              {
+                "question": "Heap spraying increases:",
+                "options": [
+                  "chance of hitting payload",
+                  "cpu clock speed",
+                  "compiler optimization",
+                  "disk size"
+                ],
+                "answer": "chance of hitting payload"
+              }
+            ],
+            "summary": "Heap spraying fills memory with repeated payload.\n\nIncreases exploit success probability.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_4",
+        "title": "Reverse Engineering C Programs",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Compilation Pipeline",
+            "quiz": [
+              {
+                "question": "Compilation converts C into:",
+                "options": [
+                  "machine code",
+                  "pdf",
+                  "html",
+                  "image"
+                ],
+                "answer": "machine code"
+              }
+            ],
+            "summary": "Steps:\n\npreprocessing\ncompilation\nassembly\nlinking\n\nUnderstanding pipeline helps analyze binaries.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Disassembly Basics",
+            "quiz": [
+              {
+                "question": "Disassembler outputs:",
+                "options": [
+                  "assembly code",
+                  "video",
+                  "binary zero only",
+                  "json only"
+                ],
+                "answer": "assembly code"
+              }
+            ],
+            "summary": "Disassembler converts machine code to assembly.\n\nUseful tools:\n\nghidra\nida\nobjdump",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Recognizing C Constructs",
+            "quiz": [
+              {
+                "question": "Reverse engineers identify:",
+                "options": [
+                  "code patterns",
+                  "music files",
+                  "images only",
+                  "dns records"
+                ],
+                "answer": "code patterns"
+              }
+            ],
+            "summary": "Loops, conditions, and functions create recognizable assembly patterns.",
+            "resources": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Strings Analysis",
+            "quiz": [
+              {
+                "question": "strings command extracts:",
+                "options": [
+                  "text inside binary",
+                  "cpu temperature",
+                  "ip packets",
+                  "compiler flags"
+                ],
+                "answer": "text inside binary"
+              }
+            ],
+            "summary": "Strings reveal functionality.\n\nstrings command extracts readable text from binary.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Secure Coding in C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Dangerous Functions",
+            "quiz": [
+              {
+                "question": "Which function is unsafe?",
+                "options": [
+                  "gets",
+                  "fgets",
+                  "snprintf",
+                  "strncpy"
+                ],
+                "answer": "gets"
+              }
+            ],
+            "summary": "Unsafe:\n\ngets\nstrcpy\nsprintf\nscanf without bounds\n\nSafer:\n\nfgets\nsnprintf\nstrncpy",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Input Validation",
+            "quiz": [
+              {
+                "question": "Input should always be:",
+                "options": [
+                  "validated",
+                  "ignored",
+                  "executed",
+                  "compiled"
+                ],
+                "answer": "validated"
+              }
+            ],
+            "summary": "Always validate external input.\n\nCheck size format range encoding.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Memory Safety",
+            "quiz": [
+              {
+                "question": "malloc result should be:",
+                "options": [
+                  "checked",
+                  "ignored",
+                  "deleted immediately",
+                  "printed only"
+                ],
+                "answer": "checked"
+              }
+            ],
+            "summary": "Strategies:\n\ninitialize variables\ncheck malloc results\navoid double free\nlimit buffer size",
+            "resources": []
+          },
+          {
+            "id": "lesson_4",
+            "title": "Analysis Tools",
+            "quiz": [
+              {
+                "question": "Valgrind detects:",
+                "options": [
+                  "memory errors",
+                  "gpu drivers",
+                  "wifi signals",
+                  "dns zones"
+                ],
+                "answer": "memory errors"
+              }
+            ],
+            "summary": "Static tools:\n\nclang analyzer\ncppcheck\n\nDynamic tools:\n\nvalgrind\nasan",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_6",
+        "title": "Format String Exploitation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Format String Vulnerability Basics",
+            "quiz": [
+              {
+                "question": "Which function can create format string vulnerability?",
+                "options": [
+                  "printf(user_input)",
+                  "printf(\"%s\",user_input)",
+                  "puts()",
+                  "write()"
+                ],
+                "answer": "printf(user_input)"
+              }
+            ],
+            "summary": "Format string vulnerability occurs when user input is passed directly to printf-like functions.\n\nExample vulnerable code:\n\nprintf(user_input);\n\nAttacker may use format specifiers:\n\n%x read memory\n%s read string\n%n write memory\n\nSecure code:\n\nprintf(\"%s\", user_input);",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Reading Memory with Format Specifiers",
+            "quiz": [
+              {
+                "question": "%x allows attacker to:",
+                "options": [
+                  "read memory",
+                  "delete files",
+                  "increase cpu speed",
+                  "encrypt disk"
+                ],
+                "answer": "read memory"
+              }
+            ],
+            "summary": "Attackers can read stack values using %x.\n\nExample:\n\nprintf(\"%x %x %x\");\n\nThis leaks memory content.\n\nMemory disclosure helps bypass protections.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Writing Memory using %n",
+            "quiz": [
+              {
+                "question": "Which format specifier writes memory?",
+                "options": [
+                  "%n",
+                  "%x",
+                  "%s",
+                  "%d"
+                ],
+                "answer": "%n"
+              }
+            ],
+            "summary": "%n writes number of printed characters into memory address.\n\nDangerous because attacker may overwrite return address or variables.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_7",
+        "title": "Race Conditions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Race Condition Concept",
+            "quiz": [
+              {
+                "question": "Race condition involves:",
+                "options": [
+                  "timing issues",
+                  "syntax errors",
+                  "compiler bugs",
+                  "hardware damage"
+                ],
+                "answer": "timing issues"
+              }
+            ],
+            "summary": "Race condition occurs when program behavior depends on timing of events.\n\nTwo processes access same resource simultaneously.\n\nUnexpected behavior may occur.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "TOCTOU Vulnerability",
+            "quiz": [
+              {
+                "question": "TOCTOU means:",
+                "options": [
+                  "Time Of Check To Time Of Use",
+                  "Table Of Contents",
+                  "Top Of CPU",
+                  "Transfer Of Control"
+                ],
+                "answer": "Time Of Check To Time Of Use"
+              }
+            ],
+            "summary": "Time Of Check To Time Of Use vulnerability occurs when resource changes after verification.\n\nExample:\n\nCheck file permissions\nFile replaced before use.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Mitigation Strategies",
+            "quiz": [
+              {
+                "question": "Mutex is used for:",
+                "options": [
+                  "synchronization",
+                  "memory allocation",
+                  "network routing",
+                  "compilation"
+                ],
+                "answer": "synchronization"
+              }
+            ],
+            "summary": "Prevent race conditions using:\n\nmutex\nsemaphores\natomic operations\nfile locks",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_8",
+        "title": "Writing Exploits in C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Exploit Structure",
+            "quiz": [
+              {
+                "question": "Exploit contains:",
+                "options": [
+                  "payload",
+                  "image file",
+                  "keyboard layout",
+                  "compiler warning"
+                ],
+                "answer": "payload"
+              }
+            ],
+            "summary": "Typical exploit components:\n\nvulnerability trigger\npayload\nshellcode\nmemory manipulation",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Crafting Payloads",
+            "quiz": [
+              {
+                "question": "NOP sled improves:",
+                "options": [
+                  "exploit reliability",
+                  "cpu temperature",
+                  "disk speed",
+                  "keyboard response"
+                ],
+                "answer": "exploit reliability"
+              }
+            ],
+            "summary": "Payload includes:\n\nNOP sled\nshellcode\npadding\nreturn address overwrite",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Using C to Deliver Exploits",
+            "quiz": [
+              {
+                "question": "memset often used in exploits to:",
+                "options": [
+                  "fill buffer",
+                  "delete file",
+                  "compile program",
+                  "create socket"
+                ],
+                "answer": "fill buffer"
+              }
+            ],
+            "summary": "C can generate malicious input automatically.\n\nExample:\n\nchar payload[200];\nmemset(payload, 0x90, 200);\n\nAutomates attack creation.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_9",
+        "title": "Malware Techniques in C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Process Injection",
+            "quiz": [
+              {
+                "question": "Process injection hides code inside:",
+                "options": [
+                  "legitimate process",
+                  "text file",
+                  "compiler",
+                  "router"
+                ],
+                "answer": "legitimate process"
+              }
+            ],
+            "summary": "Malware injects code into legitimate process memory.\n\nSteps:\n\nopen process\nallocate memory\nwrite payload\nexecute payload",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Keylogging Concepts",
+            "quiz": [
+              {
+                "question": "Keylogger records:",
+                "options": [
+                  "keyboard input",
+                  "screen pixels",
+                  "cpu voltage",
+                  "disk sectors"
+                ],
+                "answer": "keyboard input"
+              }
+            ],
+            "summary": "Keylogger records keyboard input.\n\nUsed in spyware.\n\nRequires low level system interaction.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Persistence Mechanisms",
+            "quiz": [
+              {
+                "question": "Persistence ensures malware:",
+                "options": [
+                  "runs after reboot",
+                  "deletes itself",
+                  "changes cpu model",
+                  "formats disk automatically"
+                ],
+                "answer": "runs after reboot"
+              }
+            ],
+            "summary": "Persistence ensures malware runs after reboot.\n\nTechniques:\n\nregistry modification\nstartup folder\ncron jobs",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_10",
+        "title": "Anti-Debugging Techniques",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Debugger Detection",
+            "quiz": [
+              {
+                "question": "Anti-debugging prevents:",
+                "options": [
+                  "analysis",
+                  "compilation",
+                  "network routing",
+                  "printing"
+                ],
+                "answer": "analysis"
+              }
+            ],
+            "summary": "Programs detect debugging tools.\n\nMethods:\n\nchecking system flags\ntiming checks\nunexpected breakpoints",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Timing Attacks",
+            "quiz": [
+              {
+                "question": "Timing attack measures:",
+                "options": [
+                  "execution delay",
+                  "disk size",
+                  "ram speed",
+                  "ip address"
+                ],
+                "answer": "execution delay"
+              }
+            ],
+            "summary": "Debugger slows execution.\n\nProgram checks execution speed to detect analysis.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Code Obfuscation Basics",
+            "quiz": [
+              {
+                "question": "Obfuscation makes code:",
+                "options": [
+                  "harder to understand",
+                  "faster always",
+                  "larger disk only",
+                  "network dependent"
+                ],
+                "answer": "harder to understand"
+              }
+            ],
+            "summary": "Obfuscation hides program logic.\n\nTechniques:\n\nrenaming variables\ncontrol flow changes\ndummy code",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_11",
+        "title": "Binary Obfuscation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Control Flow Obfuscation",
+            "quiz": [
+              {
+                "question": "Control flow obfuscation affects:",
+                "options": [
+                  "execution path",
+                  "cpu frequency",
+                  "disk speed",
+                  "ram size"
+                ],
+                "answer": "execution path"
+              }
+            ],
+            "summary": "Control flow obfuscation modifies program execution path to confuse reverse engineers.\n\nTechniques:\n\nopaque predicates\nfake branches\nflattened control flow\n\nPurpose:\n\nmake logic difficult to understand\nslow down analysis",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "String Encryption",
+            "quiz": [
+              {
+                "question": "String encryption hides:",
+                "options": [
+                  "important text",
+                  "stack frames",
+                  "cpu instructions",
+                  "network cables"
+                ],
+                "answer": "important text"
+              }
+            ],
+            "summary": "Malware hides strings to prevent detection.\n\nTechnique:\n\nstore encrypted strings\ndecrypt at runtime\n\nExample use:\n\nhide command and control server address",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Packing Executables",
+            "quiz": [
+              {
+                "question": "Packed binary is:",
+                "options": [
+                  "compressed or encrypted",
+                  "deleted",
+                  "uncompiled",
+                  "text only"
+                ],
+                "answer": "compressed or encrypted"
+              }
+            ],
+            "summary": "Executable packing compresses or encrypts binary.\n\nPacked program decompresses itself in memory.\n\nCommon packers:\n\nUPX\ncustom packers",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_12",
+        "title": "Fuzzing with C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Fuzzing Concept",
+            "quiz": [
+              {
+                "question": "Fuzzing sends:",
+                "options": [
+                  "random input",
+                  "gpu signals",
+                  "disk sectors",
+                  "assembly instructions"
+                ],
+                "answer": "random input"
+              }
+            ],
+            "summary": "Fuzzing tests software by sending random inputs.\n\nGoal:\n\ntrigger crashes\nfind vulnerabilities\n\nFuzzing identifies memory corruption bugs.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Writing Simple Fuzzer",
+            "quiz": [
+              {
+                "question": "Fuzzer goal:",
+                "options": [
+                  "trigger crash",
+                  "increase cpu speed",
+                  "compress files",
+                  "connect network"
+                ],
+                "answer": "trigger crash"
+              }
+            ],
+            "summary": "Basic fuzzer generates random data.\n\nExample approach:\n\nloop generate input\nrun program\ncheck crash",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Coverage Guided Fuzzing",
+            "quiz": [
+              {
+                "question": "Coverage fuzzing tracks:",
+                "options": [
+                  "executed code paths",
+                  "disk usage",
+                  "network latency",
+                  "screen resolution"
+                ],
+                "answer": "executed code paths"
+              }
+            ],
+            "summary": "Coverage guided fuzzers monitor code execution paths.\n\nExamples:\n\nAFL\nlibFuzzer\n\nFind deeper bugs.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_13",
+        "title": "Writing Security Tools in C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Port Scanner",
+            "quiz": [
+              {
+                "question": "Port scanner finds:",
+                "options": [
+                  "open ports",
+                  "cpu cores",
+                  "keyboard layout",
+                  "gpu drivers"
+                ],
+                "answer": "open ports"
+              }
+            ],
+            "summary": "Port scanner checks open ports on system.\n\nUses sockets.\n\nHelps identify services.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Packet Sniffer",
+            "quiz": [
+              {
+                "question": "Packet sniffer captures:",
+                "options": [
+                  "network traffic",
+                  "disk sectors",
+                  "cpu registers",
+                  "ram slots"
+                ],
+                "answer": "network traffic"
+              }
+            ],
+            "summary": "Packet sniffer captures network traffic.\n\nAnalyzes protocols.\n\nUsed in network security analysis.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Password Cracker Concepts",
+            "quiz": [
+              {
+                "question": "Brute force means:",
+                "options": [
+                  "trying many passwords",
+                  "encrypting data",
+                  "formatting disk",
+                  "installing drivers"
+                ],
+                "answer": "trying many passwords"
+              }
+            ],
+            "summary": "Password crackers test many passwords.\n\nTechniques:\n\nbrute force\ndictionary attack\n\nUsed for security auditing.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_14",
+        "title": "Kernel Exploitation Introduction",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "User vs Kernel Space",
+            "quiz": [
+              {
+                "question": "Kernel space has:",
+                "options": [
+                  "highest privileges",
+                  "lowest memory",
+                  "no execution",
+                  "no cpu access"
+                ],
+                "answer": "highest privileges"
+              }
+            ],
+            "summary": "Operating systems separate user space and kernel space.\n\nKernel has highest privileges.\n\nKernel vulnerabilities allow full system compromise.",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Privilege Escalation",
+            "quiz": [
+              {
+                "question": "Privilege escalation gives:",
+                "options": [
+                  "higher permissions",
+                  "lower memory",
+                  "less cpu power",
+                  "slower disk"
+                ],
+                "answer": "higher permissions"
+              }
+            ],
+            "summary": "Privilege escalation increases access rights.\n\nExample:\n\nuser becomes administrator.\n\nOften result of vulnerability.",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Kernel Attack Surface",
+            "quiz": [
+              {
+                "question": "Attack surface refers to:",
+                "options": [
+                  "possible entry points",
+                  "cpu temperature",
+                  "ram slots",
+                  "monitor size"
+                ],
+                "answer": "possible entry points"
+              }
+            ],
+            "summary": "Attack surface includes:\n\nsystem calls\ndrivers\nnetwork stack\n\nReducing attack surface improves security.",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "module_15",
+        "title": "Final Project and Practical Scenarios",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Vulnerability Discovery Workflow",
+            "quiz": [
+              {
+                "question": "First step in vulnerability research:",
+                "options": [
+                  "study program",
+                  "delete code",
+                  "compile kernel",
+                  "format disk"
+                ],
+                "answer": "study program"
+              }
+            ],
+            "summary": "Steps:\n\nstudy program\nfuzz inputs\nidentify crash\nanalyze memory\nbuild exploit\nvalidate exploit",
+            "resources": []
+          },
+          {
+            "id": "lesson_2",
+            "title": "Exploit Development Workflow",
+            "quiz": [
+              {
+                "question": "Exploit payload goal:",
+                "options": [
+                  "execute attacker code",
+                  "compress file",
+                  "install compiler",
+                  "increase ram"
+                ],
+                "answer": "execute attacker code"
+              }
+            ],
+            "summary": "Steps:\n\nidentify vulnerability\ncontrol memory\ninject payload\nexecute shellcode",
+            "resources": []
+          },
+          {
+            "id": "lesson_3",
+            "title": "Secure Coding Review",
+            "quiz": [
+              {
+                "question": "Secure coding prevents:",
+                "options": [
+                  "vulnerabilities",
+                  "electric failure",
+                  "gpu overheating",
+                  "monitor damage"
+                ],
+                "answer": "vulnerabilities"
+              }
+            ],
+            "summary": "Secure coding prevents vulnerabilities.\n\nPractices:\n\nvalidate input\navoid unsafe functions\ncheck memory operations\nuse security tools",
+            "resources": []
+          }
+        ]
+      },
+      {
+        "id": "final_assessment_module",
+        "title": "Final Assessment",
+        "lessons": [
+          {
+            "id": "final_exam",
+            "title": "C for Cybersecurity Final Exam",
+            "summary": "Hard difficulty questions covering exploitation, reverse engineering, fuzzing, malware techniques, secure coding and memory corruption.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which memory region typically stores function return addresses?",
+                "options": [
+                  "stack",
+                  "heap",
+                  "text segment",
+                  "bss segment"
+                ],
+                "answer": "stack"
+              },
+              {
+                "question": "Which vulnerability allows overwriting adjacent memory due to lack of bounds checking?",
+                "options": [
+                  "buffer overflow",
+                  "race condition",
+                  "deadlock",
+                  "integer casting"
+                ],
+                "answer": "buffer overflow"
+              },
+              {
+                "question": "What is the primary purpose of ASLR?",
+                "options": [
+                  "randomize memory addresses",
+                  "encrypt cpu instructions",
+                  "increase stack size",
+                  "compress binaries"
+                ],
+                "answer": "randomize memory addresses"
+              },
+              {
+                "question": "Which format specifier can write data to memory?",
+                "options": [
+                  "%n",
+                  "%x",
+                  "%p",
+                  "%s"
+                ],
+                "answer": "%n"
+              },
+              {
+                "question": "Shellcode must typically avoid which byte?",
+                "options": [
+                  "null byte",
+                  "0x90",
+                  "0xff",
+                  "0xaa"
+                ],
+                "answer": "null byte"
+              },
+              {
+                "question": "Which vulnerability occurs when freed memory is accessed again?",
+                "options": [
+                  "use-after-free",
+                  "stack overflow",
+                  "integer truncation",
+                  "race condition"
+                ],
+                "answer": "use-after-free"
+              },
+              {
+                "question": "Which tool is commonly used for dynamic memory error detection?",
+                "options": [
+                  "valgrind",
+                  "gcc",
+                  "make",
+                  "ld"
+                ],
+                "answer": "valgrind"
+              },
+              {
+                "question": "NOP sled improves exploit reliability by:",
+                "options": [
+                  "allowing flexible jump landing",
+                  "encrypting payload",
+                  "reducing payload size",
+                  "speeding cpu"
+                ],
+                "answer": "allowing flexible jump landing"
+              },
+              {
+                "question": "Which binary analysis tool is open-source and widely used?",
+                "options": [
+                  "ghidra",
+                  "photoshop",
+                  "excel",
+                  "wireshark"
+                ],
+                "answer": "ghidra"
+              },
+              {
+                "question": "Which segment contains initialized global variables?",
+                "options": [
+                  "data segment",
+                  "stack",
+                  "heap",
+                  "text"
+                ],
+                "answer": "data segment"
+              },
+              {
+                "question": "Which attack manipulates timing differences in program execution?",
+                "options": [
+                  "timing attack",
+                  "buffer overflow",
+                  "heap spray",
+                  "sql injection"
+                ],
+                "answer": "timing attack"
+              },
+              {
+                "question": "Which technique fills heap with repeated payload copies?",
+                "options": [
+                  "heap spraying",
+                  "heap sorting",
+                  "heap balancing",
+                  "heap indexing"
+                ],
+                "answer": "heap spraying"
+              },
+              {
+                "question": "Which protection prevents execution of injected code in memory pages?",
+                "options": [
+                  "NX bit",
+                  "stack pointer",
+                  "heap pointer",
+                  "compiler flag only"
+                ],
+                "answer": "NX bit"
+              },
+              {
+                "question": "Which keyword prevents compiler optimization assumptions about variable value?",
+                "options": [
+                  "volatile",
+                  "static",
+                  "register",
+                  "typedef"
+                ],
+                "answer": "volatile"
+              },
+              {
+                "question": "Which vulnerability results from calling free() twice?",
+                "options": [
+                  "double free",
+                  "race condition",
+                  "deadlock",
+                  "overflow"
+                ],
+                "answer": "double free"
+              },
+              {
+                "question": "Which stage converts assembly into machine code?",
+                "options": [
+                  "assembler",
+                  "compiler",
+                  "preprocessor",
+                  "linker"
+                ],
+                "answer": "assembler"
+              },
+              {
+                "question": "Which vulnerability allows attacker to control execution by overwriting function pointer?",
+                "options": [
+                  "memory corruption",
+                  "integer casting",
+                  "deadlock",
+                  "pointer arithmetic safe usage"
+                ],
+                "answer": "memory corruption"
+              },
+              {
+                "question": "Which file analysis technique extracts readable strings from binary?",
+                "options": [
+                  "strings utility",
+                  "gcc compile",
+                  "ld link",
+                  "chmod"
+                ],
+                "answer": "strings utility"
+              },
+              {
+                "question": "Which concurrency issue depends on order of execution timing?",
+                "options": [
+                  "race condition",
+                  "deadlock prevention",
+                  "static linking",
+                  "heap sorting"
+                ],
+                "answer": "race condition"
+              },
+              {
+                "question": "Which type of fuzzing tracks execution paths?",
+                "options": [
+                  "coverage guided fuzzing",
+                  "blind fuzzing",
+                  "manual fuzzing",
+                  "syntax fuzzing"
+                ],
+                "answer": "coverage guided fuzzing"
+              },
+              {
+                "question": "Which structure stores metadata about heap allocations?",
+                "options": [
+                  "heap chunk header",
+                  "stack frame",
+                  "text pointer",
+                  "instruction cache"
+                ],
+                "answer": "heap chunk header"
+              },
+              {
+                "question": "Which function is considered unsafe due to lack of bounds checking?",
+                "options": [
+                  "gets",
+                  "fgets",
+                  "snprintf",
+                  "memcpy_s"
+                ],
+                "answer": "gets"
+              },
+              {
+                "question": "Which mechanism isolates user programs from kernel memory?",
+                "options": [
+                  "memory protection",
+                  "heap allocation",
+                  "loop unrolling",
+                  "variable shadowing"
+                ],
+                "answer": "memory protection"
+              },
+              {
+                "question": "Which exploit component contains executable malicious instructions?",
+                "options": [
+                  "shellcode",
+                  "header file",
+                  "symbol table",
+                  "linker script"
+                ],
+                "answer": "shellcode"
+              },
+              {
+                "question": "Which anti-analysis method hides real control flow?",
+                "options": [
+                  "control flow obfuscation",
+                  "loop optimization",
+                  "memory allocation",
+                  "heap sorting"
+                ],
+                "answer": "control flow obfuscation"
+              },
+              {
+                "question": "Which memory vulnerability often leads to arbitrary code execution?",
+                "options": [
+                  "buffer overflow",
+                  "syntax error",
+                  "type casting",
+                  "comment misuse"
+                ],
+                "answer": "buffer overflow"
+              },
+              {
+                "question": "Which program behavior indicates potential vulnerability?",
+                "options": [
+                  "unexpected crash",
+                  "successful compile",
+                  "optimized loop",
+                  "fast execution"
+                ],
+                "answer": "unexpected crash"
+              },
+              {
+                "question": "Which technique allows malware to survive system reboot?",
+                "options": [
+                  "persistence",
+                  "heap balancing",
+                  "instruction caching",
+                  "variable renaming"
+                ],
+                "answer": "persistence"
+              },
+              {
+                "question": "Which C feature allows direct memory manipulation?",
+                "options": [
+                  "pointers",
+                  "loops",
+                  "switch",
+                  "struct only"
+                ],
+                "answer": "pointers"
+              },
+              {
+                "question": "Which attack surface area includes drivers and system calls?",
+                "options": [
+                  "kernel attack surface",
+                  "heap space",
+                  "stack space",
+                  "user buffer"
+                ],
+                "answer": "kernel attack surface"
+              },
+              {
+                "question": "Which exploit mitigation detects overwritten return address?",
+                "options": [
+                  "stack canary",
+                  "heap sorting",
+                  "pointer casting",
+                  "register allocation"
+                ],
+                "answer": "stack canary"
+              },
+              {
+                "question": "Which vulnerability results from incorrect size calculation?",
+                "options": [
+                  "integer overflow",
+                  "syntax error",
+                  "type mismatch",
+                  "missing header"
+                ],
+                "answer": "integer overflow"
+              },
+              {
+                "question": "Which technique hides strings until runtime?",
+                "options": [
+                  "string encryption",
+                  "heap balancing",
+                  "loop optimization",
+                  "variable declaration"
+                ],
+                "answer": "string encryption"
+              },
+              {
+                "question": "Which attack modifies execution path to attacker-controlled code?",
+                "options": [
+                  "control hijacking",
+                  "syntax fixing",
+                  "loop execution",
+                  "stack alignment"
+                ],
+                "answer": "control hijacking"
+              },
+              {
+                "question": "Which programming mistake often leads to exploitable bugs?",
+                "options": [
+                  "lack of bounds checking",
+                  "correct syntax",
+                  "variable initialization",
+                  "proper casting"
+                ],
+                "answer": "lack of bounds checking"
+              },
+              {
+                "question": "Which technique increases likelihood of successful memory jump?",
+                "options": [
+                  "nop sled",
+                  "memory leak fix",
+                  "loop unroll",
+                  "cache flush"
+                ],
+                "answer": "nop sled"
+              },
+              {
+                "question": "Which vulnerability allows writing arbitrary value to arbitrary address?",
+                "options": [
+                  "format string exploit",
+                  "loop overflow",
+                  "integer rounding",
+                  "dead code"
+                ],
+                "answer": "format string exploit"
+              },
+              {
+                "question": "Which tool helps identify memory leaks during execution?",
+                "options": [
+                  "valgrind",
+                  "gcc",
+                  "ld",
+                  "make"
+                ],
+                "answer": "valgrind"
+              },
+              {
+                "question": "Which attack manipulates program execution flow indirectly?",
+                "options": [
+                  "return address overwrite",
+                  "syntax modification",
+                  "variable naming",
+                  "comment editing"
+                ],
+                "answer": "return address overwrite"
+              },
+              {
+                "question": "Which secure practice reduces vulnerability risk?",
+                "options": [
+                  "input validation",
+                  "ignoring warnings",
+                  "disabling protections",
+                  "using unsafe functions"
+                ],
+                "answer": "input validation"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

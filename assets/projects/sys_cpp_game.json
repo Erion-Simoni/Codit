@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_cpp_game",
+  "title": "Build a CLI Combat Game in C++",
+  "description": "Create a turn-based combat game where a player fights monsters. You'll master C++ classes, random number generation, and advanced control flow to build a fun, interactive system.",
+  "category": "Systems & Languages",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 90,
+  "xpReward": 125,
+  "prerequisiteCourseId": "cpp_full_course",
+  "prerequisiteModuleIndex": 5,
+  "iconPath": "assets/icons/C++ full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Defining the Entity Class",
+      "objective": "Create a base class to represent both the player and the enemies.",
+      "why": "In game development, many things share common traits (like health and attack power). Using a class allows you to define this behavior once and reuse it, making your code much easier to maintain.",
+      "instruction": "Create a file named `game.cpp`. Define a `Character` class with private variables for name, health, and attack. Add a method for 'takeDamage' and 'isAlive'.",
+      "codeSnippet": "#include <iostream>\n#include <string>\n#include <vector>\n#include <ctime>\n\nusing namespace std;\n\nclass Character {\npublic:\n    string name;\n    int health;\n    int maxAttack;\n\n    Character(string n, int h, int atk) : name(n), health(h), maxAttack(atk) {}\n\n    bool isAlive() { return health > 0; }\n\n    void takeDamage(int damage) {\n        health -= damage;\n        if (health < 0) health = 0;\n        cout << name << \" takes \" << damage << \" damage! (Remaining HP: \" << health << \")\\n\";\n    }\n};",
+      "expectedOutput": "Base Character class defined with health and damage logic.",
+      "hint": "The syntax `: name(n), health(h)` is called an 'initializer list'. It's the preferred way in C++ to set up your object's data when it's first created.",
+      "conceptsTaught": ["C++ classes", "Constructors", "Member initialization lists", "Public vs Private access"]
+    },
+    {
+      "id": "step_2",
+      "title": "Randomness and Combat Logic",
+      "objective": "Implement a function to calculate a random amount of damage for each attack.",
+      "why": "Games would be boring if every attack did exactly 10 damage. Randomness creates tension and variety. C++ provides tools to generate numbers within a specific range, mimicking a 'dice roll'.",
+      "instruction": "Seed the random number generator using the current time. Write an `attack` method inside the `Character` class that returns a random number between 1 and `maxAttack`.",
+      "codeSnippet": "int attack() {\n    int damage = (rand() % maxAttack) + 1;\n    return damage;\n}\n\n// Add this to your Character class\nvoid performAttack(Character &target) {\n    int damage = attack();\n    cout << name << \" attacks \" << target.name << \"!\\n\";\n    target.takeDamage(damage);\n}",
+      "expectedOutput": "Attacks now do a varying amount of damage based on the character's stats.",
+      "hint": "Always use `srand(time(0))` at the very start of your program to ensure the random numbers are different every time you play.",
+      "conceptsTaught": ["Random number generation (rand, srand)", "Modulo operator (%)", "Pass-by-reference (&)", "Methods in classes"]
+    },
+    {
+      "id": "step_3",
+      "title": "The Game Loop",
+      "objective": "Create a while loop that continues the battle until someone wins.",
+      "why": "The game loop is the 'heartbeat' of any game. It keeps the game running, handles player turns, checks for win/loss conditions, and repeats until the game is over.",
+      "instruction": "Create a player character and an enemy character. Use a `while` loop that continues as long as both characters are alive. In each turn, let the player choose an action.",
+      "codeSnippet": "int main() {\n    srand(time(0));\n    Character player(\"Hero\", 100, 20);\n    Character monster(\"Goblin\", 50, 15);\n\n    cout << \"A wild \" << monster.name << \" appeared!\\n\";\n\n    while (player.isAlive() && monster.isAlive()) {\n        cout << \"\\n--- YOUR TURN ---\\n\";\n        cout << \"1. Attack\\n2. Heal\\nChoose action: \";\n        int choice;\n        cin >> choice;\n\n        if (choice == 1) {\n            player.performAttack(monster);\n        } else {\n            player.health += 20;\n            cout << \"You healed for 20 HP!\\n\";\n        }\n\n        if (monster.isAlive()) {\n            cout << \"\\n--- MONSTER'S TURN ---\\n\";\n            monster.performAttack(player);\n        }\n    }\n}",
+      "expectedOutput": "The game is now playable in the console with turns and basic actions.",
+      "hint": "Check `monster.isAlive()` before letting the monster attack — if the player killed it on their turn, it shouldn't be able to hit back!",
+      "conceptsTaught": ["Game loops", "Input handling (cin)", "Object interaction", "Turn-based logic"]
+    },
+    {
+      "id": "step_4",
+      "title": "Win/Loss Conditions and Polish",
+      "objective": "Determine who won and display a final message.",
+      "why": "A clear end state is essential for any game. You'll learn how to evaluate the final state of your objects and provide different outcomes based on whether the player survived or not.",
+      "instruction": "After the game loop, check which character is still alive and print a victory or defeat message with some final stats.",
+      "codeSnippet": "    if (player.isAlive()) {\n        cout << \"\\n🏆 VICTORY! You defeated the \" << monster.name << \"!\\n\";\n    } else {\n        cout << \"\\n💀 DEFEAT! The \" << monster.name << \" got the better of you...\\n\";\n    }\n    \n    return 0;\n}",
+      "expectedOutput": "VICTORY! You defeated the Goblin!",
+      "hint": "Try adding a 'Level Up' message if the player wins to make it feel even more like a real RPG.",
+      "conceptsTaught": ["Conditional end-states", "Program termination", "UI feedback", "Simple game design"]
+    }
+  ],
+  "completionSummary": "You've built your first C++ game! You mastered how to use classes to represent game entities, implemented random combat mechanics, and controlled the entire experience with a robust game loop. This structure is the same one used by professional game engines like Unreal Engine (which also uses C++).",
+  "skillsLearned": [
+    "C++ Object-Oriented Programming (OOP)",
+    "Turn-based game loop architecture",
+    "Random number generation and math logic",
+    "Object-to-object interaction patterns",
+    "State management (health, win/loss conditions)"
+  ],
+  "nextProjectSuggestion": "proj_sys_go_task_runner"
+}

@@ -1,0 +1,1147 @@
+[
+    {
+        "id": "cpp_complete_course",
+        "title": "C++ Complete Developer",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on C++ Complete Developer.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to C++",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is C++?",
+                        "summary": "C++ is a high-performance programming language developed by Bjarne Stroustrup. It is widely used for system software, game engines, embedded devices, browsers, operating systems, and performance-critical applications.\n\nKey Characteristics:\n\nCompiled language\n\nStatically typed\n\nSupports procedural, object-oriented, and generic programming\n\nVery fast execution\n\nDirect memory control\n\nCommon Uses:\n\nGame engines (Unreal Engine)\n\nOperating systems\n\nReal-time simulations\n\nRobotics\n\nFinance systems\n\nKey Terms:\n\nCompiler: converts source code into machine code\n\nBinary: executable compiled program\n\nPerformance-critical: software where speed matters",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "C++ is known for:",
+                                "options": [
+                                    "High performance",
+                                    "Slow execution",
+                                    "Only web development",
+                                    "Being interpreted"
+                                ],
+                                "answer": "High performance"
+                            },
+                            {
+                                "question": "C++ was created by:",
+                                "options": [
+                                    "James Gosling",
+                                    "Bjarne Stroustrup",
+                                    "Guido van Rossum",
+                                    "Dennis Ritchie"
+                                ],
+                                "answer": "Bjarne Stroustrup"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "How C++ Works",
+                        "summary": "C++ code is written in text files (.cpp) and compiled using a compiler like GCC or MSVC.\n\nSteps:\n\nWrite source code\n\nCompile code\n\nLink libraries\n\nRun executable file\n\nExample workflow:\n\nmain.cpp → compiler → program.exe\n\nKey Components:\n\nCompiler\n\nLinker\n\nStandard Library\n\nHeader files",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "The compiler converts code into:",
+                                "options": [
+                                    "Machine code",
+                                    "HTML",
+                                    "JSON",
+                                    "Images"
+                                ],
+                                "answer": "Machine code"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "First Program",
+                        "summary": "The traditional first program outputs text.\n\nExample:\n\n```cpp\n#include <iostream>\n\nint main()\n{\n std::cout << \"Hello World\";\n return 0;\n}\n```\n\nKey Concepts:\n\n#include includes libraries\n\nmain() is entry point\n\nstd::cout prints output\n\nreturn 0 indicates success",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which function is program entry point?",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "init",
+                                    "run"
+                                ],
+                                "answer": "main"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Variables and Data Types",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Variables",
+                        "summary": "Variables store information in memory.\n\nExample:\n\n```cpp\nint age = 25;\n```\n\nRules:\n\nMust define type\n\nNames cannot start with number\n\nCase sensitive",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Variables store:",
+                                "options": [
+                                    "Data",
+                                    "Images",
+                                    "Programs",
+                                    "Compilers"
+                                ],
+                                "answer": "Data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Primitive Data Types",
+                        "summary": "Common primitive types:\n\nint\n\nfloat\n\ndouble\n\nchar\n\nbool\n\nExample:\n\n```cpp\ndouble price = 10.5;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which stores decimal numbers?",
+                                "options": [
+                                    "double",
+                                    "int",
+                                    "bool",
+                                    "char"
+                                ],
+                                "answer": "double"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Constants",
+                        "summary": "Constants cannot change value.\n\nExample:\n\n```cpp\nconst int MAX = 100;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "const means:",
+                                "options": [
+                                    "Value cannot change",
+                                    "Variable deleted",
+                                    "Faster execution",
+                                    "Loop created"
+                                ],
+                                "answer": "Value cannot change"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Operators",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arithmetic Operators",
+                        "summary": "Arithmetic operators perform math operations.\n\n+\n\n-\n\n*\n\n/\n\n%\n\nExample:\n\n```cpp\nint sum = 5 + 3;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Which operator multiplies?",
+                                "options": [
+                                    "*",
+                                    "+",
+                                    "-",
+                                    "/"
+                                ],
+                                "answer": "*"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Comparison Operators",
+                        "summary": "Comparison operators compare values.\n\n==\n\n!=\n\n>\n\n<\n\n>=\n\n<=",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "== means:",
+                                "options": [
+                                    "equal",
+                                    "assign",
+                                    "add",
+                                    "compare greater"
+                                ],
+                                "answer": "equal"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Logical Operators",
+                        "summary": "Logical operators combine conditions.\n\n&& (AND)\n\n|| (OR)\n\n! (NOT)",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "&& means:",
+                                "options": [
+                                    "AND",
+                                    "OR",
+                                    "NOT",
+                                    "Multiply"
+                                ],
+                                "answer": "AND"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Control Flow",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "if statements",
+                        "summary": "if statements execute code based on condition.\n\nExample:\n\n```cpp\nif(score > 50)\n{\n pass();\n}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "if executes when condition is:",
+                                "options": [
+                                    "true",
+                                    "false",
+                                    "null",
+                                    "zero"
+                                ],
+                                "answer": "true"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "switch statements",
+                        "summary": "switch handles multiple conditions.\n\nExample:\n\n```cpp\nswitch(day)\n{\n case 1:\n break;\n}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "switch replaces multiple:",
+                                "options": [
+                                    "if statements",
+                                    "loops",
+                                    "classes",
+                                    "arrays"
+                                ],
+                                "answer": "if statements"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Loops",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "for loop",
+                        "summary": "for loops repeat code fixed times.\n\nExample:\n\n```cpp\nfor(int i=0;i<10;i++){}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "for loop is used when:",
+                                "options": [
+                                    "repetition count known",
+                                    "no repetition",
+                                    "declaring class",
+                                    "reading file"
+                                ],
+                                "answer": "repetition count known"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "while loop",
+                        "summary": "while runs until condition false.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "while loop stops when condition:",
+                                "options": [
+                                    "false",
+                                    "true",
+                                    "null",
+                                    "equal"
+                                ],
+                                "answer": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "do while loop",
+                        "summary": "do-while runs at least once.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "do-while executes minimum:",
+                                "options": [
+                                    "once",
+                                    "never",
+                                    "twice",
+                                    "100 times"
+                                ],
+                                "answer": "once"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Object-Oriented Programming Fundamentals",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Classes and Objects",
+                        "summary": "Object-Oriented Programming (OOP) organizes code into objects that contain data and behavior.\n\nClass = blueprint\nObject = instance of class\n\nExample:\n\n```cpp\nclass Car\n{\npublic:\n string color;\n void drive()\n {\n }\n};\n\nCar myCar;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Object is instance of:",
+                                "options": [
+                                    "class",
+                                    "function",
+                                    "loop",
+                                    "array"
+                                ],
+                                "answer": "class"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Encapsulation",
+                        "summary": "Encapsulation hides internal data and exposes only necessary parts.\n\nAccess specifiers:\n\npublic\n\nprivate\n\nprotected",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Encapsulation protects:",
+                                "options": [
+                                    "data",
+                                    "compiler",
+                                    "loop",
+                                    "variable names"
+                                ],
+                                "answer": "data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Constructors",
+                        "summary": "Constructors initialize objects automatically.\n\nExample:\n\n```cpp\nCar()\n{\n color = \"red\";\n}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Constructor runs when object:",
+                                "options": [
+                                    "created",
+                                    "deleted",
+                                    "looped",
+                                    "compiled"
+                                ],
+                                "answer": "created"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Destructors",
+                        "summary": "Destructor cleans resources when object is destroyed.\n\nExample:\n\n```cpp\n~Car()\n{\n}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Destructor runs when object:",
+                                "options": [
+                                    "destroyed",
+                                    "created",
+                                    "compiled",
+                                    "called"
+                                ],
+                                "answer": "destroyed"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Advanced OOP",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Inheritance",
+                        "summary": "Inheritance allows class to reuse properties from another class.\n\nExample:\n\n```cpp\nclass Animal {};\n\nclass Dog : public Animal {};\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Inheritance enables:",
+                                "options": [
+                                    "code reuse",
+                                    "code deletion",
+                                    "looping",
+                                    "compiling"
+                                ],
+                                "answer": "code reuse"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Polymorphism",
+                        "summary": "Polymorphism allows functions to behave differently based on object type.\n\nExample:\n\n```cpp\nvirtual void speak();\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Polymorphism allows:",
+                                "options": [
+                                    "multiple behavior",
+                                    "memory deletion",
+                                    "loop duplication",
+                                    "pointer removal"
+                                ],
+                                "answer": "multiple behavior"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Abstraction",
+                        "summary": "Abstraction hides complex implementation and shows essential features.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Abstraction hides:",
+                                "options": [
+                                    "complex details",
+                                    "variables",
+                                    "loops",
+                                    "files"
+                                ],
+                                "answer": "complex details"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Templates and Generic Programming",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Function Templates",
+                        "summary": "Templates allow writing generic functions usable with multiple data types.\n\nExample:\n\n```cpp\ntemplate<typename T>\nT add(T a, T b)\n{\n return a + b;\n}\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Templates allow:",
+                                "options": [
+                                    "generic code",
+                                    "memory leaks",
+                                    "file deletion",
+                                    "loop optimization"
+                                ],
+                                "answer": "generic code"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Class Templates",
+                        "summary": "Classes can also be generic.\n\nExample:\n\n```cpp\ntemplate<typename T>\nclass Box\n{\n T value;\n};\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Templates increase:",
+                                "options": [
+                                    "flexibility",
+                                    "errors",
+                                    "loops",
+                                    "memory leaks"
+                                ],
+                                "answer": "flexibility"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Standard Template Library (STL)",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Vector",
+                        "summary": "vector is dynamic array.\n\nExample:\n\n```cpp\n#include <vector>\n\nstd::vector<int> nums;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "vector size is:",
+                                "options": [
+                                    "dynamic",
+                                    "fixed",
+                                    "unknown",
+                                    "zero"
+                                ],
+                                "answer": "dynamic"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Map",
+                        "summary": "map stores key-value pairs.\n\nExample:\n\n```cpp\nstd::map<string,int> ages;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "map stores:",
+                                "options": [
+                                    "key value pairs",
+                                    "single values",
+                                    "files",
+                                    "loops"
+                                ],
+                                "answer": "key value pairs"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Iterators",
+                        "summary": "Iterators traverse containers.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Iterator used for:",
+                                "options": [
+                                    "traversing containers",
+                                    "compiling code",
+                                    "deleting memory",
+                                    "creating classes"
+                                ],
+                                "answer": "traversing containers"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — File Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Writing Files",
+                        "summary": "ofstream writes to files.\n\nExample:\n\n```cpp\n#include <fstream>\n\nstd::ofstream file(\"data.txt\");\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ofstream is used to:",
+                                "options": [
+                                    "write files",
+                                    "read files",
+                                    "delete files",
+                                    "encrypt files"
+                                ],
+                                "answer": "write files"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Reading Files",
+                        "summary": "ifstream reads files.\n\nExample:\n\n```cpp\nstd::ifstream file(\"data.txt\");\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ifstream is used to:",
+                                "options": [
+                                    "read files",
+                                    "write files",
+                                    "compile files",
+                                    "delete files"
+                                ],
+                                "answer": "read files"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "File Modes",
+                        "summary": "File modes control how files open.\n\nExamples:\n\nios::app\n\nios::binary",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "ios::app means:",
+                                "options": [
+                                    "append",
+                                    "delete",
+                                    "read only",
+                                    "compile"
+                                ],
+                                "answer": "append"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_16",
+                "title": "Module 16 — Multithreading",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Multithreading?",
+                        "summary": "Multithreading allows programs to run multiple tasks simultaneously, improving performance and responsiveness.\n\nExample uses:\n\nGame engines\n\nSimulations\n\nReal-time systems\n\nServers\n\nKey concept:\nThread = independent execution path.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Thread represents:",
+                                "options": [
+                                    "execution path",
+                                    "file type",
+                                    "memory leak",
+                                    "class type"
+                                ],
+                                "answer": "execution path"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating Threads",
+                        "summary": "C++ supports threads via <thread> library.\n\nExample:\n\n```cpp\n#include <thread>\n\nstd::thread t(functionName);\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "thread library enables:",
+                                "options": [
+                                    "parallel execution",
+                                    "file reading",
+                                    "memory deletion",
+                                    "class inheritance"
+                                ],
+                                "answer": "parallel execution"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Mutex",
+                        "summary": "Mutex prevents multiple threads accessing shared data simultaneously.\n\nPrevents race conditions.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Mutex prevents:",
+                                "options": [
+                                    "race conditions",
+                                    "loops",
+                                    "memory allocation",
+                                    "file creation"
+                                ],
+                                "answer": "race conditions"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_17",
+                "title": "Module 17 — Modern C++ Features (C++11+)",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "auto keyword",
+                        "summary": "auto automatically detects variable type.\n\nExample:\n\n```cpp\nauto x = 10;\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "auto keyword:",
+                                "options": [
+                                    "detects type automatically",
+                                    "creates loop",
+                                    "deletes memory",
+                                    "defines class"
+                                ],
+                                "answer": "detects type automatically"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Lambda Functions",
+                        "summary": "Lambda provides inline anonymous functions.\n\nExample:\n\n```cpp\n[](int a){ return a+1; };\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Lambda function is:",
+                                "options": [
+                                    "anonymous function",
+                                    "loop type",
+                                    "pointer",
+                                    "class"
+                                ],
+                                "answer": "anonymous function"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Smart Pointers",
+                        "summary": "Smart pointers automatically manage memory.\n\nTypes:\n\nunique_ptr\n\nshared_ptr\n\nweak_ptr",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Smart pointers manage:",
+                                "options": [
+                                    "memory automatically",
+                                    "files",
+                                    "threads",
+                                    "loops"
+                                ],
+                                "answer": "memory automatically"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_4",
+                        "title": "Range-based loops",
+                        "summary": "Simplified loop syntax.\n\nExample:\n\n```cpp\nfor(auto x : nums)\n```\n\n",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Range loop improves:",
+                                "options": [
+                                    "readability",
+                                    "memory usage",
+                                    "file reading",
+                                    "pointer arithmetic"
+                                ],
+                                "answer": "readability"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_18",
+                "title": "Module 18 — Performance and Best Practices",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Memory Efficiency",
+                        "summary": "Efficient memory usage improves performance.\n\nTips:\n\nAvoid unnecessary copies\n\nUse references\n\nUse move semantics",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "References reduce:",
+                                "options": [
+                                    "memory copies",
+                                    "loops",
+                                    "threads",
+                                    "files"
+                                ],
+                                "answer": "memory copies"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Const correctness",
+                        "summary": "const prevents unintended modification of variables.",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "const keyword improves:",
+                                "options": [
+                                    "code safety",
+                                    "loop speed",
+                                    "file reading",
+                                    "pointer math"
+                                ],
+                                "answer": "code safety"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Code Optimization",
+                        "summary": "Optimization improves execution speed.\n\nTechniques:\n\nAvoid redundant calculations\n\nChoose correct data structures\n\nMinimize memory allocations",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "Optimization improves:",
+                                "options": [
+                                    "performance",
+                                    "syntax",
+                                    "comments",
+                                    "file names"
+                                ],
+                                "answer": "performance"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "final_exam",
+                "title": "Master Quiz — Complete C++",
+                "lessons": [
+                    {
+                        "id": "final_quiz",
+                        "title": "Final Assessment",
+                        "summary": "Comprehensive C++ evaluation",
+                        "resources": [],
+                        "quiz": [
+                            {
+                                "question": "C++ is:",
+                                "options": [
+                                    "compiled language",
+                                    "markup language",
+                                    "database",
+                                    "operating system"
+                                ],
+                                "answer": "compiled language"
+                            },
+                            {
+                                "question": "Pointer stores:",
+                                "options": [
+                                    "memory address",
+                                    "file",
+                                    "loop",
+                                    "class"
+                                ],
+                                "answer": "memory address"
+                            },
+                            {
+                                "question": "vector size is:",
+                                "options": [
+                                    "dynamic",
+                                    "fixed",
+                                    "zero",
+                                    "constant"
+                                ],
+                                "answer": "dynamic"
+                            },
+                            {
+                                "question": "Inheritance enables:",
+                                "options": [
+                                    "code reuse",
+                                    "memory deletion",
+                                    "thread creation",
+                                    "file reading"
+                                ],
+                                "answer": "code reuse"
+                            },
+                            {
+                                "question": "new keyword:",
+                                "options": [
+                                    "allocates memory",
+                                    "deletes file",
+                                    "loops code",
+                                    "creates compiler"
+                                ],
+                                "answer": "allocates memory"
+                            },
+                            {
+                                "question": "delete keyword:",
+                                "options": [
+                                    "frees memory",
+                                    "creates pointer",
+                                    "loops array",
+                                    "builds class"
+                                ],
+                                "answer": "frees memory"
+                            },
+                            {
+                                "question": "STL stands for:",
+                                "options": [
+                                    "Standard Template Library",
+                                    "System Type Logic",
+                                    "Standard Thread Library",
+                                    "Simple Template Logic"
+                                ],
+                                "answer": "Standard Template Library"
+                            },
+                            {
+                                "question": "Lambda functions are:",
+                                "options": [
+                                    "anonymous",
+                                    "compiled",
+                                    "deleted",
+                                    "binary"
+                                ],
+                                "answer": "anonymous"
+                            },
+                            {
+                                "question": "auto keyword:",
+                                "options": [
+                                    "detects type",
+                                    "loops code",
+                                    "creates pointer",
+                                    "deletes memory"
+                                ],
+                                "answer": "detects type"
+                            },
+                            {
+                                "question": "Thread allows:",
+                                "options": [
+                                    "parallel execution",
+                                    "file deletion",
+                                    "class creation",
+                                    "pointer arithmetic"
+                                ],
+                                "answer": "parallel execution"
+                            },
+                            {
+                                "question": "Polymorphism means:",
+                                "options": [
+                                    "multiple behavior",
+                                    "memory deletion",
+                                    "file creation",
+                                    "loop repetition"
+                                ],
+                                "answer": "multiple behavior"
+                            },
+                            {
+                                "question": "Constructor runs when:",
+                                "options": [
+                                    "object created",
+                                    "object deleted",
+                                    "loop starts",
+                                    "file opens"
+                                ],
+                                "answer": "object created"
+                            },
+                            {
+                                "question": "Smart pointers prevent:",
+                                "options": [
+                                    "memory leaks",
+                                    "loops",
+                                    "files",
+                                    "classes"
+                                ],
+                                "answer": "memory leaks"
+                            },
+                            {
+                                "question": "Map stores:",
+                                "options": [
+                                    "key value pairs",
+                                    "loops",
+                                    "files",
+                                    "threads"
+                                ],
+                                "answer": "key value pairs"
+                            },
+                            {
+                                "question": "Iterator used for:",
+                                "options": [
+                                    "traversal",
+                                    "compilation",
+                                    "inheritance",
+                                    "allocation"
+                                ],
+                                "answer": "traversal"
+                            },
+                            {
+                                "question": "Heap memory is:",
+                                "options": [
+                                    "dynamic",
+                                    "static",
+                                    "constant",
+                                    "readonly"
+                                ],
+                                "answer": "dynamic"
+                            },
+                            {
+                                "question": "Encapsulation protects:",
+                                "options": [
+                                    "data",
+                                    "threads",
+                                    "files",
+                                    "loops"
+                                ],
+                                "answer": "data"
+                            },
+                            {
+                                "question": "Template enables:",
+                                "options": [
+                                    "generic programming",
+                                    "file deletion",
+                                    "pointer removal",
+                                    "loop creation"
+                                ],
+                                "answer": "generic programming"
+                            },
+                            {
+                                "question": "ifstream is used to:",
+                                "options": [
+                                    "read files",
+                                    "write files",
+                                    "delete files",
+                                    "compress files"
+                                ],
+                                "answer": "read files"
+                            },
+                            {
+                                "question": "ofstream is used to:",
+                                "options": [
+                                    "write files",
+                                    "read files",
+                                    "compile files",
+                                    "encrypt files"
+                                ],
+                                "answer": "write files"
+                            },
+                            {
+                                "question": "Range loop improves:",
+                                "options": [
+                                    "readability",
+                                    "memory leaks",
+                                    "thread locking",
+                                    "file structure"
+                                ],
+                                "answer": "readability"
+                            },
+                            {
+                                "question": "Mutex prevents:",
+                                "options": [
+                                    "race conditions",
+                                    "loops",
+                                    "pointers",
+                                    "files"
+                                ],
+                                "answer": "race conditions"
+                            },
+                            {
+                                "question": "Abstraction hides:",
+                                "options": [
+                                    "implementation details",
+                                    "files",
+                                    "loops",
+                                    "variables"
+                                ],
+                                "answer": "implementation details"
+                            },
+                            {
+                                "question": "Reference symbol:",
+                                "options": [
+                                    "&",
+                                    "*",
+                                    "#",
+                                    "@"
+                                ],
+                                "answer": "&"
+                            },
+                            {
+                                "question": "Pointer symbol:",
+                                "options": [
+                                    "*",
+                                    "&",
+                                    "%",
+                                    "#"
+                                ],
+                                "answer": "*"
+                            },
+                            {
+                                "question": "Vector belongs to:",
+                                "options": [
+                                    "STL",
+                                    "compiler",
+                                    "OS",
+                                    "CPU"
+                                ],
+                                "answer": "STL"
+                            },
+                            {
+                                "question": "Main function returns:",
+                                "options": [
+                                    "int",
+                                    "string",
+                                    "bool",
+                                    "void"
+                                ],
+                                "answer": "int"
+                            },
+                            {
+                                "question": "C++ supports:",
+                                "options": [
+                                    "OOP",
+                                    "only procedural",
+                                    "only scripting",
+                                    "only markup"
+                                ],
+                                "answer": "OOP"
+                            },
+                            {
+                                "question": "Memory leak occurs when:",
+                                "options": [
+                                    "memory not freed",
+                                    "loop infinite",
+                                    "file missing",
+                                    "pointer null"
+                                ],
+                                "answer": "memory not freed"
+                            },
+                            {
+                                "question": "Polymorphism requires:",
+                                "options": [
+                                    "virtual functions",
+                                    "loops",
+                                    "arrays",
+                                    "files"
+                                ],
+                                "answer": "virtual functions"
+                            },
+                            {
+                                "question": "unique_ptr provides:",
+                                "options": [
+                                    "exclusive ownership",
+                                    "shared ownership",
+                                    "no ownership",
+                                    "file ownership"
+                                ],
+                                "answer": "exclusive ownership"
+                            },
+                            {
+                                "question": "shared_ptr provides:",
+                                "options": [
+                                    "shared ownership",
+                                    "exclusive ownership",
+                                    "no ownership",
+                                    "loop ownership"
+                                ],
+                                "answer": "shared ownership"
+                            },
+                            {
+                                "question": "C++ commonly used for:",
+                                "options": [
+                                    "high performance apps",
+                                    "only websites",
+                                    "only databases",
+                                    "only spreadsheets"
+                                ],
+                                "answer": "high performance apps"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]

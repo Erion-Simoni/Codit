@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "809154445138",
+    "project_id": "codemy-15d98",
+    "storage_bucket": "codemy-15d98.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:809154445138:android:83b42368b18c8adf78c48b",
+        "android_client_info": {
+          "package_name": "com.dot.codemy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUOI4cf6nTn-vEpXt-B-f_1XmfkTRNLEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

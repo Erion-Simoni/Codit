@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_java_grades",
+  "title": "Build a Student Grade Manager in Java",
+  "description": "Create a professional application that manages student records and calculates grades using Object-Oriented Programming (OOP) principles. This is the foundation of enterprise-level software development.",
+  "category": "Systems & Languages",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 60,
+  "xpReward": 100,
+  "prerequisiteCourseId": "java_full_course",
+  "prerequisiteModuleIndex": 4,
+  "iconPath": "assets/icons/Java full course icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "The Student Class (Encapsulation)",
+      "objective": "Define a Student class with private fields and public getter/setter methods.",
+      "why": "Encapsulation is a core OOP principle. It protects your data from being modified accidentally by other parts of the program, ensuring that objects are always in a valid state.",
+      "instruction": "Create a file named `Student.java`. Define private fields for name and a list of grades. Add a constructor and methods to add grades and calculate the average.",
+      "codeSnippet": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Student {\n    private String name;\n    private List<Double> grades;\n\n    public Student(String name) {\n        this.name = name;\n        this.grades = new ArrayList<>();\n    }\n\n    public void addGrade(double grade) {\n        if (grade >= 0 && grade <= 100) {\n            grades.add(grade);\n        }\n    }\n\n    public double calculateAverage() {\n        if (grades.isEmpty()) return 0.0;\n        double sum = 0;\n        for (double g : grades) sum += g;\n        return sum / grades.size();\n    }\n    \n    public String getName() { return name; }\n}",
+      "expectedOutput": "Student class defined with proper encapsulation and grade logic.",
+      "hint": "Check if grades is empty before dividing in calculateAverage() to prevent a 'Division by Zero' error.",
+      "conceptsTaught": ["Classes and Objects", "Encapsulation", "ArrayLists", "Constructors", "List iteration"]
+    },
+    {
+      "id": "step_2",
+      "title": "Main Application Logic",
+      "objective": "Create a main class to manage a collection of students and handle user input.",
+      "why": "In Java, the `main` method is the entry point. You'll learn how to use the `Scanner` class for input and how to manage a list of complex objects (Student objects) instead of just simple numbers.",
+      "instruction": "Create a file named `GradeManager.java`. Use an `ArrayList<Student>` to store multiple students. Implement a loop that shows a menu to the user.",
+      "codeSnippet": "import java.util.Scanner;\nimport java.util.ArrayList;\n\npublic class GradeManager {\n    private static ArrayList<Student> students = new ArrayList<>();\n    private static Scanner scanner = new Scanner(System.in);\n\n    public static void main(String[] args) {\n        while (true) {\n            System.out.println(\"\\n1. Add Student\");\n            System.out.println(\"2. Add Grade\");\n            System.out.println(\"3. View Report\");\n            System.out.println(\"4. Exit\");\n            System.out.print(\"Select an option: \");\n            \n            int choice = scanner.nextInt();\n            scanner.nextLine(); // Consume newline\n\n            if (choice == 4) break;\n            handleChoice(choice);\n        }\n    }\n}",
+      "expectedOutput": "The application runs and displays a menu until the user selects 'Exit'.",
+      "hint": "Always call scanner.nextLine() after scanner.nextInt() to clear the 'Enter' key from the input buffer.",
+      "conceptsTaught": ["Main method", "Scanner for input", "Static methods", "Switch/Conditional menus"]
+    },
+    {
+      "id": "step_3",
+      "title": "Adding Students and Grades",
+      "objective": "Implement the functionality to create new student objects and add grades to them.",
+      "why": "This teaches you how to 'find' an object inside a list. When adding a grade, you must first find the correct student by their name before you can call the `addGrade()` method on that specific object.",
+      "instruction": "Write a `findStudent(String name)` helper method that returns a Student object. Use it in your menu logic to allow the user to select a student and add a grade.",
+      "codeSnippet": "private static Student findStudent(String name) {\n    for (Student s : students) {\n        if (s.getName().equalsIgnoreCase(name)) return s;\n    }\n    return null;\n}\n\nprivate static void handleChoice(int choice) {\n    if (choice == 1) {\n        System.out.print(\"Enter student name: \");\n        students.add(new Student(scanner.nextLine()));\n    } else if (choice == 2) {\n        System.out.print(\"Enter name: \");\n        Student s = findStudent(scanner.nextLine());\n        if (s != null) {\n            System.out.print(\"Enter grade: \");\n            s.addGrade(scanner.nextDouble());\n        } else {\n            System.out.println(\"Student not found!\");\n        }\n    }\n}",
+      "expectedOutput": "The app can now store students and associate grades with their names.",
+      "hint": "Using .equalsIgnoreCase() makes your search user-friendly, so 'Alice' and 'alice' both find the same student.",
+      "conceptsTaught": ["Object references", "List searching", "Null checks", "Method parameters"]
+    },
+    {
+      "id": "step_4",
+      "title": "Generating a Performance Report",
+      "objective": "Loop through all students and print a summary of their grades and performance.",
+      "why": "Data is only useful if it can be presented clearly. You'll learn how to iterate through objects and use their internal methods to produce a professional-looking summary report.",
+      "instruction": "Implement the 'View Report' option. Iterate through the `students` list and print their name, average grade, and a letter grade (A, B, C, etc.) based on the average.",
+      "codeSnippet": "private static void printReport() {\n    System.out.println(\"\\n--- STUDENT PERFORMANCE REPORT ---\");\n    for (Student s : students) {\n        double avg = s.calculateAverage();\n        char letter = (avg >= 90) ? 'A' : (avg >= 80) ? 'B' : (avg >= 70) ? 'C' : 'F';\n        System.out.printf(\"Name: %-15s | Avg: %.2f | Grade: %c%n\", s.getName(), avg, letter);\n    }\n    System.out.println(\"----------------------------------\");\n}",
+      "expectedOutput": "--- STUDENT PERFORMANCE REPORT ---\nName: Alice           | Avg: 92.50 | Grade: A\nName: Bob             | Avg: 78.00 | Grade: C",
+      "hint": "printf(\"%-15s\") is a powerful way to format output — the '-15' means 'left-align and pad with spaces until it's 15 characters wide', creating perfect columns.",
+      "conceptsTaught": ["Reporting logic", "Formatted printing (printf)", "Conditional (ternary) operators", "Data aggregation"]
+    }
+  ],
+  "completionSummary": "Excellent work! You've built a real-world Java application using professional Object-Oriented principles. You mastered Encapsulation, object management in Collections, and complex input/output handling. These are the core skills required for modern Java software engineering.",
+  "skillsLearned": [
+    "Object-Oriented Programming (OOP) foundations",
+    "Data encapsulation with private fields",
+    "Using Java Collections (ArrayList) to manage objects",
+    "Input handling and buffer management",
+    "Professional console output formatting"
+  ],
+  "nextProjectSuggestion": "proj_sys_cpp_game"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "proj_sys_go_task_runner",
+  "title": "Build a CLI Task Runner in Go",
+  "description": "Create a high-speed command-line tool that can automate repetitive tasks. You'll learn Go's unique approach to error handling, structures, and how to build production-ready CLI tools.",
+  "category": "Systems & Languages",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 60,
+  "xpReward": 100,
+  "prerequisiteCourseId": "go_full_course",
+  "prerequisiteModuleIndex": 4,
+  "iconPath": "assets/icons/Go programming icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Project Initialization & Args",
+      "objective": "Set up a Go module and learn how to read command-line arguments.",
+      "why": "Go was created by Google to be the perfect language for building systems tools. CLI tools need to know what command a user typed (like 'add' or 'list') to know what to do. The `os` package gives you direct access to these arguments.",
+      "instruction": "Run `go mod init taskrunner`. Create a file named `main.go`. Use the `os.Args` slice to capture what the user typed in the terminal.",
+      "codeSnippet": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tif len(os.Args) < 2 {\n\t\tfmt.Println(\"Usage: taskrunner [command]\")\n\t\tfmt.Println(\"Commands: add, list, help\")\n\t\tos.Exit(1)\n\t}\n\n\tcommand := os.Args[1]\n\tfmt.Printf(\"Executing command: %s\\n\", command)\n}",
+      "expectedOutput": "Usage: taskrunner [command]\nCommands: add, list, help",
+      "hint": "os.Args[0] is always the name of the program itself. The first real argument from the user starts at index 1.",
+      "conceptsTaught": ["Go modules", "Slices", "Command-line arguments", "Package imports"]
+    },
+    {
+      "id": "step_2",
+      "title": "Structs and State",
+      "objective": "Define a structure to hold task data and manage a list of tasks.",
+      "why": "Go uses 'structs' instead of traditional classes to group related data. This is more lightweight and efficient. You'll learn how to define a Task and store multiple tasks in a slice.",
+      "instruction": "Define a `Task` struct with fields for ID, Title, and Status. Create a global slice to store these tasks.",
+      "codeSnippet": "type Task struct {\n\tID     int\n\tTitle  string\n\tStatus string\n}\n\nvar tasks []Task\n\nfunc addTask(title string) {\n\tnewTask := Task{\n\t\tID:     len(tasks) + 1,\n\t\tTitle:  title,\n\t\tStatus: \"Pending\",\n\t}\n\ttasks = append(tasks, newTask)\n\tfmt.Printf(\"✅ Added task: %s\\n\", title)\n}",
+      "expectedOutput": "Task struct defined and addTask function ready.",
+      "hint": "In Go, field names starting with a capital letter (like ID) are 'exported', meaning they can be seen by other packages. This is Go's version of 'public'.",
+      "conceptsTaught": ["Structs", "Exported vs Unexported", "Global variables", "Append function"]
+    },
+    {
+      "id": "step_3",
+      "title": "Switch Routing & Execution",
+      "objective": "Implement the logic to handle different commands.",
+      "why": "A CLI tool is essentially a big switch statement. Depending on the command, you call different functions. This teaches you how to structure a Go application for readability.",
+      "instruction": "Use a `switch` statement on the `command` variable. Call your task management functions based on what the user typed.",
+      "codeSnippet": "func main() {\n\t// ... arg check ...\n\tcommand := os.Args[1]\n\n\tswitch command {\n\tcase \"add\":\n\t\tif len(os.Args) < 3 {\n\t\t\tfmt.Println(\"Error: Please provide a task title\")\n\t\t\treturn\n\t\t}\n\t\taddTask(os.Args[2])\n\tcase \"list\":\n\t\tlistTasks()\n\tdefault:\n\t\tfmt.Println(\"Unknown command. Try 'help'.\")\n\t}\n}",
+      "expectedOutput": "Executing: taskrunner add 'Learn Go'\n✅ Added task: Learn Go",
+      "hint": "Go's switch statement doesn't need 'break' — it automatically breaks after each case unless you use 'fallthrough'.",
+      "conceptsTaught": ["Go switch statement", "Function calling", "Slice indexing", "Error reporting"]
+    },
+    {
+      "id": "step_4",
+      "title": "Range Loops & Formatted Output",
+      "objective": "Implement the 'list' command to show all tasks in a nice table.",
+      "why": "Go's `range` loop is the most common way to iterate over slices. Combined with the `fmt` package's formatting tools, you can create clean, professional tables in the terminal.",
+      "instruction": "Write a `listTasks()` function that uses a `range` loop to print each task's details.",
+      "codeSnippet": "func listTasks() {\n\tfmt.Println(\"\\nID  | Status   | Title\")\n\tfmt.Println(\"------------------------\")\n\tfor _, task := range tasks {\n\t\tfmt.Printf(\"%d   | %-8s | %s\\n\", task.ID, task.Status, task.Title)\n\t}\n}",
+      "expectedOutput": "ID  | Status   | Title\n------------------------\n1   | Pending  | Learn Go",
+      "hint": "The `_` in `for _, task := range tasks` is the 'blank identifier'. It tells Go we want to ignore the index and only use the task value.",
+      "conceptsTaught": ["Range loops", "Blank identifier", "String padding in Printf", "Iterating slices"]
+    }
+  ],
+  "completionSummary": "Great job! You've built a fast, efficient CLI tool in Go. You mastered structures, slices, command-line processing, and Go's unique iteration patterns. This foundation is perfect for building high-performance dev tools, automation scripts, and server-side utilities.",
+  "skillsLearned": [
+    "Go project initialization and modules",
+    "Working with structures and slices",
+    "Processing command-line arguments (os.Args)",
+    "Efficient iteration with range loops",
+    "Formatted console output with Printf"
+  ],
+  "nextProjectSuggestion": "proj_sys_c_calculator"
+}

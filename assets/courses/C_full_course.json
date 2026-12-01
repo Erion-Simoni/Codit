@@ -1,0 +1,1168 @@
+[
+  {
+    "id": "c_full_course",
+    "title": "C Programming Full Course",
+    "path": "Programming",
+    "level": "Complete",
+    "description": "Master C programming from basics to advanced. Learn syntax, data types, pointers, memory management, and system-level programming.",
+    "imagePath": "assets/icons/c courses icon.png",
+    "modules": [
+      {
+        "id": "module_1",
+        "title": "Introduction to C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "What is C Language",
+            "summary": "C is a general-purpose programming language created in 1972 by Dennis Ritchie at Bell Labs. It is considered a middle-level language because it combines high-level programming features with low-level memory manipulation capabilities.\n\nC is widely used for:\n\nOperating systems (Linux, Windows parts)\n\nEmbedded systems\n\nDevice drivers\n\nCompilers\n\nGame engines\n\nDatabases\n\nCybersecurity tools\n\nC provides direct memory access through pointers, making it extremely powerful and fast.\n\nKey Characteristics:\n\nCompiled language\n\nVery fast execution\n\nPortable across systems\n\nMinimal runtime overhead\n\nClose to hardware\n\nLearning C helps understand:\n\nHow memory works\n\nHow programs execute\n\nHow operating systems interact with hardware\n\nMany modern languages are based on C syntax.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "C language was created in:",
+                "options": ["1980", "1972", "1990", "2000"],
+                "answer": "1972"
+              },
+              {
+                "question": "C is considered:",
+                "options": [
+                  "Low level only",
+                  "Middle level language",
+                  "Markup language",
+                  "Scripting only"
+                ],
+                "answer": "Middle level language"
+              },
+              {
+                "question": "C is commonly used for:",
+                "options": [
+                  "Photo editing",
+                  "Operating systems",
+                  "Spreadsheets",
+                  "Video streaming"
+                ],
+                "answer": "Operating systems"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Structure of a C Program",
+            "summary": "Every C program follows a specific structure.\n\nExample:\n\n```c\n#include <stdio.h>\n\nint main()\n{\n printf(\"Hello World\");\n return 0;\n}\n```\n\nComponents:\n\nPreprocessor directives → #include\n\nMain function → starting point of program\n\nStatements → instructions executed by computer\n\nReturn statement → indicates successful execution\n\nExecution Flow:\n\n1. Preprocessor processes directives\n\n2. Compiler checks syntax\n\n3. Linker connects libraries\n\n4. Executable file runs",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Main function is:",
+                "options": [
+                  "Optional",
+                  "Program entry point",
+                  "Loop",
+                  "Variable"
+                ],
+                "answer": "Program entry point"
+              },
+              {
+                "question": "#include is:",
+                "options": [
+                  "Loop",
+                  "Preprocessor directive",
+                  "Variable",
+                  "Operator"
+                ],
+                "answer": "Preprocessor directive"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Compiling and Running C Programs",
+            "summary": "C programs must be compiled before running.\n\nCompilation Steps:\n\nSource code (.c file)\n\nPreprocessing\n\nCompilation\n\nLinking\n\nExecutable file\n\nUsing GCC compiler:\n\n```c\ngcc program.c -o program\n\n./program\n```\n\nCompilation stages explained:\n\nPreprocessor handles:\n\n#include\n\n#define\n\nCompiler converts code to machine instructions.\n\nLinker connects external libraries.\n\nExecutable runs in operating system memory.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which command compiles C program?",
+                "options": [
+                  "run program.c",
+                  "gcc program.c",
+                  "execute program",
+                  "compile now"
+                ],
+                "answer": "gcc program.c"
+              },
+              {
+                "question": "Executable file is created after:",
+                "options": ["Editing", "Compilation", "Typing", "Saving"],
+                "answer": "Compilation"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_2",
+        "title": "Variables and Data Types",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Variables in C",
+            "summary": "Variables store data values in memory.\n\nEach variable has:\n\nName\n\nType\n\nValue\n\nExample:\n\n```c\nint age = 25;\n```\n\nRules for naming variables:\n\nCannot start with number\n\nCannot contain spaces\n\nCannot use keywords\n\nCase sensitive\n\nExamples:\n\nvalid → score, total1, age\n\ninvalid → 1age, total score, int",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Variable stores:",
+                "options": ["Program", "Data value", "Loop", "Compiler"],
+                "answer": "Data value"
+              },
+              {
+                "question": "Valid variable name:",
+                "options": ["1age", "age1", "int", "my age"],
+                "answer": "age1"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Basic Data Types",
+            "summary": "C supports multiple data types.\n\nPrimary types:\n\nint → integer numbers\n\nfloat → decimal numbers\n\ndouble → high precision decimals\n\nchar → single character\n\nExamples:\n\n```c\nint a = 10;\n\nfloat price = 10.5;\n\ndouble pi = 3.141592;\n\nchar grade = 'A';\n```\n\nEach data type occupies specific memory size.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which stores decimals?",
+                "options": ["int", "float", "char", "void"],
+                "answer": "float"
+              },
+              {
+                "question": "char stores:",
+                "options": ["numbers", "characters", "arrays", "floats"],
+                "answer": "characters"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Format Specifiers",
+            "summary": "Format specifiers define how data is displayed.\n\n%d → integer\n\n%f → float\n\n%c → character\n\n%s → string\n\nExample:\n\n```c\nprintf(\"%d\", 10);\n\nprintf(\"%f\", 5.5);\n\nprintf(\"%c\", 'A');\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "%d prints:",
+                "options": ["float", "integer", "character", "string"],
+                "answer": "integer"
+              },
+              {
+                "question": "%c prints:",
+                "options": ["character", "integer", "array", "float"],
+                "answer": "character"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_3",
+        "title": "Operators",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Arithmetic Operators",
+            "summary": "Arithmetic operators perform mathematical calculations.\n\n+ addition\n\n- subtraction\n\n* multiplication\n\n/ division\n\n% modulus (remainder)\n\nExample:\n\n```c\nint result = 10 + 5;\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Operator for remainder:",
+                "options": ["/", "%", "*", "+"],
+                "answer": "%"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Comparison Operators",
+            "summary": "Comparison operators compare values.\n\n== equal\n\n!= not equal\n\n> greater\n\n< less\n\n>= greater equal\n\n<= less equal\n\nUsed in conditions.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "== means:",
+                "options": ["assign", "equal", "greater", "not"],
+                "answer": "equal"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Logical Operators",
+            "summary": "Logical operators combine conditions.\n\n&& AND\n\n|| OR\n\n! NOT\n\nExample:\n\n```c\nif(a>5 && b<10)\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "&& means:",
+                "options": ["OR", "AND", "NOT", "ADD"],
+                "answer": "AND"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_4",
+        "title": "Input and Output",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "printf Output",
+            "summary": "printf displays output to console.\n\nExample:\n\n```c\nprintf(\"Hello\");\n```\n\nSupports formatted output using format specifiers.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "printf is used for:",
+                "options": ["input", "output", "loop", "memory"],
+                "answer": "output"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "scanf Input",
+            "summary": "scanf reads user input.\n\nExample:\n\n```c\nint age;\n\nscanf(\"%d\", &age);\n```\n\n& symbol gives memory address.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "scanf is used for:",
+                "options": ["printing", "input", "loop", "function"],
+                "answer": "input"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_5",
+        "title": "Control Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "if Statement",
+            "summary": "The if statement allows a program to make decisions.\n\nSyntax:\n\n```c\nif(condition)\n{\n code executes if condition is true\n}\n```\n\nExample:\n\n```c\nint age = 18;\n\nif(age >= 18)\n{\n printf(\"Adult\");\n}\n```\n\nConditions evaluate to:\n\n0 → false\n\n1 → true\n\nComparison operators are commonly used inside if statements.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "if statement is used for:",
+                "options": [
+                  "looping",
+                  "decision making",
+                  "printing",
+                  "memory allocation"
+                ],
+                "answer": "decision making"
+              },
+              {
+                "question": "Condition must evaluate to:",
+                "options": ["text", "true or false", "array", "file"],
+                "answer": "true or false"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "if-else Statement",
+            "summary": "if-else allows alternative execution paths.\n\nSyntax:\n\n```c\nif(condition)\n{\n code if true\n}\nelse\n{\n code if false\n}\n```\n\nExample:\n\n```c\nif(score >= 50)\n{\n printf(\"Pass\");\n}\nelse\n{\n printf(\"Fail\");\n}\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "else executes when condition is:",
+                "options": ["true", "false", "loop", "compiled"],
+                "answer": "false"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "else if Ladder",
+            "summary": "Used when multiple conditions exist.\n\nExample:\n\n```c\nif(score >= 90)\n{\n printf(\"A\");\n}\nelse if(score >= 75)\n{\n printf(\"B\");\n}\nelse\n{\n printf(\"C\");\n}\n```\n\nProgram checks conditions sequentially.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "else if is used for:",
+                "options": [
+                  "multiple conditions",
+                  "memory",
+                  "arrays",
+                  "functions"
+                ],
+                "answer": "multiple conditions"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_4",
+            "title": "switch Statement",
+            "summary": "Switch is used when many fixed values exist.\n\nSyntax:\n\n```c\nswitch(value)\n{\n case 1:\n code\n break;\n\n case 2:\n code\n break;\n\n default:\n code\n}\n```\n\nbreak prevents fall-through execution.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "switch is alternative to:",
+                "options": ["loop", "if ladder", "struct", "pointer"],
+                "answer": "if ladder"
+              },
+              {
+                "question": "break prevents:",
+                "options": [
+                  "looping",
+                  "fall-through",
+                  "printing",
+                  "memory leak"
+                ],
+                "answer": "fall-through"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_6",
+        "title": "Loops",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "for Loop",
+            "summary": "for loop repeats code specific number of times.\n\nSyntax:\n\n```c\nfor(initialization; condition; update)\n{\n code\n}\n```\n\nExample:\n\n```c\nfor(int i=0;i<5;i++)\n{\n printf(\"%d\", i);\n}\n```\n\nLoop components:\n\nInitialization\n\nCondition\n\nIncrement/decrement",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "for loop is used for:",
+                "options": ["decision", "repetition", "memory", "struct"],
+                "answer": "repetition"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "while Loop",
+            "summary": "while loop executes as long as condition is true.\n\nSyntax:\n\n```c\nwhile(condition)\n{\n code\n}\n```\n\nExample:\n\n```c\nint i=0;\n\nwhile(i<5)\n{\n printf(\"%d\",i);\n i++;\n}\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "while loop runs until:",
+                "options": [
+                  "condition false",
+                  "compiled",
+                  "memory full",
+                  "file closed"
+                ],
+                "answer": "condition false"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "do-while Loop",
+            "summary": "do-while executes at least once.\n\nSyntax:\n\n```c\ndo\n{\n code\n}\nwhile(condition);\n```\n\nCondition checked after execution.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "do-while runs minimum:",
+                "options": ["0 times", "1 time", "2 times", "infinite"],
+                "answer": "1 time"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_4",
+            "title": "break and continue",
+            "summary": "break exits loop immediately.\n\ncontinue skips current iteration.\n\nExample:\n\n```c\nfor(int i=0;i<10;i++)\n{\n if(i==5)\n break;\n}\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "break does:",
+                "options": ["repeat", "exit loop", "skip variable", "compile"],
+                "answer": "exit loop"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_7",
+        "title": "Functions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Function Basics",
+            "summary": "Functions allow code reuse.\n\nSyntax:\n\n```c\nreturn_type function_name(parameters)\n{\n code\n}\n```\n\nExample:\n\n```c\nint add(int a,int b)\n{\n return a+b;\n}\n```\n\nBenefits:\n\nModularity\n\nCode reuse\n\nEasier debugging",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Functions improve:",
+                "options": [
+                  "duplication",
+                  "reusability",
+                  "memory leak",
+                  "syntax errors"
+                ],
+                "answer": "reusability"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Function Parameters",
+            "summary": "Parameters allow passing data to functions.\n\nExample:\n\n```c\nint multiply(int a,int b)\n{\n return a*b;\n}\n```\n\nArguments are values passed during function call.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Parameters are:",
+                "options": ["outputs", "inputs", "loops", "arrays"],
+                "answer": "inputs"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Return Values",
+            "summary": "Functions can return results.\n\nExample:\n\n```c\nint square(int x)\n{\n return x*x;\n}\n```\n\nvoid functions do not return values.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "void means:",
+                "options": ["returns value", "no return", "array", "loop"],
+                "answer": "no return"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_8",
+        "title": "Arrays",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Array Basics",
+            "summary": "Arrays store multiple values of same type.\n\nSyntax:\n\n```c\nint numbers[5];\n```\n\nIndex starts at 0.\n\nExample:\n\n```c\nnumbers[0]=10;\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Array index starts at:",
+                "options": ["1", "0", "-1", "2"],
+                "answer": "0"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Array Initialization",
+            "summary": "Arrays can be initialized at declaration.\n\nExample:\n\n```c\nint numbers[3]={1,2,3};\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Array stores:",
+                "options": [
+                  "mixed types",
+                  "same type values",
+                  "functions",
+                  "files"
+                ],
+                "answer": "same type values"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Looping Through Arrays",
+            "summary": "Loops allow accessing array elements.\n\nExample:\n\n```c\nfor(int i=0;i<3;i++)\n{\n printf(\"%d\", numbers[i]);\n}\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Arrays accessed using:",
+                "options": ["index", "pointer only", "file", "struct"],
+                "answer": "index"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_9",
+        "title": "Strings",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "String Basics",
+            "summary": "In C, strings are arrays of characters ending with a null terminator '\\0'.\n\nExample:\n\n```c\nchar name[] = \"John\";\n```\n\nMemory representation:\n\nJ o h n \\0\n\nEach character occupies 1 byte.\n\nNull terminator marks end of string.\n\nWithout it, C cannot determine where the string ends.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "String ends with:",
+                "options": ["space", "null terminator", "semicolon", "newline"],
+                "answer": "null terminator"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "String Input and Output",
+            "summary": "Strings can be printed using %s format specifier.\n\nExample:\n\n```c\nprintf(\"%s\", name);\n```\n\nInput example:\n\n```c\nscanf(\"%s\", name);\n```\n\nNote:\n\nscanf stops reading at whitespace.\n\nAlternative functions exist for full sentences.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Format specifier for string:",
+                "options": ["%d", "%f", "%s", "%c"],
+                "answer": "%s"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "String Functions",
+            "summary": "Common string functions from string.h:\n\nstrlen() → length of string\n\nstrcpy() → copy string\n\nstrcmp() → compare strings\n\nstrcat() → concatenate strings\n\nExample:\n\n```c\nstrlen(\"hello\") → 5\n```\n\nstrcmp returns:\n\n0 if equal\n\nnon-zero if different",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "strlen returns:",
+                "options": [
+                  "size of array",
+                  "length of string",
+                  "memory address",
+                  "character"
+                ],
+                "answer": "length of string"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_10",
+        "title": "Pointers",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Pointer Basics",
+            "summary": "Pointers store memory addresses.\n\nExample:\n\n```c\nint x = 10;\n\nint *ptr = &x;\n```\n\n& → address operator\n\n* → dereference operator\n\nPointers allow direct memory manipulation.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Pointer stores:",
+                "options": ["value", "memory address", "loop", "file"],
+                "answer": "memory address"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Dereferencing Pointers",
+            "summary": "Dereferencing accesses value stored at address.\n\nExample:\n\n```c\nprintf(\"%d\", *ptr);\n```\n\n*ptr means value stored at address ptr.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "* operator accesses:",
+                "options": ["address", "value", "file", "struct"],
+                "answer": "value"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Pointer Arithmetic",
+            "summary": "Pointers can move through memory.\n\nExample:\n\n```c\nptr++ moves to next memory location.\n```\n\nUseful for arrays.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "ptr++ moves pointer:",
+                "options": [
+                  "backwards",
+                  "forward in memory",
+                  "to zero",
+                  "to null"
+                ],
+                "answer": "forward in memory"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_11",
+        "title": "Memory Management",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Dynamic Memory Allocation",
+            "summary": "Dynamic memory allows allocating memory at runtime.\n\nFunctions from stdlib.h:\n\nmalloc()\n\ncalloc()\n\nrealloc()\n\nfree()\n\nExample:\n\n```c\nint *ptr = malloc(sizeof(int)*5);\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "malloc allocates memory at:",
+                "options": ["compile time", "runtime", "loop", "function"],
+                "answer": "runtime"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Freeing Memory",
+            "summary": "free() releases allocated memory.\n\nExample:\n\n```c\nfree(ptr);\n```\n\nPrevents memory leaks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "free prevents:",
+                "options": ["loops", "memory leaks", "arrays", "strings"],
+                "answer": "memory leaks"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_12",
+        "title": "Structures and Unions",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Structures",
+            "summary": "Structures group multiple variables.\n\nExample:\n\n```c\nstruct Student\n{\n int age;\n char name[20];\n};\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Structure groups:",
+                "options": [
+                  "same variables",
+                  "different variables",
+                  "loops",
+                  "files"
+                ],
+                "answer": "different variables"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Accessing Structure Members",
+            "summary": "Dot operator accesses members.\n\nExample:\n\n```c\nstudent.age = 20;\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Dot operator accesses:",
+                "options": ["loop", "struct member", "array index", "file"],
+                "answer": "struct member"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Unions",
+            "summary": "Union shares memory among variables.\n\nExample:\n\n```c\nunion Data\n{\n int a;\n float b;\n};\n```\n\nOnly one member active at time.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Union shares:",
+                "options": ["memory", "loop", "function", "array"],
+                "answer": "memory"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_13",
+        "title": "File Handling",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "File Basics",
+            "summary": "File handling allows programs to store and retrieve data permanently.\n\nData stored in variables is temporary (RAM).\n\nFiles allow data persistence on disk.\n\nC uses FILE pointer to work with files.\n\nExample:\n\n```c\nFILE *fp;\n\nfp = fopen(\"data.txt\", \"w\");\n```\n\nCommon file modes:\n\nr → read\n\nw → write (overwrite)\n\na → append\n\nr+ → read and write\n\nFiles are essential for:\n\nlogs\n\ndatabases\n\nconfigurations\n\nreports",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "fopen is used to:",
+                "options": [
+                  "close file",
+                  "open file",
+                  "delete file",
+                  "compile file"
+                ],
+                "answer": "open file"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Writing to Files",
+            "summary": "fprintf writes formatted data to file.\n\nExample:\n\n```c\nFILE *fp = fopen(\"data.txt\",\"w\");\n\nfprintf(fp,\"Hello\");\n\nfclose(fp);\n```\n\nAlways close files after usage.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "fprintf writes to:",
+                "options": ["screen", "file", "array", "pointer"],
+                "answer": "file"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_3",
+            "title": "Reading from Files",
+            "summary": "fscanf reads formatted data from files.\n\nExample:\n\n```c\nfscanf(fp,\"%d\",&number);\n```\n\nOther functions:\n\nfgets()\n\nfgetc()\n\nUseful for configuration parsing.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "fscanf reads from:",
+                "options": ["array", "file", "struct", "loop"],
+                "answer": "file"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_14",
+        "title": "Preprocessor",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Preprocessor Directives",
+            "summary": "Preprocessor runs before compilation.\n\nCommon directives:\n\n#include\n\n#define\n\n#undef\n\n#ifdef\n\n#ifndef\n\nExample:\n\n```c\n#define PI 3.14\n```\n\nReplaces value before compilation.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "#define is used for:",
+                "options": ["loop", "macro definition", "file close", "struct"],
+                "answer": "macro definition"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Macros",
+            "summary": "Macros define reusable code.\n\nExample:\n\n```c\n#define SQUARE(x) x*x\n```\n\nMacros do not follow type checking.\n\nCare must be taken with parentheses.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Macros are processed:",
+                "options": [
+                  "after compilation",
+                  "before compilation",
+                  "during execution",
+                  "in loops"
+                ],
+                "answer": "before compilation"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_15",
+        "title": "Enumerations and Typedef",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Enumerations",
+            "summary": "Enum defines named integer constants.\n\nExample:\n\n```c\nenum Day\n{\n MON,TUE,WED\n};\n```\n\nMON = 0\n\nImproves readability.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Enum improves:",
+                "options": [
+                  "speed only",
+                  "readability",
+                  "memory leak",
+                  "loop control"
+                ],
+                "answer": "readability"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "typedef",
+            "summary": "typedef creates new type names.\n\nExample:\n\n```c\ntypedef unsigned int uint;\n```\n\nSimplifies complex declarations.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "typedef creates:",
+                "options": ["loop", "type alias", "pointer", "struct"],
+                "answer": "type alias"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_16",
+        "title": "Bitwise Operations",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Bitwise Operators",
+            "summary": "Bitwise operators manipulate bits directly.\n\nOperators:\n\n& AND\n\n| OR\n\n^ XOR\n\n~ NOT\n\n<< left shift\n\n>> right shift\n\nUsed in:\n\ncryptography\n\ncompression\n\nlow level programming",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "& is:",
+                "options": ["AND", "OR", "SHIFT", "NOT"],
+                "answer": "AND"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Bit Shifting",
+            "summary": "Bit shifting moves bits left or right.\n\nExample:\n\n```c\nx << 1 multiplies by 2\n\nx >> 1 divides by 2\n```\n\nEfficient arithmetic operations.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "<< shifts bits:",
+                "options": ["left", "right", "up", "down"],
+                "answer": "left"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_17",
+        "title": "Advanced Pointers",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Pointer to Pointer",
+            "summary": "Pointer can store address of another pointer.\n\nExample:\n\n```c\nint x=10;\n\nint *p=&x;\n\nint **pp=&p;\n```",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "** means:",
+                "options": ["double pointer", "loop", "struct", "array"],
+                "answer": "double pointer"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Function Pointers",
+            "summary": "Pointers can store function addresses.\n\nExample:\n\n```c\nint (*func_ptr)(int,int);\n```\n\nUsed in callbacks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Function pointer stores:",
+                "options": ["value", "function address", "array", "struct"],
+                "answer": "function address"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_18",
+        "title": "Command Line Arguments",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "argc and argv",
+            "summary": "C programs can receive input from command line.\n\nExample:\n\n```c\nint main(int argc, char *argv[])\n```\n\nargc → argument count\n\nargv → argument vector (array of strings)\n\nExample execution:\n\n```c\nprogram.exe hello 123\n\nargc = 3\n\nargv[0] = program name\n\nargv[1] = hello\n\nargv[2] = 123\n```\n\nUsed in:\n\ncybersecurity tools\n\nautomation scripts\n\nCLI applications",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "argc stores:",
+                "options": [
+                  "arguments values",
+                  "argument count",
+                  "memory size",
+                  "file size"
+                ],
+                "answer": "argument count"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Parsing Arguments",
+            "summary": "Arguments are strings and often converted using:\n\natoi() → string to int\n\natof() → string to float\n\nExample:\n\n```c\nint number = atoi(argv[1]);\n```\n\nAllows dynamic input from terminal.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "atoi converts:",
+                "options": [
+                  "int to string",
+                  "string to int",
+                  "float to char",
+                  "array to pointer"
+                ],
+                "answer": "string to int"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_19",
+        "title": "Error Handling",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Common Errors in C",
+            "summary": "Errors occur during development.\n\nTypes:\n\nSyntax errors\n\nMissing semicolon\n\nWrong brackets\n\nLogical errors\n\nWrong output\n\nRuntime errors\n\nDivision by zero\n\nNull pointer\n\nSegmentation fault\n\nDebugging tools help identify problems.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Segmentation fault is:",
+                "options": [
+                  "syntax error",
+                  "runtime error",
+                  "loop error",
+                  "file error"
+                ],
+                "answer": "runtime error"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "assert and perror",
+            "summary": "C provides debugging tools.\n\nassert() checks conditions.\n\nperror() prints error messages.\n\nExample:\n\n```c\nassert(pointer != NULL);\n```\n\nImproves reliability.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "assert is used for:",
+                "options": [
+                  "testing conditions",
+                  "printing arrays",
+                  "looping",
+                  "file reading"
+                ],
+                "answer": "testing conditions"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "module_20",
+        "title": "Best Practices in C",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Code Organization",
+            "summary": "Good programs follow clean structure.\n\nUse functions\n\nUse descriptive variable names\n\nAdd comments\n\nAvoid repeated code\n\nOrganized code improves maintainability.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Good code should be:",
+                "options": ["confusing", "organized", "random", "minimal only"],
+                "answer": "organized"
+              }
+            ]
+          },
+
+          {
+            "id": "lesson_2",
+            "title": "Memory Safety Practices",
+            "summary": "Avoid memory problems.\n\nAlways free allocated memory\n\nAvoid dangling pointers\n\nCheck pointer before use\n\nInitialize variables\n\nCommon vulnerability:\n\nbuffer overflow",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Memory should be:",
+                "options": ["ignored", "freed", "duplicated", "hidden"],
+                "answer": "freed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "module_21",
+        "title": "Final Comprehensive Quiz",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "C Language Mastery Test",
+            "summary": "Final exam covering the entire C programming language.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which symbol is used to access value stored at pointer address?",
+                "options": ["&", "*", "#", "%"],
+                "answer": "*"
+              },
+              {
+                "question": "Which function dynamically allocates memory?",
+                "options": ["printf()", "malloc()", "sizeof()", "scanf()"],
+                "answer": "malloc()"
+              },
+              {
+                "question": "What is the correct way to declare a pointer?",
+                "options": ["int ptr;", "int *ptr;", "ptr int*;", "*int ptr;"],
+                "answer": "int *ptr;"
+              },
+              {
+                "question": "Which loop guarantees at least one execution?",
+                "options": ["for", "while", "do-while", "switch"],
+                "answer": "do-while"
+              },
+              {
+                "question": "Which header file is required for printf?",
+                "options": ["stdlib.h", "stdio.h", "string.h", "math.h"],
+                "answer": "stdio.h"
+              },
+              {
+                "question": "What does sizeof operator return?",
+                "options": ["value", "memory size", "address", "string"],
+                "answer": "memory size"
+              },
+              {
+                "question": "Which operator compares equality?",
+                "options": ["=", "==", "!=", ">="],
+                "answer": "=="
+              },
+              {
+                "question": "Which function copies string?",
+                "options": ["strlen()", "strcpy()", "strcmp()", "strcat()"],
+                "answer": "strcpy()"
+              },
+              {
+                "question": "Correct syntax for structure:",
+                "options": [
+                  "structure {}",
+                  "struct {}",
+                  "define {}",
+                  "class {}"
+                ],
+                "answer": "struct {}"
+              },
+              {
+                "question": "Array index begins at:",
+                "options": ["0", "1", "-1", "depends"],
+                "answer": "0"
+              },
+              {
+                "question": "Which symbol gets memory address?",
+                "options": ["*", "&", "%", "#"],
+                "answer": "&"
+              },
+              {
+                "question": "Bitwise XOR operator:",
+                "options": ["|", "&", "^", "~"],
+                "answer": "^"
+              },
+              {
+                "question": "Which function releases memory?",
+                "options": ["delete()", "remove()", "free()", "clear()"],
+                "answer": "free()"
+              },
+              {
+                "question": "Which keyword defines constant?",
+                "options": ["final", "#define", "const only", "static"],
+                "answer": "#define"
+              },
+              {
+                "question": "Function without return value uses:",
+                "options": ["null", "void", "empty", "int"],
+                "answer": "void"
+              },
+              {
+                "question": "Which function compares strings?",
+                "options": ["strcpy()", "strcmp()", "strlen()", "strcat()"],
+                "answer": "strcmp()"
+              },
+              {
+                "question": "Correct pointer to pointer syntax:",
+                "options": ["int *p;", "int **p;", "int ***p;", "ptr int"],
+                "answer": "int **p;"
+              },
+              {
+                "question": "Which operator shifts bits left?",
+                "options": [">>", "<<", "&&", "||"],
+                "answer": "<<"
+              },
+              {
+                "question": "Which file mode appends data?",
+                "options": ["r", "w", "a", "rw"],
+                "answer": "a"
+              },
+              {
+                "question": "Command line arguments stored in:",
+                "options": ["argv", "argc", "main", "param"],
+                "answer": "argv"
+              },
+              {
+                "question": "Enum values are:",
+                "options": ["strings", "integers", "floats", "pointers"],
+                "answer": "integers"
+              },
+              {
+                "question": "Macro processed during:",
+                "options": [
+                  "runtime",
+                  "compile time",
+                  "preprocessing",
+                  "execution"
+                ],
+                "answer": "preprocessing"
+              },
+              {
+                "question": "Which loop is best when iteration count known?",
+                "options": ["while", "do while", "for", "switch"],
+                "answer": "for"
+              },
+              {
+                "question": "Which function reads formatted file data?",
+                "options": ["fprintf()", "fscanf()", "fread()", "fgets()"],
+                "answer": "fscanf()"
+              },
+              {
+                "question": "Null terminator value is:",
+                "options": ["0", "1", "-1", "255"],
+                "answer": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

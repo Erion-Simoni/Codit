@@ -1,0 +1,78 @@
+{
+  "id": "proj_cyber_log_analyzer",
+  "title": "Build a Log File Security Analyzer",
+  "description": "Create a tool that automatically parses server log files to detect suspicious activity, failed login attempts, and potential brute-force attacks. This is a core task for Security Operations Center (SOC) analysts.",
+  "category": "Cybersecurity",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 60,
+  "xpReward": 125,
+  "prerequisiteCourseId": "python_full_course",
+  "prerequisiteModuleIndex": 6,
+  "iconPath": "assets/icons/Cyber Security icon.png",
+  "steps": [
+    {
+      "id": "step_1",
+      "title": "Understanding Log Formats",
+      "objective": "Read a raw log file and understand the structure of the data.",
+      "why": "Servers generate millions of lines of logs. They follow specific formats (like Apache, Nginx, or Windows Event Logs). To find a needle in a haystack, you first need to know what the 'hay' looks like.",
+      "instruction": "Create a file named `log_analyzer.py`. We'll start by writing code to read a sample log file line by line. Each line typically contains an IP address, timestamp, request type, and status code.",
+      "codeSnippet": "def read_log_file(filename):\n    \"\"\"Read and return lines from a log file.\"\"\"\n    try:\n        with open(filename, 'r') as file:\n            lines = file.readlines()\n            print(f'Successfully loaded {len(lines)} log entries.')\n            return lines\n    except FileNotFoundError:\n        print(f'Error: {filename} not found.')\n        return []\n\nif __name__ == '__main__':\n    # Example log line: 192.168.1.1 - - [05/May/2026:10:00:01] \"POST /login\" 401\n    logs = read_log_file('server.log')",
+      "expectedOutput": "Successfully loaded 500 log entries.",
+      "hint": "Using 'with open()' ensures the file is automatically closed, even if an error occurs during reading — a vital practice for memory management.",
+      "conceptsTaught": ["File I/O", "Log formats", "Exception handling", "Data ingestion"]
+    },
+    {
+      "id": "step_2",
+      "title": "Parsing with Regular Expressions",
+      "objective": "Use Regex to extract specific fields like IP addresses and status codes from the messy log strings.",
+      "why": "Log lines are strings, but they contain structured data. Regular Expressions (Regex) are the industry standard for pattern matching and data extraction. They allow you to say 'find the pattern that looks like an IP address' in a split second.",
+      "instruction": "Import the `re` module. Define a pattern that matches an IP address and a status code. Loop through your logs and extract these fields into a structured list of dictionaries.",
+      "codeSnippet": "import re\n\ndef parse_logs(log_lines):\n    \"\"\"Extract IP and Status from each log line.\"\"\"\n    parsed_data = []\n    # Pattern for IP address and status code (at the end of line)\n    pattern = r'(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}).*\"\\s(\\d{3})'\n    \n    for line in log_lines:\n        match = re.search(pattern, line)\n        if match:\n            ip, status = match.groups()\n            parsed_data.append({'ip': ip, 'status': int(status)})\n    \n    return parsed_data",
+      "expectedOutput": "[{'ip': '192.168.1.1', 'status': 401}, ...]",
+      "hint": "The status code 401 means 'Unauthorized' and 403 means 'Forbidden' — these are the primary codes security analysts look for when detecting attacks.",
+      "conceptsTaught": ["Regular Expressions (Regex)", "Pattern matching", "Groups", "Data transformation"]
+    },
+    {
+      "id": "step_3",
+      "title": "Detecting Failed Logins",
+      "objective": "Filter the parsed data to find only the failed attempts (status code 401).",
+      "why": "A few failed logins are normal (users forget passwords). Hundreds of failed logins from the same IP in one minute is an attack. Filtering allows you to ignore the 'noise' and focus on the 'signals' of an intrusion.",
+      "instruction": "Count how many times each IP address appears with a 401 status code. Use a dictionary to keep track of the counts per IP.",
+      "codeSnippet": "def count_failed_attempts(parsed_data):\n    \"\"\"Count 401 errors per IP address.\"\"\"\n    failed_counts = {}\n    \n    for entry in parsed_data:\n        if entry['status'] == 401:\n            ip = entry['ip']\n            failed_counts[ip] = failed_counts.get(ip, 0) + 1\n            \n    return failed_counts",
+      "expectedOutput": "{'192.168.1.1': 45, '10.0.0.5': 2}",
+      "hint": "dict.get(key, 0) is a clean way to handle keys that might not exist yet, avoiding KeyErrors.",
+      "conceptsTaught": ["Data filtering", "Frequency analysis", "Dictionary counters", "Security status codes"]
+    },
+    {
+      "id": "step_4",
+      "title": "Identifying Brute-Force Attacks",
+      "objective": "Flag any IP address that exceeds a certain threshold of failed attempts.",
+      "why": "Automation is about setting thresholds. In a real environment, if an IP fails to log in 10 times, you might block it automatically. Your tool should identify these 'suspicious' IPs so an admin can take action.",
+      "instruction": "Iterate through your counts. If an IP has more than 10 failed attempts, add it to a list of 'suspicious' targets and display a warning.",
+      "codeSnippet": "def flag_suspicious_ips(failed_counts, threshold=10):\n    \"\"\"Identify IPs that exceed the failure threshold.\"\"\"\n    print(f'\\nSuspicious Activity Report (Threshold: {threshold} failures)')\n    print('-' * 50)\n    \n    found = False\n    for ip, count in failed_counts.items():\n        if count >= threshold:\n            print(f'🚨 ALERT: {ip} flagged with {count} failed attempts!')\n            found = True\n            \n    if not found:\n        print('No suspicious activity detected.')",
+      "expectedOutput": "🚨 ALERT: 192.168.1.1 flagged with 45 failed attempts!",
+      "hint": "Thresholds are rarely static. In professional tools, these are often configurable based on the server's typical traffic patterns.",
+      "conceptsTaught": ["Threshold logic", "Security alerting", "Iterating dictionaries", "Automation rules"]
+    },
+    {
+      "id": "step_5",
+      "title": "Generating a Security Summary",
+      "objective": "Combine all findings into a professional summary report with statistics.",
+      "why": "Security managers don't want to see raw code — they want a summary. Your tool should provide a high-level overview of the total logs, total failures, and the most active attacker. This makes your tool genuinely useful in a corporate setting.",
+      "instruction": "Write a function that calculates total entries, total 401s, and find the IP with the most attempts. Print it all in a clean, formatted block.",
+      "codeSnippet": "def generate_summary(parsed_data, failed_counts):\n    total_logs = len(parsed_data)\n    total_failed = sum(failed_counts.values())\n    \n    print('\\n' + '=' * 30)\n    print('   LOG ANALYSIS SUMMARY')\n    print('=' * 30)\n    print(f'Total Log Entries:   {total_logs}')\n    print(f'Total Failures (401): {total_failed}')\n    \n    if failed_counts:\n        top_ip = max(failed_counts, key=failed_counts.get)\n        print(f'Most Active IP:      {top_ip} ({failed_counts[top_ip]} attempts)')\n    print('=' * 30)",
+      "expectedOutput": "   LOG ANALYSIS SUMMARY\n==============================\nTotal Log Entries:   500\nTotal Failures (401): 47\nMost Active IP:      192.168.1.1 (45 attempts)\n==============================",
+      "hint": "The max() function with a 'key' argument is a powerful way to find the 'highest' item based on a specific attribute (in this case, the count in the dictionary).",
+      "conceptsTaught": ["Reporting", "Data aggregation", "max() with custom keys", "Security metrics"]
+    }
+  ],
+  "completionSummary": "You've built a professional security analysis tool! You mastered file parsing with Regular Expressions, implemented attack detection logic, and learned how to aggregate complex data into actionable security reports. These are the exact skills used by cybersecurity experts to defend servers worldwide.",
+  "skillsLearned": [
+    "Server log analysis and data ingestion",
+    "Advanced pattern matching with Regex",
+    "Intrusion detection logic and thresholds",
+    "Frequency analysis and data aggregation",
+    "Professional security reporting"
+  ],
+  "nextProjectSuggestion": "proj_cyber_port_scanner"
+}

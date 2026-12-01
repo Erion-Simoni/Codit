@@ -1,0 +1,514 @@
+[
+  {
+    "id": "javascript_web_dev_expert",
+    "title": "JavaScript for Web Development",
+    "path": "JavaScript",
+    "level": "Expert",
+    "modules": [
+      {
+        "id": "m_1",
+        "title": "Advanced DOM & UI Manipulation",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Advanced Element Selection Strategies",
+            "summary": "Efficient DOM selection is critical for performance and scalability in large applications.\n\nAdvanced Methods:\n\n- document.querySelector()\n- document.querySelectorAll()\n- Element.closest()\n- Element.matches()\n\nExample:\n\nconst buttons = document.querySelectorAll('.btn');\nbuttons.forEach(btn => {\n  if(btn.matches('.active')){\n    console.log('Active button');\n  }\n});\n\nKey Points:\n\n- querySelector uses CSS selectors\n- closest() helps traverse upwards\n- matches() checks selector conditions\n- Avoid excessive DOM queries (cache elements)",
+            "resources": [],
+            "quiz": [
+              {"question": "querySelector uses:", "options": ["JS syntax", "CSS selectors", "HTML only", "None"], "answer": "CSS selectors"},
+              {"question": "closest() is used to:", "options": ["Find child", "Find parent", "Delete element", "Create element"], "answer": "Find parent"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Efficient DOM Updates (Performance)",
+            "summary": "Frequent DOM updates can slow down applications. Optimizing updates improves performance.\n\nTechniques:\n\n- Batch DOM updates\n- Use document fragments\n- Minimize reflows\n\nExample:\n\nconst fragment = document.createDocumentFragment();\nfor(let i=0;i<5;i++){\n  const li = document.createElement('li');\n  li.textContent = i;\n  fragment.appendChild(li);\n}\ndocument.body.appendChild(fragment);\n\nKey Points:\n\n- Avoid updating DOM inside loops\n- Use fragments for batch updates\n- Improves performance significantly",
+            "resources": [],
+            "quiz": [
+              {"question": "DocumentFragment helps:", "options": ["Slow DOM", "Batch updates", "Delete DOM", "None"], "answer": "Batch updates"},
+              {"question": "Frequent DOM updates cause:", "options": ["Speed", "Lag", "No effect", "None"], "answer": "Lag"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Dynamic Styling & Class Management",
+            "summary": "Managing classes dynamically allows responsive UI changes.\n\nExample:\n\nel.classList.add('active');\nel.classList.remove('hidden');\nel.classList.toggle('dark');\n\nKey Points:\n\n- classList is efficient\n- toggle simplifies logic\n- Avoid inline styles when possible",
+            "resources": [],
+            "quiz": [
+              {"question": "classList.toggle does:", "options": ["Add only", "Remove only", "Switch state", "None"], "answer": "Switch state"},
+              {"question": "classList is used for:", "options": ["Arrays", "CSS classes", "Loops", "None"], "answer": "CSS classes"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Building UI Components with JavaScript",
+            "summary": "Modern apps use reusable UI components.\n\nExample:\n\nfunction createCard(title){\n  const div = document.createElement('div');\n  div.className = 'card';\n  div.innerText = title;\n  return div;\n}\n\nKey Points:\n\n- Components improve reusability\n- Encapsulate UI logic\n- Foundation for frameworks like React",
+            "resources": [],
+            "quiz": [
+              {"question": "Components help:", "options": ["Repeat code", "Reuse code", "Delete code", "None"], "answer": "Reuse code"},
+              {"question": "createElement creates:", "options": ["Function", "DOM element", "Array", "Loop"], "answer": "DOM element"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "DOM Optimization (Reflows & Repaints)",
+            "summary": "Reflows and repaints impact performance.\n\nReflow: Layout recalculation\nRepaint: Visual update\n\nOptimization:\n\n- Avoid layout thrashing\n- Use CSS classes instead of inline styles\n\nKey Points:\n\n- Minimize DOM changes\n- Batch operations\n- Use DevTools to detect performance issues",
+            "resources": [],
+            "quiz": [
+              {"question": "Reflow affects:", "options": ["Layout", "Color", "Text only", "None"], "answer": "Layout"},
+              {"question": "Repaint affects:", "options": ["Layout", "Visual rendering", "Logic", "None"], "answer": "Visual rendering"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_2",
+        "title": "Forms & Validation (Real World)",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Advanced Form Handling",
+            "summary": "Handling forms dynamically is essential for web apps.\n\nExample:\n\nconst form = document.querySelector('form');\nform.addEventListener('submit', (e)=>{\n  e.preventDefault();\n});\n\nKey Points:\n\n- Prevent default behavior\n- Capture form data\n- Validate before submission",
+            "resources": [],
+            "quiz": [
+              {"question": "preventDefault prevents:", "options": ["Event", "Default action", "Loop", "None"], "answer": "Default action"},
+              {"question": "Form submit triggers:", "options": ["Reload", "API", "Loop", "None"], "answer": "Reload"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Custom Validation Systems",
+            "summary": "Custom validation ensures better control.\n\nExample:\n\nif(input.value.length < 5){\n  alert('Too short');\n}\n\nKey Points:\n\n- Don't rely only on HTML validation\n- Add custom logic\n- Improve UX",
+            "resources": [],
+            "quiz": [
+              {"question": "Custom validation is:", "options": ["Automatic", "Manual logic", "HTML only", "None"], "answer": "Manual logic"},
+              {"question": "Validation improves:", "options": ["UX", "Speed", "Errors", "None"], "answer": "UX"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Real-Time Input Validation",
+            "summary": "Validate as user types.\n\nExample:\n\ninput.addEventListener('input', ()=>{\n if(input.value.length < 5){\n  input.style.border='red';\n }\n});\n\nKey Points:\n\n- Immediate feedback\n- Better UX\n- Used in modern apps",
+            "resources": [],
+            "quiz": [
+              {"question": "input event fires on:", "options": ["Submit", "Typing", "Click", "None"], "answer": "Typing"},
+              {"question": "Real-time validation improves:", "options": ["UX", "Errors", "Speed", "None"], "answer": "UX"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Error Handling & User Feedback",
+            "summary": "Users need clear feedback.\n\nExample:\n\nerrorDiv.textContent = 'Invalid email';\n\nKey Points:\n\n- Clear messages\n- Avoid confusion\n- Improves usability",
+            "resources": [],
+            "quiz": [
+              {"question": "User feedback should be:", "options": ["Clear", "Hidden", "Complex", "None"], "answer": "Clear"},
+              {"question": "Errors should be:", "options": ["Ignored", "Handled", "Deleted", "None"], "answer": "Handled"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Preventing Form Vulnerabilities",
+            "summary": "Forms are entry points for attacks.\n\nRisks:\n\n- XSS\n- Injection\n\nExample:\n\nconst safe = input.value.replace(/</g, '&lt;');\n\nKey Points:\n\n- Sanitize input\n- Never trust user data\n- Validate on frontend and backend",
+            "resources": [],
+            "quiz": [
+              {"question": "Sanitization prevents:", "options": ["XSS", "Loops", "Arrays", "None"], "answer": "XSS"},
+              {"question": "User input should be:", "options": ["Trusted", "Validated", "Ignored", "None"], "answer": "Validated"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_3",
+        "title": "Browser APIs",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "localStorage & sessionStorage",
+            "summary": "Store data in browser.\n\nExample:\n\nlocalStorage.setItem('user','Erion');\n\nKey Points:\n\n- localStorage persists\n- sessionStorage resets on tab close",
+            "resources": [],
+            "quiz": [
+              {"question": "localStorage persists:", "options": ["Yes", "No", "Sometimes", "None"], "answer": "Yes"},
+              {"question": "sessionStorage lasts until:", "options": ["Refresh", "Tab close", "Forever", "None"], "answer": "Tab close"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Geolocation API",
+            "summary": "Access user location.\n\nExample:\n\nnavigator.geolocation.getCurrentPosition(pos=>{\n console.log(pos.coords.latitude);\n});\n\nKey Points:\n\n- Requires permission\n- Used in maps and apps",
+            "resources": [],
+            "quiz": [
+              {"question": "Geolocation needs:", "options": ["Permission", "Loop", "Array", "None"], "answer": "Permission"},
+              {"question": "It provides:", "options": ["Location", "Speed", "Code", "None"], "answer": "Location"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Clipboard API",
+            "summary": "Copy to clipboard.\n\nExample:\n\nnavigator.clipboard.writeText('Hello');\n\nKey Points:\n\n- Used in modern apps\n- Requires secure context (HTTPS)",
+            "resources": [],
+            "quiz": [
+              {"question": "Clipboard API is used for:", "options": ["Copy text", "Delete text", "Loop", "None"], "answer": "Copy text"},
+              {"question": "Requires:", "options": ["HTTP", "HTTPS", "None", "Loop"], "answer": "HTTPS"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Intersection Observer",
+            "summary": "Detect when elements enter viewport.\n\nExample:\n\nconst observer = new IntersectionObserver(entries=>{\n entries.forEach(e=>{\n  if(e.isIntersecting){ console.log('Visible'); }\n });\n});\n\nKey Points:\n\n- Used for lazy loading\n- Improves performance",
+            "resources": [],
+            "quiz": [
+              {"question": "Intersection Observer detects:", "options": ["Scroll", "Visibility", "Loop", "None"], "answer": "Visibility"},
+              {"question": "Used for:", "options": ["Lazy loading", "Loops", "Arrays", "None"], "answer": "Lazy loading"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Notifications API",
+            "summary": "Send browser notifications.\n\nExample:\n\nNotification.requestPermission();\n\nKey Points:\n\n- Requires permission\n- Used in real apps",
+            "resources": [],
+            "quiz": [
+              {"question": "Notifications require:", "options": ["Permission", "Loop", "Array", "None"], "answer": "Permission"},
+              {"question": "Used for:", "options": ["Alerts", "Loops", "Arrays", "None"], "answer": "Alerts"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_4",
+        "title": "API Integration & AJAX",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "AJAX Fundamentals",
+            "summary": "AJAX allows asynchronous data fetching without page reload.\n\nExample using Fetch API:\n\nfetch('https://api.example.com/data')\n  .then(response => response.json())\n  .then(data => console.log(data));\n\nKey Points:\n- Fetch API replaces XMLHttpRequest\n- Returns Promises\n- Can be async/await",
+            "resources": [],
+            "quiz": [
+              {"question": "AJAX allows:", "options": ["Page reload", "Async requests", "Only HTML", "None"], "answer": "Async requests"},
+              {"question": "Fetch API returns:", "options": ["Promise", "String", "Number", "None"], "answer": "Promise"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Working with JSON",
+            "summary": "Most APIs return JSON.\n\nExample:\n\nconst data = JSON.parse(jsonString);\nconst jsonString = JSON.stringify(obj);\n\nKey Points:\n- Parse converts JSON string to JS object\n- Stringify converts object to JSON string",
+            "resources": [],
+            "quiz": [
+              {"question": "JSON.parse does:", "options": ["String -> Object", "Object -> String", "Nothing", "None"], "answer": "String -> Object"},
+              {"question": "JSON.stringify does:", "options": ["Object -> String", "String -> Object", "Delete", "None"], "answer": "Object -> String"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "RESTful API Calls",
+            "summary": "Understanding REST principles is key.\n\n- GET: fetch data\n- POST: send data\n- PUT/PATCH: update data\n- DELETE: remove data\n\nExample:\n\nawait fetch('https://api.example.com/item', { method: 'POST', body: JSON.stringify({name:'Erion'}) });",
+            "resources": [],
+            "quiz": [
+              {"question": "GET request is for:", "options": ["Fetch", "Delete", "Update", "None"], "answer": "Fetch"},
+              {"question": "POST request is for:", "options": ["Send data", "Delete", "Fetch", "None"], "answer": "Send data"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Async/Await Deep Dive",
+            "summary": "Async/await simplifies Promises.\n\nExample:\n\nasync function fetchData(){\n  try{\n    const res = await fetch(url);\n    const data = await res.json();\n    console.log(data);\n  } catch(e){ console.error(e); }\n}\n\nKey Points:\n- Async functions always return a Promise\n- Use try/catch for error handling\n- Cleaner than .then chaining",
+            "resources": [],
+            "quiz": [
+              {"question": "Async function returns:", "options": ["Promise", "String", "Number", "None"], "answer": "Promise"},
+              {"question": "Use try/catch for:", "options": ["Errors", "Loops", "HTML", "None"], "answer": "Errors"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Error Handling & Retry Strategies",
+            "summary": "APIs can fail; robust apps handle failures gracefully.\n\nTechniques:\n- Retry logic\n- Timeout\n- Fallback data\n\nExample:\n\nlet success = false;\nfor(let i=0;i<3;i++){\n try{ await fetchData(); success=true; break; } catch(e){ console.log('Retry', i); }\n}",
+            "resources": [],
+            "quiz": [
+              {"question": "Retry helps with:", "options": ["Network errors", "UI", "Loops", "None"], "answer": "Network errors"},
+              {"question": "Fallback is used for:", "options": ["Alternative data", "Loops", "Delete", "None"], "answer": "Alternative data"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_5",
+        "title": "State Management & Data Flow",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Understanding State in JS",
+            "summary": "State represents app data at any time.\n\n- Local state: specific to component\n- Global state: shared across app\n\nKey Points:\n- Manage state properly to avoid bugs\n- Use objects, arrays, or libraries for global state",
+            "resources": [],
+            "quiz": [
+              {"question": "State is:", "options": ["Data snapshot", "Function", "Loop", "None"], "answer": "Data snapshot"},
+              {"question": "Global state is:", "options": ["Shared", "Local", "Temporary", "None"], "answer": "Shared"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Reactive State Patterns",
+            "summary": "Modern apps react to state changes automatically.\n\nExample:\n\nconst state = { count:0 };\nObject.defineProperty(state,'count',{ set(value){\n  console.log('Updated to',value);\n}});\n\nKey Points:\n- Observer pattern\n- Trigger UI updates automatically",
+            "resources": [],
+            "quiz": [
+              {"question": "Reactive state triggers:", "options": ["UI update", "Loop", "Delete", "None"], "answer": "UI update"},
+              {"question": "Observer pattern:", "options": ["Notifies changes", "Deletes data", "None", "Loop"], "answer": "Notifies changes"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "State Libraries Overview (Redux, MobX, Zustand)",
+            "summary": "Large apps need libraries for predictable state.\n\n- Redux: strict, action-based\n- MobX: reactive, less boilerplate\n- Zustand: minimal, flexible\n\nKey Points:\n- Choose based on complexity\n- Understand core concept before library",
+            "resources": [],
+            "quiz": [
+              {"question": "Redux uses:", "options": ["Actions & Reducers", "Functions only", "Arrays only", "None"], "answer": "Actions & Reducers"},
+              {"question": "MobX is:", "options": ["Reactive", "Manual", "Loops", "None"], "answer": "Reactive"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Two-Way Data Binding",
+            "summary": "Synchronize UI with state.\n\nExample:\n\ninput.addEventListener('input', e=> state.name=e.target.value);\nrenderUI(state);\n\nKey Points:\n- UI updates when state changes\n- Simplifies forms and dynamic interfaces",
+            "resources": [],
+            "quiz": [
+              {"question": "Two-way binding means:", "options": ["UI <-> State sync", "One-way only", "Loop only", "None"], "answer": "UI <-> State sync"},
+              {"question": "Useful for:", "options": ["Forms", "Images", "Loops", "None"], "answer": "Forms"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Immutable vs Mutable State",
+            "summary": "Immutable state prevents bugs and makes apps predictable.\n\nExample:\n\nconst newState = {...state, count:state.count+1};\n\nKey Points:\n- Avoid direct mutation\n- Use spread operators or libraries like Immer",
+            "resources": [],
+            "quiz": [
+              {"question": "Immutable state means:", "options": ["Cannot change directly", "Can change", "Loop", "None"], "answer": "Cannot change directly"},
+              {"question": "Mutable state:", "options": ["Can be changed", "Cannot be changed", "Loop", "None"], "answer": "Can be changed"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_6",
+        "title": "Advanced UI Components & Design Patterns",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Reusable Components Architecture",
+            "summary": "Break UI into reusable pieces.\n\n- Functions or classes\n- Encapsulate logic, styling, and events\n\nExample:\n\nfunction Button(label,onClick){\n  const btn = document.createElement('button');\n  btn.innerText=label;\n  btn.addEventListener('click',onClick);\n  return btn;\n}\n\nKey Points:\n- Avoid repeated code\n- Components are building blocks for large apps",
+            "resources": [],
+            "quiz": [
+              {"question": "Components help:", "options": ["Reuse", "Delete", "Loop", "None"], "answer": "Reuse"},
+              {"question": "Encapsulation is:", "options": ["Hide internal logic", "Delete", "Loop", "None"], "answer": "Hide internal logic"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Event Delegation Patterns",
+            "summary": "Delegate events for performance.\n\nExample:\n\ndocument.body.addEventListener('click', e=>{\n  if(e.target.matches('.btn')){ console.log('Clicked'); }\n});\n\nKey Points:\n- Attach listener to parent\n- Handles dynamic elements\n- Reduces memory use",
+            "resources": [],
+            "quiz": [
+              {"question": "Event delegation attaches listener to:", "options": ["Parent", "Child", "Window", "None"], "answer": "Parent"},
+              {"question": "Useful for:", "options": ["Dynamic elements", "Static only", "Delete", "None"], "answer": "Dynamic elements"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Custom Hooks & Utility Functions",
+            "summary": "Encapsulate repetitive logic into reusable functions.\n\nExample:\n\nfunction useFetch(url){\n  const [data,setData]=[];\n  fetch(url).then(res=>res.json()).then(d=>setData(d));\n  return data;\n}\n\nKey Points:\n- DRY principle\n- Makes code maintainable",
+            "resources": [],
+            "quiz": [
+              {"question": "Custom hooks help:", "options": ["Reuse logic", "Delete", "Loop", "None"], "answer": "Reuse logic"},
+              {"question": "DRY means:", "options": ["Don't repeat yourself", "Delete rows", "None", "Loop"], "answer": "Don't repeat yourself"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Design Patterns in JS (Observer, Module, Singleton)",
+            "summary": "Common patterns improve scalability.\n\n- Observer: reactive updates\n- Module: encapsulate code\n- Singleton: one instance\n\nKey Points:\n- Use patterns to structure apps\n- Makes collaboration easier",
+            "resources": [],
+            "quiz": [
+              {"question": "Singleton ensures:", "options": ["One instance", "Many instances", "Loop", "None"], "answer": "One instance"},
+              {"question": "Observer is for:", "options": ["Reactive updates", "Loops", "Delete", "None"], "answer": "Reactive updates"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Lazy Loading & Code Splitting",
+            "summary": "Improve performance by loading components only when needed.\n\nExample:\n\nimport('./component.js').then(module=>module.init());\n\nKey Points:\n- Reduces initial load\n- Optimizes large applications",
+            "resources": [],
+            "quiz": [
+              {"question": "Lazy loading:", "options": ["Load on demand", "Load all", "Delete", "None"], "answer": "Load on demand"},
+              {"question": "Code splitting:", "options": ["Break code into chunks", "Combine code", "Loop", "None"], "answer": "Break code into chunks"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_7",
+        "title": "Performance Optimization",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Critical Rendering Path",
+            "summary": "Understanding how browsers render pages is crucial for performance.\n\n- HTML parsing -> CSSOM -> Render Tree -> Layout -> Paint\n- Minimize blocking scripts and styles\n- Inline critical CSS when needed",
+            "resources": [],
+            "quiz": [
+              {"question": "CSSOM stands for:", "options": ["CSS Object Model", "Code Style Model", "Critical Script Model", "None"], "answer": "CSS Object Model"},
+              {"question": "Minimizing blocking scripts improves:", "options": ["Performance", "Memory", "Loop", "None"], "answer": "Performance"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Debouncing & Throttling",
+            "summary": "Optimize events like scroll or input.\n\n- Debounce: delay execution until event stops\n- Throttle: limit execution rate\n\nExample:\n\nfunction debounce(fn,delay){ let timer; return function(){ clearTimeout(timer); timer=setTimeout(()=>fn(),delay); }}",
+            "resources": [],
+            "quiz": [
+              {"question": "Debounce waits until:", "options": ["Event stops", "Every event", "None", "Loop"], "answer": "Event stops"},
+              {"question": "Throttle ensures:", "options": ["Limit execution rate", "Execute every time", "Loop", "None"], "answer": "Limit execution rate"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Lazy Loading Images & Assets",
+            "summary": "Load heavy assets only when needed.\n\n- Use <img loading='lazy'>\n- Use IntersectionObserver for dynamic content\n- Reduces initial page load time",
+            "resources": [],
+            "quiz": [
+              {"question": "Lazy loading reduces:", "options": ["Initial load", "Logic errors", "Loops", "None"], "answer": "Initial load"},
+              {"question": "IntersectionObserver helps:", "options": ["Detect element in viewport", "Delete elements", "None", "Loop"], "answer": "Detect element in viewport"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Memory Management & Garbage Collection",
+            "summary": "Prevent memory leaks for smooth performance.\n\n- Avoid global variables\n- Remove event listeners when not needed\n- Use weak references if necessary\n\nKey Points:\n- JavaScript automatically garbage collects unused objects\n- Manual cleanup improves performance",
+            "resources": [],
+            "quiz": [
+              {"question": "Garbage collection removes:", "options": ["Unused objects", "Functions", "HTML", "None"], "answer": "Unused objects"},
+              {"question": "Removing event listeners helps:", "options": ["Prevent memory leaks", "Loop", "None", "Delete"], "answer": "Prevent memory leaks"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Code Splitting & Tree Shaking",
+            "summary": "Optimizing bundle size.\n\n- Split large JS into chunks\n- Remove unused code (tree shaking)\n- Use modern bundlers like Webpack or Vite\n\nKey Points:\n- Faster loading\n- Efficient caching",
+            "resources": [],
+            "quiz": [
+              {"question": "Tree shaking removes:", "options": ["Unused code", "CSS", "Loops", "None"], "answer": "Unused code"},
+              {"question": "Code splitting improves:", "options": ["Load time", "Memory", "Loop", "None"], "answer": "Load time"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_8",
+        "title": "Animations & Canvas",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "CSS Animations vs JS Animations",
+            "summary": "Choose based on performance needs.\n\n- CSS: hardware accelerated, declarative\n- JS: more control, complex interactions\n\nExample JS:\n\nelement.style.transform=`translateX(${x}px)`;\nrequestAnimationFrame(animate);",
+            "resources": [],
+            "quiz": [
+              {"question": "CSS animations are:", "options": ["Hardware accelerated", "Slow", "Loop only", "None"], "answer": "Hardware accelerated"},
+              {"question": "JS animations are:", "options": ["More flexible", "Declarative only", "None", "Loop"], "answer": "More flexible"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Canvas Basics & 2D Drawing",
+            "summary": "Draw dynamic graphics.\n\nconst canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\nctx.fillStyle='red';\nctx.fillRect(10,10,100,100);\n\nKey Points:\n- 2D context is common\n- Use requestAnimationFrame for smooth animations",
+            "resources": [],
+            "quiz": [
+              {"question": "ctx.fillRect draws:", "options": ["Rectangle", "Circle", "Text", "None"], "answer": "Rectangle"},
+              {"question": "requestAnimationFrame ensures:", "options": ["Smooth animation", "Loop only", "Delete", "None"], "answer": "Smooth animation"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Advanced Canvas Techniques",
+            "summary": "Animations, particle systems, and games.\n\n- Offscreen canvas for performance\n- Combine multiple layers\n- Event-driven interaction\n\nKey Points:\n- Optimize loops and draw calls\n- Use object pools for particles",
+            "resources": [],
+            "quiz": [
+              {"question": "Offscreen canvas helps:", "options": ["Performance", "Memory", "Loop", "None"], "answer": "Performance"},
+              {"question": "Object pools are for:", "options": ["Reuse objects", "Delete objects", "Loop", "None"], "answer": "Reuse objects"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "SVG Animations",
+            "summary": "Scalable graphics and interactions.\n\n- Use SMIL or CSS animations\n- Animate paths, shapes, and text\n\nKey Points:\n- Vector graphics scale infinitely\n- Good for charts, icons, and interactive UI",
+            "resources": [],
+            "quiz": [
+              {"question": "SVG stands for:", "options": ["Scalable Vector Graphics", "Simple Visual Graphics", "Static Vector Grid", "None"], "answer": "Scalable Vector Graphics"},
+              {"question": "SVG scales:", "options": ["Infinitely", "Fixed", "Loop", "None"], "answer": "Infinitely"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Web Animations API",
+            "summary": "Programmatic animations for elements.\n\nconst anim = element.animate([{transform:'translateX(0px)'},{transform:'translateX(100px)'}], {duration:1000,iterations:Infinity});\n\nKey Points:\n- High performance\n- Control playback, reverse, or pause",
+            "resources": [],
+            "quiz": [
+              {"question": "Web Animations API allows:", "options": ["Programmatic animations", "Static only", "Delete", "None"], "answer": "Programmatic animations"},
+              {"question": "anim.pause() does:", "options": ["Pauses animation", "Deletes element", "Loop", "None"], "answer": "Pauses animation"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m_9",
+        "title": "Service Workers & Progressive Web Apps",
+        "lessons": [
+          {
+            "id": "lesson_1",
+            "title": "Introduction to Service Workers",
+            "summary": "Service workers run in background for offline support.\n\n- Intercept network requests\n- Cache assets\n- Enable push notifications\n\nKey Points:\n- Register service worker in main JS\n- Scope limits which pages it controls",
+            "resources": [],
+            "quiz": [
+              {"question": "Service worker runs:", "options": ["In background", "Main thread", "DOM", "None"], "answer": "In background"},
+              {"question": "Caches assets for:", "options": ["Offline support", "Animation", "Loop", "None"], "answer": "Offline support"}
+            ]
+          },
+          {
+            "id": "lesson_2",
+            "title": "Caching Strategies",
+            "summary": "Optimize offline and performance.\n\n- Cache First: faster, may serve stale\n- Network First: always fresh, slower offline\n- Stale While Revalidate: hybrid\n\nKey Points:\n- Choose strategy based on app needs",
+            "resources": [],
+            "quiz": [
+              {"question": "Cache First is:", "options": ["Faster", "Always fresh", "Slow", "None"], "answer": "Faster"},
+              {"question": "Network First is:", "options": ["Fresh data", "Faster offline", "None", "Loop"], "answer": "Fresh data"}
+            ]
+          },
+          {
+            "id": "lesson_3",
+            "title": "Offline Fallback & Sync",
+            "summary": "Ensure users can interact offline.\n\n- Serve cached pages\n- Queue POST requests for later sync\n\nKey Points:\n- Improves UX\n- Essential for PWAs",
+            "resources": [],
+            "quiz": [
+              {"question": "Offline fallback provides:", "options": ["Cached content", "Loops", "Delete", "None"], "answer": "Cached content"},
+              {"question": "Sync queues help:", "options": ["Send data later", "Delete", "Loop", "None"], "answer": "Send data later"}
+            ]
+          },
+          {
+            "id": "lesson_4",
+            "title": "Push Notifications & Background Sync",
+            "summary": "Engage users and perform background tasks.\n\n- Push API for notifications\n- Background Sync API for deferred actions\n\nKey Points:\n- Requires user permission\n- Enhances engagement",
+            "resources": [],
+            "quiz": [
+              {"question": "Push API sends:", "options": ["Notifications", "Loops", "Delete", "None"], "answer": "Notifications"},
+              {"question": "Background Sync:", "options": ["Defers actions", "Immediate", "Loop", "None"], "answer": "Defers actions"}
+            ]
+          },
+          {
+            "id": "lesson_5",
+            "title": "Making a PWA",
+            "summary": "Combine everything to build offline-capable apps.\n\n- manifest.json defines app metadata\n- Service worker handles caching\n- HTTPS required\n\nKey Points:\n- Installable like native app\n- Works offline\n- Fast and reliable",
+            "resources": [],
+            "quiz": [
+              {"question": "manifest.json contains:", "options": ["App metadata", "CSS", "Loops", "None"], "answer": "App metadata"},
+              {"question": "PWA requires:", "options": ["HTTPS", "HTTP", "Loop", "None"], "answer": "HTTPS"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

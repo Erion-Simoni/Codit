@@ -1,0 +1,4156 @@
+📦 Python Full Course
+🧩 MODULE 1 — Introduction to Python
+LESSON 1 — What is Python?
+
+📘 Content
+
+Title: Understanding Python
+
+Body:
+Python is a high-level, interpreted programming language known for its readability and simplicity. It is widely used in web development, data science, AI, automation, and more.
+
+Key Features:
+
+Easy to learn: Simple syntax that mimics human language.
+
+Interpreted: Python code is executed line by line.
+
+Cross-platform: Works on Windows, macOS, Linux.
+
+Versatile: Used for web apps, data analysis, AI, scripting, and automation.
+
+Examples:
+
+print("Hello, World!")  # Prints text to the console
+
+Key Terms:
+
+Interpreter: Program that executes Python code line by line.
+
+Syntax: Rules for writing Python code.
+
+Script: A Python file containing code to be executed.
+
+❓ Quiz
+Q1: Python is:
+A. Compiled language
+B. Interpreted language ✅
+C. Assembly language
+D. Machine language
+
+Q2: Which of these is a Python feature?
+A. Difficult to learn
+B. Interpreted ✅
+C. Works only on Windows
+D. Cannot be used for AI
+
+LESSON 2 — Installing Python and IDEs
+
+📘 Content
+
+Title: Setting Up Python
+
+Body:
+To start programming, you need Python installed.
+
+Steps:
+
+Download Python from python.org
+.
+
+Install and ensure “Add to PATH” is checked.
+
+Choose an IDE or text editor:
+
+IDLE: Comes with Python.
+
+PyCharm: Full-featured IDE.
+
+VS Code: Lightweight, popular editor.
+
+Checking Installation:
+
+python --version  # Check installed version
+
+Key Terms:
+
+IDE (Integrated Development Environment): Software with tools for coding, testing, and debugging.
+
+PATH: System variable that allows running Python from the command line.
+
+❓ Quiz
+Q1: Which command checks Python version?
+A. python --check
+B. python --version ✅
+C. python -v
+D. python info
+
+Q2: Which of these is an IDE?
+A. IDLE ✅
+B. Terminal
+C. Explorer
+D. Notepad
+
+LESSON 3 — Python Syntax and Comments
+
+📘 Content
+
+Title: Writing Python Code
+
+Body:
+Python uses indentation instead of braces {} for code blocks. Proper indentation is crucial.
+
+Comments: Used for explanations and ignored by the interpreter.
+
+# This is a single-line comment
+
+"""
+This is a 
+multi-line comment
+"""
+
+Key Terms:
+
+Indentation: Spaces or tabs at the start of a line to define code blocks.
+
+Comment: Text ignored by Python, used for notes.
+
+❓ Quiz
+Q1: What is a comment in Python?
+A. Code executed by Python
+B. Text ignored by Python ✅
+C. Syntax error
+D. Function
+
+Q2: Python uses ___ to define blocks.
+A. Braces
+B. Indentation ✅
+C. Semicolons
+D. Parentheses
+
+LESSON 4 — Variables and Data Types
+
+📘 Content
+
+Title: Variables and Types
+
+Body:
+A variable stores data for later use. Python is dynamically typed, meaning you don’t declare types explicitly.
+
+Examples:
+
+name = "Alice"        # String
+age = 25              # Integer
+height = 5.6          # Float
+is_student = True     # Boolean
+
+Key Data Types:
+
+int → whole numbers
+
+float → decimal numbers
+
+str → text
+
+bool → True/False
+
+Key Terms:
+
+Dynamic typing: Type inferred automatically.
+
+Variable: Named storage for data.
+
+❓ Quiz
+Q1: What type is 5.5?
+A. int
+B. float ✅
+C. str
+D. bool
+
+Q2: Boolean values can be:
+A. 0 or 1
+B. True or False ✅
+C. Yes or No
+D. None
+
+LESSON 5 — Operators
+
+📘 Content
+
+Title: Python Operators
+
+Body:
+Python uses operators to perform operations on data.
+
+Arithmetic Operators:
+
+x = 5
+y = 2
+print(x + y)  # 7
+print(x - y)  # 3
+print(x * y)  # 10
+print(x / y)  # 2.5
+print(x % y)  # 1  (modulo)
+
+Comparison Operators:
+
+x == y  # False
+x != y  # True
+x > y   # True
+
+Logical Operators:
+
+x > 3 and y < 5  # True
+x > 3 or y < 1   # True
+not(x > 3)       # False
+
+❓ Quiz
+Q1: 7 % 3 equals:
+A. 1 ✅
+B. 2
+C. 0
+D. 3
+
+Q2: True and False is:
+A. True
+B. False ✅
+C. Error
+D. None
+
+LESSON 6 — Input and Output
+
+📘 Content
+
+Title: Interacting with Users
+
+Body:
+Use input() to get user input and print() to display output.
+
+Example:
+
+name = input("Enter your name: ")
+print("Hello, " + name)
+
+Converting Types:
+
+age = int(input("Enter age: "))
+print(age + 5)
+
+❓ Quiz
+Q1: How to get input from user?
+A. input() ✅
+B. scan()
+C. read()
+D. ask()
+
+Q2: int("5") converts string to:
+A. String
+B. Integer ✅
+C. Float
+D. Boolean
+
+LESSON 7 — Strings
+
+📘 Content
+
+Title: Working with Text
+
+Body:
+Strings are sequences of characters. Python provides many ways to manipulate them.
+
+Examples:
+
+text = "Hello, Python!"
+print(len(text))        # Length
+print(text.upper())     # Uppercase
+print(text.lower())     # Lowercase
+print(text[0:5])        # Slicing
+print(text.replace("Python", "World"))
+
+Key Terms:
+
+Indexing: Accessing a character by position.
+
+Slicing: Extracting a substring.
+
+❓ Quiz
+Q1: "Python"[0] gives:
+A. P ✅
+B. y
+C. n
+D. o
+
+Q2: len("Hello") is:
+A. 4
+B. 5 ✅
+C. 6
+D. 0
+
+✅ Module 1 Quiz (5 Questions Example)
+
+Python is:
+A. Compiled
+B. Interpreted ✅
+C. Assembly
+D. Machine
+
+Which symbol is used for single-line comments?
+A. //
+B. # ✅
+C. /* */
+D. <!-- -->
+
+Boolean values are:
+A. True/False ✅
+B. Yes/No
+C. 0/1
+D. None
+
+print("Hi") outputs:
+A. Hi ✅
+B. "Hi"
+C. print("Hi")
+D. Error
+
+Which is a float?
+A. 5 ✅
+B. 5.0 ✅
+C. "5"
+D. True
+
+If you want, I can continue Module 2, which will cover:
+
+Lists, tuples, sets, dictionaries
+
+Loops (for, while)
+
+Conditional statements (if/else)
+
+More detailed examples
+
+This course will have around 12–15 modules with full quizzes for each, and a final exam similar to the style of IT/Cyber courses.
+
+Do you want me to continue with Module 2 next?
+
+continue 
+
+Perfect! Let’s continue with Module 2 — Data Structures & Control Flow. I’ll make each lesson rich in content, clearly explain terms, and give examples like we did in Module 1.
+
+📦 MODULE 2 — Data Structures & Control Flow
+LESSON 1 — Lists
+
+📘 Content
+
+Title: Working with Lists
+
+Body:
+A list is an ordered collection of items. Lists can hold any type of data, including numbers, strings, or even other lists.
+
+Creating a List:
+
+fruits = ["apple", "banana", "cherry"]
+numbers = [1, 2, 3, 4, 5]
+mixed = [1, "apple", True]
+
+Accessing Elements:
+
+print(fruits[0])   # "apple" (indexing starts at 0)
+print(fruits[-1])  # "cherry" (negative index = from the end)
+
+Modifying Lists:
+
+fruits.append("orange")  # Add item at end
+fruits.insert(1, "kiwi") # Add item at position 1
+fruits.remove("banana")   # Remove specific item
+
+Useful Functions:
+
+len(fruits)  # Number of elements
+fruits.sort() # Sort alphabetically or numerically
+
+Key Terms:
+
+Indexing: Access an item by its position.
+
+Mutable: Lists can be changed after creation.
+
+❓ Quiz
+Q1: Lists are:
+A. Immutable
+B. Mutable ✅
+C. Numbers only
+D. Strings only
+
+Q2: fruits[-1] gives:
+A. First element
+B. Last element ✅
+C. Error
+D. None
+
+LESSON 2 — Tuples
+
+📘 Content
+
+Title: Working with Tuples
+
+Body:
+A tuple is similar to a list but immutable, meaning its elements cannot be changed after creation. Tuples are often used for fixed data.
+
+Creating a Tuple:
+
+point = (10, 20)
+colors = ("red", "green", "blue")
+
+Accessing Elements:
+
+print(point[0])  # 10
+print(colors[-1]) # "blue"
+
+Why Use Tuples:
+
+Safety: Prevent accidental changes.
+
+Faster than lists.
+
+Can be used as dictionary keys (lists cannot).
+
+❓ Quiz
+Q1: Tuples are:
+A. Mutable
+B. Immutable ✅
+C. Like lists but slower
+D. Only numbers
+
+Q2: Can a tuple be a dictionary key?
+A. Yes ✅
+B. No
+
+LESSON 3 — Sets
+
+📘 Content
+
+Title: Working with Sets
+
+Body:
+A set is an unordered collection of unique items. Sets are useful for removing duplicates and performing mathematical operations like union, intersection, and difference.
+
+Creating a Set:
+
+numbers = {1, 2, 3, 3, 4}  # Duplicate 3 removed automatically
+fruits = {"apple", "banana", "cherry"}
+
+Operations:
+
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a.union(b))        # {1,2,3,4,5}
+print(a.intersection(b)) # {3}
+print(a.difference(b))   # {1,2}
+
+Key Terms:
+
+Unordered: Items have no specific position.
+
+Unique: No duplicates allowed.
+
+❓ Quiz
+Q1: Sets allow:
+A. Duplicates
+B. Unique items ✅
+C. Ordered access
+D. Indexing
+
+Q2: a.intersection(b) returns:
+A. Items only in a
+B. Items only in b
+C. Items common to a and b ✅
+D. All items combined
+
+LESSON 4 — Dictionaries
+
+📘 Content
+
+Title: Working with Dictionaries
+
+Body:
+A dictionary stores data as key-value pairs. Keys must be unique and immutable. Dictionaries are unordered.
+
+Creating a Dictionary:
+
+person = {
+    "name": "Alice",
+    "age": 25,
+    "city": "New York"
+}
+
+Accessing Values:
+
+print(person["name"])  # "Alice"
+print(person.get("age")) # 25
+
+Modifying Dictionary:
+
+person["age"] = 26       # Update value
+person["email"] = "a@example.com"  # Add new key
+del person["city"]       # Remove key-value
+
+Useful Methods:
+
+person.keys()    # All keys
+person.values()  # All values
+person.items()   # All key-value pairs
+
+❓ Quiz
+Q1: Dictionary stores data in:
+A. List
+B. Key-value pairs ✅
+C. Indexed order
+D. Tuple
+
+Q2: Can keys be duplicated?
+A. Yes
+B. No ✅
+
+LESSON 5 — If, Elif, Else
+
+📘 Content
+
+Title: Conditional Statements
+
+Body:
+Python uses conditional statements to make decisions based on data.
+
+Example:
+
+age = 18
+
+if age >= 18:
+    print("Adult")
+elif age >= 13:
+    print("Teenager")
+else:
+    print("Child")
+
+Key Terms:
+
+If: Executes code if condition is true.
+
+Elif: Executes if previous conditions were false.
+
+Else: Executes if all conditions are false.
+
+❓ Quiz
+Q1: Which keyword executes when all conditions fail?
+A. if
+B. elif
+C. else ✅
+D. case
+
+Q2: if age > 18 checks:
+A. Equality
+B. Greater than ✅
+C. Assignment
+D. Less than
+
+LESSON 6 — Loops
+
+📘 Content
+
+Title: Repeating Tasks
+
+Body:
+Loops are used to repeat actions. Python has for and while loops.
+
+For Loop:
+
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+
+While Loop:
+
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+
+Loop Control:
+
+break → exit loop early
+
+continue → skip current iteration
+
+❓ Quiz
+Q1: Which loop iterates over a sequence?
+A. while
+B. for ✅
+C. if
+D. switch
+
+Q2: break is used to:
+A. Skip iteration
+B. Exit loop ✅
+C. Start loop
+D. None
+
+LESSON 7 — List Comprehensions
+
+📘 Content
+
+Title: Efficient Loops
+
+Body:
+List comprehensions provide a concise way to create lists.
+
+Example:
+
+numbers = [1, 2, 3, 4, 5]
+squares = [x**2 for x in numbers]  # [1,4,9,16,25]
+
+With Condition:
+
+even_squares = [x**2 for x in numbers if x % 2 == 0] # [4,16]
+
+Benefits:
+
+Shorter code
+
+Faster execution
+
+Cleaner syntax
+
+❓ Quiz
+Q1: [x*2 for x in range(5)] returns:
+A. [0,1,2,3,4]
+B. [0,2,4,6,8] ✅
+C. [1,2,3,4,5]
+D. Error
+
+Q2: Can list comprehensions include conditions?
+A. Yes ✅
+B. No
+
+This completes Module 2, which covers core Python data structures and control flow.
+
+If you want, we can continue with Module 3 — Functions & Modules, which will cover:
+
+Defining functions
+
+Parameters & return values
+
+Scope & global/local variables
+
+Importing modules and standard library usage
+
+Do you want me to continue with Module 3 next?
+
+continue
+
+Great — now we move into one of the most important modules in Python. This is where you start writing reusable, structured, and professional code.
+
+📦 MODULE 3 — Functions & Modules
+LESSON 1 — What is a Function?
+
+📘 Content
+
+Title: Introduction to Functions
+
+Body:
+A function is a reusable block of code that performs a specific task. Instead of repeating code multiple times, you define it once and call it whenever needed.
+
+Why Functions Matter:
+
+Reduce code repetition (DRY principle – Don’t Repeat Yourself)
+
+Make code easier to read and maintain
+
+Break complex problems into smaller parts
+
+Basic Syntax:
+
+def greet():
+    print("Hello, welcome to Python!")
+
+Calling a Function:
+
+greet()
+
+Key Terms:
+
+Function Definition: Creating a function using def
+
+Function Call: Executing the function
+
+Reusable Code: Code that can be used multiple times
+
+❓ Quiz
+Q1: Functions are used to:
+A. Repeat code manually
+B. Reuse code ✅
+C. Store data
+D. Delete variables
+
+Q2: Which keyword defines a function?
+A. function
+B. def ✅
+C. create
+D. func
+
+LESSON 2 — Parameters and Arguments
+
+📘 Content
+
+Title: Passing Data to Functions
+
+Body:
+Functions can accept inputs called parameters. When calling the function, you pass values called arguments.
+
+Example:
+
+def greet(name):
+    print("Hello, " + name)
+
+greet("Alice")
+
+Multiple Parameters:
+
+def add(a, b):
+    print(a + b)
+
+add(3, 5)  # Output: 8
+
+Key Terms:
+
+Parameter: Variable in function definition
+
+Argument: Value passed to function
+
+❓ Quiz
+Q1: Parameter is:
+A. Value passed
+B. Variable in function ✅
+C. Output
+D. Loop
+
+Q2: Argument is:
+A. Variable
+B. Value passed to function ✅
+C. Function name
+D. Syntax
+
+LESSON 3 — Return Values
+
+📘 Content
+
+Title: Returning Results from Functions
+
+Body:
+Functions can return values using the return keyword. This allows you to store or use the result later.
+
+Example:
+
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(result)  # 8
+
+Important Notes:
+
+return ends the function
+
+A function can return multiple values
+
+def get_user():
+    return "Alice", 25
+
+❓ Quiz
+Q1: return is used to:
+A. Print output
+B. Send value back ✅
+C. Stop program
+D. Loop
+
+Q2: Can a function return multiple values?
+A. Yes ✅
+B. No
+
+LESSON 4 — Default and Keyword Arguments
+
+📘 Content
+
+Title: Flexible Function Inputs
+
+Body:
+
+Default Arguments:
+Provide default values if no argument is passed.
+
+def greet(name="Guest"):
+    print("Hello, " + name)
+
+greet()         # Hello, Guest
+greet("Alice")  # Hello, Alice
+
+Keyword Arguments:
+You can pass arguments by name (order doesn’t matter).
+
+def user_info(name, age):
+    print(name, age)
+
+user_info(age=25, name="Alice")
+
+❓ Quiz
+Q1: Default arguments are:
+A. Required
+B. Optional values ✅
+C. Errors
+D. Loops
+
+Q2: Keyword arguments allow:
+A. Ordered input only
+B. Named input ✅
+C. No parameters
+D. Faster code
+
+LESSON 5 — Variable Scope
+
+📘 Content
+
+Title: Local vs Global Variables
+
+Body:
+Scope defines where a variable can be accessed.
+
+Local Variable:
+Defined inside a function, only accessible there.
+
+def my_func():
+    x = 10
+    print(x)
+
+Global Variable:
+Defined outside, accessible everywhere.
+
+x = 5
+
+def show():
+    print(x)
+
+Modifying Global Variable:
+
+x = 5
+
+def change():
+    global x
+    x = 10
+
+Key Terms:
+
+Local Scope: Inside function
+
+Global Scope: Outside function
+
+❓ Quiz
+Q1: Local variables exist:
+A. Everywhere
+B. Inside function only ✅
+C. Outside only
+D. In loops
+
+Q2: Keyword to modify global variable:
+A. var
+B. global ✅
+C. def
+D. set
+
+LESSON 6 — Lambda Functions
+
+📘 Content
+
+Title: Anonymous Functions
+
+Body:
+A lambda function is a small, one-line function without a name.
+
+Syntax:
+
+lambda arguments: expression
+
+Example:
+
+add = lambda a, b: a + b
+print(add(3, 5))  # 8
+
+Use Cases:
+
+Short operations
+
+Used with functions like map(), filter()
+
+❓ Quiz
+Q1: Lambda functions are:
+A. Named
+B. Anonymous ✅
+C. Loops
+D. Classes
+
+Q2: Lambda is used for:
+A. Large programs
+B. Short functions ✅
+C. Files
+D. Classes
+
+LESSON 7 — Modules and Imports
+
+📘 Content
+
+Title: Using External Code
+
+Body:
+A module is a file containing Python code (functions, variables). You can import modules to reuse code.
+
+Importing Modules:
+
+import math
+
+print(math.sqrt(16))  # 4.0
+
+Import Specific Function:
+
+from math import sqrt
+
+print(sqrt(25))
+
+Custom Modules:
+You can create your own .py file and import it.
+
+Example:
+
+# file: mymodule.py
+def hello():
+    print("Hello from module")
+import mymodule
+mymodule.hello()
+
+Key Terms:
+
+Module: Python file with code
+
+Library: Collection of modules
+
+❓ Quiz
+Q1: Module is:
+A. Function
+B. Python file ✅
+C. Variable
+D. Loop
+
+Q2: import math is used to:
+A. Delete code
+B. Use external code ✅
+C. Create variables
+D. Run loops
+
+LESSON 8 — Built-in Functions
+
+📘 Content
+
+Title: Useful Built-in Functions
+
+Body:
+Python includes many built-in functions that simplify tasks.
+
+Examples:
+
+print(len("Hello"))   # 5
+print(max(1, 5, 3))   # 5
+print(min(1, 5, 3))   # 1
+print(sum([1,2,3]))   # 6
+
+Type Conversion:
+
+int("5")
+float("5.5")
+str(10)
+
+❓ Quiz
+Q1: len() returns:
+A. Value
+B. Length ✅
+C. Type
+D. Index
+
+Q2: max(2,4,1) returns:
+A. 1
+B. 2
+C. 4 ✅
+D. Error
+
+✅ Module 3 Quiz (5 Questions)
+
+Functions help to:
+A. Repeat code
+B. Reuse code ✅
+C. Delete variables
+D. Store files
+
+return is used to:
+A. Print
+B. Send value back ✅
+C. Loop
+D. Stop program
+
+Global variables are defined:
+A. Inside function
+B. Outside function ✅
+C. Inside loop
+D. Nowhere
+
+Lambda functions are:
+A. Large functions
+B. Anonymous functions ✅
+C. Classes
+D. Modules
+
+Module is:
+A. Loop
+B. Python file ✅
+C. Variable
+D. Function
+
+🔥 This module is very important because it teaches you how to write real, structured programs.
+
+Next up is Module 4 — Object-Oriented Programming (OOP), where things get much more powerful:
+
+Classes & objects
+
+Inheritance
+
+Encapsulation
+
+Polymorphism
+
+👉 Do you want me to continue with Module 4?
+
+yes
+
+Perfect — now we move into one of the most powerful parts of Python. This is where you go from writing simple scripts to building real-world software systems.
+
+📦 MODULE 4 — Object-Oriented Programming (OOP)
+LESSON 1 — What is OOP?
+
+📘 Content
+
+Title: Introduction to Object-Oriented Programming
+
+Body:
+Object-Oriented Programming (OOP) is a programming paradigm that organizes code using objects and classes instead of just functions and variables.
+
+Think of OOP like real life:
+
+A Car is an object
+
+It has properties (color, speed)
+
+It has behaviors (drive, stop)
+
+Why OOP is Important:
+
+Makes code organized and modular
+
+Easier to maintain and scale
+
+Used in almost all large applications
+
+Key Concepts of OOP:
+
+Classes
+
+Objects
+
+Encapsulation
+
+Inheritance
+
+Polymorphism
+
+❓ Quiz
+Q1: OOP organizes code using:
+A. Loops
+B. Objects and classes ✅
+C. Variables only
+D. Files
+
+Q2: OOP helps code to be:
+A. Longer
+B. Organized ✅
+C. Slower
+D. Harder
+
+LESSON 2 — Classes and Objects
+
+📘 Content
+
+Title: Creating Classes and Objects
+
+Body:
+A class is a blueprint for creating objects.
+An object is an instance of a class.
+
+Example:
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p1 = Person("Alice", 25)
+print(p1.name)
+
+Explanation:
+
+__init__ = constructor (runs when object is created)
+
+self = reference to current object
+
+Key Terms:
+
+Class: Blueprint
+
+Object: Instance of class
+
+Attribute: Variable inside class
+
+❓ Quiz
+Q1: A class is:
+A. Object
+B. Blueprint ✅
+C. Function
+D. Loop
+
+Q2: self refers to:
+A. Function
+B. Current object ✅
+C. Class name
+D. Variable
+
+LESSON 3 — Methods
+
+📘 Content
+
+Title: Functions Inside Classes
+
+Body:
+A method is a function defined inside a class.
+
+Example:
+
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def drive(self):
+        print(self.brand + " is driving")
+
+car1 = Car("BMW")
+car1.drive()
+
+Key Idea:
+
+Methods define behavior of objects
+
+❓ Quiz
+Q1: Method is:
+A. Variable
+B. Function inside class ✅
+C. Loop
+D. Module
+
+Q2: car1.drive() is:
+A. Variable
+B. Method call ✅
+C. Class
+D. Error
+
+LESSON 4 — Encapsulation
+
+📘 Content
+
+Title: Data Protection
+
+Body:
+Encapsulation means restricting access to certain parts of the code to protect data.
+
+Private Variables:
+
+class Bank:
+    def __init__(self):
+        self.__balance = 1000
+
+    def get_balance(self):
+        return self.__balance
+
+Explanation:
+
+__balance is private
+
+Access through method only
+
+Why Important:
+
+Prevents direct modification
+
+Improves security
+
+❓ Quiz
+Q1: Encapsulation is used for:
+A. Speed
+B. Data protection ✅
+C. Loops
+D. Printing
+
+Q2: Private variable starts with:
+A. _
+B. __ ✅
+C. ##
+D. !!
+
+LESSON 5 — Inheritance
+
+📘 Content
+
+Title: Reusing Code with Inheritance
+
+Body:
+Inheritance allows a class to inherit properties and methods from another class.
+
+Example:
+
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.speak()
+d.bark()
+
+Key Terms:
+
+Parent class (Base class)
+
+Child class (Derived class)
+
+Benefits:
+
+Code reuse
+
+Less duplication
+
+❓ Quiz
+Q1: Inheritance allows:
+A. Deleting code
+B. Reusing code ✅
+C. Slowing program
+D. Looping
+
+Q2: Child class inherits from:
+A. Variable
+B. Parent class ✅
+C. Function
+D. Loop
+
+LESSON 6 — Polymorphism
+
+📘 Content
+
+Title: One Interface, Multiple Behaviors
+
+Body:
+Polymorphism means the same method name can behave differently depending on the object.
+
+Example:
+
+class Dog:
+    def speak(self):
+        print("Bark")
+
+class Cat:
+    def speak(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.speak()
+
+Key Idea:
+
+Same method name → different outputs
+
+❓ Quiz
+Q1: Polymorphism means:
+A. One behavior
+B. Multiple behaviors ✅
+C. No behavior
+D. Same output
+
+Q2: Same method name can:
+A. Fail
+B. Work differently ✅
+C. Stop code
+D. Loop
+
+LESSON 7 — Abstraction
+
+📘 Content
+
+Title: Hiding Complexity
+
+Body:
+Abstraction hides complex implementation and shows only essential features.
+
+Example (Concept):
+When you use a car, you don’t need to know how the engine works — you just drive it.
+
+Python Example:
+
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+Key Idea:
+
+Focus on what, not how
+
+❓ Quiz
+Q1: Abstraction hides:
+A. Variables
+B. Complexity ✅
+C. Functions
+D. Loops
+
+Q2: Abstract class is used to:
+A. Show everything
+B. Hide implementation ✅
+C. Loop
+D. Print
+
+LESSON 8 — Magic Methods (Dunder Methods)
+
+📘 Content
+
+Title: Special Methods in Python
+
+Body:
+Magic methods (also called dunder methods) start and end with double underscores.
+
+Examples:
+
+__init__   # Constructor
+__str__    # String representation
+__len__    # Length
+
+Example:
+
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):
+        return self.name
+
+p = Person("Alice")
+print(p)  # Calls __str__
+
+❓ Quiz
+Q1: Magic methods start with:
+A. #
+B. __ ✅
+C. !!
+D. //
+
+Q2: __init__ is:
+A. Loop
+B. Constructor ✅
+C. Variable
+D. Module
+
+LESSON 9 — Class vs Instance Variables
+
+📘 Content
+
+Title: Understanding Variables in Classes
+
+Body:
+
+Class Variable: Shared by all objects
+
+class Car:
+    wheels = 4
+
+Instance Variable: Unique per object
+
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
+
+❓ Quiz
+Q1: Class variables are:
+A. Unique
+B. Shared ✅
+C. Deleted
+D. Local
+
+Q2: Instance variables belong to:
+A. Class
+B. Object ✅
+
+✅ Module 4 Quiz (5 Questions)
+
+Class is:
+A. Object
+B. Blueprint ✅
+C. Function
+D. Loop
+
+Encapsulation is for:
+A. Speed
+B. Protection ✅
+C. Looping
+D. Printing
+
+Inheritance allows:
+A. Reuse code ✅
+B. Delete code
+C. Loop
+D. Stop
+
+Polymorphism means:
+A. One behavior
+B. Multiple behaviors ✅
+C. No behavior
+D. Same output
+
+__init__ is:
+A. Loop
+B. Constructor ✅
+C. Variable
+D. Module
+
+🔥 Now you officially understand OOP, which is used in:
+
+Web development (Django, Flask)
+
+Game development
+
+Large software systems
+
+Next is Module 5 — File Handling & Error Handling, where you’ll learn:
+
+Reading/writing files
+
+Working with real data
+
+Handling errors like a professional
+
+👉 Ready to continue with Module 5?
+
+yes
+
+Perfect — let’s keep going with the Python full course in the same rich, detailed style.
+
+🐍 Module 4: Data Structures Deep Dive
+🧩 LESSON 1 — Lists (Advanced Usage)
+
+📘 Title: Mastering Python Lists
+
+Body:
+
+Lists are one of the most powerful and commonly used data structures in Python. They are ordered, mutable, and allow duplicates.
+
+🔹 Creating Lists
+numbers = [1, 2, 3, 4]
+mixed = [1, "hello", 3.5, True]
+🔹 Indexing & Slicing
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[0])     # 10
+print(numbers[-1])    # 50
+print(numbers[1:4])   # [20, 30, 40]
+🔹 Modifying Lists
+numbers[0] = 100
+🔹 Common Methods
+numbers.append(60)     # Add item
+numbers.insert(1, 15)  # Insert at index
+numbers.remove(30)     # Remove value
+numbers.pop()          # Remove last item
+numbers.sort()         # Sort list
+numbers.reverse()      # Reverse order
+🔹 List Comprehension (VERY IMPORTANT)
+squares = [x**2 for x in range(5)]
+# Output: [0, 1, 4, 9, 16]
+
+With condition:
+
+evens = [x for x in range(10) if x % 2 == 0]
+🔹 Nested Lists
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print(matrix[1][2])  # 6
+🔹 Key Concepts
+
+Lists are dynamic (can grow/shrink)
+
+Efficient for storing sequences
+
+Used everywhere in Python
+
+🧩 LESSON 2 — Tuples
+
+📘 Title: Immutable Data with Tuples
+
+Body:
+
+Tuples are similar to lists, but they are immutable (cannot be changed after creation).
+
+🔹 Creating Tuples
+my_tuple = (1, 2, 3)
+single = (5,)  # IMPORTANT: comma needed
+🔹 Accessing Elements
+print(my_tuple[0])
+🔹 Tuple Packing & Unpacking
+person = ("John", 25)
+
+name, age = person
+
+print(name)  # John
+print(age)   # 25
+🔹 Why Use Tuples?
+
+Faster than lists
+
+Safer (cannot be modified)
+
+Used for fixed data
+
+🔹 Tuple Methods
+numbers = (1, 2, 2, 3)
+
+print(numbers.count(2))
+print(numbers.index(3))
+🧩 LESSON 3 — Sets
+
+📘 Title: Working with Unique Data
+
+Body:
+
+Sets are unordered collections of unique elements.
+
+🔹 Creating Sets
+my_set = {1, 2, 3, 3}
+print(my_set)  # {1, 2, 3}
+🔹 Adding & Removing
+my_set.add(4)
+my_set.remove(2)
+🔹 Set Operations
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a.union(b))        # {1,2,3,4,5}
+print(a.intersection(b)) # {3}
+print(a.difference(b))   # {1,2}
+🔹 Use Cases
+
+Removing duplicates
+
+Membership testing (very fast)
+
+🧩 LESSON 4 — Dictionaries (Deep Dive)
+
+📘 Title: Key-Value Data Structures
+
+Body:
+
+Dictionaries store data as key-value pairs.
+
+🔹 Creating Dictionaries
+person = {
+    "name": "Alice",
+    "age": 25,
+    "city": "Paris"
+}
+🔹 Accessing Values
+print(person["name"])
+print(person.get("age"))
+🔹 Modifying
+person["age"] = 26
+person["email"] = "alice@email.com"
+🔹 Removing Items
+person.pop("city")
+del person["age"]
+🔹 Looping Through Dictionary
+for key, value in person.items():
+    print(key, value)
+🔹 Dictionary Comprehension
+squares = {x: x**2 for x in range(5)}
+🔹 Nested Dictionaries
+users = {
+    "user1": {"name": "Alice", "age": 25},
+    "user2": {"name": "Bob", "age": 30}
+}
+
+print(users["user1"]["name"])
+🔹 Key Concepts
+
+Keys must be unique
+
+Keys must be immutable (string, number, tuple)
+
+🧩 LESSON 5 — Choosing the Right Data Structure
+
+📘 Title: When to Use What
+
+Body:
+
+Understanding when to use each structure is critical.
+
+🔹 Comparison
+Type	Ordered	Mutable	Allows Duplicates
+List	✅	✅	✅
+Tuple	✅	❌	✅
+Set	❌	✅	❌
+Dict	✅ (Python 3.7+)	✅	Keys ❌
+🔹 When to Use:
+
+List → ordered collection (most common)
+
+Tuple → fixed data (coordinates, constants)
+
+Set → unique values, fast lookup
+
+Dict → structured data (JSON-like)
+
+🔹 Real-World Example
+students = [
+    {"name": "John", "grade": 90},
+    {"name": "Anna", "grade": 95}
+]
+
+This combines:
+
+List + Dictionary → very common pattern
+
+🧩 LESSON 6 — Data Structure Performance Basics
+
+📘 Title: Efficiency Matters
+
+Body:
+
+Understanding performance helps you write better code.
+
+🔹 Big Ideas
+
+List search → slow (O(n))
+
+Set lookup → fast (O(1))
+
+Dictionary lookup → fast (O(1))
+
+🔹 Example
+numbers = list(range(1000000))
+print(999999 in numbers)  # slow
+
+numbers_set = set(numbers)
+print(999999 in numbers_set)  # fast
+🔹 Why?
+
+Lists scan elements one by one
+
+Sets use hashing (very fast lookup)
+
+🔹 Key Concept
+
+👉 Choosing the right data structure = faster programs
+
+✅ End of Module 4
+
+👉 Next up is Module 5: Functions Deep Dive & Advanced Concepts (VERY IMPORTANT)
+This is where Python starts becoming powerful and professional-level.
+
+Just type "continue" and I’ll go to the next module.
+
+yes
+
+Great — now we’re entering one of the most important parts of Python. This is where beginners become real programmers.
+
+🐍 Module 5: Functions Deep Dive & Advanced Concepts
+🧩 LESSON 1 — Functions (Full Understanding)
+
+📘 Title: Writing and Using Functions
+
+Body:
+
+A function is a block of reusable code that performs a specific task.
+
+🔹 Basic Function Syntax
+def greet():
+    print("Hello!")
+
+Calling it:
+
+greet()
+🔹 Functions with Parameters
+def greet(name):
+    print("Hello", name)
+
+greet("Alice")
+🔹 Return Values (VERY IMPORTANT)
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(result)
+
+👉 return sends data back from the function
+
+🔹 Why Functions Matter
+
+Reusability
+
+Cleaner code
+
+Easier debugging
+
+Modular programming
+
+🧩 LESSON 2 — Default & Keyword Arguments
+
+📘 Title: Flexible Function Inputs
+
+Body:
+🔹 Default Arguments
+def greet(name="Guest"):
+    print("Hello", name)
+
+greet()         # Hello Guest
+greet("John")   # Hello John
+🔹 Keyword Arguments
+def introduce(name, age):
+    print(name, age)
+
+introduce(age=25, name="Alice")
+🔹 Mixing Arguments
+def func(a, b=10):
+    print(a, b)
+
+func(5)       # 5 10
+func(5, 20)   # 5 20
+🧩 LESSON 3 — *args and **kwargs
+
+📘 Title: Handling Variable Arguments
+
+Body:
+
+These allow functions to accept any number of arguments.
+
+🔹 *args (Multiple Positional Arguments)
+def add(*numbers):
+    return sum(numbers)
+
+print(add(1, 2, 3, 4))
+🔹 **kwargs (Multiple Keyword Arguments)
+def print_info(**data):
+    for key, value in data.items():
+        print(key, value)
+
+print_info(name="Alice", age=25)
+🔹 Combined
+def func(*args, **kwargs):
+    print(args)
+    print(kwargs)
+🔹 Key Concept
+
+*args → tuple
+
+**kwargs → dictionary
+
+🧩 LESSON 4 — Lambda Functions
+
+📘 Title: Anonymous Functions
+
+Body:
+
+Lambda functions are small, one-line functions.
+
+🔹 Syntax
+lambda arguments: expression
+🔹 Examples
+add = lambda a, b: a + b
+print(add(2, 3))
+🔹 With map()
+numbers = [1, 2, 3]
+squares = list(map(lambda x: x**2, numbers))
+🔹 With filter()
+numbers = [1, 2, 3, 4]
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+🔹 When to Use
+
+Simple operations
+
+Short, temporary functions
+
+🧩 LESSON 5 — Scope (CRITICAL CONCEPT)
+
+📘 Title: Understanding Variable Scope
+
+Body:
+
+Scope determines where a variable can be accessed.
+
+🔹 Local Scope
+def func():
+    x = 10
+    print(x)
+🔹 Global Scope
+x = 5
+
+def func():
+    print(x)
+🔹 Modifying Global Variables
+x = 5
+
+def func():
+    global x
+    x = 10
+🔹 LEGB Rule (VERY IMPORTANT)
+
+Python searches variables in this order:
+
+Local
+
+Enclosing
+
+Global
+
+Built-in
+
+🧩 LESSON 6 — Recursion
+
+📘 Title: Functions Calling Themselves
+
+Body:
+
+Recursion is when a function calls itself.
+
+🔹 Example: Factorial
+def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+🔹 Key Concepts
+
+Base case → stops recursion
+
+Recursive case → repeats
+
+🔹 Warning
+
+Too much recursion → stack overflow
+
+🧩 LESSON 7 — Docstrings & Documentation
+
+📘 Title: Writing Professional Functions
+
+Body:
+
+Docstrings describe what a function does.
+
+🔹 Example
+def add(a, b):
+    """
+    Adds two numbers and returns the result.
+    """
+    return a + b
+🔹 Accessing Docstring
+print(add.__doc__)
+🔹 Why Important
+
+Helps others understand your code
+
+Used in professional development
+
+🧩 LESSON 8 — Type Hints (Modern Python)
+
+📘 Title: Writing Clearer Code
+
+Body:
+
+Type hints specify expected data types.
+
+🔹 Example
+def add(a: int, b: int) -> int:
+    return a + b
+🔹 Benefits
+
+Better readability
+
+Helps IDEs detect errors
+
+Used in large projects
+
+🧩 LESSON 9 — Higher-Order Functions
+
+📘 Title: Functions as First-Class Citizens
+
+Body:
+
+In Python, functions can:
+
+Be passed as arguments
+
+Be returned from other functions
+
+🔹 Example
+def greet():
+    return "Hello"
+
+def call_func(func):
+    print(func())
+
+call_func(greet)
+🔹 Returning Functions
+def outer():
+    def inner():
+        return "Inside"
+    return inner
+
+f = outer()
+print(f())
+🧩 LESSON 10 — Closures
+
+📘 Title: Remembering State
+
+Body:
+
+A closure is a function that remembers variables from its outer scope.
+
+🔹 Example
+def outer(x):
+    def inner(y):
+        return x + y
+    return inner
+
+add5 = outer(5)
+print(add5(3))  # 8
+🔹 Why Important
+
+Used in advanced programming
+
+Helps build decorators
+
+🧩 LESSON 11 — Decorators (VERY IMPORTANT)
+
+📘 Title: Modifying Functions Easily
+
+Body:
+
+Decorators allow you to modify behavior of functions.
+
+🔹 Basic Example
+def decorator(func):
+    def wrapper():
+        print("Before")
+        func()
+        print("After")
+    return wrapper
+🔹 Using Decorator
+@decorator
+def say_hello():
+    print("Hello")
+
+say_hello()
+🔹 Real Use Cases
+
+Logging
+
+Authentication
+
+Performance tracking
+
+🧩 LESSON 12 — Generators
+
+📘 Title: Memory Efficient Iteration
+
+Body:
+
+Generators produce values one at a time using yield.
+
+🔹 Example
+def count_up(n):
+    for i in range(n):
+        yield i
+
+for num in count_up(5):
+    print(num)
+🔹 Generator vs List
+
+List → stores all values
+
+Generator → generates on demand
+
+🔹 Key Benefit
+
+👉 Saves memory (important for large data)
+
+✅ End of Module 5
+
+🔥 At this point, you’ve reached intermediate → advanced Python level
+
+👉 Next: Module 6: Object-Oriented Programming (OOP) — VERY IMPORTANT
+
+This is where you learn how real-world software is built.
+
+Just type "continue" 🚀
+
+continue
+
+Perfect — now we’re entering one of the most powerful parts of programming.
+
+This is where Python starts to feel like real-world software development.
+
+🐍 Module 6: Object-Oriented Programming (OOP)
+🧩 LESSON 1 — What is OOP?
+
+📘 Title: Introduction to Object-Oriented Programming
+
+Body:
+
+Object-Oriented Programming (OOP) is a programming paradigm based on objects and classes.
+
+🔹 Key Idea
+
+Instead of writing only functions, we organize code into:
+
+Classes → blueprints
+
+Objects → instances of classes
+
+🔹 Real-World Analogy
+
+Think of a Car:
+
+Blueprint → Class
+
+Actual car → Object
+
+🔹 Why OOP?
+
+Organizes large programs
+
+Reusable code
+
+Easier to maintain
+
+Matches real-world concepts
+
+🧩 LESSON 2 — Classes & Objects
+
+📘 Title: Creating Your First Class
+
+Body:
+🔹 Creating a Class
+class Person:
+    pass
+🔹 Creating an Object
+p1 = Person()
+🔹 Adding Attributes
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+p1 = Person("Alice", 25)
+
+print(p1.name)
+print(p1.age)
+🔹 Key Concept
+
+__init__ = constructor
+
+self = reference to current object
+
+🧩 LESSON 3 — Methods
+
+📘 Title: Adding Behavior to Classes
+
+Body:
+
+Methods are functions inside a class.
+
+🔹 Example
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print("Hello, my name is", self.name)
+
+p1 = Person("Alice")
+p1.greet()
+🔹 Key Idea
+
+Methods define what an object can do
+
+🧩 LESSON 4 — Encapsulation
+
+📘 Title: Protecting Data
+
+Body:
+
+Encapsulation means restricting access to data.
+
+🔹 Public vs Private
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance  # private
+🔹 Accessing Private Data
+def get_balance(self):
+    return self.__balance
+🔹 Why Encapsulation?
+
+Prevents accidental changes
+
+Improves security
+
+Cleaner code
+
+🧩 LESSON 5 — Inheritance
+
+📘 Title: Reusing Code with Inheritance
+
+Body:
+
+Inheritance allows one class to inherit properties from another.
+
+🔹 Example
+class Animal:
+    def speak(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def bark(self):
+        print("Woof!")
+
+d = Dog()
+d.speak()
+d.bark()
+🔹 Key Idea
+
+👉 Child class inherits from parent class
+
+🧩 LESSON 6 — Polymorphism
+
+📘 Title: One Interface, Many Forms
+
+Body:
+
+Polymorphism allows different objects to use the same method name.
+
+🔹 Example
+class Dog:
+    def speak(self):
+        print("Woof")
+
+class Cat:
+    def speak(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.speak()
+🔹 Key Idea
+
+Same method → different behavior
+
+🧩 LESSON 7 — Abstraction
+
+📘 Title: Hiding Complexity
+
+Body:
+
+Abstraction means hiding complex details and showing only essentials.
+
+🔹 Using Abstract Classes
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+🔹 Example
+class Square(Shape):
+    def area(self):
+        return 4 * 4
+🔹 Why Use Abstraction?
+
+Cleaner design
+
+Focus on what matters
+
+🧩 LESSON 8 — Class vs Instance Variables
+
+📘 Title: Understanding Variable Types
+
+Body:
+🔹 Class Variable
+class Car:
+    wheels = 4
+
+Shared by all objects.
+
+🔹 Instance Variable
+def __init__(self, color):
+    self.color = color
+
+Unique per object.
+
+🧩 LESSON 9 — Magic Methods (Dunder Methods)
+
+📘 Title: Special Python Methods
+
+Body:
+
+Magic methods start and end with __.
+
+🔹 Example
+class Book:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def __str__(self):
+        return f"Book with {self.pages} pages"
+🔹 Common Methods
+
+__init__ → constructor
+
+__str__ → string representation
+
+__len__ → length
+
+__add__ → addition
+
+🧩 LESSON 10 — Composition vs Inheritance
+
+📘 Title: Designing Better Classes
+
+Body:
+🔹 Composition
+
+Using objects inside other objects.
+
+class Engine:
+    pass
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+🔹 Difference
+
+Inheritance → "is a"
+
+Composition → "has a"
+
+🔹 Best Practice
+
+👉 Prefer composition for flexibility
+
+🧩 LESSON 11 — Dataclasses (Modern Python)
+
+📘 Title: Cleaner Classes
+
+Body:
+🔹 Example
+from dataclasses import dataclass
+
+@dataclass
+class Person:
+    name: str
+    age: int
+🔹 Benefits
+
+Less boilerplate code
+
+Automatic __init__, __repr__
+
+🧩 LESSON 12 — OOP Design Principles (Intro)
+
+📘 Title: Writing Better Code
+
+Body:
+🔹 SOLID Principles (Simplified)
+
+S → Single Responsibility
+
+O → Open/Closed
+
+L → Liskov Substitution
+
+I → Interface Segregation
+
+D → Dependency Inversion
+
+🔹 Key Idea
+
+👉 Good design = scalable software
+
+✅ End of Module 6
+
+🔥 At this stage, you understand:
+
+Functions (advanced)
+
+Data structures
+
+OOP (core of real apps)
+
+You are now at strong intermediate → early advanced Python level
+
+👉 Next: Module 7: File Handling, Errors & Debugging
+
+This is where you learn how programs interact with the real world.
+
+Just type "continue" 🚀
+
+continue
+
+Great — now we move into something very practical and essential.
+
+This is where your programs stop being “just code” and start interacting with files, errors, and real-world situations.
+
+🐍 Module 7: File Handling, Errors & Debugging
+🧩 LESSON 1 — File Handling Basics
+
+📘 Title: Reading and Writing Files
+
+Body:
+
+File handling allows your program to store and retrieve data from your computer.
+
+🔹 Opening a File
+file = open("example.txt", "r")
+
+Modes:
+
+"r" → read
+
+"w" → write (overwrites file)
+
+"a" → append
+
+"x" → create new file
+
+🔹 Reading a File
+content = file.read()
+print(content)
+🔹 Closing a File
+file.close()
+🔹 Important Concept
+
+👉 Always close files to avoid memory issues
+
+🧩 LESSON 2 — Using with (Best Practice)
+
+📘 Title: Safe File Handling
+
+Body:
+
+Using with automatically closes the file.
+
+🔹 Example
+with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)
+🔹 Why Use with?
+
+Cleaner code
+
+No need to manually close
+
+Prevents errors
+
+🧩 LESSON 3 — Writing to Files
+
+📘 Title: Saving Data
+
+Body:
+🔹 Write Mode
+with open("example.txt", "w") as file:
+    file.write("Hello World")
+
+⚠️ Overwrites existing content
+
+🔹 Append Mode
+with open("example.txt", "a") as file:
+    file.write("\nNew line")
+🔹 Writing Multiple Lines
+lines = ["Line 1\n", "Line 2\n"]
+
+with open("file.txt", "w") as file:
+    file.writelines(lines)
+🧩 LESSON 4 — Working with File Paths
+
+📘 Title: Navigating Files Properly
+
+Body:
+🔹 Absolute Path
+"C:/Users/Name/file.txt"
+🔹 Relative Path
+"file.txt"
+🔹 Using os Module
+import os
+
+print(os.getcwd())  # current directory
+🔹 Why Important
+
+👉 Avoid file not found errors
+
+🧩 LESSON 5 — Exception Handling (CRITICAL)
+
+📘 Title: Handling Errors Gracefully
+
+Body:
+
+Errors happen — good programs handle them.
+
+🔹 Basic Try/Except
+try:
+    x = 10 / 0
+except:
+    print("Error occurred")
+🔹 Specific Exceptions
+try:
+    x = int("abc")
+except ValueError:
+    print("Invalid number")
+🔹 Multiple Exceptions
+try:
+    pass
+except ValueError:
+    pass
+except ZeroDivisionError:
+    pass
+🧩 LESSON 6 — Else & Finally
+
+📘 Title: Full Exception Structure
+
+Body:
+🔹 Example
+try:
+    x = 10 / 2
+except:
+    print("Error")
+else:
+    print("Success:", x)
+finally:
+    print("Always runs")
+🔹 Meaning
+
+else → runs if no error
+
+finally → always runs
+
+🧩 LESSON 7 — Raising Exceptions
+
+📘 Title: Creating Your Own Errors
+
+Body:
+🔹 Example
+age = -5
+
+if age < 0:
+    raise ValueError("Age cannot be negative")
+🔹 Why Use This?
+
+Validate inputs
+
+Prevent bad data
+
+🧩 LESSON 8 — Custom Exceptions
+
+📘 Title: Advanced Error Handling
+
+Body:
+🔹 Example
+class CustomError(Exception):
+    pass
+
+raise CustomError("Something went wrong")
+🔹 Use Cases
+
+Large applications
+
+Better error tracking
+
+🧩 LESSON 9 — Debugging Basics
+
+📘 Title: Finding and Fixing Bugs
+
+Body:
+
+Debugging is the process of finding and fixing errors.
+
+🔹 Common Techniques
+
+Print debugging:
+
+print(variable)
+
+Step-by-step checking
+
+Reading error messages carefully
+
+🔹 Example
+x = 5
+y = 0
+
+print(x / y)  # Error → division by zero
+🧩 LESSON 10 — Using Debuggers
+
+📘 Title: Professional Debugging Tools
+
+Body:
+
+Most IDEs have built-in debuggers.
+
+🔹 What You Can Do
+
+Pause execution
+
+Inspect variables
+
+Step line-by-line
+
+🔹 Example Tools
+
+VS Code debugger
+
+PyCharm debugger
+
+🧩 LESSON 11 — Logging (VERY IMPORTANT)
+
+📘 Title: Tracking Program Behavior
+
+Body:
+
+Logging is used instead of print statements in real apps.
+
+🔹 Example
+import logging
+
+logging.basicConfig(level=logging.INFO)
+
+logging.info("Program started")
+logging.error("An error occurred")
+🔹 Log Levels
+
+DEBUG
+
+INFO
+
+WARNING
+
+ERROR
+
+CRITICAL
+
+🔹 Why Logging?
+
+Tracks issues
+
+Helps debugging in production
+
+Professional standard
+
+🧩 LESSON 12 — Common Errors in Python
+
+📘 Title: Understanding Mistakes
+
+Body:
+🔹 Syntax Error
+print("Hello"
+🔹 Runtime Error
+10 / 0
+🔹 Logical Error
+# Wrong result, no crash
+print(2 + 2 == 5)
+🔹 Key Idea
+
+👉 Not all errors crash your program — some give wrong results
+
+✅ End of Module 7
+
+🔥 Now you can:
+
+Work with files
+
+Handle errors like a pro
+
+Debug real-world programs
+
+👉 Next: Module 8: Modules, Libraries & Virtual Environments
+
+This is where Python becomes powerful with external tools (like hacking tools, web apps, AI, etc.)
+
+Just type "continue" 🚀
+
+continue
+
+Perfect — now you’re entering a very powerful stage of Python.
+
+This is where you stop writing everything from scratch and start using real-world tools, libraries, and environments like a professional developer.
+
+🐍 Module 8: Modules, Libraries & Virtual Environments
+🧩 LESSON 1 — What are Modules?
+
+📘 Title: Organizing Code with Modules
+
+Body:
+
+A module is simply a Python file (.py) that contains code (functions, classes, variables).
+
+🔹 Example
+# math_utils.py
+def add(a, b):
+    return a + b
+
+Using it:
+
+import math_utils
+
+print(math_utils.add(2, 3))
+🔹 Why Use Modules?
+
+Organize code
+
+Reuse code
+
+Keep projects clean
+
+🧩 LESSON 2 — Importing Modules
+
+📘 Title: Different Ways to Import
+
+Body:
+🔹 Standard Import
+import math
+
+print(math.sqrt(16))
+🔹 Import Specific Function
+from math import sqrt
+
+print(sqrt(25))
+🔹 Alias Import
+import math as m
+
+print(m.pi)
+🔹 Import All (NOT RECOMMENDED)
+from math import *
+
+⚠️ Can cause conflicts
+
+🧩 LESSON 3 — Built-in Modules
+
+📘 Title: Python’s Standard Library
+
+Body:
+
+Python comes with many built-in modules.
+
+🔹 Useful Examples
+import random
+print(random.randint(1, 10))
+import datetime
+print(datetime.datetime.now())
+import os
+print(os.listdir())
+🔹 Common Modules
+
+math → math operations
+
+random → random numbers
+
+datetime → dates & time
+
+os → system operations
+
+🧩 LESSON 4 — Creating Your Own Modules
+
+📘 Title: Building Reusable Code
+
+Body:
+🔹 Example
+# my_module.py
+def greet(name):
+    return f"Hello {name}"
+🔹 Use It
+import my_module
+
+print(my_module.greet("Alice"))
+🔹 Best Practice
+
+👉 Keep related functions in one module
+
+🧩 LESSON 5 — Packages
+
+📘 Title: Organizing Large Projects
+
+Body:
+
+A package is a folder containing multiple modules.
+
+🔹 Structure
+my_package/
+    __init__.py
+    module1.py
+    module2.py
+🔹 Import Example
+from my_package import module1
+🔹 Why Packages?
+
+Organize large applications
+
+Avoid clutter
+
+🧩 LESSON 6 — Installing External Libraries
+
+📘 Title: Using pip
+
+Body:
+
+Python has thousands of external libraries.
+
+🔹 Install Library
+pip install requests
+🔹 Example
+import requests
+
+response = requests.get("https://example.com")
+print(response.status_code)
+🔹 Popular Libraries
+
+requests → HTTP requests
+
+numpy → scientific computing
+
+pandas → data analysis
+
+flask → web apps
+
+🧩 LESSON 7 — Virtual Environments (VERY IMPORTANT)
+
+📘 Title: Isolating Projects
+
+Body:
+
+A virtual environment is a separate Python environment for each project.
+
+🔹 Why Needed?
+
+Avoid conflicts between libraries
+
+Keep projects clean
+
+🔹 Create Environment
+python -m venv myenv
+🔹 Activate
+
+Windows:
+
+myenv\Scripts\activate
+
+Mac/Linux:
+
+source myenv/bin/activate
+🔹 Deactivate
+deactivate
+🧩 LESSON 8 — Requirements File
+
+📘 Title: Managing Dependencies
+
+Body:
+🔹 Save Dependencies
+pip freeze > requirements.txt
+🔹 Install from File
+pip install -r requirements.txt
+🔹 Why Important?
+
+Share projects easily
+
+Recreate environments
+
+🧩 LESSON 9 — Working with APIs
+
+📘 Title: Connecting to External Services
+
+Body:
+
+APIs allow your program to communicate with other systems.
+
+🔹 Example
+import requests
+
+response = requests.get("https://api.github.com")
+print(response.json())
+🔹 Key Concepts
+
+Request → send data
+
+Response → receive data (usually JSON)
+
+🔹 Real Use Cases
+
+Weather apps
+
+Login systems
+
+Payment systems
+
+🧩 LESSON 10 — JSON Handling
+
+📘 Title: Working with Data Formats
+
+Body:
+
+JSON is widely used for data exchange.
+
+🔹 Example
+import json
+
+data = '{"name": "Alice", "age": 25}'
+parsed = json.loads(data)
+
+print(parsed["name"])
+🔹 Convert to JSON
+json_data = json.dumps(parsed)
+🧩 LESSON 11 — Environment Variables
+
+📘 Title: Securing Sensitive Data
+
+Body:
+
+Environment variables store sensitive data like passwords.
+
+🔹 Example
+import os
+
+api_key = os.getenv("API_KEY")
+🔹 Why Important?
+
+Keeps secrets safe
+
+Used in production apps
+
+🧩 LESSON 12 — Best Practices for Libraries
+
+📘 Title: Writing Professional Code
+
+Body:
+🔹 Best Practices
+
+Use virtual environments
+
+Don’t install unnecessary packages
+
+Keep requirements.txt updated
+
+Read documentation
+
+🔹 Key Idea
+
+👉 Good developers reuse code instead of rewriting everything
+
+✅ End of Module 8
+
+🔥 At this point you can:
+
+Use libraries like a pro
+
+Work with APIs
+
+Manage real-world projects
+
+👉 Next: Module 9: Working with Databases (SQL + Python)
+
+This is where your apps start storing real data like users, passwords, logs, etc.
+
+Just type "continue" 🚀
+
+continue
+
+
+
+Got it — let’s continue your Python Full Course properly.
+
+🐍 PYTHON COURSE
+📦 Module 9: File Handling & Working with Data
+
+This is a VERY important module — real-world programs always read/write data.
+
+🧩 LESSON 1 — What is File Handling?
+📘 Content
+
+Title: Introduction to File Handling
+
+Body:
+
+File handling allows your Python program to:
+
+Read data from files
+
+Write data to files
+
+Store information permanently
+
+Without files:
+👉 Data is lost when the program stops
+
+With files:
+👉 Data is saved and reusable
+
+📂 Types of Files
+
+Text Files (.txt, .csv, .log)
+
+Binary Files (.jpg, .exe, .pdf)
+
+🧠 Key Idea
+
+Think of files like:
+👉 A notebook your program can read and write in
+
+🧩 LESSON 2 — Opening Files
+📘 Content
+
+Title: Opening a File in Python
+
+Body:
+
+To work with a file, you must open it first.
+
+Syntax:
+file = open("filename.txt", "mode")
+📌 File Modes
+Mode	Meaning
+"r"	Read (default)
+"w"	Write (overwrites file)
+"a"	Append (adds to file)
+"x"	Create new file
+Example:
+file = open("data.txt", "r")
+⚠️ Important
+
+Always close files after use:
+
+file.close()
+🧩 LESSON 3 — Reading Files
+📘 Content
+
+Title: Reading Data from Files
+
+Body:
+
+Python provides multiple ways to read data.
+
+1. Read entire file
+file = open("data.txt", "r")
+content = file.read()
+print(content)
+file.close()
+2. Read one line
+file.readline()
+3. Read all lines into list
+lines = file.readlines()
+Example Output:
+Line 1
+Line 2
+Line 3
+🧠 Tip
+
+Use loops to read line by line:
+
+for line in file:
+    print(line)
+🧩 LESSON 4 — Writing to Files
+📘 Content
+
+Title: Writing Data to Files
+
+Body:
+
+Writing allows you to store data.
+
+Example:
+file = open("data.txt", "w")
+file.write("Hello World")
+file.close()
+⚠️ Important
+
+"w" will overwrite existing content
+
+Use "a" to add instead
+
+Append Example:
+file = open("data.txt", "a")
+file.write("\nNew line added")
+file.close()
+🧩 LESSON 5 — Using with Statement (Best Practice)
+📘 Content
+
+Title: Safe File Handling with with
+
+Body:
+
+Using with automatically closes files.
+
+Example:
+with open("data.txt", "r") as file:
+    content = file.read()
+    print(content)
+✅ Benefits
+
+No need to manually close file
+
+Cleaner code
+
+Safer (avoids memory issues)
+
+🧩 LESSON 6 — Working with CSV Files
+📘 Content
+
+Title: CSV Files in Python
+
+Body:
+
+CSV = Comma Separated Values
+
+Example:
+
+name,age
+John,25
+Anna,30
+Reading CSV:
+import csv
+
+with open("data.csv", "r") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+Writing CSV:
+import csv
+
+with open("data.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Name", "Age"])
+    writer.writerow(["John", 25])
+🧩 LESSON 7 — Working with JSON
+📘 Content
+
+Title: JSON Data Handling
+
+Body:
+
+JSON = JavaScript Object Notation
+Used in APIs and web apps
+
+Example JSON:
+{
+  "name": "John",
+  "age": 25
+}
+Reading JSON:
+import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+    print(data["name"])
+Writing JSON:
+import json
+
+data = {"name": "Anna", "age": 30}
+
+with open("data.json", "w") as file:
+    json.dump(data, file)
+🧩 LESSON 8 — File Errors & Exception Handling
+📘 Content
+
+Title: Handling File Errors
+
+Body:
+
+Files may not exist or may fail to open.
+
+Example:
+try:
+    with open("file.txt", "r") as file:
+        print(file.read())
+except FileNotFoundError:
+    print("File not found!")
+Common Errors:
+
+File not found
+
+Permission denied
+
+Wrong mode
+
+🧩 LESSON 9 — Practical Example (Mini Project)
+📘 Content
+
+Title: Simple Notes App
+
+Body:
+
+Create a program that saves notes.
+
+Example:
+while True:
+    note = input("Write a note (or 'exit'): ")
+    
+    if note == "exit":
+        break
+    
+    with open("notes.txt", "a") as file:
+        file.write(note + "\n")
+🧠 What You Learned
+
+File writing
+
+Loops
+
+Real-world usage
+
+✅ End of Module 9
+
+👉 Next: Module 10 — Object-Oriented Programming (OOP)
+(one of the MOST important parts of Python)
+
+Just type continue 👍
+
+continue 
+
+Perfect — now we move into one of the most powerful parts of Python 👇
+
+🐍 PYTHON COURSE
+📦 Module 10: Object-Oriented Programming (OOP)
+
+This is where you go from basic coder → real developer
+
+🧩 LESSON 1 — What is OOP?
+📘 Content
+
+Title: Introduction to Object-Oriented Programming
+
+Body:
+
+Object-Oriented Programming (OOP) is a programming style based on objects and classes.
+
+🧠 Core Idea
+
+Instead of writing everything as functions:
+
+👉 You organize code into objects (real-world models)
+
+🧱 Real-Life Example
+
+Think of a Car:
+
+Properties → color, brand, speed
+
+Actions → drive, stop, accelerate
+
+In Python:
+👉 This becomes a class
+
+🧩 Key Concepts
+
+Class → blueprint
+
+Object → instance of class
+
+Attributes → variables inside class
+
+Methods → functions inside class
+
+🧩 LESSON 2 — Creating a Class
+📘 Content
+
+Title: Defining Classes in Python
+
+Body:
+
+A class is a blueprint for creating objects.
+
+Syntax:
+class Car:
+    pass
+Creating an Object:
+car1 = Car()
+🧠 Key Idea
+
+Class = design
+
+Object = real thing
+
+🧩 LESSON 3 — Attributes (Variables in Classes)
+📘 Content
+
+Title: Adding Attributes to Classes
+
+Body:
+
+Attributes store data inside objects.
+
+Example:
+class Car:
+    def __init__(self, brand, color):
+        self.brand = brand
+        self.color = color
+
+car1 = Car("BMW", "Black")
+print(car1.brand)
+🔍 Explanation
+
+__init__ → constructor (runs when object is created)
+
+self → refers to current object
+
+🧠 Output:
+BMW
+🧩 LESSON 4 — Methods (Functions in Classes)
+📘 Content
+
+Title: Methods in Classes
+
+Body:
+
+Methods define what an object can do.
+
+Example:
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
+    
+    def drive(self):
+        print(self.brand + " is driving")
+
+car1 = Car("Audi")
+car1.drive()
+🧠 Output:
+Audi is driving
+🧩 LESSON 5 — The self Keyword
+📘 Content
+
+Title: Understanding self
+
+Body:
+
+self refers to the current object.
+
+Why it matters:
+
+Without self, Python wouldn’t know which object you are using.
+
+Example:
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+p1 = Person("John")
+print(p1.name)
+🧠 Key Rule
+
+👉 Always include self as first parameter in methods
+
+🧩 LESSON 6 — Inheritance
+📘 Content
+
+Title: Reusing Code with Inheritance
+
+Body:
+
+Inheritance allows one class to inherit from another.
+
+Example:
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+dog = Dog()
+dog.speak()
+dog.bark()
+🧠 Output:
+Animal speaks
+Dog barks
+✅ Benefits
+
+Reuse code
+
+Avoid repetition
+
+Build hierarchies
+
+🧩 LESSON 7 — Encapsulation
+📘 Content
+
+Title: Protecting Data (Encapsulation)
+
+Body:
+
+Encapsulation means restricting access to data.
+
+Example:
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount(1000)
+print(acc.get_balance())
+🔒 Key Idea
+
+__balance → private variable
+
+Cannot be accessed directly
+
+🧩 LESSON 8 — Polymorphism
+📘 Content
+
+Title: One Interface, Multiple Forms
+
+Body:
+
+Polymorphism allows different objects to use the same method name.
+
+Example:
+class Dog:
+    def speak(self):
+        print("Bark")
+
+class Cat:
+    def speak(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.speak()
+🧠 Output:
+Bark
+Meow
+🧩 LESSON 9 — Magic Methods (__str__, __len__, etc.)
+📘 Content
+
+Title: Special Methods in Python
+
+Body:
+
+Magic methods customize object behavior.
+
+Example:
+class Book:
+    def __init__(self, title):
+        self.title = title
+
+    def __str__(self):
+        return self.title
+
+b = Book("Python Guide")
+print(b)
+🧠 Output:
+Python Guide
+🧩 LESSON 10 — Practical Example (Mini Project)
+📘 Content
+
+Title: Student Management System
+
+Body:
+
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def display(self):
+        print(self.name, "-", self.grade)
+
+s1 = Student("Alice", "A")
+s2 = Student("Bob", "B")
+
+s1.display()
+s2.display()
+🧠 Output:
+Alice - A
+Bob - B
+🧠 What You Learned
+
+Classes & objects
+
+Attributes & methods
+
+Inheritance
+
+Encapsulation
+
+Polymorphism
+
+✅ End of Module 10
+
+👉 Next (VERY IMPORTANT):
+
+📦 Module 11: Working with APIs & Requests (Real-world Python)
+
+This is where Python starts interacting with:
+
+Websites 🌐
+
+Servers 🖥️
+
+Real data
+
+Just type continue 👍
+
+continue
+
+Perfect! Let’s move on to Module 11, which is where Python becomes a real-world powerhouse — interacting with APIs, fetching live data, and automating tasks.
+
+🐍 PYTHON COURSE
+📦 Module 11: Working with APIs & Requests
+🧩 LESSON 1 — What is an API?
+📘 Content
+
+Title: Introduction to APIs
+
+Body:
+
+API stands for Application Programming Interface.
+
+It allows different software applications to communicate with each other.
+
+Think of it as a waiter in a restaurant: You (client) request data or action → waiter (API) delivers it → kitchen (server) processes → response is served.
+
+🧩 Real-Life Example
+
+Getting weather data from OpenWeatherMap
+
+Retrieving tweets from Twitter
+
+Fetching cryptocurrency prices from CoinGecko
+
+🔑 Key Terms
+
+Endpoint → URL where the API listens
+
+Request → Asking for data
+
+Response → Data returned
+
+JSON → Common format for sending data
+
+🧩 LESSON 2 — Installing & Using requests
+📘 Content
+
+Title: Making HTTP Requests in Python
+
+Body:
+
+requests is the most popular Python library for interacting with APIs.
+
+Installation:
+pip install requests
+Making a GET Request:
+import requests
+
+response = requests.get("https://api.github.com")
+print(response.status_code)
+print(response.json())
+🧠 Key Points
+
+.get() → fetch data
+
+.post() → send data
+
+.status_code → check if request succeeded
+
+.json() → parse JSON response
+
+🧩 LESSON 3 — Handling JSON Data
+📘 Content
+
+Title: Working with JSON Responses
+
+Body:
+
+Most APIs return JSON, a lightweight data format.
+
+Example JSON:
+
+{
+  "name": "Alice",
+  "age": 25,
+  "city": "London"
+}
+Accessing JSON in Python:
+import requests
+
+response = requests.get("https://api.example.com/user")
+data = response.json()
+print(data['name'])
+🔑 Key Points
+
+JSON = dictionary-like structure
+
+Access data using keys
+
+Can also iterate lists of JSON objects
+
+🧩 LESSON 4 — Sending Data (POST Requests)
+📘 Content
+
+Title: Sending Data to APIs
+
+Body:
+
+Some APIs require you to send data, like creating a new user or posting a tweet.
+
+Example:
+import requests
+
+url = "https://api.example.com/users"
+data = {"name": "Alice", "age": 25}
+
+response = requests.post(url, json=data)
+print(response.status_code)
+print(response.json())
+🧠 Key Points
+
+Use .post() to send data
+
+json= automatically converts Python dict to JSON
+
+Always check API docs for required fields
+
+🧩 LESSON 5 — API Authentication
+📘 Content
+
+Title: Securing Your Requests
+
+Body:
+
+Many APIs require authentication via:
+
+API key → unique string
+
+OAuth token → more secure
+
+Example with API Key:
+import requests
+
+url = "https://api.example.com/data"
+headers = {"Authorization": "Bearer YOUR_API_KEY"}
+
+response = requests.get(url, headers=headers)
+print(response.json())
+🔑 Key Points
+
+Never share your API key publicly
+
+Store keys in environment variables
+
+Headers send secure information
+
+🧩 LESSON 6 — Error Handling
+📘 Content
+
+Title: Handling Failed API Requests
+
+Body:
+
+Sometimes requests fail — server is down, key is invalid, or endpoint doesn’t exist.
+
+Example:
+import requests
+
+try:
+    response = requests.get("https://api.example.com/data")
+    response.raise_for_status()  # Raises error for bad status
+    data = response.json()
+except requests.exceptions.HTTPError as err:
+    print("HTTP error:", err)
+except requests.exceptions.RequestException as err:
+    print("Request error:", err)
+🔑 Key Points
+
+.raise_for_status() → automatically handles 4xx & 5xx errors
+
+Always use try-except to prevent crashes
+
+Good practice in real-world apps
+
+🧩 LESSON 7 — Practical Project: Weather App
+📘 Content
+
+Title: Build a Simple Weather App
+
+Body:
+
+Goal: Fetch weather data from OpenWeatherMap API
+
+Example:
+import requests
+
+API_KEY = "YOUR_API_KEY"
+city = "London"
+url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}"
+
+response = requests.get(url)
+data = response.json()
+
+print(f"City: {data['name']}")
+print(f"Temperature: {data['main']['temp']}K")
+print(f"Weather: {data['weather'][0]['description']}")
+🧠 Key Learnings
+
+Fetch live data
+
+Parse JSON
+
+Handle errors
+
+Display formatted output
+
+✅ End of Module 11
+
+Next module will be Module 12: File Handling & Automation, where Python interacts with local files, reads/writes data, and automates daily tasks.
+
+Type continue to move to Module 12.
+
+continue
+
+Perfect! Let’s dive into Module 12, where Python becomes your automation powerhouse. This module will cover file handling, reading/writing data, and automating tasks.
+
+🐍 PYTHON COURSE
+📦 Module 12: File Handling & Automation
+🧩 LESSON 1 — Reading Files in Python
+📘 Content
+
+Title: Opening and Reading Files
+
+Body:
+
+Python can read files like text documents, CSVs, logs, etc.
+
+Opening a file:
+
+file = open("example.txt", "r")  # "r" = read mode
+content = file.read()
+print(content)
+file.close()
+🔑 Key Points
+
+"r" → read mode
+
+.read() → reads entire file
+
+.readline() → reads one line at a time
+
+Always close the file after reading
+
+🧠 Best Practice
+
+Use with statement to automatically close files:
+
+with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)
+🧩 LESSON 2 — Writing Files
+📘 Content
+
+Title: Creating & Writing Files
+
+Body:
+
+Python can create or modify files easily.
+
+Write mode:
+
+with open("example.txt", "w") as file:
+    file.write("Hello, Python!\n")
+
+"w" → write mode (overwrites existing content)
+
+"a" → append mode (adds new content to the end)
+
+🔑 Key Points
+
+Writing overwrites unless "a" is used
+
+Always use with to ensure file closes properly
+
+🧩 LESSON 3 — Reading & Writing CSV Files
+📘 Content
+
+Title: Working with CSVs
+
+Body:
+
+CSV (Comma Separated Values) files store structured data. Python has csv module for easy reading/writing.
+
+Example: Reading CSV
+
+import csv
+
+with open("data.csv", "r") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+
+Example: Writing CSV
+
+import csv
+
+data = [["Name", "Age"], ["Alice", 25], ["Bob", 30]]
+
+with open("output.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerows(data)
+🔑 Key Points
+
+.reader → read CSV
+
+.writer → write CSV
+
+newline="" avoids blank lines on Windows
+
+🧩 LESSON 4 — Working with JSON Files
+📘 Content
+
+Title: JSON File Handling
+
+Body:
+
+JSON files are common for storing structured data (like API responses).
+
+Read JSON:
+
+import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+    print(data["name"])
+
+Write JSON:
+
+import json
+
+data = {"name": "Alice", "age": 25}
+
+with open("output.json", "w") as file:
+    json.dump(data, file, indent=4)
+🔑 Key Points
+
+.load() → read JSON from file
+
+.dump() → write JSON to file
+
+indent=4 → makes file human-readable
+
+🧩 LESSON 5 — Automating Tasks with Python
+📘 Content
+
+Title: Python Automation Basics
+
+Body:
+
+Python can automate repetitive tasks, like:
+
+Renaming files
+
+Sending emails
+
+Reading/writing logs
+
+Fetching API data periodically
+
+Example: Rename multiple files
+
+import os
+
+for filename in os.listdir("my_folder"):
+    if filename.endswith(".txt"):
+        os.rename(f"my_folder/{filename}", f"my_folder/new_{filename}")
+🔑 Key Points
+
+os.listdir() → list folder contents
+
+os.rename() → rename files
+
+Automation saves time and reduces errors
+
+🧩 LESSON 6 — Scheduling Python Scripts
+📘 Content
+
+Title: Running Python Automatically
+
+Body:
+
+You can run scripts on a schedule:
+
+Windows: Task Scheduler
+
+Linux/macOS: cron jobs
+
+Python Example (Self-Scheduling Script):
+
+import schedule
+import time
+
+def job():
+    print("Task running...")
+
+schedule.every(5).seconds.do(job)
+
+while True:
+    schedule.run_pending()
+    time.sleep(1)
+
+schedule library → run jobs at intervals
+
+time.sleep() → prevents high CPU usage
+
+🧩 LESSON 7 — Practical Project: Daily Report Automation
+📘 Content
+
+Title: Automate Daily Reports
+
+Body:
+
+Goal: Fetch data from CSV → generate summary → save report
+
+import csv
+from datetime import date
+
+with open("sales.csv", "r") as file:
+    reader = csv.DictReader(file)
+    total_sales = sum(int(row["Amount"]) for row in reader)
+
+report_name = f"daily_report_{date.today()}.txt"
+with open(report_name, "w") as file:
+    file.write(f"Total Sales Today: ${total_sales}")
+
+Learnings:
+
+Read CSV and process data
+
+Use date for dynamic filenames
+
+Write summaries automatically
+
+✅ End of Module 12
+
+Type continue to move to Module 13: Advanced Python Concepts, where we’ll cover OOP, decorators, generators, and multithreading for high-level Python mastery.
+
+continue
+
+Perfect! Let’s move on to Module 13, which dives into Advanced Python Concepts. This module is designed to make you proficient in writing professional, efficient, and scalable Python code.
+
+🐍 PYTHON COURSE
+📦 Module 13: Advanced Python Concepts
+🧩 LESSON 1 — Object-Oriented Programming (OOP) in Python
+📘 Content
+
+Title: Introduction to OOP
+
+Body:
+
+OOP is a programming paradigm that organizes code into objects, making it reusable and modular.
+
+Key Terms:
+
+Class: Blueprint for creating objects
+
+Object: Instance of a class
+
+Attributes: Variables inside a class
+
+Methods: Functions inside a class
+
+Example:
+
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def drive(self):
+        print(f"{self.brand} {self.model} is driving.")
+
+my_car = Car("Toyota", "Corolla")
+my_car.drive()
+
+Output:
+
+Toyota Corolla is driving.
+🔑 Key Points
+
+__init__ → constructor to initialize objects
+
+self → refers to the current object
+
+OOP promotes code reusability, modularity, and organization
+
+🧩 LESSON 2 — Inheritance & Polymorphism
+📘 Content
+
+Title: Reusing Code with Inheritance
+
+Body:
+
+Inheritance allows one class to derive from another, sharing attributes and methods.
+
+Example:
+
+class Vehicle:
+    def start(self):
+        print("Vehicle starting...")
+
+class Car(Vehicle):
+    def honk(self):
+        print("Car honking!")
+
+my_car = Car()
+my_car.start()  # inherited
+my_car.honk()   # own method
+
+Polymorphism: Methods behave differently depending on object
+
+Example:
+
+class Dog:
+    def speak(self):
+        print("Woof!")
+
+class Cat:
+    def speak(self):
+        print("Meow!")
+
+for animal in [Dog(), Cat()]:
+    animal.speak()
+
+Output:
+
+Woof!
+Meow!
+🔑 Key Points
+
+Inheritance → reuse code
+
+Polymorphism → same method, different behavior
+
+Encourages clean and maintainable code
+
+🧩 LESSON 3 — Decorators
+📘 Content
+
+Title: Enhancing Functions
+
+Body:
+
+Decorators modify or enhance functions without changing their code.
+
+Example:
+
+def decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+@decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+
+Output:
+
+Before function
+Hello!
+After function
+🔑 Key Points
+
+Use @decorator_name above a function
+
+Useful for logging, authentication, and timing functions
+
+Decorators keep code DRY (Don’t Repeat Yourself)
+
+🧩 LESSON 4 — Generators
+📘 Content
+
+Title: Efficient Iteration
+
+Body:
+
+Generators produce items one at a time, saving memory for large datasets.
+
+Example:
+
+def my_gen():
+    for i in range(5):
+        yield i
+
+for num in my_gen():
+    print(num)
+
+Output:
+
+0
+1
+2
+3
+4
+🔑 Key Points
+
+yield → produces a value and pauses function
+
+Memory-efficient for big data
+
+Useful for streams and pipelines
+
+🧩 LESSON 5 — Context Managers
+📘 Content
+
+Title: Managing Resources
+
+Body:
+
+Context managers automatically handle setup and cleanup, often with files or network connections.
+
+Example:
+
+with open("example.txt", "w") as file:
+    file.write("Python Context Managers")
+# File automatically closed
+
+Custom Context Manager:
+
+class MyContext:
+    def __enter__(self):
+        print("Enter")
+        return self
+    def __exit__(self, exc_type, exc_value, traceback):
+        print("Exit")
+
+with MyContext():
+    print("Inside context")
+
+Output:
+
+Enter
+Inside context
+Exit
+🔑 Key Points
+
+__enter__ → executed at start
+
+__exit__ → executed at end
+
+Ensures resource safety and avoids leaks
+
+🧩 LESSON 6 — Multithreading & Multiprocessing
+📘 Content
+
+Title: Running Code Concurrently
+
+Body:
+
+Python can run multiple tasks at the same time:
+
+Multithreading → multiple threads share memory (good for I/O tasks)
+
+import threading
+
+def task():
+    print("Task running")
+
+thread = threading.Thread(target=task)
+thread.start()
+thread.join()
+
+Multiprocessing → separate memory space (good for CPU-heavy tasks)
+
+from multiprocessing import Process
+
+def task():
+    print("Process running")
+
+process = Process(target=task)
+process.start()
+process.join()
+🔑 Key Points
+
+Threads → lightweight, share memory
+
+Processes → heavier, isolated memory
+
+Use threading for I/O, multiprocessing for CPU-bound
+
+🧩 LESSON 7 — Practical Project: Web Scraper with Automation
+📘 Content
+
+Title: Scrape & Save Data
+
+Body:
+
+Goal: Fetch data from website → save to CSV → run daily
+
+import requests
+from bs4 import BeautifulSoup
+import csv
+
+url = "https://example.com"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+
+data = []
+for item in soup.find_all("h2"):
+    data.append([item.text])
+
+with open("output.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerows(data)
+
+Learnings:
+
+requests → fetch HTML
+
+BeautifulSoup → parse HTML
+
+csv → save structured data
+
+Can combine with scheduling for automation

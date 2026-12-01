@@ -1,0 +1,1640 @@
+[
+    {
+        "id": "go_full_course",
+        "title": "GO Full Course",
+        "path": "Programming",
+        "level": "Beginner to Advanced",
+        "description": "Comprehensive course on go_full_course.",
+        "imagePath": "",
+        "modules": [
+            {
+                "id": "module_1",
+                "title": "Module 1 — Introduction to Go",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is Go?",
+                        "summary": "Go (Golang) is a compiled programming language created by Google. It is designed to be simple, fast, and efficient.\n\nKey features:\n- Fast compilation\n- Simple syntax\n- Built-in concurrency\n- Strong standard library\n\nUsed for:\n- Web servers\n- APIs\n- Cloud services\n- DevOps tools",
+                        "quiz": [
+                            {
+                                "question": "Go was created by:",
+                                "options": [
+                                    "Google",
+                                    "Microsoft",
+                                    "Apple",
+                                    "IBM"
+                                ],
+                                "answer": "Google"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Installing Go",
+                        "summary": "Download Go from official website.\n\nVerify installation:\ngo version\n\nCreate program:\n\n```go\npackage main\n\nfunc main(){\n println(\"Hello\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Main package name:",
+                                "options": [
+                                    "main",
+                                    "app",
+                                    "start",
+                                    "run"
+                                ],
+                                "answer": "main"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Go Program Structure",
+                        "summary": "Basic structure:\n\n```go\npackage main\n\nimport \"fmt\"\n\nfunc main(){\n fmt.Println(\"Hello\")\n}\n\nmain() is program entry point.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Entry function:",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "run",
+                                    "init_only"
+                                ],
+                                "answer": "main"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_2",
+                "title": "Module 2 — Variables and Data Types",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Variables",
+                        "summary": "Variables store values.\n\nExample:\n\n```go\nvar age int = 25\n\nShort syntax:\nage := 25\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Short variable syntax:",
+                                "options": [
+                                    ":=",
+                                    "=",
+                                    "var=",
+                                    "let"
+                                ],
+                                "answer": ":="
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Data Types",
+                        "summary": "Common types:\nint\nfloat64\nstring\nbool\n\nExample:\n\n```go\nvar name string = \"John\"\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Text type:",
+                                "options": [
+                                    "string",
+                                    "int",
+                                    "bool",
+                                    "float"
+                                ],
+                                "answer": "string"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Constants",
+                        "summary": "Constants cannot change.\n\nExample:\n\n```go\nconst pi = 3.14\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Constant keyword:",
+                                "options": [
+                                    "const",
+                                    "var",
+                                    "let",
+                                    "final"
+                                ],
+                                "answer": "const"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_3",
+                "title": "Module 3 — Operators",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Arithmetic Operators",
+                        "summary": "+ addition\n- subtraction\n* multiplication\n/ division\n\nExample:\n\n```go\nresult := 5 + 3\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Multiplication operator:",
+                                "options": [
+                                    "*",
+                                    "+",
+                                    "/",
+                                    "-"
+                                ],
+                                "answer": "*"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Comparison Operators",
+                        "summary": "== equal\n!= not equal\n> greater\n< less",
+                        "quiz": [
+                            {
+                                "question": "Equal operator:",
+                                "options": [
+                                    "==",
+                                    "=",
+                                    "!=",
+                                    "<>"
+                                ],
+                                "answer": "=="
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Logical Operators",
+                        "summary": "&& AND\n|| OR\n! NOT",
+                        "quiz": [
+                            {
+                                "question": "AND operator:",
+                                "options": [
+                                    "&&",
+                                    "||",
+                                    "!",
+                                    "&"
+                                ],
+                                "answer": "&&"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_4",
+                "title": "Module 4 — Control Flow",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "If Statement",
+                        "summary": "Example:\n\n```go\nif age > 18 {\n fmt.Println(\"Adult\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Condition keyword:",
+                                "options": [
+                                    "if",
+                                    "for",
+                                    "switch",
+                                    "case"
+                                ],
+                                "answer": "if"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "For Loop",
+                        "summary": "Go uses only for loop.\n\nExample:\n\n```go\nfor i := 0; i < 5; i++ {\n fmt.Println(i)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Loop keyword:",
+                                "options": [
+                                    "for",
+                                    "while",
+                                    "loop",
+                                    "repeat"
+                                ],
+                                "answer": "for"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Switch Statement",
+                        "summary": "Example:\n\n```go\nswitch day {\n case 1:\n fmt.Println(\"Mon\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Switch keyword:",
+                                "options": [
+                                    "switch",
+                                    "case",
+                                    "if",
+                                    "loop"
+                                ],
+                                "answer": "switch"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_5",
+                "title": "Module 5 — Functions",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating Functions",
+                        "summary": "Functions group reusable code.\n\nExample:\n\n```go\nfunc add(a int,b int) int {\n return a+b\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Function keyword:",
+                                "options": [
+                                    "func",
+                                    "function",
+                                    "fn",
+                                    "def"
+                                ],
+                                "answer": "func"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Multiple Return Values",
+                        "summary": "Go functions can return multiple values.\n\nExample:\n\n```go\nfunc calc() (int,int){\n return 1,2\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Go functions return:",
+                                "options": [
+                                    "Multiple values",
+                                    "Single value only",
+                                    "Arrays only",
+                                    "Nothing"
+                                ],
+                                "answer": "Multiple values"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Named Return Values",
+                        "summary": "Example:\n\n```go\nfunc add(a int,b int)(result int){\n result = a+b\n return\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Named return improves:",
+                                "options": [
+                                    "Readability",
+                                    "Speed only",
+                                    "Loops",
+                                    "Pointers"
+                                ],
+                                "answer": "Readability"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_6",
+                "title": "Module 6 — Arrays",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is an Array?",
+                        "summary": "An array stores multiple values of the same type.\n\nExample:\n\n```go\nvar numbers [3]int\n\nArray size is fixed.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Array size is:",
+                                "options": [
+                                    "Fixed",
+                                    "Dynamic",
+                                    "Infinite",
+                                    "Random"
+                                ],
+                                "answer": "Fixed"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Array Initialization",
+                        "summary": "Example:\n\n```go\nnumbers := [3]int{1,2,3}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Array elements separated by:",
+                                "options": [
+                                    "Comma",
+                                    "Semicolon",
+                                    "Colon",
+                                    "Dot"
+                                ],
+                                "answer": "Comma"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Accessing Array Elements",
+                        "summary": "Index starts at 0.\n\nExample:\n\n```go\nnumbers[0]\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "First index value:",
+                                "options": [
+                                    "0",
+                                    "1",
+                                    "-1",
+                                    "Any"
+                                ],
+                                "answer": "0"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_7",
+                "title": "Module 7 — Slices",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Slice?",
+                        "summary": "Slice is dynamic version of array.\n\nExample:\n\n```go\nnumbers := []int{1,2,3}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Slice size is:",
+                                "options": [
+                                    "Dynamic",
+                                    "Fixed",
+                                    "Constant",
+                                    "Manual only"
+                                ],
+                                "answer": "Dynamic"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Appending to Slice",
+                        "summary": "Example:\n\n```go\nnumbers = append(numbers,4)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "append() does:",
+                                "options": [
+                                    "Adds element",
+                                    "Deletes element",
+                                    "Sorts element",
+                                    "Copies element"
+                                ],
+                                "answer": "Adds element"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Slice Length and Capacity",
+                        "summary": "len() returns length.\ncap() returns capacity.",
+                        "quiz": [
+                            {
+                                "question": "Function to get length:",
+                                "options": [
+                                    "len",
+                                    "size",
+                                    "length",
+                                    "count"
+                                ],
+                                "answer": "len"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_8",
+                "title": "Module 8 — Maps",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Map?",
+                        "summary": "Map stores key-value pairs.\n\nExample:\n\n```go\nages := map[string]int{\n \"John\":25\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Map stores:",
+                                "options": [
+                                    "Key-value pairs",
+                                    "Arrays only",
+                                    "Functions",
+                                    "Loops"
+                                ],
+                                "answer": "Key-value pairs"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Adding Values",
+                        "summary": "Example:\n\n```go\nages[\"Anna\"] = 30\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Map key accesses value:",
+                                "options": [
+                                    "Yes",
+                                    "No",
+                                    "Only arrays",
+                                    "Only slices"
+                                ],
+                                "answer": "Yes"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Checking if Key Exists",
+                        "summary": "Example:\n\n```go\nage, exists := ages[\"John\"]\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "exists variable type:",
+                                "options": [
+                                    "bool",
+                                    "string",
+                                    "int",
+                                    "float"
+                                ],
+                                "answer": "bool"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_9",
+                "title": "Module 9 — Structs",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Struct?",
+                        "summary": "Struct groups related data.\n\nExample:\n\n```go\ntype Person struct {\n name string\n age int\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Struct groups:",
+                                "options": [
+                                    "Related data",
+                                    "Loops",
+                                    "Functions",
+                                    "Pointers"
+                                ],
+                                "answer": "Related data"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating Struct Instance",
+                        "summary": "Example:\n\n```go\np := Person{name:\"John\", age:30}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Struct instance uses:",
+                                "options": [
+                                    "{}",
+                                    "[]",
+                                    "()",
+                                    "<>"
+                                ],
+                                "answer": "{}"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Accessing Struct Fields",
+                        "summary": "Example:\n\n```go\np.name\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Field accessed using:",
+                                "options": [
+                                    ".",
+                                    "->",
+                                    "::",
+                                    "#"
+                                ],
+                                "answer": "."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_10",
+                "title": "Module 10 — Pointers",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Pointer?",
+                        "summary": "A pointer stores the memory address of a variable.\n\nExample:\n\n```go\nx := 10\np := &x\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Pointer stores:",
+                                "options": [
+                                    "Memory address",
+                                    "Value only",
+                                    "Loop",
+                                    "Function"
+                                ],
+                                "answer": "Memory address"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Dereferencing Pointer",
+                        "summary": "Use * to access value.\n\nExample:\n\n```go\n*p = 20\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Dereference symbol:",
+                                "options": [
+                                    "*",
+                                    "&",
+                                    "#",
+                                    "@"
+                                ],
+                                "answer": "*"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Why Use Pointers?",
+                        "summary": "Pointers allow:\n- Efficient memory use\n- Modify original data\n- Avoid copying large structures",
+                        "quiz": [
+                            {
+                                "question": "Pointers help:",
+                                "options": [
+                                    "Avoid copying",
+                                    "Create loops",
+                                    "Delete memory",
+                                    "Only print"
+                                ],
+                                "answer": "Avoid copying"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_11",
+                "title": "Module 11 — Methods",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Method?",
+                        "summary": "Method is a function attached to a type.\n\nExample:\n\n```go\nfunc (p Person) greet() {\n fmt.Println(\"Hello\")\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Method is attached to:",
+                                "options": [
+                                    "Type",
+                                    "Loop",
+                                    "Array",
+                                    "Map"
+                                ],
+                                "answer": "Type"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Pointer Receiver",
+                        "summary": "Example:\n\n```go\nfunc (p *Person) updateAge(){\n p.age = 40\n}\n\nAllows modifying original struct.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Pointer receiver allows:",
+                                "options": [
+                                    "Modification",
+                                    "Copy only",
+                                    "Looping",
+                                    "Matching"
+                                ],
+                                "answer": "Modification"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Value vs Pointer Receiver",
+                        "summary": "Value = copy\nPointer = original data\n\nUse pointer when modifying data.",
+                        "quiz": [
+                            {
+                                "question": "Value receiver uses:",
+                                "options": [
+                                    "Copy",
+                                    "Original",
+                                    "Pointer",
+                                    "Reference"
+                                ],
+                                "answer": "Copy"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_12",
+                "title": "Module 12 — Interfaces",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is an Interface?",
+                        "summary": "Interface defines behavior.\n\nExample:\n\n```go\ntype Speaker interface {\n speak()\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Interface defines:",
+                                "options": [
+                                    "Behavior",
+                                    "Data only",
+                                    "Loop",
+                                    "Pointer"
+                                ],
+                                "answer": "Behavior"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Implementing Interface",
+                        "summary": "Any type implementing method satisfies interface automatically.\n\nExample:\n\n```go\nfunc (d Dog) speak(){}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Go interfaces are:",
+                                "options": [
+                                    "Implicit",
+                                    "Explicit",
+                                    "Manual only",
+                                    "Disabled"
+                                ],
+                                "answer": "Implicit"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Empty Interface",
+                        "summary": "interface{} accepts any type.\n\nUsed for generic programming.",
+                        "quiz": [
+                            {
+                                "question": "Empty interface holds:",
+                                "options": [
+                                    "Any type",
+                                    "Only int",
+                                    "Only string",
+                                    "Only struct"
+                                ],
+                                "answer": "Any type"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_13",
+                "title": "Module 13 — Packages & Modules",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Package?",
+                        "summary": "Package organizes code.\n\nEvery Go file belongs to a package.",
+                        "quiz": [
+                            {
+                                "question": "Package organizes:",
+                                "options": [
+                                    "Code",
+                                    "Loops",
+                                    "Memory",
+                                    "Threads"
+                                ],
+                                "answer": "Code"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Importing Packages",
+                        "summary": "Example:\n\n```go\nimport \"fmt\"\n\nUse standard or custom packages.\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Import keyword:",
+                                "options": [
+                                    "import",
+                                    "use",
+                                    "include",
+                                    "require"
+                                ],
+                                "answer": "import"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Go Modules (go.mod)",
+                        "summary": "Go modules manage dependencies.\n\nCommand:\ngo mod init project_name",
+                        "quiz": [
+                            {
+                                "question": "Initialize module:",
+                                "options": [
+                                    "go mod init",
+                                    "go init",
+                                    "module create",
+                                    "go start"
+                                ],
+                                "answer": "go mod init"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_14",
+                "title": "Module 14 — Goroutines",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Goroutine?",
+                        "summary": "Goroutine is a lightweight thread managed by Go runtime.\n\nExample:\n\n```go\ngo func() {\n fmt.Println(\"Hello\")\n}()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Goroutine is:",
+                                "options": [
+                                    "Lightweight thread",
+                                    "Heavy thread",
+                                    "Array",
+                                    "Pointer"
+                                ],
+                                "answer": "Lightweight thread"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Launching Goroutines",
+                        "summary": "Use go keyword before a function call.\n\nExample:\n\n```go\ngo sayHello()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Keyword to start goroutine:",
+                                "options": [
+                                    "go",
+                                    "thread",
+                                    "run",
+                                    "func"
+                                ],
+                                "answer": "go"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Goroutine Behavior",
+                        "summary": "Goroutines run concurrently but main may exit first. Use synchronization to avoid premature exit.",
+                        "quiz": [
+                            {
+                                "question": "Goroutine may stop if:",
+                                "options": [
+                                    "main exits",
+                                    "memory full",
+                                    "loop error",
+                                    "interface not implemented"
+                                ],
+                                "answer": "main exits"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_15",
+                "title": "Module 15 — Channels",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Channel?",
+                        "summary": "Channels allow communication between goroutines.\n\nExample:\n\n```go\nch := make(chan int)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Channel is used for:",
+                                "options": [
+                                    "Communication between goroutines",
+                                    "Memory allocation",
+                                    "Loops",
+                                    "Interfaces"
+                                ],
+                                "answer": "Communication between goroutines"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Sending & Receiving Data",
+                        "summary": "Send: ch <- value\nReceive: val := <- ch",
+                        "quiz": [
+                            {
+                                "question": "Receive data from channel:",
+                                "options": [
+                                    "<- ch",
+                                    "ch ->",
+                                    "ch[]",
+                                    "ch.get()"
+                                ],
+                                "answer": "<- ch"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Buffered Channels",
+                        "summary": "Buffered channels store limited data.\n\nExample:\n\n```go\nch := make(chan int, 5)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Buffered channel stores:",
+                                "options": [
+                                    "Limited data",
+                                    "Unlimited data",
+                                    "Pointers only",
+                                    "Strings only"
+                                ],
+                                "answer": "Limited data"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_16",
+                "title": "Module 16 — Mutex",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a Mutex?",
+                        "summary": "Mutex (mutual exclusion) protects shared data from concurrent access.",
+                        "quiz": [
+                            {
+                                "question": "Mutex prevents:",
+                                "options": [
+                                    "Concurrent data races",
+                                    "Loops",
+                                    "Garbage collection",
+                                    "Interface implementation"
+                                ],
+                                "answer": "Concurrent data races"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Using Mutex",
+                        "summary": "Example:\n\n```go\nvar mu sync.Mutex\nmu.Lock()\ndata++\nmu.Unlock()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Lock() & Unlock() do:",
+                                "options": [
+                                    "Protect shared data",
+                                    "Create goroutine",
+                                    "Delete channel",
+                                    "Modify interface"
+                                ],
+                                "answer": "Protect shared data"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_17",
+                "title": "Module 17 — WaitGroups",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is a WaitGroup?",
+                        "summary": "WaitGroup waits for multiple goroutines to finish.\n\nExample:\n\n```go\nvar wg sync.WaitGroup\nwg.Add(1)\ngo func(){...; wg.Done()}()\nwg.Wait()\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "WaitGroup waits for:",
+                                "options": [
+                                    "Multiple goroutines",
+                                    "Main function",
+                                    "Loops",
+                                    "Single variable"
+                                ],
+                                "answer": "Multiple goroutines"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Using WaitGroup Properly",
+                        "summary": "Always call Done() after goroutine work. Call Wait() in main to prevent early exit.",
+                        "quiz": [
+                            {
+                                "question": "Done() signals:",
+                                "options": [
+                                    "Goroutine finished",
+                                    "Goroutine starts",
+                                    "Memory allocated",
+                                    "Interface implemented"
+                                ],
+                                "answer": "Goroutine finished"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_18",
+                "title": "Module 18 — JSON Handling",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Encoding JSON",
+                        "summary": "Use encoding/json package.\n\nExample:\n\n```go\nimport \"encoding/json\"\n\np := Person{name:\"John\", age:30}\ndata, _ := json.Marshal(p)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Marshal() does:",
+                                "options": [
+                                    "Convert struct to JSON",
+                                    "Convert JSON to struct",
+                                    "Create struct",
+                                    "Send HTTP request"
+                                ],
+                                "answer": "Convert struct to JSON"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Decoding JSON",
+                        "summary": "Example:\n\n```go\nvar p Person\njson.Unmarshal(data, &p)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Unmarshal() does:",
+                                "options": [
+                                    "Convert JSON to struct",
+                                    "Struct to JSON",
+                                    "Create JSON file",
+                                    "Send HTTP request"
+                                ],
+                                "answer": "Convert JSON to struct"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "JSON with Maps",
+                        "summary": "Example:\n\n```go\nvar data map[string]interface{}\njson.Unmarshal(jsonData, &data)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Map in JSON allows:",
+                                "options": [
+                                    "Dynamic keys",
+                                    "Fixed keys",
+                                    "Loops only",
+                                    "Pointers only"
+                                ],
+                                "answer": "Dynamic keys"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_19",
+                "title": "Module 19 — File I/O",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Reading Files",
+                        "summary": "Use os package.\n\nExample:\n\n```go\ndata, err := os.ReadFile(\"file.txt\")\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Function to read file:",
+                                "options": [
+                                    "os.ReadFile",
+                                    "os.Open",
+                                    "io.Read",
+                                    "file.Read"
+                                ],
+                                "answer": "os.ReadFile"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Writing Files",
+                        "summary": "Example:\n\n```go\nos.WriteFile(\"file.txt\", []byte(\"Hello\"), 0644)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Function to write file:",
+                                "options": [
+                                    "os.WriteFile",
+                                    "os.Write",
+                                    "io.Write",
+                                    "file.Write"
+                                ],
+                                "answer": "os.WriteFile"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Appending to Files",
+                        "summary": "Example:\n\n```go\nf, _ := os.OpenFile(\"file.txt\", os.O_APPEND|os.O_WRONLY, 0644)\nf.Write([]byte(\"More\"))\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Append mode flag:",
+                                "options": [
+                                    "os.O_APPEND",
+                                    "os.O_CREATE",
+                                    "os.O_READ",
+                                    "os.O_WRITE"
+                                ],
+                                "answer": "os.O_APPEND"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_20",
+                "title": "Module 20 — HTTP Servers",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Creating HTTP Server",
+                        "summary": "Use net/http package.\n\nExample:\n\n```go\nhttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request){\n fmt.Fprintf(w, \"Hello\")\n})\nhttp.ListenAndServe(\":8080\", nil)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Package for HTTP server:",
+                                "options": [
+                                    "net/http",
+                                    "http/server",
+                                    "net/server",
+                                    "io/http"
+                                ],
+                                "answer": "net/http"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Handling Routes",
+                        "summary": "Use HandleFunc with multiple paths.\n\nExample:\n\n```go\nhttp.HandleFunc(\"/about\", aboutHandler)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Route handler uses:",
+                                "options": [
+                                    "HandleFunc",
+                                    "HandleRoute",
+                                    "NewRoute",
+                                    "ServePath"
+                                ],
+                                "answer": "HandleFunc"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Serving JSON Response",
+                        "summary": "Example:\n\n```go\njson.NewEncoder(w).Encode(data)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Encode JSON to client:",
+                                "options": [
+                                    "json.NewEncoder(w).Encode",
+                                    "json.Marshal",
+                                    "fmt.Println",
+                                    "os.WriteFile"
+                                ],
+                                "answer": "json.NewEncoder(w).Encode"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_21",
+                "title": "Module 21 — REST APIs",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "What is REST API?",
+                        "summary": "REST = Representational State Transfer. Allows clients to access server resources via HTTP methods: GET, POST, PUT, DELETE",
+                        "quiz": [
+                            {
+                                "question": "HTTP method to retrieve data:",
+                                "options": [
+                                    "GET",
+                                    "POST",
+                                    "PUT",
+                                    "DELETE"
+                                ],
+                                "answer": "GET"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Creating REST Endpoints",
+                        "summary": "Example:\n\n```go\nhttp.HandleFunc(\"/users\", usersHandler) // GET / POST\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Endpoint path format:",
+                                "options": [
+                                    "/resource",
+                                    "resource",
+                                    "http://",
+                                    "~resource"
+                                ],
+                                "answer": "/resource"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Parsing JSON Request Body",
+                        "summary": "Example:\n\n```go\nvar u User\njson.NewDecoder(r.Body).Decode(&u)\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Decoder reads:",
+                                "options": [
+                                    "JSON body",
+                                    "Headers",
+                                    "URL",
+                                    "Cookies"
+                                ],
+                                "answer": "JSON body"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_22",
+                "title": "Module 22 — Testing in Go",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Unit Testing",
+                        "summary": "Use testing package.\n\nExample:\n\n```go\nfunc TestAdd(t *testing.T){\n result := Add(2,3)\n if result != 5 {\n  t.Error(\"Expected 5\")\n }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Go testing package name:",
+                                "options": [
+                                    "testing",
+                                    "test",
+                                    "unittest",
+                                    "goTest"
+                                ],
+                                "answer": "testing"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Benchmarking Functions",
+                        "summary": "Measure performance with Benchmark functions.\n\nExample:\n\n```go\nfunc BenchmarkAdd(b *testing.B){\n for i:=0; i<b.N; i++ { Add(2,3) }\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Benchmark functions start with:",
+                                "options": [
+                                    "Benchmark",
+                                    "Test",
+                                    "Check",
+                                    "Measure"
+                                ],
+                                "answer": "Benchmark"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Table Driven Tests",
+                        "summary": "Use table to run multiple test cases in a loop.\n\nExample:\n\n```go\ntests := []struct{a,b,expected int}{{2,3,5}, {1,1,2}}\nfor _, tt := range tests { ... }\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Table-driven test uses:",
+                                "options": [
+                                    "Struct slice",
+                                    "Array only",
+                                    "Map only",
+                                    "Interface only"
+                                ],
+                                "answer": "Struct slice"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_23",
+                "title": "Module 23 — Performance Optimization",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Profiling",
+                        "summary": "Use pprof to find bottlenecks.\n\nExample:\n\n```go\nimport _ \"net/http/pprof\"\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "pprof helps with:",
+                                "options": [
+                                    "Profiling",
+                                    "Testing",
+                                    "Loops",
+                                    "Channels"
+                                ],
+                                "answer": "Profiling"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Memory Optimization",
+                        "summary": "Use slices efficiently, avoid unnecessary allocations, prefer pointers when needed.",
+                        "quiz": [
+                            {
+                                "question": "Avoid memory waste by:",
+                                "options": [
+                                    "Efficient slices",
+                                    "Interfaces",
+                                    "Loops",
+                                    "Maps"
+                                ],
+                                "answer": "Efficient slices"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Concurrency Patterns",
+                        "summary": "Use goroutines, channels, WaitGroups efficiently to prevent leaks and race conditions.",
+                        "quiz": [
+                            {
+                                "question": "Prevent race conditions with:",
+                                "options": [
+                                    "Mutex",
+                                    "Slice",
+                                    "Struct",
+                                    "Interface"
+                                ],
+                                "answer": "Mutex"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_24",
+                "title": "Module 24 — Best Practices",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Code Formatting",
+                        "summary": "Use gofmt to automatically format code.",
+                        "quiz": [
+                            {
+                                "question": "Code formatting tool:",
+                                "options": [
+                                    "gofmt",
+                                    "goformat",
+                                    "gocode",
+                                    "fmtcode"
+                                ],
+                                "answer": "gofmt"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_2",
+                        "title": "Error Handling",
+                        "summary": "Always check errors:\nif err != nil {\n\n```go\nfmt.Println(err)\n}\n```\n\n",
+                        "quiz": [
+                            {
+                                "question": "Check function errors:",
+                                "options": [
+                                    "if err != nil",
+                                    "if err == nil",
+                                    "if err > 0",
+                                    "if err == false"
+                                ],
+                                "answer": "if err != nil"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "lesson_3",
+                        "title": "Documentation",
+                        "summary": "Use comments and GoDoc style for functions, packages, structs.",
+                        "quiz": [
+                            {
+                                "question": "Go documentation tool:",
+                                "options": [
+                                    "godoc",
+                                    "gocode",
+                                    "gohelp",
+                                    "goformat"
+                                ],
+                                "answer": "godoc"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "module_25",
+                "title": "Module 25 — Final Quiz",
+                "lessons": [
+                    {
+                        "id": "lesson_1",
+                        "title": "Go Full Course Final Quiz",
+                        "summary": "30 questions covering entire course",
+                        "quiz": [
+                            {
+                                "question": "Go was created by:",
+                                "options": [
+                                    "Google",
+                                    "Microsoft",
+                                    "Apple",
+                                    "IBM"
+                                ],
+                                "answer": "Google"
+                            },
+                            {
+                                "question": "Main function entry point is:",
+                                "options": [
+                                    "main",
+                                    "start",
+                                    "run",
+                                    "init"
+                                ],
+                                "answer": "main"
+                            },
+                            {
+                                "question": "Short variable declaration syntax:",
+                                "options": [
+                                    ":=",
+                                    "var",
+                                    "let",
+                                    "define"
+                                ],
+                                "answer": ":="
+                            },
+                            {
+                                "question": "Type for true/false:",
+                                "options": [
+                                    "bool",
+                                    "int",
+                                    "string",
+                                    "float"
+                                ],
+                                "answer": "bool"
+                            },
+                            {
+                                "question": "Pointer symbol:",
+                                "options": [
+                                    "*",
+                                    "&",
+                                    "#",
+                                    "@"
+                                ],
+                                "answer": "*"
+                            },
+                            {
+                                "question": "Dereferencing pointer uses:",
+                                "options": [
+                                    "*p",
+                                    "&p",
+                                    "p#",
+                                    "p@"
+                                ],
+                                "answer": "*p"
+                            },
+                            {
+                                "question": "Array index starts at:",
+                                "options": [
+                                    "0",
+                                    "1",
+                                    "-1",
+                                    "Any"
+                                ],
+                                "answer": "0"
+                            },
+                            {
+                                "question": "Slice allows dynamic size:",
+                                "options": [
+                                    "Yes",
+                                    "No",
+                                    "Fixed",
+                                    "Constant"
+                                ],
+                                "answer": "Yes"
+                            },
+                            {
+                                "question": "Map stores:",
+                                "options": [
+                                    "Key-value pairs",
+                                    "Array",
+                                    "Struct",
+                                    "Pointer"
+                                ],
+                                "answer": "Key-value pairs"
+                            },
+                            {
+                                "question": "Struct groups:",
+                                "options": [
+                                    "Related data",
+                                    "Loops",
+                                    "Functions",
+                                    "Pointers"
+                                ],
+                                "answer": "Related data"
+                            },
+                            {
+                                "question": "Function keyword:",
+                                "options": [
+                                    "func",
+                                    "function",
+                                    "fn",
+                                    "def"
+                                ],
+                                "answer": "func"
+                            },
+                            {
+                                "question": "Interface defines:",
+                                "options": [
+                                    "Behavior",
+                                    "Data",
+                                    "Loops",
+                                    "Pointers"
+                                ],
+                                "answer": "Behavior"
+                            },
+                            {
+                                "question": "Go interfaces are:",
+                                "options": [
+                                    "Implicit",
+                                    "Explicit",
+                                    "Manual",
+                                    "Disabled"
+                                ],
+                                "answer": "Implicit"
+                            },
+                            {
+                                "question": "Mutex prevents:",
+                                "options": [
+                                    "Data races",
+                                    "Loops",
+                                    "Memory leak",
+                                    "Interface errors"
+                                ],
+                                "answer": "Data races"
+                            },
+                            {
+                                "question": "Channel sends data using:",
+                                "options": [
+                                    "<-",
+                                    "->",
+                                    "=",
+                                    "::"
+                                ],
+                                "answer": "<-"
+                            },
+                            {
+                                "question": "Goroutine starts with:",
+                                "options": [
+                                    "go",
+                                    "thread",
+                                    "run",
+                                    "func"
+                                ],
+                                "answer": "go"
+                            },
+                            {
+                                "question": "WaitGroup waits for:",
+                                "options": [
+                                    "Multiple goroutines",
+                                    "Main",
+                                    "Structs",
+                                    "Slices"
+                                ],
+                                "answer": "Multiple goroutines"
+                            },
+                            {
+                                "question": "Read JSON to struct:",
+                                "options": [
+                                    "json.Unmarshal",
+                                    "json.Marshal",
+                                    "json.Encode",
+                                    "json.Decode"
+                                ],
+                                "answer": "json.Unmarshal"
+                            },
+                            {
+                                "question": "Convert struct to JSON:",
+                                "options": [
+                                    "json.Marshal",
+                                    "json.Unmarshal",
+                                    "json.Encode",
+                                    "json.Decode"
+                                ],
+                                "answer": "json.Marshal"
+                            },
+                            {
+                                "question": "HTTP package for server:",
+                                "options": [
+                                    "net/http",
+                                    "http/server",
+                                    "net/server",
+                                    "io/http"
+                                ],
+                                "answer": "net/http"
+                            },
+                            {
+                                "question": "Send JSON response:",
+                                "options": [
+                                    "json.NewEncoder(w).Encode",
+                                    "json.Marshal",
+                                    "fmt.Println",
+                                    "os.WriteFile"
+                                ],
+                                "answer": "json.NewEncoder(w).Encode"
+                            },
+                            {
+                                "question": "HTTP GET retrieves data:",
+                                "options": [
+                                    "GET",
+                                    "POST",
+                                    "PUT",
+                                    "DELETE"
+                                ],
+                                "answer": "GET"
+                            },
+                            {
+                                "question": "Testing function prefix:",
+                                "options": [
+                                    "Test",
+                                    "Bench",
+                                    "Run",
+                                    "Check"
+                                ],
+                                "answer": "Test"
+                            },
+                            {
+                                "question": "Benchmark function prefix:",
+                                "options": [
+                                    "Benchmark",
+                                    "Test",
+                                    "Check",
+                                    "Run"
+                                ],
+                                "answer": "Benchmark"
+                            },
+                            {
+                                "question": "Code formatting tool:",
+                                "options": [
+                                    "gofmt",
+                                    "goformat",
+                                    "gocode",
+                                    "fmtcode"
+                                ],
+                                "answer": "gofmt"
+                            },
+                            {
+                                "question": "Check error:",
+                                "options": [
+                                    "if err != nil",
+                                    "if err == nil",
+                                    "if err > 0",
+                                    "if err == false"
+                                ],
+                                "answer": "if err != nil"
+                            },
+                            {
+                                "question": "Table-driven tests use:",
+                                "options": [
+                                    "Struct slice",
+                                    "Array",
+                                    "Map",
+                                    "Interface"
+                                ],
+                                "answer": "Struct slice"
+                            },
+                            {
+                                "question": "Profiling tool:",
+                                "options": [
+                                    "pprof",
+                                    "gofmt",
+                                    "godoc",
+                                    "go test"
+                                ],
+                                "answer": "pprof"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "final_quiz": []
+    }
+]
