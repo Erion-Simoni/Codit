@@ -2,1681 +2,953 @@
   {
     "id": "it_expert",
     "title": "IT Expert",
-    "path": "IT",
+    "path": "IT Expert",
     "level": "Expert",
+    "description": "Build on IT Advanced. Design resilient routing, container, and data services. Prove capacity, observability, and recovery in a capstone.",
     "modules": [
       {
-        "id": "module_1",
-        "title": "Enterprise Security Engineering",
+        "id": "it_expert_m1",
+        "title": "Resilient architecture",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Threat Modeling",
-            "summary": "Threat modeling is a structured approach to identifying and mitigating security risks before they cause damage. It is essential for enterprise networks, cloud systems, and critical applications.\n\nKey Steps in Threat Modeling:\n\nIdentify Assets:\n\nServers, databases, applications, endpoints, sensitive data\n\nExample: Customer PII stored in SQL database\n\nIdentify Threats:\n\nExternal threats: phishing, ransomware, malware\n\nInternal threats: insider misuse, privilege abuse\n\nEnvironmental threats: natural disasters affecting datacenters\n\nPrioritize Risks:\n\nEvaluate likelihood vs impact\n\nUse a risk matrix (High, Medium, Low)\n\nExample: Database breach → high impact, medium likelihood → high priority\n\nTechniques:\n\nSTRIDE model (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)\n\nAttack trees: visualize attack paths and countermeasures\n\nReal-World Example:\n\nCompany stores financial records in cloud storage\n\nThreat: misconfigured IAM policy allows public access\n\nMitigation: apply least privilege, continuous audits, and encryption\n\nBest Practices:\n\nDocument threats systematically\n\nUpdate threat model regularly\n\nIntegrate threat modeling in SDLC",
+            "id": "it_expert_failure_domains_and_redundancy",
+            "title": "Failure domains and redundancy",
+            "summary": "A failure domain is a group of components that can fail together, such as hosts sharing one rack's power or one cloud zone. Two replicas in the same domain may both fail. Map shared dependencies, distribute replicas across domains, and check whether the remaining capacity can handle peak load.\n\nRemember\nCount independent failures, then check spare capacity.\n\nTry it\nDiagram two app replicas, a load balancer, and a database. Mark every shared dependency and propose a test for losing one zone.",
             "resources": [],
             "quiz": [
               {
-                "question": "Threat modeling is:",
+                "question": "Two replicas share one rack's power. Which failure still takes both offline?",
                 "options": [
-                  "Reactive",
-                  "Proactive"
+                  "Loss of rack power",
+                  "One process crash",
+                  "One healthy replica being restarted",
+                  "One user closing a browser"
                 ],
-                "answer": "Proactive"
-              },
-              {
-                "question": "Risk assessment helps:",
-                "options": [
-                  "Ignore risks",
-                  "Prioritize risks"
-                ],
-                "answer": "Prioritize risks"
+                "answer": "Loss of rack power"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Designing Secure Enterprise Networks",
-            "summary": "A secure network architecture protects assets while ensuring operational efficiency. It involves layered defense strategies and segmentation to reduce attack surfaces.\n\nCore Concepts:\n\nDefense in Depth:\n\nMultiple layers: perimeter firewall → IDS/IPS → endpoint protection → encryption\n\nExample: A breach at the perimeter firewall will still be contained by internal segmentation\n\nNetwork Segmentation:\n\nDivide network into VLANs or zones: Finance VLAN, HR VLAN, Guest VLAN\n\nBenefits: limits lateral movement, improves monitoring\n\nMicro-Segmentation:\n\nSDN or hypervisor-based segmentation for more granular control\n\nExample: In cloud, segment workloads by application and compliance level\n\nArchitecture Considerations:\n\nDMZ for public-facing services\n\nSeparate management network for administrative devices\n\nVPN gateways for remote access\n\nReal-World Scenario:\n\nCompany runs ERP and HR systems on separate VLANs\n\nFirewall rules allow only ERP admins to access ERP servers\n\nNetwork monitoring detects unusual lateral traffic → rapid response\n\nDiagram Description (for app):\n\nLayered diagram showing Internet → Perimeter Firewall → DMZ → Internal Segments → Critical Assets",
+            "id": "it_expert_cloud_virtual_machines_and_containers",
+            "title": "Cloud, virtual machines, and containers",
+            "summary": "A virtual machine runs a guest OS. Containers typically share the host kernel while packaging the app and dependencies. Managed cloud services shift some operational work to the provider. The exact split varies, so document who handles patching, identity, backups, and restoration for every service.\n\nRemember\nWrite down who maintains each layer.\n\nTry it\nCompare self-managed and managed databases. Assign owners for OS patching, user access, backup policy, and restore drills under each option.",
             "resources": [],
             "quiz": [
               {
-                "question": "Defense in depth means:",
+                "question": "What should you use to determine which party patches a managed service?",
                 "options": [
-                  "Single layer",
-                  "Multiple layers of security"
+                  "The application name",
+                  "The provider's service-specific responsibility documentation",
+                  "The number of containers",
+                  "The subnet prefix"
                 ],
-                "answer": "Multiple layers of security"
-              },
-              {
-                "question": "Segmentation improves:",
-                "options": [
-                  "Speed only",
-                  "Security"
-                ],
-                "answer": "Security"
+                "answer": "The provider's service-specific responsibility documentation"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Next-Generation Firewall Features",
-            "summary": "Next-Gen Firewalls (NGFW) combine traditional firewall capabilities with advanced features for modern threats.\n\nCapabilities:\n\nApplication Awareness: Control traffic per app, e.g., block Facebook but allow Zoom\n\nIntrusion Detection/Prevention: Detect malware signatures or abnormal patterns\n\nSSL/TLS Inspection: Inspect encrypted traffic without disrupting operations\n\nUser Identity Integration: Map firewall rules to Active Directory or LDAP users\n\nDeployment Example:\n\nRemote workforce downloads potentially malicious attachment\n\nNGFW detects anomaly → alerts security team → blocks file transfer\n\nBest Practices:\n\nRegularly update signatures and firewall firmware\n\nCombine with SIEM for log analysis\n\nDefine strict policies for outbound connections\n\nMini Case Study:\n\nA mid-sized company had recurring malware infections\n\nInstalled NGFW with application awareness and IPS\n\nResult: Malware attempts blocked, improved network visibility, 40% fewer incidents",
+            "id": "it_expert_load_balancing_and_health",
+            "title": "Load balancing and health",
+            "summary": "A load balancer routes traffic across backends. A readiness check answers whether a backend can serve new traffic. Choose checks that reflect the work clients need and avoid creating a common failure that ejects every backend. Graceful draining gives in-flight requests time to complete during a release.\n\nRemember\nCheck readiness before routing, drain before stopping.\n\nTry it\nDescribe a rollout where one backend is unhealthy. Write how you would prove healthy hosts carried the traffic.",
             "resources": [],
             "quiz": [
               {
-                "question": "NGFW inspects:",
+                "question": "What should happen before an otherwise healthy backend is stopped for an update?",
                 "options": [
-                  "Only IP packets",
-                  "Application-level traffic"
+                  "Add new connections to it",
+                  "Discard every request immediately",
+                  "Drain in-flight requests",
+                  "Redirect database writes to clients"
                 ],
-                "answer": "Application-level traffic"
-              },
-              {
-                "question": "User-based firewall rules map to:",
-                "options": [
-                  "IP addresses only",
-                  "Active Directory/LDAP users"
-                ],
-                "answer": "Active Directory/LDAP users"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Secure Remote Access",
-            "summary": "VPNs provide encrypted remote access, but Zero Trust models verify continuously rather than trusting a network connection.\n\nComparison:\n\nFeature\tVPN\tZero Trust (ZTNA)\n\nTrust Level\tOnce connected\tContinuous verification\n\nAccess\tNetwork-wide\tApplication-level\n\nSecurity\tPerimeter-based\tLeast privilege & contextual\n\nTechnologies:\n\nIPSec VPN: Encrypted tunnels, site-to-site connectivity\n\nSSL VPN: Secure client-to-server connections\n\nZTNA: Grants access only to approved applications, checks device health\n\nWorkflow Example:\n\nEmployee tries to access cloud app from home laptop\n\nZTNA verifies identity (MFA) and device posture (patches, antivirus)\n\nOnly allowed applications are accessible, nothing else\n\nBenefits:\n\nReduces lateral movement risk\n\nProtects cloud and SaaS applications\n\nSupports hybrid work securely",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Zero Trust verifies:",
-                "options": [
-                  "Once",
-                  "Continuously"
-                ],
-                "answer": "Continuously"
-              },
-              {
-                "question": "ZTNA access is granted per:",
-                "options": [
-                  "Network",
-                  "Application"
-                ],
-                "answer": "Application"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Protecting Systems & Users",
-            "summary": "Security hardening ensures systems and users follow secure practices.\n\nSteps for Hardening Systems:\n\nDisable unused services → reduces attack vectors\n\nApply patches → prevents exploits on outdated software\n\nEnforce strong passwords & MFA → limits account compromise\n\nAudit and logging → detect anomalies and suspicious activity\n\nConfigure firewall & endpoint controls → block unauthorized traffic\n\nPolicy Implementation:\n\nNetwork Access Policy: Defines who can access which resources\n\nAcceptable Use Policy: Outlines permitted employee behavior\n\nIncident Response Policy: Steps for detection, containment, eradication, and recovery\n\nMini Case Study:\n\nServer with default admin accounts and no patching was breached\n\nAfter hardening (disable accounts, patch OS, enforce MFA) → zero incidents in 12 months\n\nBest Practices:\n\nAutomate patching and compliance scanning\n\nConduct periodic audits\n\nTrain users on security hygiene",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Hardening reduces:",
-                "options": [
-                  "Attack surface",
-                  "Cables"
-                ],
-                "answer": "Attack surface"
-              },
-              {
-                "question": "MFA helps:",
-                "options": [
-                  "Reduce unauthorized access",
-                  "Increase speed"
-                ],
-                "answer": "Reduce unauthorized access"
+                "answer": "Drain in-flight requests"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_2",
-        "title": "Cloud Infrastructure & Services",
+        "id": "it_expert_m2",
+        "title": "Enterprise networking and identity",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding IaaS, PaaS, and SaaS",
-            "summary": "Cloud computing provides on-demand IT resources over the internet. Choosing the right cloud model depends on control, flexibility, and responsibility.\n\nModels:\n\nIaaS (Infrastructure as a Service):\n\nVirtual servers, storage, networking\n\nUsers manage OS, apps, and data\n\nExample: AWS EC2, Azure VMs\n\nPaaS (Platform as a Service):\n\nPlatform for building and deploying apps without managing underlying infrastructure\n\nExample: Azure App Service, Google App Engine\n\nSaaS (Software as a Service):\n\nFully managed software delivered via the internet\n\nExample: Microsoft 365, Salesforce\n\nUse Cases:\n\nIaaS → Custom infrastructure, testing, disaster recovery\n\nPaaS → Rapid application development\n\nSaaS → Productivity and CRM solutions\n\nAdvantages of Cloud:\n\nScalability\n\nCost efficiency\n\nGlobal availability\n\nConsiderations:\n\nCompliance and data residency\n\nSecurity responsibilities (shared responsibility model)",
+            "id": "it_expert_redundant_paths_and_routing_decisions",
+            "title": "Redundant paths and routing decisions",
+            "summary": "An interior routing protocol such as OSPF shares routes inside an organization and chooses paths by accumulated cost. BGP exchanges reachability and policy between networks and is also used in some internal designs. Redundant links help only if route selection and failover behave as intended.\n\nRemember\nRedundancy needs a tested alternate route.\n\nTry it\nOn paper, give two office uplinks different costs. Remove the preferred link and describe how you will verify reachability and route recovery.",
             "resources": [],
             "quiz": [
               {
-                "question": "SaaS provides:",
+                "question": "What demonstrates that an alternate link is usable during an outage?",
                 "options": [
-                  "Infrastructure",
-                  "Fully managed software"
+                  "Both link lights are on",
+                  "Both device names appear in inventory",
+                  "The preferred route has a low cost",
+                  "Traffic succeeds after the preferred path is withdrawn"
                 ],
-                "answer": "Fully managed software"
-              },
-              {
-                "question": "IaaS gives:",
-                "options": [
-                  "Platform only",
-                  "Virtual machines and storage"
-                ],
-                "answer": "Virtual machines and storage"
+                "answer": "Traffic succeeds after the preferred path is withdrawn"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "VPCs, Subnets, and Routing in the Cloud",
-            "summary": "Cloud networking mirrors enterprise networking but with virtualized resources.\n\nComponents:\n\nVPC (Virtual Private Cloud): Isolated network in cloud environment\n\nSubnets: Divide VPC into smaller network segments for better control\n\nRoute Tables & Gateways: Control traffic flow inside and outside VPC\n\nExample:\n\nVPC has two subnets: Public subnet for web servers, Private subnet for databases\n\nInternet Gateway → allows public subnet access to the Internet\n\nNAT Gateway → enables private subnet to access Internet securely\n\nBenefits:\n\nIsolation for sensitive workloads\n\nSegmentation for security and performance\n\nEasier scaling with cloud services\n\nMini Case Study:\n\nCompany migrates on-prem ERP to cloud\n\nConfigures separate VPC for production and development\n\nEnsures no cross-traffic between environments → reduces accidental data exposure",
+            "id": "it_expert_least_privilege_and_workload_identity",
+            "title": "Least privilege and workload identity",
+            "summary": "Assign permissions to roles tied to real tasks. Use workload identities for services and favor short-lived credentials issued by a trusted provider. Review access after role changes. Record who approves temporary elevated access and how the access expires.\n\nRemember\nGrant by task, limit by scope and time.\n\nTry it\nDefine access for a deployment service, a read-only operator, and an incident responder who needs temporary elevated access.",
             "resources": [],
             "quiz": [
               {
-                "question": "VPC stands for:",
+                "question": "What should a job that only reads reports receive?",
                 "options": [
-                  "Virtual Private Cloud",
-                  "Virtual Physical Connection"
+                  "A scoped read-only role",
+                  "A shared permanent administrator key",
+                  "Database owner rights",
+                  "The deployer's full permissions"
                 ],
-                "answer": "Virtual Private Cloud"
-              },
-              {
-                "question": "NAT Gateway is used for:",
-                "options": [
-                  "Outbound traffic from private subnet",
-                  "Internal routing only"
-                ],
-                "answer": "Outbound traffic from private subnet"
+                "answer": "A scoped read-only role"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Protecting Cloud Resources",
-            "summary": "Cloud security requires combining technology, policies, and continuous monitoring.\n\nKey Practices:\n\nIdentity & Access Management (IAM): Assign roles and permissions carefully\n\nEncryption:\n\nData at rest: disk encryption, database encryption\n\nData in transit: TLS/SSL\n\nLogging & Monitoring:\n\nCloudTrail, CloudWatch, Azure Monitor\n\nDetect suspicious activity, unauthorized access\n\nShared Responsibility Model:\n\nProvider secures infrastructure\n\nCustomer secures applications and data\n\nScenario:\n\nUnauthorized user tries to access cloud storage\n\nIAM denies access based on policy, logs event for auditing\n\nAdvanced Tips:\n\nEnable MFA for all users\n\nRegularly review permissions and unused accounts\n\nImplement network ACLs and security groups",
+            "id": "it_expert_zero_trust_and_segmentation",
+            "title": "Zero trust and segmentation",
+            "summary": "Evaluate access for each resource using factors such as identity, device posture, and context. Network location alone provides weak assurance. Segment services to limit unnecessary traffic, require authorization at the resource, and log policy decisions. Make exceptions time-bound and traceable.\n\nRemember\nVerify the requester, restrict the path, log the decision.\n\nTry it\nDesign access to a staff app for a managed device and an unmanaged device. Describe the default result for each and how to audit it.",
             "resources": [],
             "quiz": [
               {
-                "question": "Cloud security is:",
+                "question": "Which signal is insufficient on its own to authorize access?",
                 "options": [
-                  "Only provider’s responsibility",
-                  "Shared responsibility"
+                  "A scoped grant evaluated alongside verified identity",
+                  "Being on the office network",
+                  "A compliant device paired with a valid grant",
+                  "An authorized and audited session"
                 ],
-                "answer": "Shared responsibility"
-              },
-              {
-                "question": "Encryption protects:",
-                "options": [
-                  "Only storage",
-                  "Data in transit and at rest"
-                ],
-                "answer": "Data in transit and at rest"
+                "answer": "Being on the office network"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Containerization & Orchestration",
-            "summary": "Containers package applications and dependencies in isolated environments for portability.\n\nKey Concepts:\n\nContainers: Lightweight, consistent runtime environment\n\nDocker: Popular container platform\n\nKubernetes (K8s): Orchestrates container clusters\n\nKubernetes Components:\n\nPod: Smallest deployable unit\n\nService: Exposes pods to other pods or users\n\nDeployment: Ensures desired number of pods run\n\nExample Workflow:\n\nDeveloper packages app in Docker container\n\nPushes to container registry\n\nKubernetes deploys container across cluster nodes\n\nLoad balancing and auto-scaling ensure high availability\n\nBenefits:\n\nRapid deployment\n\nHigh scalability\n\nEfficient resource utilization",
+            "id": "it_expert_resilience_walkthrough_lose_a_zone",
+            "title": "Resilience walkthrough — Lose a zone",
+            "summary": "Two zones each handle 600 requests per second at safe load. Peak demand is 900. Calculate the shortfall after losing one zone and outline a test to prove how your system behaves.",
             "resources": [],
             "quiz": [
               {
-                "question": "Kubernetes manages:",
+                "question": "How much capacity is missing after one zone fails?",
                 "options": [
-                  "Virtual machines only",
-                  "Container clusters"
+                  "300 requests per second",
+                  "No capacity is missing",
+                  "600 requests per second",
+                  "100 requests per second"
                 ],
-                "answer": "Container clusters"
-              },
-              {
-                "question": "A Pod in K8s is:",
-                "options": [
-                  "Entire cluster",
-                  "Smallest deployable container unit"
-                ],
-                "answer": "Smallest deployable container unit"
+                "answer": "300 requests per second"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Automating Cloud Deployments",
-            "summary": "IaC allows you to deploy cloud infrastructure using code, improving repeatability and reducing errors.\n\nPopular Tools:\n\nTerraform: Multi-cloud provisioning, declarative syntax\n\nCloudFormation (AWS): AWS-only, templates define resources\n\nAnsible: Automation and orchestration for cloud and on-prem\n\nBenefits:\n\nVersion control for infrastructure\n\nRapid, repeatable deployments\n\nReduced human errors\n\nExample Scenario:\n\nDevOps engineer defines network, subnets, and security groups in Terraform\n\nTerraform provisions resources automatically in multiple regions\n\nSame configuration can be reused for staging, testing, and production\n\nBest Practices:\n\nUse modular templates for reusability\n\nStore templates in Git with versioning\n\nAutomate testing of deployments",
+            "id": "it_expert_resilience_walkthrough_plan_capacity_before_testing",
+            "title": "Resilience walkthrough — Plan capacity before testing",
+            "summary": "One zone handles 600 requests per second and peak demand is 900. Increase verified per-zone capacity to at least 900 plus suitable margin, reduce load through a documented degradation mode, or redesign placement. Test by removing a zone under representative load and measuring error rate and tail latency.",
             "resources": [],
             "quiz": [
               {
-                "question": "IaC stands for:",
+                "question": "What proves the new design is resilient at peak?",
                 "options": [
-                  "Infrastructure as Code"
+                  "The app has two names",
+                  "The surviving path sustains peak demand within its service objective",
+                  "Both instances pass an idle probe",
+                  "The architecture diagram shows two zones"
                 ],
-                "answer": "Infrastructure as Code"
-              },
-              {
-                "question": "Terraform is used for:",
-                "options": [
-                  "Manual server setup",
-                  "Automated cloud provisioning"
-                ],
-                "answer": "Automated cloud provisioning"
+                "answer": "The surviving path sustains peak demand within its service objective"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_3",
-        "title": "Virtualization & Data Center Technologies",
+        "id": "it_expert_module_enterprise_routing_and_hybrid_connectivity",
+        "title": "Enterprise routing and hybrid connectivity",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Hypervisors and VMs",
-            "summary": "Virtualization allows multiple virtual machines (VMs) to run on a single physical host, optimizing resource usage and improving flexibility.\n\nHypervisor Types:\n\nType 1 (Bare-metal):\n\nRuns directly on hardware, no OS required\n\nExample: VMware ESXi, Microsoft Hyper-V\n\nUse case: Enterprise server virtualization\n\nType 2 (Hosted):\n\nRuns on top of an OS\n\nExample: VMware Workstation, VirtualBox\n\nUse case: Developer or testing environments\n\nVM Management Tasks:\n\nCreating, cloning, and snapshotting VMs\n\nAllocating CPU, memory, and storage resources\n\nMonitoring VM performance and utilization\n\nExample Workflow:\n\nDeploy a new VM on a Type 1 hypervisor\n\nAssign 4 vCPUs, 8 GB RAM, 100 GB storage\n\nInstall OS and applications\n\nSnapshot the VM for rollback capability\n\nBenefits:\n\nConsolidates hardware\n\nIncreases flexibility and scalability\n\nEnables disaster recovery with snapshots and replication",
+            "id": "it_expert_follow_route_selection_across_domains",
+            "title": "Follow route selection across domains",
+            "summary": "Interior routing reacts to internal topology. Border routing applies reachability policy across domains. At a handoff, check the advertised prefix, accepted prefix, selected path, and installed forwarding entry separately.\n\nWorked example\nIf an edge receives a route but policy filters it, the route can appear in neighbor diagnostics while never being selected.",
             "resources": [],
             "quiz": [
               {
-                "question": "Type 1 hypervisor runs:",
+                "question": "Which step confirms traffic can actually use an accepted route?",
                 "options": [
-                  "On host OS",
-                  "Directly on hardware"
+                  "The remote AS appears in inventory",
+                  "The prefix is written in a ticket",
+                  "Verify the installed forwarding entry and test the path",
+                  "The neighbor name is correct"
                 ],
-                "answer": "Directly on hardware"
-              },
-              {
-                "question": "VM snapshots are used for:",
-                "options": [
-                  "Rollback and recovery",
-                  "Speeding up network"
-                ],
-                "answer": "Rollback and recovery"
+                "answer": "Verify the installed forwarding entry and test the path"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Enterprise Storage Fundamentals",
-            "summary": "Data storage is critical in data centers; virtualization relies heavily on fast and reliable storage.\n\nStorage Types:\n\nNAS (Network-Attached Storage):\n\nFile-level storage accessed via network protocols (NFS, SMB)\n\nExample: Shared files for departments\n\nSAN (Storage Area Network):\n\nBlock-level storage accessed via Fibre Channel or iSCSI\n\nExample: Databases and VM storage for high performance\n\nKey Concepts:\n\nRAID levels (1, 5, 6, 10) for redundancy and performance\n\nTiered storage for balancing cost and speed\n\nSnapshots and replication for disaster recovery\n\nMini Case Study:\n\nCompany hosts virtualized ERP system on SAN\n\nSAN replication to secondary site ensures zero downtime in case of primary failure",
+            "id": "it_expert_plan_resilient_site_to_cloud_links",
+            "title": "Plan resilient site-to-cloud links",
+            "summary": "Draw each site's private routes, interconnect, backup tunnel, DNS forwarding path, and shared failure points. Check that address ranges do not overlap and verify convergence in both directions. Set acceptable failover time and application behavior beforehand.\n\nWorked example\nIf the primary circuit and backup tunnel share one physical last mile, losing that line can remove both paths.",
             "resources": [],
             "quiz": [
               {
-                "question": "NAS provides:",
+                "question": "What is a meaningful redundancy test?",
                 "options": [
-                  "File-level storage",
-                  "Block-level storage"
+                  "Run simultaneous pings only during normal operation",
+                  "Rename the secondary link",
+                  "Check that both links share a provider",
+                  "Remove one real failure domain and verify the app from the site"
                 ],
-                "answer": "File-level storage"
-              },
-              {
-                "question": "SAN is primarily used for:",
-                "options": [
-                  "Personal storage",
-                  "High-performance enterprise storage"
-                ],
-                "answer": "High-performance enterprise storage"
+                "answer": "Remove one real failure domain and verify the app from the site"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Virtualized Data Center Components",
-            "summary": "A Software-Defined Data Center (SDDC) virtualizes all components: compute, storage, and networking.\n\nComponents:\n\nSoftware-Defined Networking (SDN): Centralized network control\n\nSoftware-Defined Storage (SDS): Storage managed via software policies\n\nCompute Virtualization: Hypervisors and VM orchestration\n\nBenefits:\n\nFlexibility: Provision resources programmatically\n\nScalability: Add compute/storage/networking without hardware changes\n\nCost efficiency: Optimizes utilization\n\nWorkflow Example:\n\nProvision new VM with automated storage allocation from SDS\n\nConfigure network policies via SDN controller\n\nDeploy application workload\n\nDiagram Description:\n\nPhysical servers → Hypervisor → VMs\n\nSDS layer abstracts storage\n\nSDN layer manages network traffic dynamically",
+            "id": "it_expert_align_routing_and_stateful_inspection",
+            "title": "Align routing and stateful inspection",
+            "summary": "A stateful firewall observes connection establishment and return traffic. Asymmetric routing can put the two directions through separate devices that do not share state. Plan route preferences, firewall placement, and failover behavior together.\n\nWorked example\nAfter a path switch, a SYN leaves through Firewall A and its reply enters Firewall B. B may drop it because it lacks matching state.",
             "resources": [],
             "quiz": [
               {
-                "question": "SDS stands for:",
+                "question": "What evidence best supports a state asymmetry diagnosis?",
                 "options": [
-                  "Software-Defined Storage",
-                  "Server Data System"
+                  "The app's hostname was approved",
+                  "Both VLANs exist",
+                  "Direction-specific traffic appears on different stateful firewalls without shared state",
+                  "A server has adequate memory"
                 ],
-                "answer": "Software-Defined Storage"
-              },
-              {
-                "question": "SDDC centralizes:",
-                "options": [
-                  "Compute, storage, networking"
-                ],
-                "answer": "Compute, storage, networking"
+                "answer": "Direction-specific traffic appears on different stateful firewalls without shared state"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Protecting Virtual Environments",
-            "summary": "Virtualization introduces unique security challenges; proper configuration is essential.\n\nBest Practices:\n\nIsolate management interfaces from production traffic\n\nRegularly patch hypervisors and VMs\n\nUse role-based access control (RBAC) for admins\n\nMonitor VM sprawl to prevent unmanaged systems\n\nEncrypt VM storage and network traffic\n\nScenario:\n\nUnauthorized user gains access to VM console\n\nProper RBAC and network isolation prevent access to critical production systems\n\nMini Case Study:\n\nOrganization implements RBAC, encrypts VM disks, and restricts console access\n\nResults: No security incidents over 12 months despite rapid VM provisioning",
+            "id": "it_expert_lab_a_backup_route_never_takes_over",
+            "title": "Lab — A backup route never takes over",
+            "summary": "A site advertises 10.60.0.0/16 through two hubs. The standby neighbor reports receiving the /16, but its inbound policy allows only /24 prefixes. The primary hub fails. Identify the boundary rejecting the route and define failover acceptance.",
             "resources": [],
             "quiz": [
               {
-                "question": "RBAC helps:",
+                "question": "What explains why the standby route is missing?",
                 "options": [
-                  "Grant all admins full access",
-                  "Restrict access based on role"
+                  "The app has insufficient disks",
+                  "The site uses an internal VLAN",
+                  "The destination has a short DNS name",
+                  "The standby inbound policy rejects the advertised /16"
                 ],
-                "answer": "Restrict access based on role"
-              },
-              {
-                "question": "VM encryption protects against:",
-                "options": [
-                  "Disk theft",
-                  "Network speed"
-                ],
-                "answer": "Disk theft"
+                "answer": "The standby inbound policy rejects the advertised /16"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Ensuring Performance and Availability",
-            "summary": "Monitoring virtual environments is critical to ensure performance, availability, and cost efficiency.\n\nKey Metrics:\n\nCPU and memory utilization per VM\n\nNetwork throughput and latency\n\nStorage IOPS and capacity\n\nTools:\n\nVMware vRealize Operations\n\nMicrosoft System Center\n\nOpen-source: Prometheus, Grafana\n\nOptimization Techniques:\n\nRightsize VMs to avoid wasted resources\n\nBalance workloads across hosts\n\nAutomate scaling based on demand\n\nWorkflow Example:\n\nMonitor VM CPU utilization → alerts triggered at 80%\n\nAutomatically migrate VM to less loaded host via vMotion\n\nMaintain consistent performance for applications",
+            "id": "it_expert_solution_verify_acceptance_and_forwarding",
+            "title": "Solution — Verify acceptance and forwarding",
+            "summary": "Compare policy with the approved route inventory and allow only the intended prefix through the standby. Verify the accepted route and forwarding entry, then test return reachability, a representative application transaction, and convergence time during a planned failover. Restore the primary path and retest.",
             "resources": [],
             "quiz": [
               {
-                "question": "Rightsizing VMs means:",
+                "question": "What provides the strongest failover evidence?",
                 "options": [
-                  "Adjusting resources to actual usage"
+                  "The path carries traffic after the maximum recovery time",
+                  "The standby answers ping without serving the target app",
+                  "A complete app transaction over the standby within the time target",
+                  "A neighbor shows the route in its received list"
                 ],
-                "answer": "Adjusting resources to actual usage"
-              },
-              {
-                "question": "vMotion is used for:",
-                "options": [
-                  "Network routing",
-                  "Live VM migration"
-                ],
-                "answer": "Live VM migration"
+                "answer": "A complete app transaction over the standby within the time target"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_4",
-        "title": "Identity & Access Management (IAM)",
+        "id": "it_expert_module_containers_scheduling_and_persistent_data",
+        "title": "Containers, scheduling, and persistent data",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Identity & Access Management",
-            "summary": "IAM is a framework for ensuring that the right individuals have access to the right resources at the right time. Proper IAM is critical for enterprise security and regulatory compliance.\n\nKey Components:\n\nIdentity: Users, services, and devices\n\nAuthentication: Verifying identity (passwords, MFA, biometrics)\n\nAuthorization: Determining which resources a user can access\n\nAudit & Monitoring: Logging access for security and compliance\n\nBenefits:\n\nReduces unauthorized access\n\nCentralizes user management\n\nSupports compliance with standards like GDPR, HIPAA, ISO 27001\n\nReal-World Example:\n\nHR employee logs in via single sign-on (SSO) to access payroll system\n\nIAM checks role-based policy → grants access only to payroll module",
+            "id": "it_expert_separate_image_container_and_service",
+            "title": "Separate image, container, and service",
+            "summary": "An image packages application files and dependencies. A running container is an instance of that image. A service or load balancer provides stable access to changing instances. Deploy reproducible images using immutable references when possible.\n\nWorked example\nTwo app containers can restart with new addresses while a stable service name continues to reach healthy instances.",
             "resources": [],
             "quiz": [
               {
-                "question": "IAM ensures:",
+                "question": "What should callers use when backend addresses change frequently?",
                 "options": [
-                  "Everyone has full access",
-                  "Correct access for the right users"
+                  "The build file's name",
+                  "One container's old IP",
+                  "The stable service endpoint",
+                  "A host's local disk path"
                 ],
-                "answer": "Correct access for the right users"
-              },
-              {
-                "question": "Authentication verifies:",
-                "options": [
-                  "Permissions",
-                  "Identity"
-                ],
-                "answer": "Identity"
+                "answer": "The stable service endpoint"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Simplifying Authentication",
-            "summary": "SSO allows users to log in once and access multiple systems without re-authentication. Federation extends SSO across organizations.\n\nSSO Methods:\n\nSAML (Security Assertion Markup Language)\n\nOAuth / OpenID Connect\n\nFederation:\n\nExample: Partner company users access shared applications without creating separate accounts\n\nReduces password fatigue and improves security\n\nWorkflow Example:\n\nUser logs in at corporate portal\n\nIAM authenticates credentials via SAML\n\nIssued token grants access to email, ERP, and collaboration tools\n\nBenefits:\n\nStreamlined user experience\n\nReduced IT support tickets for password resets\n\nCentralized access control",
+            "id": "it_expert_readiness_liveness_and_resource_pressure",
+            "title": "Readiness, liveness, and resource pressure",
+            "summary": "A readiness probe decides whether to route new work to an instance. Liveness decides whether to restart an unhealthy instance. Using a shared database outage as liveness can restart every app instance and worsen recovery. Review memory limits and restart reasons when instances repeatedly terminate.\n\nWorked example\nKeep a process alive during a brief shared database outage when restarting it cannot help.",
             "resources": [],
             "quiz": [
               {
-                "question": "SSO allows:",
+                "question": "What should an instance that is starting up and cannot serve requests report?",
                 "options": [
-                  "One login for multiple apps",
-                  "Different login per app"
+                  "Permanently deleted",
+                  "Healthy regardless of its state",
+                  "Unready while it initializes",
+                  "Ready before it accepts traffic"
                 ],
-                "answer": "One login for multiple apps"
-              },
-              {
-                "question": "Federation enables:",
-                "options": [
-                  "Cross-organization access",
-                  "Only internal apps"
-                ],
-                "answer": "Cross-organization access"
+                "answer": "Unready while it initializes"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Strengthening User Authentication",
-            "summary": "MFA adds additional verification layers beyond username/password, reducing account compromise risk.\n\nFactors:\n\nSomething you know: password, PIN\n\nSomething you have: token, mobile app\n\nSomething you are: biometric (fingerprint, facial recognition)\n\nExample Scenario:\n\nUser logs in to cloud email\n\nSystem requires password + OTP sent to mobile device\n\nUnauthorized login is blocked if device or biometric factor fails\n\nBenefits:\n\nSignificantly reduces credential theft\n\nMandatory for regulatory compliance in finance, healthcare, and government\n\nBest Practices:\n\nEnforce MFA for all privileged users\n\nUse adaptive MFA (context-aware)\n\nEducate users about phishing and social engineering attacks",
+            "id": "it_expert_decide_what_must_persist",
+            "title": "Decide what must persist",
+            "summary": "A container's writable layer is usually disposable. Put durable application data in a persistent volume or managed data service with a tested backup strategy. Identify which state can be rebuilt and how to verify the persistent copy after a restart.\n\nWorked example\nA replaced booking container should recover reservations from durable storage, while a local cache can be rebuilt.",
             "resources": [],
             "quiz": [
               {
-                "question": "MFA requires:",
+                "question": "Where should the only copy of booking records live?",
                 "options": [
-                  "Only password",
-                  "Multiple factors"
+                  "Inside an image build log",
+                  "In a single dashboard cache",
+                  "In a durable data service or persistent volume with recovery tested",
+                  "In the container's temporary writable layer"
                 ],
-                "answer": "Multiple factors"
-              },
-              {
-                "question": "Something you have includes:",
-                "options": [
-                  "Token",
-                  "Password"
-                ],
-                "answer": "Token"
+                "answer": "In a durable data service or persistent volume with recovery tested"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Controlling Access with Policies",
-            "summary": "Access control models define how users interact with resources.\n\nRBAC (Role-Based Access Control):\n\nUsers assigned roles (e.g., Admin, HR, Finance)\n\nRoles determine permissions\n\nSimplifies policy management in large organizations\n\nABAC (Attribute-Based Access Control):\n\nAccess decisions based on user, resource, environment attributes\n\nExample: Allow access to payroll only from corporate network during business hours\n\nReal-World Scenario:\n\nFinance analyst role → access only to financial reports\n\nAttempt from unauthorized IP → access denied via ABAC policy\n\nBenefits:\n\nMinimized risk of privilege abuse\n\nScalable for enterprise systems\n\nSupports granular, context-aware access control",
+            "id": "it_expert_lab_diagnose_restarting_replicas",
+            "title": "Lab — Diagnose restarting replicas",
+            "summary": "After a release, every replica restarts repeatedly. The app process initializes normally. A shared database has brief timeouts, and the new liveness probe fails whenever a query times out. Specify distinct probe behavior and how to test it.",
             "resources": [],
             "quiz": [
               {
-                "question": "RBAC assigns permissions based on:",
+                "question": "What turned the database timeouts into repeated restarts?",
                 "options": [
-                  "Individual users",
-                  "Roles"
+                  "The liveness probe treats dependency timeouts as process failure",
+                  "The app image uses a fixed reference",
+                  "The workload reads persistent data",
+                  "The service has a stable name"
                 ],
-                "answer": "Roles"
-              },
-              {
-                "question": "ABAC uses:",
-                "options": [
-                  "Attributes like location, time, device"
-                ],
-                "answer": "Attributes like location, time, device"
+                "answer": "The liveness probe treats dependency timeouts as process failure"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Managing User Identities from Onboarding to Offboarding",
-            "summary": "Identity lifecycle management ensures users are granted and revoked access appropriately.\n\nLifecycle Stages:\n\nProvisioning: Create user accounts, assign roles, provision applications\n\nModification: Update access when job roles or responsibilities change\n\nDe-provisioning: Remove access when employee leaves or role changes\n\nWorkflow Example:\n\nNew hire added to HR system → IAM automatically provisions email, collaboration, and VPN access\n\nPromotion → IAM updates roles and permissions\n\nTermination → IAM disables accounts, revokes access automatically\n\nBenefits:\n\nPrevents orphaned accounts\n\nReduces insider threat risk\n\nEnsures compliance with audits\n\nBest Practices:\n\nAutomate provisioning/de-provisioning\n\nIntegrate IAM with HR systems\n\nRegularly review access rights",
+            "id": "it_expert_solution_separate_routing_from_restart_decisions",
+            "title": "Solution — Separate routing from restart decisions",
+            "summary": "Use liveness to detect a process that cannot recover by itself. Use readiness to hold traffic while an instance cannot serve, taking care that a shared check does not remove all useful capacity. Simulate a brief database interruption and check restarts, ready replicas, error rate, and recovery.",
             "resources": [],
             "quiz": [
               {
-                "question": "De-provisioning ensures:",
+                "question": "What result best verifies the liveness fix?",
                 "options": [
-                  "Users keep all previous access",
-                  "Access is revoked when no longer needed"
+                  "A brief dependency outage no longer restarts healthy app processes",
+                  "The service accepts traffic before startup finishes",
+                  "All replicas restart in sync",
+                  "Durable data moves into the image"
                 ],
-                "answer": "Access is revoked when no longer needed"
-              },
-              {
-                "question": "Automated provisioning improves:",
-                "options": [
-                  "Security and efficiency"
-                ],
-                "answer": "Security and efficiency"
+                "answer": "A brief dependency outage no longer restarts healthy app processes"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_5",
-        "title": "Zero Trust Architecture",
+        "id": "it_expert_m3",
+        "title": "Automation and delivery",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Zero Trust",
-            "summary": "Zero Trust is a security model that assumes no user or device is trusted by default, regardless of network location. This approach replaces traditional perimeter-based security with continuous verification.\n\nKey Principles:\n\nNever trust, always verify: Every request is authenticated and authorized\n\nLeast privilege access: Users and devices have only the minimum necessary permissions\n\nMicrosegmentation: Network is divided into small segments to contain breaches\n\nContinuous monitoring: Real-time visibility into access and activity\n\nExample Scenario:\n\nEmployee connects from a corporate laptop in a branch office\n\nAccess request to sensitive application triggers:\n\nDevice posture check (patches, antivirus)\n\nUser authentication (MFA)\n\nRole-based access check\n\nOnly approved access is granted\n\nBenefits:\n\nReduces lateral movement in case of breaches\n\nImproves protection for remote and hybrid work environments\n\nSupports compliance with regulations (NIST, GDPR, HIPAA)",
+            "id": "it_expert_infrastructure_as_code",
+            "title": "Infrastructure as code",
+            "summary": "Infrastructure as code describes desired resources in versioned files. A plan previews changes before they are applied. Compare intended and actual state to spot drift. Treat a plan to delete or replace critical data as a review finding, and confirm the recovery path before approving it.\n\nRemember\nReview the plan, apply deliberately, verify actual state.\n\nTry it\nA plan proposes replacing a database after a naming change. Write what you would verify and who should approve before proceeding.",
             "resources": [],
             "quiz": [
               {
-                "question": "Zero Trust assumes:",
+                "question": "What does drift mean in this context?",
                 "options": [
-                  "All internal traffic is safe",
-                  "No user or device is trusted by default"
+                  "The plan has no changes",
+                  "An operator viewed a dashboard",
+                  "Actual configuration differs from declared configuration",
+                  "A version tag was added"
                 ],
-                "answer": "No user or device is trusted by default"
-              },
-              {
-                "question": "Least privilege access means:",
-                "options": [
-                  "Users have full permissions",
-                  "Users have only necessary permissions"
-                ],
-                "answer": "Users have only necessary permissions"
+                "answer": "Actual configuration differs from declared configuration"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Containing Threats with Network Segmentation",
-            "summary": "Microsegmentation breaks networks into smaller zones to limit lateral movement if a breach occurs.\n\nKey Techniques:\n\nVLAN-based segmentation\n\nSoftware-Defined Networking (SDN) policies\n\nHost-level firewalls\n\nExample:\n\nWeb server in one segment, database in another\n\nEven if web server is compromised, attacker cannot access database without authentication and policy approval\n\nDiagram Description (for app content):\n\nNetwork divided into microsegments with access control points\n\nTraffic between segments monitored and restricted\n\nBenefits:\n\nLimits impact of breaches\n\nSimplifies monitoring and auditing\n\nEnables granular access control",
+            "id": "it_expert_idempotent_automation_and_guardrails",
+            "title": "Idempotent automation and guardrails",
+            "summary": "An idempotent operation converges on the same desired state when repeated. Setting a configuration value to a known value is safer to retry than blindly appending another copy. Use prechecks, limited batches, and postchecks to stop a failing rollout before it reaches every system.\n\nRemember\nRepeat safely, limit the batch, verify each result.\n\nTry it\nWrite pseudocode for setting a named service option on ten hosts. Include a no-op case and a condition that halts the rollout.",
             "resources": [],
             "quiz": [
               {
-                "question": "Microsegmentation limits:",
+                "question": "Which operation is idempotent?",
                 "options": [
-                  "Network speed",
-                  "Lateral movement of attackers"
+                  "Append the same setting every run",
+                  "Add one replica on every retry",
+                  "Increment a counter on every run",
+                  "Ensure a setting equals the desired value"
                 ],
-                "answer": "Lateral movement of attackers"
-              },
-              {
-                "question": "SDN can be used to:",
-                "options": [
-                  "Programmatically enforce microsegmentation"
-                ],
-                "answer": "Programmatically enforce microsegmentation"
+                "answer": "Ensure a setting equals the desired value"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Real-Time Security Enforcement",
-            "summary": "Continuous verification ensures that users and devices remain compliant throughout the session.\n\nKey Elements:\n\nIdentity verification at every request\n\nDevice posture checks (OS patches, antivirus, encryption)\n\nBehavior analytics to detect anomalies\n\nWorkflow Example:\n\nUser logs in from remote device\n\nSystem checks device posture\n\nAnomalous behavior detected → access reduced or blocked\n\nSecurity team alerted\n\nTools and Technologies:\n\nSIEM (Security Information and Event Management)\n\nUEBA (User and Entity Behavior Analytics)\n\nCloud Access Security Brokers (CASB)\n\nBenefits:\n\nEarly detection of suspicious activity\n\nLimits potential damage from compromised accounts\n\nProvides visibility across cloud and on-premises environments",
+            "id": "it_expert_canary_releases_and_rollback",
+            "title": "Canary releases and rollback",
+            "summary": "A canary sends a small portion of traffic to a new version. Compare its error rate and latency with the stable version under similar traffic. Decide how many requests or minutes you need for a meaningful comparison, and define promotion and rollback thresholds. Check whether database changes can survive a rollback.\n\nRemember\nCompare canary to stable before expanding.\n\nTry it\nPlan a 5% canary. Specify baseline signals, a rollout stop condition, and how you would handle a schema change.",
             "resources": [],
             "quiz": [
               {
-                "question": "Continuous verification ensures:",
+                "question": "What should immediately pause a canary rollout?",
                 "options": [
-                  "User/device is trusted only at login",
-                  "User/device is verified continuously"
+                  "Crossing a predefined error threshold",
+                  "The first successful request",
+                  "An unchanged user interface",
+                  "A canary label appearing in logs"
                 ],
-                "answer": "User/device is verified continuously"
-              },
-              {
-                "question": "UEBA helps detect:",
-                "options": [
-                  "Misconfigurations",
-                  "Anomalous user behavior"
-                ],
-                "answer": "Anomalous user behavior"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Securing the Endpoint",
-            "summary": "Device posture refers to the security state of the device attempting access. Zero Trust requires checks before granting access.\n\nKey Checks:\n\nOS and software patch level\n\nAntivirus and malware protection\n\nEncryption of data at rest\n\nCompliance with security policies\n\nExample:\n\nEmployee attempts to access sensitive data from laptop with outdated antivirus\n\nAccess is denied until device is remediated\n\nBest Practices:\n\nImplement endpoint detection and response (EDR) tools\n\nAutomate compliance checks before granting access\n\nEducate users on endpoint security hygiene",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Device posture check ensures:",
-                "options": [
-                  "Device meets security requirements",
-                  "Network speed is optimal"
-                ],
-                "answer": "Device meets security requirements"
-              },
-              {
-                "question": "Endpoint security is critical because:",
-                "options": [
-                  "It prevents physical theft",
-                  "It ensures device trustworthiness"
-                ],
-                "answer": "It ensures device trustworthiness"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Designing and Enforcing Policies",
-            "summary": "Policies define how access is granted, monitored, and revoked in Zero Trust.\n\nSteps for Implementation:\n\nDefine critical assets and classify sensitivity\n\nMap users, devices, and applications\n\nSet access policies based on least privilege, role, and context\n\nDeploy enforcement mechanisms (SDN, CASB, MFA)\n\nContinuously monitor and adjust policies\n\nExample Scenario:\n\nFinance team requires access to accounting system only during office hours\n\nUsers accessing from unmanaged devices → MFA triggered or access blocked\n\nSuspicious activity → alerts sent to security operations center (SOC)\n\nBest Practices:\n\nAutomate policy enforcement\n\nConduct regular audits and penetration tests\n\nIntegrate with IAM and monitoring tools",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Zero Trust policies enforce:",
-                "options": [
-                  "Network-wide trust",
-                  "Granular access control based on roles, devices, and context"
-                ],
-                "answer": "Granular access control based on roles, devices, and context"
-              },
-              {
-                "question": "Continuous monitoring helps:",
-                "options": [
-                  "Reduce compliance audits",
-                  "Detect anomalies in real time"
-                ],
-                "answer": "Detect anomalies in real time"
+                "answer": "Crossing a predefined error threshold"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_6",
-        "title": "Automation & DevOps for IT Experts",
+        "id": "it_expert_module_observability_and_distributed_diagnosis",
+        "title": "Observability and distributed diagnosis",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding DevOps Culture and Automation",
-            "summary": "DevOps combines development and operations to enable faster, reliable, and automated delivery of applications. Automation is a core principle to reduce human error and improve efficiency.\n\nKey Principles of DevOps:\n\nCollaboration: Development, operations, and security teams work together\n\nContinuous Integration (CI): Code changes are automatically tested and integrated\n\nContinuous Delivery (CD): Code is deployed automatically to staging/production\n\nAutomation: Infrastructure, testing, and deployment are automated\n\nExample Scenario:\n\nDeveloper pushes code to repository\n\nCI pipeline automatically builds, tests, and validates code\n\nCD pipeline deploys the application to production automatically\n\nBenefits:\n\nFaster application delivery\n\nReduced manual errors\n\nIncreased reliability and consistency",
+            "id": "it_expert_connect_metrics_logs_and_traces",
+            "title": "Connect metrics, logs, and traces",
+            "summary": "Metrics show aggregate behavior. Logs record individual events. Traces connect operations across services using a trace identifier and per-operation spans. Start with a user symptom and follow the evidence across the request path.\n\nWorked example\nA slow checkout trace spends 1.8 seconds in inventory and 40 milliseconds in payments. Investigate inventory first.",
             "resources": [],
             "quiz": [
               {
-                "question": "DevOps combines:",
+                "question": "Which data best shows which service consumed most of one request's time?",
                 "options": [
-                  "Development and Security only",
-                  "Development and Operations"
+                  "A distributed trace",
+                  "A weekly uptime total",
+                  "A host inventory",
+                  "A backup job name"
                 ],
-                "answer": "Development and Operations"
-              },
-              {
-                "question": "CI/CD pipelines help:",
-                "options": [
-                  "Manual deployment",
-                  "Automate build and deployment"
-                ],
-                "answer": "Automate build and deployment"
+                "answer": "A distributed trace"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Automating Infrastructure Deployment",
-            "summary": "IaC allows managing and provisioning infrastructure using code, reducing human error and enabling version control.\n\nKey Tools:\n\nTerraform: Multi-cloud provisioning, declarative syntax\n\nAnsible: Automates configuration and deployment\n\nCloudFormation: AWS-specific, template-driven infrastructure\n\nExample Workflow:\n\nDefine VPC, subnets, and security groups in Terraform template\n\nExecute Terraform plan → provisions resources automatically\n\nApply version control to templates → consistent deployments across environments\n\nBenefits:\n\nRepeatable and reliable deployments\n\nQuick rollback in case of failures\n\nVersion control for infrastructure changes",
+            "id": "it_expert_interpret_latency_percentiles",
+            "title": "Interpret latency percentiles",
+            "summary": "A p95 latency of 400 ms means roughly 95% of measured requests complete in 400 ms or less. Averages can hide a slow minority. Compare percentile, request volume, and errors over the same time window to avoid drawing conclusions from sparse data.\n\nWorked example\nAverage latency stays near 180 ms while p99 jumps after a release. A small portion of users experiences a much slower service.",
             "resources": [],
             "quiz": [
               {
-                "question": "IaC allows:",
+                "question": "Which metric highlights the slowest one percent boundary?",
                 "options": [
-                  "Manual provisioning",
-                  "Infrastructure provisioning with code"
+                  "The most common DNS response",
+                  "Total disk size",
+                  "p99 latency",
+                  "Average CPU usage"
                 ],
-                "answer": "Infrastructure provisioning with code"
-              },
-              {
-                "question": "Terraform is used for:",
-                "options": [
-                  "Software development",
-                  "Automating cloud infrastructure"
-                ],
-                "answer": "Automating cloud infrastructure"
+                "answer": "p99 latency"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Managing Servers and Applications Consistently",
-            "summary": "Configuration management ensures all systems are configured consistently and automatically.\n\nKey Tools:\n\nAnsible: Agentless automation using YAML playbooks\n\nPuppet: Declarative system configuration\n\nChef: Infrastructure automation using recipes\n\nExample Scenario:\n\nDeploy 50 Linux servers\n\nAnsible playbook installs required packages, sets firewall rules, configures SSH\n\nServers are consistent and compliant with security standards\n\nBenefits:\n\nReduced configuration drift\n\nFaster provisioning\n\nEasier compliance management",
+            "id": "it_expert_choose_actionable_alerts",
+            "title": "Choose actionable alerts",
+            "summary": "An alert should identify user impact, urgency, and an owner with an action. Alert on sustained symptoms when possible, then use resource signals to investigate. Add meaningful dashboard and runbook references in the alert.\n\nWorked example\nAn alert on sustained booking error rate sends the on-call engineer to the rollout and dependency dashboards.",
             "resources": [],
             "quiz": [
               {
-                "question": "Configuration management tools:",
+                "question": "What makes an on-call alert actionable?",
                 "options": [
-                  "Automate server setup",
-                  "Only monitor network"
+                  "A clear impact, owner, and next check",
+                  "A metric name alone",
+                  "A warning with no affected service",
+                  "A color change with no threshold"
                 ],
-                "answer": "Automate server setup"
-              },
-              {
-                "question": "Ansible uses:",
-                "options": [
-                  "YAML playbooks",
-                  "Python scripts only"
-                ],
-                "answer": "YAML playbooks"
+                "answer": "A clear impact, owner, and next check"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Automating Application Build, Test, and Deployment",
-            "summary": "CI/CD pipelines are automated workflows that build, test, and deploy code continuously.\n\nPipeline Stages:\n\nBuild: Compile code and create artifacts\n\nTest: Run automated tests (unit, integration, security)\n\nDeploy: Deploy to staging/production\n\nMonitor: Continuous feedback and logging\n\nExample Workflow:\n\nDeveloper commits code to Git repository\n\nCI pipeline runs unit tests → generates build artifact\n\nCD pipeline deploys artifact to staging → automated smoke tests\n\nApproved artifact deployed to production\n\nBenefits:\n\nFaster release cycles\n\nReduced manual errors\n\nContinuous feedback for quality improvement",
+            "id": "it_expert_lab_read_a_slow_checkout_trace",
+            "title": "Lab — Read a slow checkout trace",
+            "summary": "Checkout p95 rises from 320 ms to 1.4 s with steady request volume. Trace c42 spends 1.1 s waiting for a database connection, then 45 ms executing the query. CPU is steady. Name your leading hypothesis and one measurement that would check it.",
             "resources": [],
             "quiz": [
               {
-                "question": "CI/CD pipelines automate:",
+                "question": "Where does trace c42 spend most of its time?",
                 "options": [
-                  "Code building and deployment",
-                  "Only networking"
+                  "Executing the SQL query",
+                  "Waiting to acquire a database connection",
+                  "Rendering the client screen",
+                  "Computing a DNS answer"
                 ],
-                "answer": "Code building and deployment"
-              },
-              {
-                "question": "CI stands for:",
-                "options": [
-                  "Continuous Improvement",
-                  "Continuous Integration"
-                ],
-                "answer": "Continuous Integration"
+                "answer": "Waiting to acquire a database connection"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Applying DevOps Principles to Networks",
-            "summary": "Network automation applies DevOps principles to networking, reducing manual CLI configuration.\n\nKey Techniques:\n\nAPIs: Configure devices programmatically\n\nPython scripts: Automate repetitive tasks\n\nSDN controllers: Centralized network control\n\nExample Scenario:\n\nConfigure 100 switches using Python and Netmiko\n\nUse Ansible to push configuration changes to routers\n\nMonitor changes with automated scripts\n\nBenefits:\n\nFaster deployment of network configurations\n\nReduced human errors\n\nCentralized management and monitoring",
+            "id": "it_expert_solution_verify_a_saturated_pool",
+            "title": "Solution — Verify a saturated pool",
+            "summary": "Check pool utilization, waiters, and acquisition time over the incident window. Compare traces from healthy and slow instances. Investigate long-held connections or higher concurrency before increasing pool size because the database may have its own limit. Verify checkout p95 after the fix.",
             "resources": [],
             "quiz": [
               {
-                "question": "Network automation reduces:",
+                "question": "Which measurement tests the leading hypothesis directly?",
                 "options": [
-                  "Errors",
-                  "Hardware costs"
+                  "The number of replicas in a diagram",
+                  "Days since a domain was registered",
+                  "Pool wait time and pending acquisition count over the affected interval",
+                  "The font used in the dashboard"
                 ],
-                "answer": "Errors"
-              },
-              {
-                "question": "Python in networking is used for:",
-                "options": [
-                  "Cable testing",
-                  "Automation and configuration"
-                ],
-                "answer": "Automation and configuration"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Continuous Monitoring of Systems and Networks",
-            "summary": "Monitoring and observability ensure that infrastructure, applications, and networks are performing optimally.\n\nKey Tools:\n\nPrometheus & Grafana: Metrics collection and visualization\n\nELK Stack (Elasticsearch, Logstash, Kibana): Log aggregation and analysis\n\nNagios / Zabbix: Traditional infrastructure monitoring\n\nWorkflow Example:\n\nCollect metrics from servers, network devices, and applications\n\nVisualize in Grafana dashboards\n\nTrigger alerts on anomalies (CPU spikes, packet loss)\n\nAutomatically remediate minor issues with scripts\n\nBenefits:\n\nEarly detection of failures\n\nPerformance optimization\n\nData-driven decision-making",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Observability involves:",
-                "options": [
-                  "Collecting and analyzing system data",
-                  "Only monitoring physical devices"
-                ],
-                "answer": "Collecting and analyzing system data"
-              },
-              {
-                "question": "Grafana is used for:",
-                "options": [
-                  "Visualizing metrics",
-                  "Running CI pipelines"
-                ],
-                "answer": "Visualizing metrics"
+                "answer": "Pool wait time and pending acquisition count over the affected interval"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_7",
-        "title": "Enterprise Security Operations & SOC",
+        "id": "it_expert_m4",
+        "title": "Reliability and recovery",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Introduction to Security Operations",
-            "summary": "Security Operations (SecOps) focuses on monitoring, detecting, and responding to cybersecurity incidents across an organization. It combines people, processes, and technology to protect digital assets.\n\nKey Components:\n\nMonitoring: Continuous surveillance of systems, networks, and applications\n\nDetection: Identifying suspicious activity using alerts, logs, and threat intelligence\n\nResponse: Containing and mitigating security incidents\n\nRecovery: Restoring affected systems to normal operations\n\nExample Scenario:\n\nSIEM alerts detect unusual login attempts on critical server\n\nSOC team investigates and finds a compromised account\n\nAccount is locked, attack mitigated, and incident documented\n\nBenefits:\n\nReduces dwell time of attackers\n\nImproves incident response efficiency\n\nStrengthens overall cybersecurity posture",
+            "id": "it_expert_slis_slos_and_error_budgets",
+            "title": "SLIs, SLOs, and error budgets",
+            "summary": "A service level indicator (SLI) measures user-facing behavior. A service level objective (SLO) sets a target over a window. A 99.9% success objective allows 0.1% unsuccessful requests in that window. The error budget is the allowed bad fraction, and burn rate shows how quickly it is being spent.\n\nRemember\nMeasure the user experience, set a target, track the budget.\n\nTry it\nFor 100,000 eligible requests and a 99.9% success SLO, calculate the allowed failures and define which requests are eligible.",
             "resources": [],
             "quiz": [
               {
-                "question": "Security Operations focus on:",
+                "question": "How many failures fit within a 99.9% success target over 100,000 eligible requests?",
                 "options": [
-                  "Monitoring, detecting, responding",
-                  "Only monitoring"
+                  "10",
+                  "100",
+                  "900",
+                  "1,000"
                 ],
-                "answer": "Monitoring, detecting, responding"
-              },
-              {
-                "question": "SOC stands for:",
-                "options": [
-                  "Security Operations Center",
-                  "Systems Operations Control"
-                ],
-                "answer": "Security Operations Center"
+                "answer": "100"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Understanding SOC Team Structure",
-            "summary": "A Security Operations Center (SOC) is a centralized unit that monitors, detects, and responds to security events.\n\nSOC Roles:\n\nTier 1 Analyst: Monitors alerts, performs initial triage\n\nTier 2 Analyst: Investigates incidents, escalates complex cases\n\nTier 3 Analyst / Threat Hunter: Performs deep analysis, forensic investigation\n\nSOC Manager: Oversees operations, ensures SLA compliance\n\nIncident Response Team: Handles containment and remediation\n\nExample Workflow:\n\nTier 1 analyst receives alert\n\nTier 2 analyst investigates logs and network activity\n\nTier 3 analyst identifies root cause and recommends remediation\n\nSOC manager reports to management\n\nBenefits:\n\nClear division of responsibility\n\nFaster and more effective incident handling\n\nBetter documentation and accountability",
+            "id": "it_expert_recovery_time_and_recovery_point",
+            "title": "Recovery time and recovery point",
+            "summary": "Recovery time objective (RTO) sets a target for how quickly a service recovers. Recovery point objective (RPO) sets the maximum acceptable data-loss window. Replication can reduce data loss, and independent backups help recover from replicated corruption. Measure both targets in a timed restore drill.\n\nRemember\nRTO is time to restore. RPO is how far back data goes.\n\nTry it\nAfter a 14:00 outage, data is restored to 13:50 and service returns at 14:40. Compare the observed loss and recovery time against a 15-minute RPO and 30-minute RTO.",
             "resources": [],
             "quiz": [
               {
-                "question": "Tier 1 SOC analysts mainly:",
+                "question": "Which target did this drill miss?",
                 "options": [
-                  "Investigate deeply",
-                  "Monitor and triage alerts"
+                  "RPO only",
+                  "Both RTO and RPO",
+                  "RTO only",
+                  "Neither RTO nor RPO"
                 ],
-                "answer": "Monitor and triage alerts"
-              },
-              {
-                "question": "SOC Manager ensures:",
-                "options": [
-                  "Security controls",
-                  "Operational oversight"
-                ],
-                "answer": "Operational oversight"
+                "answer": "RTO only"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Proactive Security Measures",
-            "summary": "Threat intelligence and hunting involve identifying potential threats before they impact systems.\n\nThreat Intelligence Sources:\n\nOpen-source intelligence (OSINT)\n\nCommercial threat feeds\n\nInternal security logs\n\nThreat Hunting Techniques:\n\nHypothesis-driven analysis of unusual network traffic\n\nSearching for indicators of compromise (IoCs)\n\nLeveraging SIEM and UEBA tools\n\nExample Scenario:\n\nSOC analyst detects unusual outbound traffic from a workstation\n\nThreat hunting reveals malware attempting data exfiltration\n\nRemediation: isolate system, remove malware, patch vulnerabilities\n\nBenefits:\n\nReduces attack surface proactively\n\nImproves readiness for advanced persistent threats (APTs)\n\nEnhances incident response speed",
+            "id": "it_expert_incident_command_and_postmortems",
+            "title": "Incident command and postmortems",
+            "summary": "Assign an incident lead to coordinate decisions and an owner for each action. Maintain a timeline and give stakeholders updates at agreed intervals. After recovery, write a postmortem covering impact, contributing conditions, detection, and corrective actions. Give each action an owner and a due date.\n\nRemember\nCoordinate during the incident. Improve the system afterward.\n\nTry it\nDraft a status update and one measurable follow-up for a zone failure that caused 25 minutes of intermittent errors.",
             "resources": [],
             "quiz": [
               {
-                "question": "Threat hunting is:",
+                "question": "What makes a postmortem action verifiable?",
                 "options": [
-                  "Reactive only",
-                  "Proactive"
+                  "A vague reminder to be careful",
+                  "A guess about who caused the outage",
+                  "A list of people on call",
+                  "A defined outcome, owner, and due date"
                 ],
-                "answer": "Proactive"
-              },
-              {
-                "question": "IoCs help identify:",
-                "options": [
-                  "Potential security threats",
-                  "Application bugs"
-                ],
-                "answer": "Potential security threats"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Centralized Monitoring and Analysis",
-            "summary": "Security Information and Event Management (SIEM) tools collect, analyze, and correlate logs from multiple sources to detect threats.\n\nKey Functions:\n\nLog aggregation from servers, firewalls, applications\n\nReal-time alerting for suspicious activity\n\nEvent correlation and incident prioritization\n\nExample Workflow:\n\nSIEM collects logs from endpoints and network devices\n\nCorrelates multiple failed login attempts across servers\n\nGenerates high-priority alert for SOC investigation\n\nPopular Tools:\n\nSplunk, ELK Stack, QRadar, ArcSight\n\nBenefits:\n\nCentralized visibility\n\nFaster detection of security events\n\nSupports regulatory compliance",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "SIEM helps:",
-                "options": [
-                  "Collect, correlate, and alert on logs",
-                  "Only store logs"
-                ],
-                "answer": "Collect, correlate, and alert on logs"
-              },
-              {
-                "question": "Log correlation helps:",
-                "options": [
-                  "Reduce false positives",
-                  "Increase alert volume"
-                ],
-                "answer": "Reduce false positives"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Responding Effectively to Security Incidents",
-            "summary": "Incident response (IR) ensures quick and effective handling of security events.\n\nIR Phases (NIST framework):\n\nPreparation: Policies, playbooks, and tools ready\n\nIdentification: Detect and confirm security incident\n\nContainment: Limit impact (short-term and long-term)\n\nEradication: Remove threat and vulnerabilities\n\nRecovery: Restore systems to normal operation\n\nLessons Learned: Document and improve processes\n\nExample Scenario:\n\nMalware infection detected on multiple workstations\n\nContainment: isolate affected machines from network\n\nEradication: remove malware, patch vulnerabilities\n\nRecovery: restore systems from clean backups\n\nLessons learned: update endpoint protection rules\n\nBenefits:\n\nMinimizes business impact\n\nImproves team readiness\n\nReduces future risk",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Containment phase involves:",
-                "options": [
-                  "Restoring systems",
-                  "Limiting impact of incident"
-                ],
-                "answer": "Limiting impact of incident"
-              },
-              {
-                "question": "Lessons learned help:",
-                "options": [
-                  "Prevent recurrence",
-                  "Increase alert spam"
-                ],
-                "answer": "Prevent recurrence"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Detecting Sophisticated Threats",
-            "summary": "Advanced monitoring uses behavior analytics, anomaly detection, and AI-driven tools to identify threats.\n\nTechniques:\n\nUEBA: Detects unusual user/device behavior\n\nThreat intelligence integration: correlates global threat data\n\nAnomaly detection: identifies deviations from normal patterns\n\nExample Scenario:\n\nUser downloads large volumes of sensitive data at 2 AM\n\nUEBA flags behavior as abnormal → SOC investigates\n\nThreat blocked before exfiltration occurs\n\nBenefits:\n\nDetects sophisticated and insider threats\n\nReduces dwell time of attackers\n\nProvides actionable insights for SOC",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "UEBA detects:",
-                "options": [
-                  "Hardware failures",
-                  "Abnormal user/device behavior"
-                ],
-                "answer": "Abnormal user/device behavior"
-              },
-              {
-                "question": "AI in threat analytics helps:",
-                "options": [
-                  "Automate detection",
-                  "Replace SOC entirely"
-                ],
-                "answer": "Automate detection"
+                "answer": "A defined outcome, owner, and due date"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_8",
-        "title": "Network Automation & Advanced Scripting",
+        "id": "it_expert_module_data_service_reliability",
+        "title": "Data service reliability",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Why Network Automation Matters",
-            "summary": "Network automation leverages software, scripts, and APIs to configure, monitor, and manage network devices automatically.\n\nBenefits:\n\nReduces human errors\n\nSpeeds up deployments\n\nEnsures consistent configurations\n\nSupports large-scale networks that are difficult to manage manually\n\nExample Scenario:\n\nCompany manages 500 routers and switches\n\nPython scripts push VLAN configurations to all devices simultaneously\n\nResult: Zero misconfigurations and faster deployment\n\nKey Technologies:\n\nPython scripting\n\nREST APIs\n\nSDN controllers\n\nAnsible and automation frameworks",
+            "id": "it_expert_understand_replication_and_read_lag",
+            "title": "Understand replication and read lag",
+            "summary": "Replication copies changes between data nodes. Asynchronous replicas may trail the primary. Reads from those replicas can return older data even while writes succeed. Measure lag and decide which workflows require a fresh read.\n\nWorked example\nA user saves a booking and immediately opens its details. A lagging replica can briefly show that no booking exists.",
             "resources": [],
             "quiz": [
               {
-                "question": "Network automation reduces:",
+                "question": "Which change best suits a workflow that must see its own recent write?",
                 "options": [
-                  "Errors",
-                  "Hardware costs"
+                  "Assume all replicas update immediately",
+                  "Renew the web certificate",
+                  "Lower the image size",
+                  "Use a read path with the required consistency guarantee"
                 ],
-                "answer": "Errors"
-              },
-              {
-                "question": "Manual CLI is replaced by:",
-                "options": [
-                  "Scripts and automation"
-                ],
-                "answer": "Scripts and automation"
+                "answer": "Use a read path with the required consistency guarantee"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Automating Network Tasks with APIs",
-            "summary": "APIs allow software to communicate with network devices programmatically.\n\nTypes:\n\nREST APIs (most common)\n\nNETCONF/YANG APIs for device configuration\n\nExample Use Cases:\n\nQuery router interface status\n\nPush ACL configurations automatically\n\nIntegrate network monitoring with dashboards\n\nWorkflow Example:\n\nScript sends API request to switch\n\nRetrieves current VLAN configuration\n\nPushes updates based on predefined policy\n\nBenefits:\n\nReduces repetitive CLI tasks\n\nEnables central monitoring and control\n\nSupports multi-vendor networks",
+            "id": "it_expert_plan_promotion_and_write_ownership",
+            "title": "Plan promotion and write ownership",
+            "summary": "Failover promotes a healthy replica when the primary is unavailable. Prevent two nodes from accepting writes independently during a network partition. Check quorum or fencing and verify which node is authoritative before opening writes.\n\nWorked example\nAfter losing contact with its peer, an old primary must be prevented from accepting writes if the peer is promoted.",
             "resources": [],
             "quiz": [
               {
-                "question": "Most common API type in networking:",
+                "question": "Which condition needs verification before reopening writes?",
                 "options": [
-                  "FTP",
-                  "REST"
+                  "The same hostname is printed on every log",
+                  "Both nodes can write separately",
+                  "Only the intended authoritative node can accept writes",
+                  "All dashboards show green"
                 ],
-                "answer": "REST"
-              },
-              {
-                "question": "APIs are used to:",
-                "options": [
-                  "Communicate between software and devices"
-                ],
-                "answer": "Communicate between software and devices"
+                "answer": "Only the intended authoritative node can accept writes"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Scripting Networks with Python",
-            "summary": "Python is widely used in network automation due to its simplicity, readability, and large library ecosystem.\n\nPopular Libraries:\n\nNetmiko: SSH connections to network devices\n\nParamiko: Low-level SSH automation\n\nNAPALM: Multi-vendor network automation\n\nPyATS / Genie: Testing and validation\n\nExample Python Script:\n\nfrom netmiko import ConnectHandler\n\ndevice = {\n\n'device_type': 'cisco_ios',\n\n'host': '10.0.0.1',\n\n'username': 'admin',\n\n'password': 'password',\n\n}\n\nconnection = ConnectHandler(**device)\n\noutput = connection.send_command(\"show ip interface brief\")\n\nprint(output)\n\nconnection.disconnect()\n\nUse Cases:\n\nAutomating VLAN or interface configuration\n\nCollecting device stats for monitoring\n\nIntegrating with monitoring dashboards",
+            "id": "it_expert_restore_to_a_point_in_time",
+            "title": "Restore to a point in time",
+            "summary": "A base backup plus a complete series of transaction logs can recover data to an earlier point. Restore in isolation, select a point before the damaging change, and check integrity and important workflows. Record lost committed writes and recovery time.\n\nWorked example\nA mistaken bulk update happened at 14:07. Restore to an appropriate point just before the change and validate sample records.",
             "resources": [],
             "quiz": [
               {
-                "question": "Netmiko is used for:",
+                "question": "What allows recovery between two full backups?",
                 "options": [
-                  "Gaming",
-                  "Network automation"
+                  "The app image tag alone",
+                  "A larger dashboard",
+                  "A list of database usernames",
+                  "Usable transaction logs covering the interval"
                 ],
-                "answer": "Network automation"
-              },
-              {
-                "question": "Python scripts can:",
-                "options": [
-                  "Configure devices automatically",
-                  "Replace physical routers"
-                ],
-                "answer": "Configure devices automatically"
+                "answer": "Usable transaction logs covering the interval"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Software-Defined Networking for Automation",
-            "summary": "SDN separates the control plane (decision-making) from the data plane (traffic forwarding). A centralized controller manages the network, enabling automation and programmability.\n\nBenefits:\n\nCentralized network management\n\nDynamic policy enforcement\n\nEasier integration with automation tools\n\nExample Scenario:\n\nController automatically reroutes traffic when link congestion is detected\n\nFirewall rules dynamically applied across multiple switches\n\nKey Technologies:\n\nOpenFlow\n\nCisco ACI, VMware NSX\n\nSDN APIs",
+            "id": "it_expert_lab_restore_a_damaged_tenant_table",
+            "title": "Lab — Restore a damaged tenant table",
+            "summary": "A backup completed at 13:00 and transaction logs are available through 14:20. A bad migration began at 14:10 and changed records immediately. The team detects it at 14:20. Choose a restore boundary and checks before reopening writes.",
             "resources": [],
             "quiz": [
               {
-                "question": "SDN separates:",
+                "question": "Which restore target preserves the most recent known-good state?",
                 "options": [
-                  "Hardware",
-                  "Control and data planes"
+                  "After the next weekly backup",
+                  "Just before the 14:10 change",
+                  "The end of the bad migration",
+                  "14:20 regardless of contents"
                 ],
-                "answer": "Control and data planes"
-              },
-              {
-                "question": "SDN allows:",
-                "options": [
-                  "Manual CLI",
-                  "Centralized automated control"
-                ],
-                "answer": "Centralized automated control"
+                "answer": "Just before the 14:10 change"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Scaling Network Automation",
-            "summary": "Automation is essential in large, multi-vendor enterprise networks.\n\nUse Cases:\n\nBulk VLAN or interface configuration\n\nAutomated backup of device configurations\n\nDeploying new sites with standardized templates\n\nIntegrating monitoring, alerting, and remediation\n\nWorkflow Example:\n\nDefine network template in Ansible\n\nApply template across all switches and routers\n\nAutomatically verify configuration compliance\n\nTrigger alerts if any deviation occurs\n\nBenefits:\n\nTime savings\n\nReduced errors\n\nConsistent configuration across enterprise networks",
+            "id": "it_expert_solution_validate_data_before_switching_writes",
+            "title": "Solution — Validate data before switching writes",
+            "summary": "Restore the backup into isolation and replay valid logs only up to the pre-change point. Compare record counts and representative tenant records. Identify valid writes made afterward for separate reconciliation. Authorize one write path, record evidence of lost or replayed changes, and test a business transaction.",
             "resources": [],
             "quiz": [
               {
-                "question": "Advanced network automation improves:",
+                "question": "Which check verifies the recovered records are usable?",
                 "options": [
-                  "Deployment speed",
-                  "Manual work"
+                  "Representative tenant records and a normal transaction validate",
+                  "A new hostname appears",
+                  "The restore file has today's date",
+                  "A database process is running"
                 ],
-                "answer": "Deployment speed"
-              },
-              {
-                "question": "Ansible is used for:",
-                "options": [
-                  "Storage",
-                  "Automating device configuration"
-                ],
-                "answer": "Automating device configuration"
+                "answer": "Representative tenant records and a normal transaction validate"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_9",
-        "title": "Advanced Threat Hunting & Cyber Defense",
+        "id": "it_expert_module_fleet_operations_and_cloud_cost",
+        "title": "Fleet operations and cloud cost",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Proactive Threat Detection",
-            "summary": "Threat hunting is the proactive search for threats or attackers in the network before they cause damage. Unlike reactive security, hunting identifies stealthy threats, such as advanced persistent threats (APTs).\n\nKey Principles:\n\nHypothesis-driven: Analysts form hypotheses based on known attack patterns\n\nData-driven: Logs, endpoints, network traffic, and alerts are analyzed\n\nContinuous: Hunting is not a one-time task; it’s ongoing\n\nExample Scenario:\n\nAnalyst suspects unusual lateral movement\n\nQueries endpoint logs and network flows\n\nDiscovers malware beaconing to an external C2 server\n\nBenefits:\n\nReduces dwell time of attackers\n\nPrevents large-scale incidents\n\nImproves SOC readiness",
+            "id": "it_expert_define_a_fleet_rollout_contract",
+            "title": "Define a fleet rollout contract",
+            "summary": "A fleet rollout needs inventory, desired version, prerequisites, batch sizes, and a clear stop condition. Record which hosts were skipped and why. Verify representative user workflows before promoting each batch.\n\nWorked example\nA batch pauses automatically when healthy target count falls below the rollout threshold.",
             "resources": [],
             "quiz": [
               {
-                "question": "Threat hunting is:",
+                "question": "Which condition is most useful as a rollout stop trigger?",
                 "options": [
-                  "Proactive",
-                  "Reactive only"
+                  "A shortened deployment ticket",
+                  "An unrelated workstation restart",
+                  "A measured breach of the agreed healthy-target threshold",
+                  "A matching device color"
                 ],
-                "answer": "Proactive"
-              },
-              {
-                "question": "APT stands for:",
-                "options": [
-                  "Advanced Persistent Threat",
-                  "Automatic Protection Tool"
-                ],
-                "answer": "Advanced Persistent Threat"
+                "answer": "A measured breach of the agreed healthy-target threshold"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Using Intelligence to Hunt Threats",
-            "summary": "Threat intelligence helps prioritize threats and guide hunting activities.\n\nSources:\n\nOpen-source intelligence (OSINT)\n\nCommercial threat feeds\n\nInternal logs and past incidents\n\nExample Use Case:\n\nThreat feed reports new malware targeting financial systems\n\nAnalysts search for indicators of compromise (IoCs) in internal logs\n\nImmediate mitigation is applied to affected endpoints\n\nBenefits:\n\nSpeeds up detection\n\nReduces false positives\n\nProvides context for investigation",
+            "id": "it_expert_measure_capacity_and_unit_cost",
+            "title": "Measure capacity and unit cost",
+            "summary": "Total spend can rise while cost per transaction falls if the service handles more demand efficiently. Normalize cost by requests or another business unit. Review idle resources, peak headroom, and dependency costs before resizing.\n\nWorked example\nA service spends $600 to handle 300,000 requests. Its cost is $2 per thousand requests.",
             "resources": [],
             "quiz": [
               {
-                "question": "Threat intelligence helps:",
+                "question": "Which data supports a pricing and capacity comparison?",
                 "options": [
-                  "Guide threat hunting",
-                  "Only generate alerts"
+                  "An isolated account balance",
+                  "The on-call schedule",
+                  "Resource spend, workload volume, and performance over matching windows",
+                  "The length of the resource name"
                 ],
-                "answer": "Guide threat hunting"
-              },
-              {
-                "question": "IoCs can include:",
-                "options": [
-                  "IP addresses, domains, file hashes"
-                ],
-                "answer": "IP addresses, domains, file hashes"
+                "answer": "Resource spend, workload volume, and performance over matching windows"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Monitoring Endpoints for Advanced Threats",
-            "summary": "EDR tools provide real-time visibility and response capabilities for endpoints.\n\nKey Functions:\n\nMonitor processes and system activity\n\nDetect anomalies and suspicious behavior\n\nRespond by isolating or remediating threats\n\nExample Scenario:\n\nMalware attempts to escalate privileges on a workstation\n\nEDR detects unusual process creation and blocks it\n\nAlerts SOC for further investigation\n\nBenefits:\n\nRapid containment of threats\n\nDetailed forensic data for analysis\n\nIntegration with SIEM and SOC workflows",
+            "id": "it_expert_plan_safe_scaling_limits",
+            "title": "Plan safe scaling limits",
+            "summary": "Automatic scaling reacts to demand or saturation. It needs sensible bounds and startup time. Scaling the app tier can exhaust database connections, storage throughput, or quotas. Test the full system under a representative load shape.\n\nWorked example\nDoubling replicas doubles potential database connections unless each replica's pool is limited.",
             "resources": [],
             "quiz": [
               {
-                "question": "EDR provides:",
+                "question": "What should you check before doubling app replicas?",
                 "options": [
-                  "Endpoint visibility and response",
-                  "Only firewall rules"
+                  "The logo resolution",
+                  "The resulting connection demand against database capacity",
+                  "The number of desktop icons",
+                  "The route description length"
                 ],
-                "answer": "Endpoint visibility and response"
-              },
-              {
-                "question": "EDR helps detect:",
-                "options": [
-                  "Unusual behavior and malware"
-                ],
-                "answer": "Unusual behavior and malware"
+                "answer": "The resulting connection demand against database capacity"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Detecting Threats in Network Traffic",
-            "summary": "Network analytics helps identify malicious activity and anomalies in traffic patterns.\n\nTechniques:\n\nFlow analysis (NetFlow, sFlow)\n\nDeep packet inspection\n\nBehavioral modeling of normal traffic\n\nExample Scenario:\n\nSudden large data transfer from internal server to unknown IP\n\nNetwork analytics flags it as abnormal\n\nSOC isolates the traffic and investigates\n\nBenefits:\n\nEarly detection of exfiltration\n\nReduces impact of insider threats\n\nComplements endpoint and SIEM monitoring",
+            "id": "it_expert_lab_choose_capacity_and_spend_limits",
+            "title": "Lab — Choose capacity and spend limits",
+            "summary": "Eight replicas can each handle 120 requests per second within the latency target. One zone holds four replicas. Peak demand is 600 requests per second. Each replica opens up to 15 database connections and the database allows 180. Calculate capacity after zone loss and assess six replicas per zone.",
             "resources": [],
             "quiz": [
               {
-                "question": "Network analytics can detect:",
+                "question": "How much capacity remains with four surviving replicas?",
                 "options": [
-                  "Insider threats and exfiltration",
-                  "Only phishing emails"
+                  "480 requests per second",
+                  "960 requests per second",
+                  "720 requests per second",
+                  "600 requests per second"
                 ],
-                "answer": "Insider threats and exfiltration"
-              },
-              {
-                "question": "NetFlow is used for:",
-                "options": [
-                  "Endpoint monitoring",
-                  "Network traffic analysis"
-                ],
-                "answer": "Network traffic analysis"
+                "answer": "480 requests per second"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Simulating and Defending Against Attacks",
-            "summary": "Red Team: Simulates attackers to test defenses\n\nBlue Team: Defends and monitors systems\n\nPurple Team: Coordinates red and blue teams for continuous improvement\n\nExample Exercise:\n\nRed team performs simulated phishing attack\n\nBlue team detects and mitigates the attack\n\nLessons learned are documented to improve defenses\n\nBenefits:\n\nIdentifies weaknesses before attackers do\n\nImproves incident response\n\nEnhances security maturity",
+            "id": "it_expert_solution_validate_the_engineering_trade_off",
+            "title": "Solution — Validate the engineering trade-off",
+            "summary": "Four replicas handle 480 requests per second, so the current design misses peak by 120. Six survivors handle 720. Twelve total replicas can open up to 180 connections, leaving no room for admin work or spikes. Review pool caps or database headroom, then load-test a zonal failure and measure unit cost.",
             "resources": [],
             "quiz": [
               {
-                "question": "Red Team simulates:",
+                "question": "What risk remains with twelve replicas at their current pool limit?",
                 "options": [
-                  "Attacks",
-                  "Defense only"
+                  "They cannot use load balancing",
+                  "They can never reach peak capacity",
+                  "They can exhaust the database connection allowance",
+                  "They always use half the current database capacity"
                 ],
-                "answer": "Attacks"
-              },
-              {
-                "question": "Purple Team:",
-                "options": [
-                  "Coordinates red and blue teams",
-                  "Monitors logs only"
-                ],
-                "answer": "Coordinates red and blue teams"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Effective Response to Detected Threats",
-            "summary": "Once threats are detected, mitigation and response are critical.\n\nTechniques:\n\nIsolate compromised systems\n\nApply patches and configuration fixes\n\nRevoke compromised credentials\n\nMonitor for recurrence\n\nExample Scenario:\n\nAnalyst identifies ransomware infection on workstation\n\nSystem is isolated, backups restored, threat eradicated\n\nSOC updates playbooks for faster future response\n\nBenefits:\n\nMinimizes operational impact\n\nPrevents propagation of threats\n\nStrengthens long-term security posture",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Immediate mitigation of threats includes:",
-                "options": [
-                  "Isolating affected systems",
-                  "Running backups only"
-                ],
-                "answer": "Isolating affected systems"
-              },
-              {
-                "question": "Updating playbooks improves:",
-                "options": [
-                  "Future response efficiency"
-                ],
-                "answer": "Future response efficiency"
+                "answer": "They can exhaust the database connection allowance"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_10",
-        "title": "Comprehensive CCIE-Level Troubleshooting & Lab Practices",
+        "id": "it_expert_m5",
+        "title": "Enterprise operations",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Structured Troubleshooting at Expert Level",
-            "summary": "At the CCIE level, troubleshooting requires a methodical approach, combining deep protocol knowledge, logical thinking, and hands-on lab skills.\n\nCore Steps:\n\nIdentify: Gather symptoms and affected systems\n\nHypothesize: Predict potential root causes\n\nTest: Use CLI commands, network tools, and simulations\n\nResolve: Implement fixes and verify outcomes\n\nDocument: Log steps for audit and repeatability\n\nExample Workflow:\n\nUsers report intermittent connectivity\n\nHypothesis: OSPF route flapping\n\nCLI check shows interface errors → correct interface configuration\n\nVerification: Ping tests and routing table stability\n\nBenefits:\n\nReduces troubleshooting time\n\nMinimizes configuration errors\n\nProvides repeatable procedures for complex networks",
+            "id": "it_expert_defensive_logging_and_triage",
+            "title": "Defensive logging and triage",
+            "summary": "Collect relevant sign-in events, service health data, and administrative changes in a protected log store. Use consistent timestamps and request IDs where possible. Triage alerts by confirming the event and checking surrounding activity. Follow the response plan for containment, and preserve the evidence that supports decisions.\n\nRemember\nConfirm the signal, scope impact, preserve evidence.\n\nTry it\nAn alert reports a privileged role change outside a maintenance window. List evidence that would distinguish an approved emergency change from an unexplained change.",
             "resources": [],
             "quiz": [
               {
-                "question": "First step in troubleshooting is:",
+                "question": "What should you correlate with the privileged role change?",
                 "options": [
-                  "Guessing the solution",
-                  "Identifying symptoms"
+                  "The audit event, approval record, and surrounding sign-ins",
+                  "Unrelated open browser tabs",
+                  "A printer inventory and DNS TTL",
+                  "A list of public holidays alone"
                 ],
-                "answer": "Identifying symptoms"
-              },
-              {
-                "question": "Documentation helps:",
-                "options": [
-                  "Repeatable troubleshooting",
-                  "Only hardware replacement"
-                ],
-                "answer": "Repeatable troubleshooting"
+                "answer": "The audit event, approval record, and surrounding sign-ins"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "CCIE-Level Routing and Switching",
-            "summary": "Expert-level troubleshooting requires protocol analysis and advanced tools.\n\nKey Areas:\n\nOSPF, EIGRP, BGP: Neighbor relationships, route propagation\n\nVLAN & STP: Loop detection, trunk verification\n\nLayer 2/3 Connectivity: Ping, traceroute, and packet capture\n\nCLI Commands:\n\nshow ip route, show running-config, show spanning-tree\n\nDebug commands (used carefully in production)\n\nExample Scenario:\n\nBGP neighbor not establishing\n\nCheck authentication, AS numbers, route policies\n\nIssue resolved by correcting MD5 password\n\nBenefits:\n\nQuick isolation of routing or switching issues\n\nAccurate resolution of multi-vendor network problems\n\nEssential for CCIE practical labs and real-world networks",
+            "id": "it_expert_capacity_and_fault_isolation",
+            "title": "Capacity and fault isolation",
+            "summary": "A service can saturate CPU, memory, I/O, a connection pool, or a dependency. Look for demand, resource saturation, and tail latency in the same interval. Compare healthy and unhealthy instances. In a controlled test, vary one factor at a time and watch for downstream bottlenecks.\n\nRemember\nFind what fills up when users slow down.\n\nTry it\nGiven stable CPU, rising queue depth, and a full database pool, propose measurements to distinguish slow queries from too many concurrent requests.",
             "resources": [],
             "quiz": [
               {
-                "question": "BGP neighbor issues often relate to:",
+                "question": "Which observation points first at database connection contention?",
                 "options": [
-                  "Authentication or AS mismatch",
-                  "VLAN assignment"
+                  "Steady request latency",
+                  "Connection pool full with rising wait times",
+                  "A rotated app log",
+                  "A healthy idle worker"
                 ],
-                "answer": "Authentication or AS mismatch"
-              },
-              {
-                "question": "STP troubleshooting focuses on:",
-                "options": [
-                  "Loops and blocked ports",
-                  "Firewall rules"
-                ],
-                "answer": "Loops and blocked ports"
+                "answer": "Connection pool full with rising wait times"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Wide Area Network Issue Resolution",
-            "summary": "WANs and MPLS networks require advanced techniques for performance and connectivity issues.\n\nKey Areas:\n\nMPLS LDP, VRF, and route leaking\n\nQoS policies and traffic shaping\n\nLatency, jitter, and packet loss analysis\n\nExample Workflow:\n\nCustomer reports slow VPN traffic\n\nCheck MPLS LSPs, QoS configuration, and congestion points\n\nAdjust QoS or re-route traffic for optimal performance\n\nBenefits:\n\nEnsures SLA compliance\n\nMaintains high-quality connectivity\n\nSupports enterprise-scale WAN troubleshooting",
+            "id": "it_expert_expert_capstone_operate_through_a_zone_outage",
+            "title": "Expert capstone: Operate through a zone outage",
+            "summary": "Design a two-zone booking service with an HTTPS entry point, app replicas, and a database. Set a success SLO and write RTO and RPO targets. In a tabletop drill, remove one zone, then simulate a failed canary. Decide what you will measure, when to fail over or roll back, and how to validate bookings and access after recovery.\n\nRemember\nA recovery claim needs measured evidence.\n\nTry it\nDeliver a diagram, access matrix, SLO and recovery targets, rollback triggers, timed drill results, and one postmortem action. Explain each trade-off.",
             "resources": [],
             "quiz": [
               {
-                "question": "MPLS troubleshooting often checks:",
+                "question": "Which drill result confirms that your RPO was met?",
                 "options": [
-                  "LSPs and VRFs",
-                  "HTTP headers"
+                  "The app process restarted",
+                  "All logs were hidden",
+                  "Measured data loss stayed within the specified window",
+                  "A standby had a different hostname"
                 ],
-                "answer": "LSPs and VRFs"
-              },
-              {
-                "question": "QoS ensures:",
-                "options": [
-                  "Priority traffic delivery",
-                  "VLAN assignment"
-                ],
-                "answer": "Priority traffic delivery"
+                "answer": "Measured data loss stayed within the specified window"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Security Incident Diagnosis",
-            "summary": "Expert troubleshooting includes identifying security-related network issues.\n\nKey Areas:\n\nFirewall ACLs, NAT, and VPN issues\n\nIntrusion detection alerts and logs\n\nAuthentication and access failures\n\nExample Scenario:\n\nUsers cannot access a corporate application\n\nCheck firewall ACLs and VPN logs\n\nMisconfigured ACL blocking traffic → corrected\n\nBenefits:\n\nMaintains secure and functional networks\n\nReduces downtime caused by misconfigurations\n\nEnhances incident response skills",
+            "id": "it_expert_expert_capstone_grade_the_booking_recovery",
+            "title": "Expert capstone — Grade the booking recovery",
+            "summary": "Score one point each for independent failure domains and measured surviving capacity, scoped access, a user-facing SLO with an error budget, a timed restore with data-loss evidence, and a tested rollout stop and rollback plan. Target 5/5. Explain one design trade-off and one postmortem action with an owner and due date.",
             "resources": [],
             "quiz": [
               {
-                "question": "Firewall ACL misconfiguration can cause:",
+                "question": "Which evidence earns the recovery point?",
                 "options": [
-                  "Access denial",
-                  "Faster routing"
+                  "A restarted service that has not passed a user transaction",
+                  "Measured recovery time and measured data loss against their targets",
+                  "A recent backup verified without timing the restore",
+                  "An accurate restore whose duration and data loss were not measured"
                 ],
-                "answer": "Access denial"
-              },
-              {
-                "question": "VPN troubleshooting often checks:",
-                "options": [
-                  "Policies, certificates, and tunnels"
-                ],
-                "answer": "Policies, certificates, and tunnels"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Hands-On Expert Lab Practices",
-            "summary": "CCIE-level labs are simulated or real networks where learners practice troubleshooting in a controlled environment.\n\nKey Techniques:\n\nUse GNS3, EVE-NG, or physical lab racks\n\nSimulate multi-vendor networks\n\nApply scenarios with VLANs, BGP, MPLS, QoS, NAT, and security policies\n\nTime-bound exercises for efficiency\n\nExample Lab Scenario:\n\nConfigure MPLS VPN across three sites\n\nIntroduce a routing loop or misconfigured VLAN\n\nDiagnose and resolve issues within lab timer\n\nBenefits:\n\nBuilds confidence for real-world networks\n\nReinforces troubleshooting methodology\n\nEssential for CCIE exam preparation",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "CCIE labs focus on:",
-                "options": [
-                  "Simulated and real network scenarios",
-                  "Only theory"
-                ],
-                "answer": "Simulated and real network scenarios"
-              },
-              {
-                "question": "Lab practice helps:",
-                "options": [
-                  "Improve hands-on troubleshooting skills",
-                  "Memorize command references only"
-                ],
-                "answer": "Improve hands-on troubleshooting skills"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "End-to-End Problem Solving",
-            "summary": "Combining all skills learned:\n\nWorkflow:\n\nGather data from users and monitoring tools\n\nAnalyze routing, switching, security, and WAN logs\n\nApply troubleshooting methodology\n\nImplement fixes and validate resolution\n\nDocument findings for knowledge base\n\nExample Scenario:\n\nIntermittent connectivity in data center\n\nAnalyze switch STP logs, VLAN assignment, router routes, firewall logs\n\nIdentify misconfigured VLAN → correct and verify connectivity\n\nBenefits:\n\nHolistic approach to complex networks\n\nReduces time to resolution\n\nSupports enterprise and CCIE lab environments",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Final step in troubleshooting is:",
-                "options": [
-                  "Guessing",
-                  "Documenting findings"
-                ],
-                "answer": "Documenting findings"
-              },
-              {
-                "question": "A holistic approach helps:",
-                "options": [
-                  "Solve complex multi-layer issues"
-                ],
-                "answer": "Solve complex multi-layer issues"
+                "answer": "Measured recovery time and measured data loss against their targets"
               }
             ]
           }
         ]
       },
       {
-        "id": "it_expert_final_module",
+        "id": "it_expert_review_module",
         "title": "Course Final Quiz",
         "lessons": [
           {
-            "id": "it_expert_final_lesson",
-            "title": "IT Expert Course — Advanced Final Quiz",
-            "summary": "Final Course Quiz. Please complete the following questions to finish the course.",
+            "id": "it_expert_review",
+            "title": "Expert Review",
+            "summary": "Use the booking-service capstone to explain your choices about redundancy, access, rollout safety, and recovery before checking your answers.",
             "resources": [],
             "quiz": [
               {
-                "question": "What is the primary benefit of cloud computing?",
+                "question": "What makes two replicas resilient to losing one zone?",
                 "options": [
-                  "Fixed infrastructure costs",
-                  "On-demand scalable resources",
-                  "Dedicated hardware only",
-                  "Manual server maintenance"
+                  "Placement on the same powered rack",
+                  "Naming them with different suffixes",
+                  "Restarting both during failover",
+                  "Placement in separate zones with adequate remaining capacity"
                 ],
-                "answer": "On-demand scalable resources"
+                "answer": "Placement in separate zones with adequate remaining capacity"
               },
               {
-                "question": "IaaS provides:",
+                "question": "What limits a deployment service's access most directly?",
                 "options": [
-                  "Virtualized computing resources",
-                  "Full application software",
-                  "User authentication only",
-                  "Network cabling"
+                  "A scoped workload identity with short-lived credentials",
+                  "A shared permanent administrator password",
+                  "Office Wi-Fi membership",
+                  "A wider IP address range"
                 ],
-                "answer": "Virtualized computing resources"
+                "answer": "A scoped workload identity with short-lived credentials"
               },
               {
-                "question": "PaaS is mainly used for:",
+                "question": "How do you decide whether to expand a canary?",
                 "options": [
-                  "Managing physical servers",
-                  "Deploying applications without managing underlying hardware",
-                  "Database backup only",
-                  "Network automation"
+                  "Rely on the first successful request",
+                  "Compare its signals to the stable version and predefined thresholds",
+                  "Ignore tail latency",
+                  "Roll it out to all users before checking"
                 ],
-                "answer": "Deploying applications without managing underlying hardware"
+                "answer": "Compare its signals to the stable version and predefined thresholds"
               },
               {
-                "question": "Virtualization allows:",
+                "question": "Which measurement verifies RTO in a restore drill?",
                 "options": [
-                  "Running multiple OS instances on a single physical server",
-                  "Dedicated hardware only",
-                  "Faster physical cabling",
-                  "Manual system management"
+                  "Oldest backup's file name",
+                  "Number of healthy monitors",
+                  "Elapsed time from outage to verified service recovery",
+                  "Elapsed time between the last two login attempts"
                 ],
-                "answer": "Running multiple OS instances on a single physical server"
+                "answer": "Elapsed time from outage to verified service recovery"
               },
               {
-                "question": "Hypervisors are:",
+                "question": "What belongs in a postmortem action?",
                 "options": [
-                  "Software that manages virtual machines",
-                  "Network switches",
-                  "Cloud service providers",
-                  "Firewall devices"
+                  "A speculation with no supporting evidence",
+                  "A generic reminder with no owner",
+                  "An instruction to discard the timeline",
+                  "A measurable outcome, an owner, and a due date"
                 ],
-                "answer": "Software that manages virtual machines"
+                "answer": "A measurable outcome, an owner, and a due date"
               },
               {
-                "question": "Benefits of virtualization include:",
+                "question": "Which check detects a shared failure across primary and backup links?",
                 "options": [
-                  "Increased hardware cost",
-                  "Better resource utilization",
-                  "Only security enhancement",
-                  "Fixed bandwidth allocation"
+                  "Trace physical and provider dependencies for each path",
+                  "Count ports on the app server",
+                  "Record the site's DNS TTL",
+                  "Compare the link labels"
                 ],
-                "answer": "Better resource utilization"
+                "answer": "Trace physical and provider dependencies for each path"
               },
               {
-                "question": "MFA stands for:",
+                "question": "A deployment replaces containers and loses newly uploaded files. Which design change addresses the cause?",
                 "options": [
-                  "Multi-Factor Authentication",
-                  "Main Firewall Access",
-                  "Managed File Access",
-                  "Multi-Form Access"
+                  "Rename the image tag",
+                  "Reduce DNS TTL alone",
+                  "Increase the probe interval alone",
+                  "Store durable uploads outside the disposable container layer"
                 ],
-                "answer": "Multi-Factor Authentication"
+                "answer": "Store durable uploads outside the disposable container layer"
               },
               {
-                "question": "Least privilege access ensures:",
+                "question": "Which signal directly reflects the slowest portion of a service's response times?",
                 "options": [
-                  "Users have full system access",
-                  "Users have only necessary permissions",
-                  "Administrators lose rights",
-                  "Automatic user creation"
+                  "Total user records",
+                  "Tail latency percentile",
+                  "Number of labels on a log event",
+                  "Server uptime since boot"
                 ],
-                "answer": "Users have only necessary permissions"
+                "answer": "Tail latency percentile"
               },
               {
-                "question": "SSO allows:",
+                "question": "What directly guards against conflicting writes during failover?",
                 "options": [
-                  "Single login for multiple systems",
-                  "Multiple logins per system",
-                  "Password-free access without verification",
-                  "Only cloud authentication"
+                  "Route reads to the lowest-latency node",
+                  "Wait for DNS cache expiry while both nodes accept writes",
+                  "Increase backup retention on both nodes",
+                  "Verify single write ownership through quorum or fencing"
                 ],
-                "answer": "Single login for multiple systems"
+                "answer": "Verify single write ownership through quorum or fencing"
               },
               {
-                "question": "Zero Trust assumes:",
+                "question": "Monthly spend increases from $400 to $600 as traffic doubles from 100,000 to 200,000 requests. What happened to cost per thousand?",
                 "options": [
-                  "All internal users are trusted",
-                  "No user or device is trusted by default",
-                  "Only external users are verified",
-                  "Only devices on VLANs are trusted"
+                  "It doubled to $8",
+                  "It rose from $3 to $4",
+                  "It fell from $4 to $3",
+                  "It stayed at $4"
                 ],
-                "answer": "No user or device is trusted by default"
-              },
-              {
-                "question": "Microsegmentation helps:",
-                "options": [
-                  "Speed network traffic",
-                  "Limit lateral movement of attackers",
-                  "Reduce bandwidth usage",
-                  "Centralize authentication"
-                ],
-                "answer": "Limit lateral movement of attackers"
-              },
-              {
-                "question": "Continuous verification involves:",
-                "options": [
-                  "Checking users/devices only at login",
-                  "Verifying users/devices continuously",
-                  "Checking devices monthly",
-                  "Authentication once per VLAN"
-                ],
-                "answer": "Verifying users/devices continuously"
-              },
-              {
-                "question": "DevOps combines:",
-                "options": [
-                  "Development and Security",
-                  "Development and Operations",
-                  "Operations and Network Cabling",
-                  "Development and Networking"
-                ],
-                "answer": "Development and Operations"
-              },
-              {
-                "question": "IaC allows:",
-                "options": [
-                  "Manual server setup",
-                  "Provisioning infrastructure with code",
-                  "Only patch management",
-                  "Endpoint configuration manually"
-                ],
-                "answer": "Provisioning infrastructure with code"
-              },
-              {
-                "question": "CI/CD pipelines help:",
-                "options": [
-                  "Automate building, testing, and deployment",
-                  "Only monitor networks",
-                  "Only configure switches",
-                  "Manage VLANs"
-                ],
-                "answer": "Automate building, testing, and deployment"
-              },
-              {
-                "question": "SOC stands for:",
-                "options": [
-                  "Security Operations Center",
-                  "System Operations Control",
-                  "Security Orchestration Console",
-                  "Service Operations Committee"
-                ],
-                "answer": "Security Operations Center"
-              },
-              {
-                "question": "Tier 1 SOC analysts mainly:",
-                "options": [
-                  "Investigate deeply",
-                  "Monitor alerts and perform triage",
-                  "Develop malware",
-                  "Manage firewall policies only"
-                ],
-                "answer": "Monitor alerts and perform triage"
-              },
-              {
-                "question": "Threat hunting is:",
-                "options": [
-                  "Reactive",
-                  "Proactive",
-                  "Only for malware",
-                  "Logging events passively"
-                ],
-                "answer": "Proactive"
-              },
-              {
-                "question": "Python in networking is used for:",
-                "options": [
-                  "Cabling",
-                  "Automation and configuration",
-                  "Only monitoring",
-                  "Firewall rule deployment"
-                ],
-                "answer": "Automation and configuration"
-              },
-              {
-                "question": "Netmiko library allows:",
-                "options": [
-                  "Internet browsing",
-                  "SSH connections to devices",
-                  "Physical cable testing",
-                  "Cloud resource deployment"
-                ],
-                "answer": "SSH connections to devices"
-              },
-              {
-                "question": "SDN separates:",
-                "options": [
-                  "Hardware only",
-                  "Control and data planes",
-                  "VLANs from routing",
-                  "Switch ports"
-                ],
-                "answer": "Control and data planes"
-              },
-              {
-                "question": "Threat hunting is:",
-                "options": [
-                  "Proactive detection",
-                  "Passive logging",
-                  "Only alerts",
-                  "Antivirus scanning"
-                ],
-                "answer": "Proactive detection"
-              },
-              {
-                "question": "EDR helps detect:",
-                "options": [
-                  "Unusual endpoint behavior",
-                  "Network speed issues",
-                  "Only phishing emails",
-                  "Firewall misconfigurations"
-                ],
-                "answer": "Unusual endpoint behavior"
-              },
-              {
-                "question": "Purple team:",
-                "options": [
-                  "Only monitors alerts",
-                  "Coordinates red and blue teams",
-                  "Simulates attacks only",
-                  "Writes SIEM rules exclusively"
-                ],
-                "answer": "Coordinates red and blue teams"
-              },
-              {
-                "question": "Network automation reduces:",
-                "options": [
-                  "Errors",
-                  "Hardware costs",
-                  "Bandwidth",
-                  "Security risks"
-                ],
-                "answer": "Errors"
-              },
-              {
-                "question": "APIs in networking are used for:",
-                "options": [
-                  "CLI replacement and device communication",
-                  "Physical cabling",
-                  "Firmware updates only",
-                  "Switch installation"
-                ],
-                "answer": "CLI replacement and device communication"
-              },
-              {
-                "question": "SDN allows:",
-                "options": [
-                  "Only manual CLI configuration",
-                  "Centralized network automation",
-                  "Layer 1 troubleshooting",
-                  "VLAN tagging only"
-                ],
-                "answer": "Centralized network automation"
-              },
-              {
-                "question": "First step in expert troubleshooting is:",
-                "options": [
-                  "Guessing solution",
-                  "Identifying symptoms",
-                  "Rebooting devices",
-                  "Checking documentation later"
-                ],
-                "answer": "Identifying symptoms"
-              },
-              {
-                "question": "BGP neighbor issues often relate to:",
-                "options": [
-                  "VLANs",
-                  "Authentication or AS mismatch",
-                  "Physical cabling",
-                  "IP subnet mask only"
-                ],
-                "answer": "Authentication or AS mismatch"
-              },
-              {
-                "question": "CCIE lab practice improves:",
-                "options": [
-                  "Memorization only",
-                  "Hands-on troubleshooting skills",
-                  "Only theoretical knowledge",
-                  "Network design diagrams only"
-                ],
-                "answer": "Hands-on troubleshooting skills"
-              },
-              {
-                "question": "Final step in troubleshooting workflow:",
-                "options": [
-                  "Reset devices",
-                  "Documenting findings",
-                  "Ignore alerts",
-                  "Reconfigure unrelated devices"
-                ],
-                "answer": "Documenting findings"
-              },
-              {
-                "question": "Holistic troubleshooting approach helps:",
-                "options": [
-                  "Solve multi-layer complex network issues",
-                  "Only hardware problems",
-                  "Reduce software updates",
-                  "Focus on endpoint monitoring only"
-                ],
-                "answer": "Solve multi-layer complex network issues"
+                "answer": "It fell from $4 to $3"
               }
             ]
           }

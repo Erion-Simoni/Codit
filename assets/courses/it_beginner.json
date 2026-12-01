@@ -2,1122 +2,943 @@
   {
     "id": "it_beginner",
     "title": "IT Beginner",
-    "path": "IT",
+    "path": "IT Beginner",
     "level": "Beginner",
+    "description": "Start with devices, files, accounts, and the command line. Practice network and help-desk diagnosis, then verify a documented fix.",
     "modules": [
       {
-        "id": "module_1",
-        "title": "Introduction to IT & Networking",
+        "id": "it_beginner_m1",
+        "title": "Computers and files",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "What is Information Technology?",
-            "summary": "Information Technology (IT) refers to the use of computers, networks, and software to store, process, and share data.\n\nIT is used in almost every part of modern life including communication, business, education, and entertainment.\n\nExamples of IT:\n\nSending messages using apps\n\nBrowsing websites\n\nOnline banking\n\nCloud storage\n\nKey Terms:\n\nData: Information such as text, images, or videos\n\nHardware: Physical devices like computers and routers\n\nSoftware: Programs and applications",
+            "id": "it_beginner_what_an_it_system_does",
+            "title": "What an IT system does",
+            "summary": "An IT system takes input, processes it, stores information, and produces output. When you photograph a receipt, the camera captures input, the phone processes the image, and storage keeps the file. The display is output. Identifying the stage that failed makes a vague symptom easier to investigate.\n\nRemember\nInput → process → store → output.\n\nTry it\nClassify the keyboard, CPU, disk, and screen into those four roles.",
             "resources": [],
             "quiz": [
               {
-                "question": "What does IT stand for?",
+                "question": "Which part produces visible output?",
                 "options": [
-                  "Internet Tools",
-                  "Information Technology",
-                  "Integrated Technology"
+                  "Display",
+                  "Keyboard",
+                  "Disk",
+                  "CPU"
                 ],
-                "answer": "Information Technology"
-              },
-              {
-                "question": "Which of these is hardware?",
-                "options": [
-                  "Windows OS",
-                  "Router",
-                  "Chrome Browser"
-                ],
-                "answer": "Router"
+                "answer": "Display"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Understanding Networks",
-            "summary": "A network is a group of devices connected together to share information and resources.\n\nDevices in a network can include:\n\nComputers\n\nSmartphones\n\nPrinters\n\nServers\n\nNetworks allow devices to communicate and share data efficiently.\n\nExample:\n\nYour home Wi-Fi connects your phone, laptop, and TV into one network.",
+            "id": "it_beginner_cpu_ram_and_storage",
+            "title": "CPU, RAM, and storage",
+            "summary": "The CPU runs instructions. RAM holds the data and programs you are using right now, and its contents normally disappear when the power goes off. Storage keeps files between restarts. Many open apps can exhaust RAM even when the drive has plenty of free space.\n\nRemember\nCPU works, RAM holds now, storage holds later.\n\nTry it\nOpen your device's task manager or settings and find memory and storage usage. Predict which number changes when you close a large app.",
             "resources": [],
             "quiz": [
               {
-                "question": "What is a network?",
+                "question": "Which component typically holds an open app's working data?",
                 "options": [
-                  "A single computer",
-                  "Connected devices sharing data",
-                  "A software program"
+                  "SSD",
+                  "RAM",
+                  "Network card",
+                  "Display"
                 ],
-                "answer": "Connected devices sharing data"
-              },
-              {
-                "question": "Which device is part of a network?",
-                "options": [
-                  "Phone",
-                  "Table",
-                  "Chair"
-                ],
-                "answer": "Phone"
+                "answer": "RAM"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Types of Networks",
-            "summary": "Networks are classified based on size and coverage.\n\nLAN (Local Area Network):\n\nSmall area (home, office)\n\nHigh speed\n\nWAN (Wide Area Network):\n\nCovers large areas (countries, continents)\n\nExample: The Internet\n\nMAN (Metropolitan Area Network):\n\nCovers a city or large campus",
+            "id": "it_beginner_files_folders_and_copies",
+            "title": "Files, folders, and copies",
+            "summary": "A folder groups files. A path describes where a file lives, such as Documents/IT/notes.txt. An extension hints at a file's format. A copy creates a second file that you can edit separately. Moving a file changes its location.\n\nRemember\nName + folder = where to find it.\n\nTry it\nCreate a practice folder and a note. Copy it, change the copy, and check that the original still has the old text.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which network is used at home?",
+                "question": "Which action creates an independently editable file?",
                 "options": [
-                  "WAN",
-                  "LAN",
-                  "MAN"
+                  "Rename",
+                  "Move",
+                  "Copy",
+                  "Open"
                 ],
-                "answer": "LAN"
-              },
-              {
-                "question": "The Internet is an example of:",
-                "options": [
-                  "LAN",
-                  "WAN",
-                  "PAN"
-                ],
-                "answer": "WAN"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Internet vs Intranet",
-            "summary": "Internet:\n\nA global network accessible to everyone.\n\nIntranet:\n\nA private network used within an organization.\n\nDifferences:\n\nInternet = Public\n\nIntranet = Private",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which network is private?",
-                "options": [
-                  "Internet",
-                  "Intranet"
-                ],
-                "answer": "Intranet"
-              },
-              {
-                "question": "Google is part of:",
-                "options": [
-                  "Intranet",
-                  "Internet"
-                ],
-                "answer": "Internet"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Basic Network Devices",
-            "summary": "Router:\n\nConnects your network to the internet.\n\nSwitch:\n\nConnects devices inside a network.\n\nAccess Point:\n\nProvides wireless (Wi-Fi) connectivity.\n\nServer:\n\nProvides services like websites or files.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which device gives Wi-Fi?",
-                "options": [
-                  "Switch",
-                  "Access Point",
-                  "Monitor"
-                ],
-                "answer": "Access Point"
-              },
-              {
-                "question": "What does a router do?",
-                "options": [
-                  "Stores files",
-                  "Connects to internet",
-                  "Displays images"
-                ],
-                "answer": "Connects to internet"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "How Data Moves in a Network",
-            "summary": "When you open a website:\n\nYour device sends a request\n\nThe request goes through a router\n\nIt reaches a server on the internet\n\nThe server sends data back\n\nData travels in small pieces called packets.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data is sent in:",
-                "options": [
-                  "Blocks",
-                  "Packets",
-                  "Files"
-                ],
-                "answer": "Packets"
-              },
-              {
-                "question": "Where does data go first?",
-                "options": [
-                  "Printer",
-                  "Router",
-                  "Screen"
-                ],
-                "answer": "Router"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Cisco and CCNA Basics",
-            "summary": "Cisco is one of the largest networking companies in the world.\n\nCCNA (Cisco Certified Network Associate) is a certification that teaches:\n\nNetworking fundamentals\n\nRouting and switching\n\nSecurity basics\n\nIt is a starting point for IT careers.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "What is CCNA?",
-                "options": [
-                  "Programming language",
-                  "Networking certification",
-                  "Hardware device"
-                ],
-                "answer": "Networking certification"
-              },
-              {
-                "question": "Cisco is a:",
-                "options": [
-                  "Gaming company",
-                  "Networking company",
-                  "Social media platform"
-                ],
-                "answer": "Networking company"
+                "answer": "Copy"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_2",
-        "title": "Networking Basics",
+        "id": "it_beginner_m2",
+        "title": "Operating systems and accounts",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "What is an IP Address?",
-            "summary": "An IP Address (Internet Protocol Address) is a unique number assigned to every device on a network.\n\nIt allows devices to identify and communicate with each other.\n\nExample:\n\n192.168.1.1\n\nThink of it like a home address — it tells data where to go.\n\nTypes of IP Addresses:\n\nIPv4:\n\nMost common\n\nFormat: 4 numbers separated by dots\n\nExample: 192.168.0.1\n\nIPv6:\n\nNewer version\n\nLonger format\n\nExample: 2001:0db8:85a3::8a2e:0370:7334\n\nKey Points:\n\nEvery device needs an IP\n\nNo IP = no internet communication",
+            "id": "it_beginner_apps_processes_and_the_os",
+            "title": "Apps, processes, and the OS",
+            "summary": "An operating system, or OS, manages hardware, files, permissions, and running programs. An app is software you open. A process is a running instance of a program. An app can have several processes, for example a browser that uses separate processes for tabs.\n\nRemember\nAn app is installed. A process is running.\n\nTry it\nOpen and close a simple app while watching the process list. Only observe system processes.",
             "resources": [],
             "quiz": [
               {
-                "question": "What is an IP address used for?",
+                "question": "Where would you check whether a program is running?",
                 "options": [
-                  "Display images",
-                  "Identify devices on a network",
-                  "Store files"
+                  "Downloads folder",
+                  "Recycle bin",
+                  "Display settings",
+                  "Process list"
                 ],
-                "answer": "Identify devices on a network"
-              },
-              {
-                "question": "Which is an IPv4 address?",
-                "options": [
-                  "2001:db8::1",
-                  "192.168.1.1",
-                  "FE80::1"
-                ],
-                "answer": "192.168.1.1"
+                "answer": "Process list"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Public and Private IP Addresses",
-            "summary": "Public IP:\n\nUsed on the internet\n\nAssigned by ISP\n\nUnique globally\n\nPrivate IP:\n\nUsed inside local networks\n\nNot accessible from internet\n\nPrivate IP Ranges:\n\n192.168.x.x\n\n10.x.x.x\n\n172.16.x.x – 172.31.x.x\n\nExample:\n\nYour home:\n\nRouter → Public IP\n\nDevices → Private IP",
+            "id": "it_beginner_accounts_and_permissions",
+            "title": "Accounts and permissions",
+            "summary": "An account identifies a user. Permissions decide what that user can read, change, or manage. A standard account is suitable for everyday work. An administrator can perform system changes. Use a separate admin account when managing a shared device.\n\nRemember\nIdentity says who. Permission says what.\n\nTry it\nImagine a shared folder for class notes. Give students read access and teachers edit access. Explain why students do not need admin rights.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which IP is used inside home networks?",
+                "question": "A learner needs to view a shared document. Which permission is sufficient?",
                 "options": [
-                  "Public",
-                  "Private"
+                  "Read",
+                  "Edit",
+                  "Owner",
+                  "System administrator"
                 ],
-                "answer": "Private"
-              },
-              {
-                "question": "Who gives public IP?",
-                "options": [
-                  "Router",
-                  "ISP",
-                  "Switch"
-                ],
-                "answer": "ISP"
+                "answer": "Read"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "What is a MAC Address?",
-            "summary": "A MAC (Media Access Control) Address is a unique identifier assigned to a device’s network interface.\n\nIt is permanent and set by the manufacturer.\n\nFormat Example:\n\n00:1A:2B:3C:4D:5E\n\nKey Differences:\n\nIP Address → changes (dynamic)\n\nMAC Address → fixed (hardware)\n\nUse:\n\nUsed inside local networks\n\nHelps switches identify devices",
+            "id": "it_beginner_updates_and_restarts",
+            "title": "Updates and restarts",
+            "summary": "Updates repair bugs and close known security gaps. Use the OS or application vendor's update feature, save your work, and schedule any restart. Afterward, check the version and confirm that the app you rely on still works.\n\nRemember\nSave → update → restart if needed → verify.\n\nTry it\nFind your OS version and official update screen. Write down what you would check after an update.",
             "resources": [],
             "quiz": [
               {
-                "question": "MAC address is:",
+                "question": "A device prompts for an official OS update. What should you do before restarting?",
                 "options": [
-                  "Software-based",
-                  "Hardware-based"
+                  "Delete old files at random",
+                  "Save open work",
+                  "Disable the firewall",
+                  "Share your password"
                 ],
-                "answer": "Hardware-based"
-              },
-              {
-                "question": "MAC address is used by:",
-                "options": [
-                  "Switches",
-                  "Monitors",
-                  "Printers"
-                ],
-                "answer": "Switches"
+                "answer": "Save open work"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "How DNS Works",
-            "summary": "DNS translates domain names into IP addresses.\n\nExample:\n\nYou type:\n\ngoogle.com\n\nDNS converts it to:\n\n142.250.x.x\n\nWhy DNS exists:\n\nHumans remember names\n\nComputers use numbers\n\nProcess:\n\nUser enters website\n\nDNS finds IP\n\nBrowser connects to server",
+            "id": "it_beginner_support_walkthrough_a_slow_laptop",
+            "title": "Support walkthrough — A slow laptop",
+            "summary": "A laptop reports 94% RAM in use, 40% of its SSD used, and 18% CPU usage. The slowdown began after opening 30 browser tabs. Write down a likely bottleneck, your first reversible action, and a reading you would compare afterward.",
             "resources": [],
             "quiz": [
               {
-                "question": "What does DNS do?",
+                "question": "Which reading most strongly supports a memory bottleneck?",
                 "options": [
-                  "Stores files",
-                  "Converts names to IPs",
-                  "Blocks websites"
+                  "The laptop is plugged in",
+                  "40% of the SSD used",
+                  "94% RAM in use",
+                  "18% CPU usage"
                 ],
-                "answer": "Converts names to IPs"
-              },
-              {
-                "question": "DNS helps:",
-                "options": [
-                  "Computers remember names",
-                  "Humans avoid remembering IPs"
-                ],
-                "answer": "Humans avoid remembering IPs"
+                "answer": "94% RAM in use"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "What is DHCP?",
-            "summary": "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to devices.\n\nWithout DHCP:\n\nYou must manually set IP\n\nWith DHCP:\n\nIP is assigned automatically\n\nProcess:\n\nDevice connects to network\n\nRequests IP\n\nDHCP server assigns IP\n\nCommon Example:\n\nYour home router is a DHCP server",
+            "id": "it_beginner_support_walkthrough_verify_your_diagnosis",
+            "title": "Support walkthrough — Verify your diagnosis",
+            "summary": "High memory usage and many open tabs make memory pressure a reasonable hypothesis. Save work, close unused tabs, and compare memory usage and responsiveness. If both improve, record the before and after readings. If they do not, check the process list and other resources before drawing a conclusion.",
             "resources": [],
             "quiz": [
               {
-                "question": "DHCP is used to:",
+                "question": "Which outcome best supports your original hypothesis?",
                 "options": [
-                  "Assign IP addresses",
-                  "Store data",
-                  "Block traffic"
+                  "A reboot temporarily hides the symptom",
+                  "Memory use falls and the original task becomes responsive",
+                  "The drive's brand appears in Settings",
+                  "The screen is dimmer than before"
                 ],
-                "answer": "Assign IP addresses"
-              },
-              {
-                "question": "Without DHCP, IP must be:",
-                "options": [
-                  "Deleted",
-                  "Manual",
-                  "Random"
-                ],
-                "answer": "Manual"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "What is a Default Gateway?",
-            "summary": "A Default Gateway is the device that connects your local network to other networks (usually the internet).\n\nUsually:\n\nYour router is the default gateway\n\nExample:\n\nPC wants to access Google\n\nSends data to gateway (router)\n\nRouter sends it to internet",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Default gateway is usually:",
-                "options": [
-                  "Printer",
-                  "Router",
-                  "Switch"
-                ],
-                "answer": "Router"
-              },
-              {
-                "question": "It is used to:",
-                "options": [
-                  "Store files",
-                  "Connect networks"
-                ],
-                "answer": "Connect networks"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Ports and Protocols",
-            "summary": "Protocol:\n\nRules for communication between devices\n\nExamples:\n\nHTTP → websites\n\nHTTPS → secure websites\n\nFTP → file transfer\n\nPort:\n\nA number used to identify services on a device\n\nExamples:\n\n80 → HTTP\n\n443 → HTTPS\n\n21 → FTP\n\nSimple Idea:\n\nIP = house address\n\nPort = room inside the house",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "HTTPS uses port:",
-                "options": [
-                  "80",
-                  "443",
-                  "21"
-                ],
-                "answer": "443"
-              },
-              {
-                "question": "Protocol is:",
-                "options": [
-                  "Hardware",
-                  "Communication rules"
-                ],
-                "answer": "Communication rules"
+                "answer": "Memory use falls and the original task becomes responsive"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_3",
-        "title": "OSI Model",
+        "id": "it_beginner_module_windows_and_linux_essentials",
+        "title": "Windows and Linux essentials",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Introduction to the OSI Model",
-            "summary": "The OSI Model (Open Systems Interconnection Model) is a framework used to understand how data travels through a network.\n\nIt divides networking into 7 layers, each with a specific role.\n\nWhy it matters:\n\nHelps understand networking\n\nHelps troubleshoot problems\n\nUsed in certifications like Cisco CCNA\n\n7 Layers Overview (Top → Bottom):\n\nApplication\n\nPresentation\n\nSession\n\nTransport\n\nNetwork\n\nData Link\n\nPhysical\n\nSimple Memory Tip:\n\n👉 “All People Seem To Need Data Processing”",
+            "id": "it_beginner_navigate_by_path",
+            "title": "Navigate by path",
+            "summary": "A drive letter identifies a Windows volume, as in C:/Users/Ana. Linux organizes mounted volumes beneath the root directory /. An absolute path starts at a root or drive; a relative path is interpreted from the current folder.\n\nWorked example\nIf you are in /home/ana, reports/june.txt refers to /home/ana/reports/june.txt.",
             "resources": [],
             "quiz": [
               {
-                "question": "How many layers are in OSI?",
+                "question": "From /home/ana, what does reports/june.txt refer to?",
                 "options": [
-                  "5",
-                  "7",
-                  "9"
+                  "/home/reports/june.txt",
+                  "/home/ana/june.txt",
+                  "/home/ana/reports/june.txt",
+                  "/reports/june.txt"
                 ],
-                "answer": "7"
-              },
-              {
-                "question": "OSI model is used to:",
-                "options": [
-                  "Store data",
-                  "Understand networking",
-                  "Build hardware"
-                ],
-                "answer": "Understand networking"
+                "answer": "/home/ana/reports/june.txt"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Application Layer",
-            "summary": "This is the layer closest to the user.\n\nIt provides network services to applications.\n\nExamples:\n\nWeb browsers\n\nEmail apps\n\nMessaging apps\n\nProtocols:\n\nHTTP / HTTPS\n\nFTP\n\nSMTP\n\nSimple Idea:\n\n👉 This is what the user interacts with",
+            "id": "it_beginner_read_the_command_line_safely",
+            "title": "Read the command line safely",
+            "summary": "A shell accepts text commands. On Linux, pwd prints the current path and ls lists its contents. In PowerShell, Get-Location shows the current path and Get-ChildItem lists files. Use quotes around paths with spaces and verify the target before any command that changes files.\n\nWorked example\nIn PowerShell, Get-ChildItem \"C:/Practice/Week 1\" lists a folder whose name contains a space.",
             "resources": [],
             "quiz": [
               {
-                "question": "Application layer is used by:",
+                "question": "What should you use to establish which folder a relative command will use?",
                 "options": [
-                  "Users and apps",
-                  "Cables",
-                  "Hardware"
+                  "pwd or Get-Location",
+                  "The machine's serial number",
+                  "A display setting",
+                  "A browser bookmark"
                 ],
-                "answer": "Users and apps"
+                "answer": "pwd or Get-Location"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Presentation Layer",
-            "summary": "This layer formats and translates data so different systems can understand it.\n\nFunctions:\n\nEncryption (security)\n\nCompression\n\nData formatting\n\nExample:\n\nConverting data into readable format\n\nEncrypting HTTPS traffic",
+            "id": "it_beginner_know_when_a_service_is_involved",
+            "title": "Know when a service is involved",
+            "summary": "A program started by a user may disappear when they sign out. A system service can run in the background under its own account. Windows Services and Linux service-status tools show whether a named service is running. Check dependency and error details before restarting.\n\nWorked example\nIf the print queue service has stopped, several users on one print server may be affected at once.",
             "resources": [],
             "quiz": [
               {
-                "question": "Presentation layer handles:",
+                "question": "Which evidence most directly confirms a service stopped?",
                 "options": [
-                  "Encryption",
-                  "Routing",
-                  "Cables"
+                  "The service manager reports it as stopped",
+                  "The desktop icon is missing",
+                  "One user logged out",
+                  "A spreadsheet is large"
                 ],
-                "answer": "Encryption"
+                "answer": "The service manager reports it as stopped"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Session Layer",
-            "summary": "This layer manages communication sessions between devices.\n\nFunctions:\n\nStarts session\n\nMaintains session\n\nEnds session\n\nExample:\n\nKeeping you logged into a website",
+            "id": "it_beginner_lab_find_the_training_log",
+            "title": "Lab — Find the training log",
+            "summary": "A Linux handoff says to read records/demo.log. Your shell reports /home/lee as the current folder. Team files live in /srv/training/records, and a second demo.log is in /home/lee/records. Provide a command-line navigation plan that distinguishes the two files without changing either.",
             "resources": [],
             "quiz": [
               {
-                "question": "Session layer is responsible for:",
+                "question": "Which absolute path names the team's file?",
                 "options": [
-                  "IP addressing",
-                  "Managing sessions",
-                  "Physical cables"
+                  "/home/lee/records/demo.log",
+                  "/srv/records/lee/demo.log",
+                  "/records/demo.log",
+                  "/srv/training/records/demo.log"
                 ],
-                "answer": "Managing sessions"
+                "answer": "/srv/training/records/demo.log"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Transport Layer",
-            "summary": "This layer ensures reliable data delivery.\n\nProtocols:\n\nTCP (reliable, slower)\n\nUDP (faster, less reliable)\n\nFunctions:\n\nError checking\n\nData segmentation\n\nFlow control\n\nExample:\n\nTCP → web browsing\n\nUDP → video streaming",
+            "id": "it_beginner_solution_verify_the_full_path",
+            "title": "Solution — Verify the full path",
+            "summary": "Use pwd to record the starting folder, then run ls /srv/training/records to confirm the team file is there. Open /srv/training/records/demo.log with a read-only viewer. Using records/demo.log from /home/lee would read Lee's copy. Record the absolute path in your handoff.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which is reliable?",
+                "question": "Why is the absolute path valuable in the handoff?",
                 "options": [
-                  "UDP",
-                  "TCP"
+                  "It grants write access automatically",
+                  "It removes duplicate files",
+                  "It identifies the same file regardless of the reader's starting folder",
+                  "It changes the log timestamp"
                 ],
-                "answer": "TCP"
-              },
-              {
-                "question": "UDP is:",
-                "options": [
-                  "Slower",
-                  "Faster but less reliable"
-                ],
-                "answer": "Faster but less reliable"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Network Layer",
-            "summary": "This layer handles IP addressing and routing.\n\nFunctions:\n\nLogical addressing (IP)\n\nPath selection\n\nDevices:\n\nRouters",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Network layer uses:",
-                "options": [
-                  "MAC address",
-                  "IP address"
-                ],
-                "answer": "IP address"
-              },
-              {
-                "question": "Which device works here?",
-                "options": [
-                  "Router",
-                  "Monitor"
-                ],
-                "answer": "Router"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Data Link Layer",
-            "summary": "This layer handles communication between devices on the same network.\n\nFunctions:\n\nMAC addressing\n\nError detection\n\nDevices:\n\nSwitches",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data link uses:",
-                "options": [
-                  "IP",
-                  "MAC"
-                ],
-                "answer": "MAC"
-              },
-              {
-                "question": "Device here:",
-                "options": [
-                  "Router",
-                  "Switch"
-                ],
-                "answer": "Switch"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Physical Layer",
-            "summary": "This is the lowest layer.\n\nIt deals with physical transmission of data.\n\nExamples:\n\nCables\n\nElectrical signals\n\nNetwork ports",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Physical layer includes:",
-                "options": [
-                  "Software",
-                  "Cables"
-                ],
-                "answer": "Cables"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "OSI Model in Action",
-            "summary": "When you send data:\n\nIt goes from Layer 7 → Layer 1 (sending)\n\nThen Layer 1 → Layer 7 (receiving)\n\nProcess:\n\nData is broken into pieces\n\nEach layer adds information\n\nRebuilt on the other side\n\nSimple Analogy:\n\nSending a package:\n\nWrite message → Pack → Ship → Deliver → Open",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data flows:",
-                "options": [
-                  "Random",
-                  "Layer by layer"
-                ],
-                "answer": "Layer by layer"
+                "answer": "It identifies the same file regardless of the reader's starting folder"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_4",
-        "title": "Networking Devices & Media",
+        "id": "it_beginner_module_storage_and_device_support",
+        "title": "Storage and device support",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Introduction to Network Devices",
-            "summary": "Network devices are hardware components used to connect, manage, and control communication between devices in a network.\n\nThey allow data to move from one device to another.\n\nCommon Network Devices:\n\nRouter\n\nSwitch\n\nAccess Point\n\nFirewall\n\nModem\n\nSimple Idea:\n\n👉 Devices are the “infrastructure” of a network",
+            "id": "it_beginner_space_partitions_and_volumes",
+            "title": "Space, partitions, and volumes",
+            "summary": "A physical drive supplies storage capacity. A partition divides that capacity into areas. A filesystem organizes data inside a usable volume. An OS can report an almost full volume even when another volume on the same drive has free space.\n\nWorked example\nWindows may show a full C: and an almost empty D: on the same physical SSD.",
             "resources": [],
             "quiz": [
               {
-                "question": "Network devices are:",
+                "question": "What limits a new file saved to C:?",
                 "options": [
-                  "Software",
-                  "Hardware used to connect devices",
-                  "Mobile apps"
+                  "Available network addresses",
+                  "Combined free space on all devices",
+                  "Free space on C:",
+                  "The screen resolution"
                 ],
-                "answer": "Hardware used to connect devices"
+                "answer": "Free space on C:"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "What is a Router?",
-            "summary": "A router connects different networks together, usually your local network to the internet.\n\nFunctions:\n\nRoutes data between networks\n\nAssigns IP addresses (DHCP)\n\nConnects to ISP\n\nExample:\n\nHome router connects:\n\nYour devices → Internet\n\nKey Point:\n\n👉 Router works at Network Layer (Layer 3)",
+            "id": "it_beginner_follow_the_peripheral_connection",
+            "title": "Follow the peripheral connection",
+            "summary": "Trace power, cable or wireless link, OS detection, driver, then application selection. Change one item at a time. Test with an approved known-good accessory or port before replacing hardware.\n\nWorked example\nA microphone appears in system settings but a meeting app still uses the built-in microphone. Start with the app's input selection.",
             "resources": [],
             "quiz": [
               {
-                "question": "Router connects:",
+                "question": "Which check distinguishes an app selection issue from a completely undetected device?",
                 "options": [
-                  "Devices only",
-                  "Networks",
-                  "Screens"
+                  "Adjust the screen refresh rate",
+                  "Change the default gateway",
+                  "Delete browser history",
+                  "Look for the device in the OS input list"
                 ],
-                "answer": "Networks"
+                "answer": "Look for the device in the OS input list"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "What is a Switch?",
-            "summary": "A switch connects devices within the same network.\n\nFunctions:\n\nUses MAC addresses\n\nSends data only to the correct device\n\nImproves network efficiency\n\nExample:\n\nOffice network connecting multiple PCs\n\nKey Point:\n\n👉 Switch works at Data Link Layer (Layer 2)",
+            "id": "it_beginner_read_resource_measurements_in_context",
+            "title": "Read resource measurements in context",
+            "summary": "A busy CPU, high memory pressure, slow disk, and weak network can all feel like a slow device. Measure while reproducing the symptom and compare against an idle baseline. A single spike is useful only when its timing matches the problem.\n\nWorked example\nWhen opening a large local file, disk activity rises while network traffic stays flat. The disk is a better first lead than Wi-Fi.",
             "resources": [],
             "quiz": [
               {
-                "question": "Switch uses:",
+                "question": "What makes a resource measurement useful for a slowdown?",
                 "options": [
-                  "IP",
-                  "MAC"
+                  "It is expressed as a percentage",
+                  "It was measured on an unrelated device",
+                  "It was taken during the slowdown and compared with normal behavior",
+                  "It appears at the top of the list"
                 ],
-                "answer": "MAC"
+                "answer": "It was taken during the slowdown and compared with normal behavior"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Router vs Switch",
-            "summary": "Router:\n\nConnects networks\n\nUses IP address\n\nWorks on Layer 3\n\nSwitch:\n\nConnects devices\n\nUses MAC address\n\nWorks on Layer 2\n\nSimple Analogy:\n\nRouter = city-to-city road\n\nSwitch = streets inside a city",
+            "id": "it_beginner_lab_an_external_display_stays_blank",
+            "title": "Lab — An external display stays blank",
+            "summary": "The laptop detects a dock and a USB keyboard attached to it. The display is powered on and set to HDMI 2, but the cable is plugged into HDMI 1. Another colleague suggests reinstalling drivers. List the first reversible test and explain how you would verify it.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which uses IP?",
+                "question": "What should you change first?",
                 "options": [
-                  "Router",
-                  "Switch"
+                  "Reset the office router",
+                  "Replace the keyboard",
+                  "Select HDMI 1 on the display",
+                  "Reinstall the laptop OS"
                 ],
-                "answer": "Router"
-              },
-              {
-                "question": "Which connects devices inside network?",
-                "options": [
-                  "Switch",
-                  "Router"
-                ],
-                "answer": "Switch"
+                "answer": "Select HDMI 1 on the display"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "What is an Access Point?",
-            "summary": "An Access Point (AP) provides wireless connectivity to devices.\n\nFunctions:\n\nCreates Wi-Fi network\n\nConnects wireless devices to wired network\n\nExample:\n\nHome Wi-Fi\n\nOffice wireless network\n\nKey Point:\n\n👉 Works like a wireless bridge",
+            "id": "it_beginner_solution_isolate_the_display_path",
+            "title": "Solution — Isolate the display path",
+            "summary": "Select HDMI 1 and check whether the desktop appears. If it does, verify the expected resolution and repeat a disconnect/reconnect check. If it stays blank, check OS display detection and try a known-good cable while holding other conditions steady. Record results instead of guessing which part failed.",
             "resources": [],
             "quiz": [
               {
-                "question": "Access Point provides:",
+                "question": "What provides the clearest evidence that a cable is the issue?",
                 "options": [
-                  "Storage",
+                  "Changing the laptop wallpaper",
+                  "Only the cable changes and the same connection starts working",
+                  "The monitor power light turns on",
+                  "All accessories are replaced at once"
+                ],
+                "answer": "Only the cable changes and the same connection starts working"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_m3",
+        "title": "Network basics",
+        "lessons": [
+          {
+            "id": "it_beginner_local_networks_and_the_internet",
+            "title": "Local networks and the internet",
+            "summary": "A local area network (LAN) connects nearby devices. Wi-Fi is one way to join a LAN. A router connects separate networks, including your LAN and the internet provider's network. A device can show strong Wi-Fi while the internet connection is down.\n\nRemember\nWi-Fi gets you onto the LAN. Routing gets you beyond it.\n\nTry it\nDraw a phone, a wireless router, and an internet provider. Mark where the LAN ends.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A phone reaches the local printer over Wi-Fi but no websites load. What has the printer test confirmed?",
+                "options": [
+                  "Working public DNS",
+                  "Working internet service",
+                  "Local connectivity",
+                  "Working website server"
+                ],
+                "answer": "Local connectivity"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_ip_addresses_and_the_gateway",
+            "title": "IP addresses and the gateway",
+            "summary": "An IP address identifies an interface on an IP network. A prefix identifies which addresses are local. In a simple example, 192.168.1.20/24 treats 192.168.1.50 as local and uses the default gateway to reach 192.168.2.50. A gateway is the router's address on the local network.\n\nRemember\nLocal stays local. Remote goes to the gateway.\n\nTry it\nWith 192.168.1.20/24, sort .1.44 and .2.44 into local and remote, then trace each first hop.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the first hop when the destination is outside your local network?",
+                "options": [
+                  "DNS resolver",
+                  "Destination printer",
+                  "File server",
+                  "Default gateway"
+                ],
+                "answer": "Default gateway"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_dhcp_dns_and_https",
+            "title": "DHCP, DNS, and HTTPS",
+            "summary": "DHCP usually leases clients an IP address and supplies network settings. DNS looks up names such as example.org and can return addresses. HTTPS then carries the web session and uses TLS to protect it in transit. Each service solves a different part of opening a site.\n\nRemember\nDHCP gives settings. DNS finds addresses. HTTPS carries the page.\n\nTry it\nTell the story of a new laptop joining Wi-Fi and then opening a web page. Name the three services in order.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which service looks up a hostname?",
+                "options": [
+                  "DNS",
+                  "DHCP",
+                  "HTTPS",
                   "Wi-Fi"
                 ],
-                "answer": "Wi-Fi"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "What is a Modem?",
-            "summary": "A modem connects your network to your Internet Service Provider (ISP).\n\nFunctions:\n\nConverts signals between ISP and your router\n\nExample:\n\nCable modem\n\nDSL modem\n\nSimple Idea:\n\n👉 Modem = connection to ISP",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Modem connects to:",
-                "options": [
-                  "Switch",
-                  "ISP"
-                ],
-                "answer": "ISP"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "What is a Firewall?",
-            "summary": "A firewall is a security device that monitors and controls network traffic.\n\nFunctions:\n\nBlocks unauthorized access\n\nAllows safe traffic\n\nProtects network\n\nExample:\n\nBlocking hackers\n\nAllowing web traffic",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Firewall is used for:",
-                "options": [
-                  "Speed",
-                  "Security"
-                ],
-                "answer": "Security"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Types of Network Cables",
-            "summary": "Ethernet Cable:\n\nMost common\n\nUsed in LAN\n\nFiber Optic Cable:\n\nVery fast\n\nUsed for long distances\n\nCoaxial Cable:\n\nUsed by cable internet\n\nSimple Comparison:\n\nEthernet → normal use\n\nFiber → high speed\n\nCoax → ISP connection",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Fastest cable:",
-                "options": [
-                  "Ethernet",
-                  "Fiber"
-                ],
-                "answer": "Fiber"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Network Topologies",
-            "summary": "Topology is how devices are arranged in a network.\n\nTypes:\n\nStar:\n\nAll devices connect to one central device\n\nBus:\n\nAll devices share one cable\n\nRing:\n\nDevices connected in a loop\n\nMost Common:\n\n👉 Star topology",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Most used topology:",
-                "options": [
-                  "Ring",
-                  "Star"
-                ],
-                "answer": "Star"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "How a Home Network Works",
-            "summary": "Typical setup:\n\nISP → Modem → Router → Switch → Devices\n\nFlow:\n\nInternet comes from ISP\n\nModem converts signal\n\nRouter distributes network\n\nDevices connect via Wi-Fi or cable",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First device after ISP:",
-                "options": [
-                  "Router",
-                  "Modem"
-                ],
-                "answer": "Modem"
+                "answer": "DNS"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_5",
-        "title": "IP Addressing & Subnetting",
+        "id": "it_beginner_module_read_a_network_from_link_to_application",
+        "title": "Read a network from link to application",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Binary",
-            "summary": "Computers do not understand normal numbers (base 10).\n\nThey use binary (base 2) which only has:\n\n0\n\n1\n\nExample:\n\nDecimal: 5\n\nBinary: 101\n\nWhy binary matters:\n\nIP addresses are actually stored in binary, not decimal.\n\nSimple Breakdown:\n\nEach position represents a power of 2:\n\nPosition\tValue\n\n1\t128\n\n2\t64\n\n3\t32\n\n4\t16\n\n5\t8\n\n6\t4\n\n7\t2\n\n8\t1",
+            "id": "it_beginner_frames_packets_and_requests",
+            "title": "Frames, packets, and requests",
+            "summary": "Ethernet and Wi-Fi carry data across a local link. IP addresses route packets across networks. TCP or UDP connects applications through ports. At the top, services such as HTTPS define the request or response. Keeping these roles separate helps select a meaningful test.\n\nWorked example\nA link light establishes a local signal. A successful web request exercises the network path and the web server.",
             "resources": [],
             "quiz": [
               {
-                "question": "Binary uses:",
+                "question": "Which result provides the strongest evidence that an HTTPS service works for this client?",
                 "options": [
-                  "0–9",
-                  "0 and 1"
+                  "The client has a Wi-Fi icon",
+                  "The client receives the expected HTTPS response",
+                  "A link light is on",
+                  "The gateway is printed on a label"
                 ],
-                "answer": "0 and 1"
+                "answer": "The client receives the expected HTTPS response"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_ports_and_services",
+            "title": "Ports and services",
+            "summary": "Ports identify transport endpoints so one host can run multiple services. HTTPS commonly uses TCP 443, while other transports and ports may be configured. Verify the correct host and service when interpreting a network test.\n\nWorked example\nA host responds to ping but a browser reports a refused connection. The host is reachable, while the web service still needs checking.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does a successful ping to a server confirm in this test?",
+                "options": [
+                  "The server returned the expected page",
+                  "The app accepted a login",
+                  "The HTTPS certificate is valid",
+                  "The server answered an IP-level probe"
+                ],
+                "answer": "The server answered an IP-level probe"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_wi_fi_signal_and_interference",
+            "title": "Wi-Fi signal and interference",
+            "summary": "A strong signal can coexist with congestion or interference. Compare near and far from the access point, then compare with a wired connection if available. Record time, location, and whether other devices experience the same behavior.\n\nWorked example\nVideo calls fail only in a busy room at lunchtime but work over Ethernet. Test the wireless conditions at the affected time.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which comparison best isolates the wireless link?",
+                "options": [
+                  "Two different apps on two different days",
+                  "Same laptop and service, tested over Wi-Fi and Ethernet",
+                  "A printer and a headset on separate networks",
+                  "The browser version and the display resolution"
+                ],
+                "answer": "Same laptop and service, tested over Wi-Fi and Ethernet"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_find_the_first_failing_layer",
+            "title": "Lab — Find the first failing layer",
+            "summary": "A laptop gets an IP, reaches its gateway, resolves portal.example, and receives HTTP 503 from the portal. Mark which steps show local, name-resolution, and application evidence. Name the owner you would contact and what you would send.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does HTTP 503 point to first?",
+                "options": [
+                  "Service unavailability at the application or proxy",
+                  "A disconnected keyboard",
+                  "An empty DHCP pool",
+                  "Missing Wi-Fi association"
+                ],
+                "answer": "Service unavailability at the application or proxy"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_escalate_with_layer_evidence",
+            "title": "Solution — Escalate with layer evidence",
+            "summary": "The assigned IP and gateway reply support basic local connectivity. The DNS answer supports name resolution. HTTP 503 proves there was an HTTP response but indicates a service issue. Send the URL, timestamp, and response code to the portal operator, and ask a second client to confirm scope.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which observation proves the browser reached an HTTP responder?",
+                "options": [
+                  "The printed gateway label",
+                  "The HTTP 503 response",
+                  "The laptop's IP address",
+                  "A cached Wi-Fi name"
+                ],
+                "answer": "The HTTP 503 response"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_m4",
+        "title": "Safe everyday operations",
+        "lessons": [
+          {
+            "id": "it_beginner_backups_and_restore_checks",
+            "title": "Backups and restore checks",
+            "summary": "A backup is a recoverable copy. Synchronization keeps locations aligned, so a deletion can spread to both. The 3-2-1 guideline calls for three copies, two types of storage, and one off-site copy. Test restores so you know which versions you can actually recover.\n\nRemember\nA backup earns its name when it restores.\n\nTry it\nBack up a dummy note, edit the original, and restore the earlier copy to a separate folder. Open it and check its contents.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What proves that a backup contains a usable file?",
+                "options": [
+                  "A green sync icon",
+                  "A successful test restore",
+                  "An empty destination folder",
+                  "A scheduled job name"
+                ],
+                "answer": "A successful test restore"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_passwords_and_mfa",
+            "title": "Passwords and MFA",
+            "summary": "Give each account a unique password and use a password manager to store it. Multi-factor authentication (MFA) adds proof from another factor, such as a security key. Save recovery codes securely so losing your main device does not lock you out.\n\nRemember\nUnique password, second factor, recovery plan.\n\nTry it\nFind the MFA settings for a practice account. Identify a second factor and where you would keep recovery codes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which practice limits damage when one site's password leaks?",
+                "options": [
+                  "Reusing the same long password",
+                  "Sharing recovery codes",
+                  "Using a different password on every site",
+                  "Turning off MFA"
+                ],
+                "answer": "Using a different password on every site"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_spotting_suspicious_requests",
+            "title": "Spotting suspicious requests",
+            "summary": "Urgency, unexpected attachments, and requests for codes deserve verification. If a message claims to be from support, contact support using a number or site you already trust. Use your organization's reporting channel and include the original message according to its guidance.\n\nRemember\nPause → verify independently → report.\n\nTry it\nWrite one sentence you could use to verify an unexpected request for a login code.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A text claims to be IT support and asks for your MFA code. What is the best next step?",
+                "options": [
+                  "Reply with the code",
+                  "Open the text's sign-in link",
+                  "Forward it to everyone",
+                  "Verify via a trusted support channel"
+                ],
+                "answer": "Verify via a trusted support channel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_profiles_updates_and_recovery",
+        "title": "Profiles, updates, and recovery",
+        "lessons": [
+          {
+            "id": "it_beginner_user_profiles_and_settings",
+            "title": "User profiles and settings",
+            "summary": "A user profile holds personal settings and often local files. If one account fails on a shared computer and another works, compare profile-specific configuration and permissions. Back up relevant files before migration or repair.\n\nWorked example\nAn app starts for the support account but fails for a student. Compare app settings and file access under the student's account.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you investigate first when a fault follows one account across shared computers?",
+                "options": [
+                  "The office printer toner",
+                  "The building's electric supply",
+                  "The monitor cable on every computer",
+                  "Account or profile settings"
+                ],
+                "answer": "Account or profile settings"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_roll_back_an_update_decision",
+            "title": "Roll back an update decision",
+            "summary": "Record the previous version and reported symptom. Check vendor guidance and whether a rollback is supported. An update failure can share timing with other changes, so reproduce the issue and compare another device when possible.\n\nWorked example\nA scanner stops working after an official driver update. Compare driver version and detection against another scanner workstation before rolling it back.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What evidence strengthens a link between a failure and an update?",
+                "options": [
+                  "The update has a short name",
+                  "Both events happened in the same calendar month",
+                  "The user remembers a different wallpaper",
+                  "The fault is reproduced on the new version and clears on a validated previous version"
+                ],
+                "answer": "The fault is reproduced on the new version and clears on a validated previous version"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_restore_a_usable_workspace",
+            "title": "Restore a usable workspace",
+            "summary": "A file backup can recover documents, while a system image or managed deployment can rebuild an environment. Restore into a separate location first when sensible. Verify that important files open and required applications run under the right account.\n\nWorked example\nA restored spreadsheet is useful only after its contents and access are checked.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which check proves that a recovered workspace serves its user?",
+                "options": [
+                  "The device starts responding to ping",
+                  "The support ticket was closed",
+                  "Every file has a green icon",
+                  "The user opens the needed documents and completes a normal task"
+                ],
+                "answer": "The user opens the needed documents and completes a normal task"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_a_document_vanished",
+            "title": "Lab — A document vanished",
+            "summary": "A shared training sheet was deleted at 11:10. Sync removed it from both devices. Backups at 08:00 and 11:00 contain copies, and the 11:00 version has the latest edits. Write a recovery plan that preserves both versions until the owner checks the result.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which version should you restore first for the owner to review?",
+                "options": [
+                  "Only the 08:00 backup",
+                  "The current synced folder",
+                  "A blank spreadsheet",
+                  "The 11:00 backup"
+                ],
+                "answer": "The 11:00 backup"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_recover_in_a_separate_folder",
+            "title": "Solution — Recover in a separate folder",
+            "summary": "Restore the 11:00 copy into a recovery folder. Compare its date and contents with the expected edits. Keep the 08:00 version available if anything is missing. Once the owner approves, copy the verified file back with the intended permissions and confirm it opens from a second device.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What reduces risk before overwriting a shared location?",
+                "options": [
+                  "Name both backups the same",
+                  "Delete the older backup immediately",
+                  "Turn off all access checks",
+                  "Restore to a separate folder and validate with the owner"
+                ],
+                "answer": "Restore to a separate folder and validate with the owner"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_help_desk_tools_and_priorities",
+        "title": "Help desk tools and priorities",
+        "lessons": [
+          {
+            "id": "it_beginner_triage_by_impact_and_urgency",
+            "title": "Triage by impact and urgency",
+            "summary": "Impact describes how many people or business activities are affected. Urgency reflects how quickly harm grows. Use both to decide the next action and report scope changes promptly.\n\nWorked example\nA billing service outage at the end of a deadline needs faster attention than a request for a second monitor.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which information is most useful for prioritizing a report?",
+                "options": [
+                  "The length of the ticket title",
+                  "The technician's preferred browser",
+                  "Who is affected and what time-sensitive work is blocked",
+                  "The display brand"
+                ],
+                "answer": "Who is affected and what time-sensitive work is blocked"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_reproduce_and_compare",
+            "title": "Reproduce and compare",
+            "summary": "Write a reproducible sequence with expected and actual behavior. Compare one variable at a time, such as account, device, or network. Record any attempted step so another technician can continue without repeating it.\n\nWorked example\nThe same user succeeds on a second computer using the same network. Begin with differences on the first device.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which comparison keeps the account and network constant?",
+                "options": [
+                  "Same device and user, a different network",
+                  "Different service and operating system",
+                  "Same user and network, different device",
+                  "Different user, network, and application"
+                ],
+                "answer": "Same user and network, different device"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_close_the_loop_with_verification",
+            "title": "Close the loop with verification",
+            "summary": "Summarize the finding and the change in language the requester can check. Ask them to retry the original workflow, record the result, and leave a short prevention or follow-up note if there is remaining work.\n\nWorked example\nAfter restoring printing, ask the requester to print the same document to the same queue.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a support ticket ready to close?",
+                "options": [
+                  "The original workflow has been verified and documented",
+                  "The technician has no more guesses",
+                  "A configuration value changed",
+                  "The system is powered on"
+                ],
+                "answer": "The original workflow has been verified and documented"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_route_two_simultaneous_tickets",
+            "title": "Lab — Route two simultaneous tickets",
+            "summary": "At 08:50 one employee requests a keyboard swap. At 09:00 an entire help desk cannot sign into the ticket portal before opening. The server health page is available. Write a priority order and the first two pieces of evidence you will collect.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which ticket should you investigate first?",
+                "options": [
+                  "Only the request with the shorter description",
+                  "The team-wide ticket portal sign-in failure",
+                  "Cancel both until the afternoon",
+                  "The keyboard request"
+                ],
+                "answer": "The team-wide ticket portal sign-in failure"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_prioritize_evidence_of_impact",
+            "title": "Solution — Prioritize evidence of impact",
+            "summary": "Start with the ticket portal because it blocks the whole team. Capture the exact sign-in error and timestamp, then confirm scope with a different user or an approved status check. Escalate with those findings. Leave the keyboard request assigned for later follow-up unless its urgency changes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail should the escalation include?",
+                "options": [
+                  "Only the phrase portal broken",
+                  "The keyboard's packaging",
+                  "The sign-in error and time, confirmed on multiple accounts",
+                  "Every user's password"
+                ],
+                "answer": "The sign-in error and time, confirmed on multiple accounts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_m5",
+        "title": "Troubleshooting",
+        "lessons": [
+          {
+            "id": "it_beginner_scope_and_baselines",
+            "title": "Scope and baselines",
+            "summary": "Ask what broke, when it started, and who is affected. A baseline is a known-good result. Compare a failing device to a working one under similar conditions. Record the evidence and try one reversible change at a time so you can tell what helped.\n\nRemember\nScope → compare → change one thing → verify.\n\nTry it\nFor a printer that fails on one laptop, list two checks that would separate a laptop problem from a printer problem.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A colleague can print to the same printer. What should you investigate first?",
+                "options": [
+                  "The affected laptop and its print settings",
+                  "Replace the whole printer",
+                  "Restart every user's machine",
+                  "Change the office internet provider"
+                ],
+                "answer": "The affected laptop and its print settings"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_reading_a_support_ticket",
+            "title": "Reading a support ticket",
+            "summary": "A useful ticket records the symptom, time, affected users or devices, expected result, exact error, and actions already tried. Include enough detail for someone else to repeat the check. Leave passwords and recovery codes out of the ticket.\n\nRemember\nWrite what happened, where, when, and what you tried.\n\nTry it\nTurn “internet broken” into a ticket using this clue: one laptop lost access after changing Wi-Fi, and a second device still works.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail helps another technician reproduce the issue?",
+                "options": [
+                  "A shared password",
+                  "Exact steps and error text",
+                  "A guess stated as certainty",
+                  "The word urgent alone"
+                ],
+                "answer": "Exact steps and error text"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_beginner_capstone_get_back_online",
+            "title": "Beginner capstone: Get back online",
+            "summary": "One laptop in a small office cannot open websites. A nearby laptop works on the same Wi-Fi. Start with scope, compare the two laptops' network settings, and decide which observation would implicate local connectivity, DNS, or the web service. Verify your fix by reopening the original site and a second site.\n\nRemember\nWork from what you can observe.\n\nTry it\nProduce a short ticket with scope, two observations, one reversible action, and a verification step. Use imagined results or your own devices.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Both laptops reach the gateway, but only the failing laptop cannot resolve known names. What should you compare next?",
+                "options": [
+                  "Screen brightness",
+                  "Keyboard layout",
+                  "DNS settings",
+                  "Printer toner"
+                ],
+                "answer": "DNS settings"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_beginner_capstone_score_your_support_case",
+            "title": "Beginner capstone — Score your support case",
+            "summary": "Use the Get back online scenario. Award yourself one point each for a clear scope, a working comparison, evidence distinguishing connectivity from DNS, a reversible change, and verification using the original and a second site. Target 5/5. If you miss a point, revise the corresponding part of your ticket and run the scenario again.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What earns the verification point?",
+                "options": [
+                  "The network icon looks normal",
+                  "Both the original site and a second site work after the change",
+                  "The ticket was assigned",
+                  "The laptop was restarted"
+                ],
+                "answer": "Both the original site and a second site work after the change"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_review_module",
+        "title": "Course Final Quiz",
+        "lessons": [
+          {
+            "id": "it_beginner_review",
+            "title": "Beginner Review",
+            "summary": "Recall the jobs of the OS, local network, and backup before moving on to Advanced. For each question, explain your choice aloud before checking it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which component normally loses its contents when the device powers off?",
+                "options": [
+                  "SSD",
+                  "USB flash drive",
+                  "Hard disk",
+                  "RAM"
+                ],
+                "answer": "RAM"
               },
               {
-                "question": "Computers use binary because:",
+                "question": "Which setting sends traffic outside the local IP network?",
                 "options": [
-                  "It is faster for humans",
-                  "It matches electronic signals"
+                  "Default gateway",
+                  "Screen resolution",
+                  "DNS suffix",
+                  "File extension"
                 ],
-                "answer": "It matches electronic signals"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "Structure of IPv4 Address",
-            "summary": "An IPv4 address has 4 parts (octets) separated by dots.\n\nExample:\n\n192.168.1.1\n\nEach part:\n\nRange: 0–255\n\n8 bits (binary)\n\nFull Structure:\n\nTotal bits: 32\n\n4 × 8 bits\n\nImportant:\n\nEach device must have a unique IP",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "IPv4 has how many parts?",
-                "options": [
-                  "2",
-                  "4"
-                ],
-                "answer": "4"
+                "answer": "Default gateway"
               },
               {
-                "question": "Max value per octet:",
+                "question": "Which backup check tests recovery directly?",
                 "options": [
-                  "100",
-                  "255"
+                  "Count sync icons",
+                  "Open a restored copy",
+                  "Rename the backup job",
+                  "Restart the computer"
                 ],
-                "answer": "255"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "What is a Subnet Mask?",
-            "summary": "A subnet mask defines which part of an IP address is:\n\nNetwork\n\nHost\n\nExample:\n\nIP: 192.168.1.10\n\nMask: 255.255.255.0\n\nMeaning:\n\nFirst 3 parts = network\n\nLast part = host\n\nCommon Masks:\n\n255.255.255.0 → /24\n\n255.255.0.0 → /16\n\n255.0.0.0 → /8",
-            "resources": [],
-            "quiz": [
+                "answer": "Open a restored copy"
+              },
               {
-                "question": "Subnet mask is used to:",
+                "question": "Websites fail on one device while a second device works on the same Wi-Fi. Where should you begin?",
                 "options": [
-                  "Speed internet",
-                  "Divide network and host"
+                  "Replace the internet router",
+                  "Reset every account",
+                  "Compare the affected device with the working one",
+                  "Reinstall all office apps"
                 ],
-                "answer": "Divide network and host"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "CIDR Notation",
-            "summary": "CIDR is a shorter way to write subnet masks.\n\nExample:\n\n255.255.255.0 = /24\n\nMeaning:\n\n/24 → first 24 bits = network\n\nMore Examples:\n\n/8 → large network\n\n/16 → medium\n\n/24 → small",
-            "resources": [],
-            "quiz": [
+                "answer": "Compare the affected device with the working one"
+              },
               {
-                "question": "/24 equals:",
+                "question": "Which Linux command shows the current working folder?",
                 "options": [
-                  "255.255.255.0",
-                  "255.0.0.0"
+                  "pwd",
+                  "cat",
+                  "ls",
+                  "mkdir"
                 ],
-                "answer": "255.255.255.0"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Network and Host",
-            "summary": "Every IP has two parts:\n\nNetwork:\n\nIdentifies the network\n\nHost:\n\nIdentifies device\n\nExample:\n\n192.168.1.10 /24\n\nNetwork → 192.168.1.0\n\nHost → .10",
-            "resources": [],
-            "quiz": [
+                "answer": "pwd"
+              },
               {
-                "question": "Host identifies:",
+                "question": "Which check should you perform first when one meeting app cannot hear a detected microphone?",
                 "options": [
-                  "Network",
-                  "Device"
+                  "Reformat the volume",
+                  "Check the microphone selected by that app",
+                  "Reset the DNS cache",
+                  "Replace the system board"
                 ],
-                "answer": "Device"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Introduction to Subnetting",
-            "summary": "Subnetting divides a large network into smaller networks.\n\nWhy use subnetting:\n\nBetter performance\n\nMore control\n\nImproved security\n\nExample:\n\n192.168.1.0 → split into:\n\n192.168.1.0\n\n192.168.1.128",
-            "resources": [],
-            "quiz": [
+                "answer": "Check the microphone selected by that app"
+              },
               {
-                "question": "Subnetting is used to:",
+                "question": "A site loads on a wired connection but fails over Wi-Fi in one room. What is the most focused next test?",
                 "options": [
-                  "Combine networks",
-                  "Divide networks"
+                  "Change the site's content",
+                  "Increase backup retention",
+                  "Compare wireless signal and congestion in that room",
+                  "Replace the web server certificate"
                 ],
-                "answer": "Divide networks"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Importance of Subnetting",
-            "summary": "Subnetting helps:\n\nReduce traffic\n\nImprove security\n\nOrganize networks\n\nReal Example:\n\nCompany:\n\nHR network\n\nIT network\n\nGuest network",
-            "resources": [],
-            "quiz": [
+                "answer": "Compare wireless signal and congestion in that room"
+              },
               {
-                "question": "Subnetting improves:",
+                "question": "An old document returns from backup but is empty. What conclusion is justified?",
                 "options": [
-                  "Organization",
-                  "Screen resolution"
+                  "The restore still needs a usable version",
+                  "The user account is disabled",
+                  "The internet connection is broken",
+                  "Recovery is complete because a file exists"
                 ],
-                "answer": "Organization"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "module_6",
-        "title": "Basic Network Configuration (CLI)",
-        "lessons": [
-          {
-            "id": "lesson_1",
-            "title": "Command Line Interface (CLI)",
-            "summary": "CLI (Command Line Interface) is a way to configure network devices using text commands instead of a graphical interface.\n\nUsed by:\n\nNetwork engineers\n\nSystem administrators\n\nWhy CLI is important:\n\nMore powerful\n\nFaster\n\nIndustry standard (especially in Cisco devices)\n\nExample:\n\nInstead of clicking buttons, you type commands.",
-            "resources": [],
-            "quiz": [
+                "answer": "The restore still needs a usable version"
+              },
               {
-                "question": "CLI uses:",
+                "question": "A repair changed a setting but the user still cannot complete their task. What should you do?",
                 "options": [
-                  "Mouse clicks",
-                  "Text commands"
+                  "Close the ticket because the configuration matches its target",
+                  "Repeat the same change without collecting further evidence",
+                  "Escalate as a confirmed hardware failure immediately",
+                  "Record the failed verification and continue diagnosing the original workflow"
                 ],
-                "answer": "Text commands"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "How to Access Network Devices",
-            "summary": "You can access routers/switches using:\n\nConsole cable\n\nSSH (remote)\n\nTelnet (older, not secure)\n\nMost common:\n\n👉 Console connection for beginners\n\nTools:\n\nTerminal software (like PuTTY)",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Secure remote access:",
-                "options": [
-                  "Telnet",
-                  "SSH"
-                ],
-                "answer": "SSH"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "CLI Modes Explained",
-            "summary": "Devices have different modes:\n\nUser Mode:\n\nLimited access\n\nSymbol: >\n\nPrivileged Mode:\n\nFull access\n\nCommand: enable\n\nSymbol: #\n\nConfiguration Mode:\n\nUsed to configure device\n\nCommand: configure terminal",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enter privileged mode:",
-                "options": [
-                  "start",
-                  "enable"
-                ],
-                "answer": "enable"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Essential CLI Commands",
-            "summary": "Show commands:\n\nshow running-config → current config\n\nshow ip interface brief → IP summary\n\nConfiguration commands:\n\nconfigure terminal\n\nhostname NAME\n\nSaving config:\n\nwrite memory\n\nor\n\ncopy running-config startup-config",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Show current config:",
-                "options": [
-                  "show config",
-                  "show running-config"
-                ],
-                "answer": "show running-config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Basic Device Setup",
-            "summary": "Set hostname:\n\nhostname Router1\n\nSet password:\n\nenable password 1234\n\nSecure console:\n\nline console 0\n\npassword 1234\n\nlogin\n\nImportant:\n\nAlways secure devices!",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Hostname command:",
-                "options": [
-                  "name device",
-                  "hostname NAME"
-                ],
-                "answer": "hostname NAME"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Assigning IP to Interface",
-            "summary": "Example:\n\ninterface gig0/0\n\nip address 192.168.1.1 255.255.255.0\n\nno shutdown\n\nExplanation:\n\nSelect interface\n\nAssign IP\n\nEnable interface\n\nImportant:\n\n👉 no shutdown = turns interface ON",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enable interface:",
-                "options": [
-                  "start",
-                  "no shutdown"
-                ],
-                "answer": "no shutdown"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Saving Your Work",
-            "summary": "If you don’t save, config is lost after reboot.\n\nSave command:\n\ncopy running-config startup-config\n\nSimple Idea:\n\nRunning = current\n\nStartup = saved",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Save config command:",
-                "options": [
-                  "save file",
-                  "copy running-config startup-config"
-                ],
-                "answer": "copy running-config startup-config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Testing Connectivity",
-            "summary": "Ping command:\n\nping 192.168.1.1\n\nPurpose:\n\nCheck if device is reachable\n\nResult:\n\nSuccess → network works\n\nFail → problem exists",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Ping is used to:",
-                "options": [
-                  "Save config",
-                  "Test connectivity"
-                ],
-                "answer": "Test connectivity"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "module_7",
-        "title": "Practice, Labs & Real-World Scenarios",
-        "lessons": [
-          {
-            "id": "lesson_1",
-            "title": "Importance of Practice",
-            "summary": "Learning networking is not just theory — it requires practice.\n\nPractice helps you:\n\nUnderstand real-world problems\n\nBuild confidence\n\nPrepare for jobs\n\nKey Idea:\n\n👉 “You don’t learn networking by reading — you learn by doing”",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Networking is learned best by:",
-                "options": [
-                  "Reading only",
-                  "Practice"
-                ],
-                "answer": "Practice"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "Build a Simple Network",
-            "summary": "Scenario:\n\nYou want to set up internet at home.\n\nDevices Needed:\n\nModem\n\nRouter\n\nLaptop/Phone\n\nSteps:\n\nConnect ISP → Modem\n\nConnect Modem → Router\n\nConnect devices to router\n\nTest internet\n\nGoal:\n\nUnderstand how devices connect",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First device after ISP:",
-                "options": [
-                  "Router",
-                  "Modem"
-                ],
-                "answer": "Modem"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "Configure IP Address",
-            "summary": "Scenario:\n\nTwo PCs cannot communicate.\n\nFix:\n\nAssign IPs manually:\n\nPC1:\n\n192.168.1.1\n\nPC2:\n\n192.168.1.2\n\nSubnet:\n\n255.255.255.0\n\nTest:\n\nUse ping to check connection",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Same subnet is required for:",
-                "options": [
-                  "Communication",
-                  "Power supply"
-                ],
-                "answer": "Communication"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Configure a Router",
-            "summary": "Steps:\n\nenable\n\nconfigure terminal\n\nhostname MyRouter\n\ninterface gig0/0\n\nip address 192.168.1.1 255.255.255.0\n\nno shutdown\n\nGoal:\n\nLearn basic CLI\n\nConfigure device",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enter config mode:",
-                "options": [
-                  "config",
-                  "configure terminal"
-                ],
-                "answer": "configure terminal"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Fixing Network Problems",
-            "summary": "Steps to troubleshoot:\n\nCheck cables\n\nCheck IP address\n\nCheck router\n\nPing test\n\nCommon Problems:\n\nWrong IP\n\nCable unplugged\n\nRouter off",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First troubleshooting step:",
-                "options": [
-                  "Restart everything",
-                  "Check physical connection"
-                ],
-                "answer": "Check physical connection"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Office Network Problem",
-            "summary": "Scenario:\n\nEmployees cannot access internet.\n\nPossible Causes:\n\nRouter down\n\nWrong IP\n\nDNS issue\n\nSolution Approach:\n\nPing router\n\nCheck IP\n\nCheck DNS",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "If ping fails, problem could be:",
-                "options": [
-                  "Screen issue",
-                  "Network issue"
-                ],
-                "answer": "Network issue"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Final Assessment",
-            "summary": "Questions:\n\nWhat does a router do?\n\n👉 Connects networks\n\nWhat is an IP address?\n\n👉 Device identifier\n\nWhat does DNS do?\n\n👉 Converts names to IP\n\nWhat is OSI Layer 3?\n\n👉 Network layer\n\nWhat command saves config?\n\n👉 copy running-config startup-config",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "OSI Layer 2 uses:",
-                "options": [
-                  "IP",
-                  "MAC"
-                ],
-                "answer": "MAC"
+                "answer": "Record the failed verification and continue diagnosing the original workflow"
               }
             ]
           }

@@ -2,2346 +2,943 @@
   {
     "id": "it_advanced",
     "title": "IT Advanced",
-    "path": "IT",
+    "path": "IT Advanced",
     "level": "Advanced",
+    "description": "Build on IT Beginner. Work through routed networks, Windows and Linux administration, virtual machines, and service recovery.",
     "modules": [
       {
-        "id": "module_1",
-        "title": "Advanced VLANs & Switching",
+        "id": "it_advanced_m1",
+        "title": "Network design",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "VLAN Deep Dive (Advanced)",
-            "summary": "A VLAN (Virtual Local Area Network) is used to logically divide a physical network into multiple smaller networks.\n\nAt an advanced level, VLANs are critical for:\n\nNetwork segmentation\n\nSecurity isolation\n\nTraffic control\n\nScalability in enterprise networks\n\nEach VLAN creates its own broadcast domain. This means broadcast traffic stays inside the VLAN and does not affect others.\n\nImportant Concepts:\n\nDefault VLAN → VLAN 1\n\nData VLAN → carries user traffic\n\nVoice VLAN → used for IP phones\n\nManagement VLAN → used for device management\n\nPrivate VLANs (Advanced):\n\nAllow further segmentation inside the same VLAN\n\nUsed in data centers for security\n\nExample:\n\nA company separates:\n\nVLAN 10 → Employees\n\nVLAN 20 → Guests\n\nVLAN 30 → VoIP phones\n\nThis ensures guest users cannot access internal systems.",
+            "id": "it_advanced_ipv4_prefixes_and_subnets",
+            "title": "IPv4 prefixes and subnets",
+            "summary": "A prefix says how many leading bits belong to the network. In a /26, 6 bits remain, giving 64 addresses per block. In a typical broadcast subnet, the first and last are reserved, leaving 62 usable host addresses. 192.168.10.64/26 runs from .64 to .127.\n\nRemember\nBlock size first, boundaries second, hosts third.\n\nTry it\nFind the host range for 192.168.10.128/26. Check that the next subnet starts at .192.",
             "resources": [],
             "quiz": [
               {
-                "question": "VLANs are used for:",
+                "question": "What is the last usable host address in 192.168.10.64/26?",
                 "options": [
-                  "Physical separation",
-                  "Logical segmentation"
+                  "192.168.10.126",
+                  "192.168.10.127",
+                  "192.168.10.128",
+                  "192.168.10.64"
                 ],
-                "answer": "Logical segmentation"
-              },
-              {
-                "question": "Each VLAN is a:",
-                "options": [
-                  "Collision domain",
-                  "Broadcast domain"
-                ],
-                "answer": "Broadcast domain"
-              },
-              {
-                "question": "Which VLAN is default?",
-                "options": [
-                  "VLAN 0",
-                  "VLAN 1"
-                ],
-                "answer": "VLAN 1"
+                "answer": "192.168.10.126"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Configuring VLANs on a Switch",
-            "summary": "To use VLANs, they must be created and assigned to switch ports.\n\nBasic VLAN Configuration:\n\nCreate VLAN:\n\nvlan 10\n\nname HR\n\nAssign VLAN to a port:\n\ninterface fastEthernet 0/1\n\nswitchport mode access\n\nswitchport access vlan 10\n\nVerify VLANs:\n\nshow vlan brief\n\nImportant:\n\nAccess ports belong to one VLAN\n\nVLAN must exist before assigning",
+            "id": "it_advanced_ipv6_in_a_local_network",
+            "title": "IPv6 in a local network",
+            "summary": "IPv6 uses 128-bit addresses written in hex. Common LAN prefixes are /64. Addresses beginning in fe80::/10 are link-local and usable only on the attached link. A device can have both a link-local address and a globally scoped address.\n\nRemember\nLink-local stays on the link.\n\nTry it\nSort fe80::2 and 2001:db8:1::2 by scope. The second is a globally scoped example reserved for documentation.",
             "resources": [],
             "quiz": [
               {
-                "question": "Command to create VLAN:",
+                "question": "Which address type can reach a neighbor on the same link without a router?",
                 "options": [
-                  "create vlan",
-                  "vlan 10"
+                  "An IPv4 broadcast address",
+                  "Link-local IPv6",
+                  "A DNS TXT record",
+                  "An Ethernet VLAN ID"
                 ],
-                "answer": "vlan 10"
-              },
-              {
-                "question": "Access port carries:",
-                "options": [
-                  "Multiple VLANs",
-                  "One VLAN"
-                ],
-                "answer": "One VLAN"
+                "answer": "Link-local IPv6"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Trunk Links and VLAN Tagging",
-            "summary": "Trunking allows multiple VLANs to travel across a single link between switches.\n\nProtocol used:\n\n👉 802.1Q (dot1q)\n\nIt adds a VLAN tag to each frame.\n\nTrunk Configuration:\n\ninterface gig0/1\n\nswitchport mode trunk\n\nImportant Concepts:\n\nTrunk port → carries multiple VLANs\n\nAllowed VLANs → control which VLANs pass\n\nNative VLAN → untagged VLAN (default VLAN 1)\n\nExample:\n\nSwitch A and Switch B share VLAN 10, 20, 30 using a trunk link.",
+            "id": "it_advanced_vlans_switching_and_routing",
+            "title": "VLANs, switching, and routing",
+            "summary": "A switch forwards frames within a LAN. VLANs partition that switch into separate broadcast domains. An access port usually carries one end-device VLAN, and a trunk can carry several VLANs with tags. Traffic between VLANs needs routing and an access policy to enforce intended reachability.\n\nRemember\nSwitch inside the VLAN, route between VLANs.\n\nTry it\nSketch staff VLAN 10 and guest VLAN 20 across two switches. Label the trunk and where you would enforce access to staff systems.",
             "resources": [],
             "quiz": [
               {
-                "question": "Trunk ports carry:",
+                "question": "What must carry multiple VLANs between your two switches?",
                 "options": [
-                  "One VLAN",
-                  "Multiple VLANs"
+                  "A single guest access port",
+                  "A DNS record",
+                  "A trunk link",
+                  "A default printer"
                 ],
-                "answer": "Multiple VLANs"
-              },
-              {
-                "question": "802.1Q is used for:",
-                "options": [
-                  "Routing",
-                  "VLAN tagging"
-                ],
-                "answer": "VLAN tagging"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Communication Between VLANs",
-            "summary": "Devices in different VLANs cannot communicate directly.\n\nA Layer 3 device is required:\n\nRouter (Router-on-a-Stick)\n\nLayer 3 Switch (SVI)\n\nRouter-on-a-Stick Example:\n\ninterface gig0/0.10\n\nencapsulation dot1Q 10\n\nip address 192.168.10.1 255.255.255.0\n\nEach VLAN needs:\n\nA gateway IP address\n\nRouting enabled\n\nLayer 3 Switch Method:\n\nCreate SVI (Switch Virtual Interface)\n\ninterface vlan 10\n\nip address 192.168.10.1 255.255.255.0",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Inter-VLAN requires:",
-                "options": [
-                  "Hub",
-                  "Router or Layer 3 switch"
-                ],
-                "answer": "Router or Layer 3 switch"
-              },
-              {
-                "question": "Each VLAN needs:",
-                "options": [
-                  "MAC",
-                  "Gateway IP"
-                ],
-                "answer": "Gateway IP"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Preventing Switching Loops",
-            "summary": "In networks with multiple switches, loops can occur.\n\nProblems caused by loops:\n\nBroadcast storms\n\nDuplicate frames\n\nNetwork crashes\n\nSTP (Spanning Tree Protocol) prevents loops by:\n\nBlocking redundant paths\n\nSelecting one active path\n\nKey Terms:\n\nRoot Bridge → main switch\n\nBlocked Port → disabled to prevent loops\n\nForwarding Port → active path\n\nSTP automatically recalculates if a link fails.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "STP prevents:",
-                "options": [
-                  "IP conflicts",
-                  "Network loops"
-                ],
-                "answer": "Network loops"
-              },
-              {
-                "question": "Root bridge is:",
-                "options": [
-                  "Backup switch",
-                  "Main switch"
-                ],
-                "answer": "Main switch"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Faster Convergence with RSTP",
-            "summary": "RSTP (Rapid Spanning Tree Protocol) improves STP performance.\n\nBenefits:\n\nFaster convergence\n\nReduced downtime\n\nQuick recovery from failures\n\nPort States (RSTP simplified):\n\nDiscarding\n\nLearning\n\nForwarding\n\nRSTP is commonly used in modern networks.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "RSTP is faster than:",
-                "options": [
-                  "OSPF",
-                  "STP"
-                ],
-                "answer": "STP"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Link Aggregation for Performance",
-            "summary": "EtherChannel combines multiple physical links into one logical link.\n\nBenefits:\n\nIncreased bandwidth\n\nRedundancy\n\nLoad balancing\n\nProtocols:\n\nLACP (IEEE standard)\n\nPAgP (Cisco)\n\nExample:\n\n4 × 1Gb links → act as 4Gb link\n\nConfiguration Example:\n\ninterface range g0/1 - 4\n\nchannel-group 1 mode active",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "EtherChannel increases:",
-                "options": [
-                  "Delay",
-                  "Bandwidth"
-                ],
-                "answer": "Bandwidth"
-              },
-              {
-                "question": "LACP is:",
-                "options": [
-                  "Cisco only",
-                  "Standard protocol"
-                ],
-                "answer": "Standard protocol"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Securing Switch Ports",
-            "summary": "Switches must be secured to prevent attacks.\n\nCommon threats:\n\nMAC flooding\n\nUnauthorized access\n\nPort Security:\n\nLimits number of MAC addresses per port\n\nExample:\n\nswitchport port-security\n\nswitchport port-security maximum 2\n\nswitchport port-security violation shutdown\n\nOther features:\n\nDisable unused ports\n\nUse strong passwords\n\nUse VLAN segmentation",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Port security limits:",
-                "options": [
-                  "IPs",
-                  "MAC addresses"
-                ],
-                "answer": "MAC addresses"
-              },
-              {
-                "question": "Unused ports should be:",
-                "options": [
-                  "Enabled",
-                  "Disabled"
-                ],
-                "answer": "Disabled"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Fixing VLAN Issues",
-            "summary": "Common VLAN problems:\n\nWrong VLAN assignment\n\nTrunk misconfiguration\n\nNative VLAN mismatch\n\nMissing VLAN\n\nTroubleshooting commands:\n\nshow vlan brief\n\nshow interfaces trunk\n\nshow running-config\n\nSteps:\n\nCheck VLAN exists\n\nCheck port assignment\n\nCheck trunk links",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to check VLANs:",
-                "options": [
-                  "show ip route",
-                  "show vlan brief"
-                ],
-                "answer": "show vlan brief"
-              },
-              {
-                "question": "VLAN issue cause:",
-                "options": [
-                  "Wrong config",
-                  "Monitor failure"
-                ],
-                "answer": "Wrong config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Office VLAN Implementation",
-            "summary": "Scenario:\n\nA company has 3 departments:\n\nHR\n\nIT\n\nGuests\n\nSolution:\n\nCreate VLANs for each department\n\nAssign ports correctly\n\nConfigure trunk between switches\n\nAdd router for inter-VLAN communication\n\nBenefits:\n\nBetter security\n\nOrganized network\n\nControlled access",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "VLANs improve:",
-                "options": [
-                  "Screen size",
-                  "Security"
-                ],
-                "answer": "Security"
-              },
-              {
-                "question": "Departments should be:",
-                "options": [
-                  "Same VLAN",
-                  "Separate VLANs"
-                ],
-                "answer": "Separate VLANs"
+                "answer": "A trunk link"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_2",
-        "title": "Advanced Routing Protocols",
+        "id": "it_advanced_m2",
+        "title": "Service diagnosis",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Advanced Routing Concepts",
-            "summary": "Routing is the process of selecting the best path for data to travel across networks.\n\nAt an advanced level, routing decisions are based on:\n\nRouting tables\n\nMetrics\n\nAdministrative distance\n\nTypes of Routing:\n\nStatic Routing:\n\nManually configured\n\nNo automatic updates\n\nDynamic Routing:\n\nAutomatically updates routes\n\nAdapts to network changes\n\nKey Concept:\n\nRouters choose the best route based on lowest metric and administrative distance.\n\nAdministrative Distance (AD):\n\nDefines trustworthiness of a routing source\n\nLower AD = more preferred\n\nExamples:\n\nConnected → 0\n\nStatic → 1\n\nOSPF → 110\n\nRIP → 120",
+            "id": "it_advanced_routes_and_nat",
+            "title": "Routes and NAT",
+            "summary": "A router selects the most specific matching route. A default route is the least specific option. Network address translation (NAT) changes addresses in transit. With port translation, multiple private clients can share one public IPv4 address because the gateway tracks their sessions.\n\nRemember\nRouting chooses where. NAT changes addresses.\n\nTry it\nGiven routes for 10.20.0.0/16, 10.20.5.0/24, and a default route, predict the route for 10.20.5.12.",
             "resources": [],
             "quiz": [
               {
-                "question": "Lower administrative distance means:",
+                "question": "Which route wins for 10.20.5.12?",
                 "options": [
-                  "Worse route",
-                  "Better route"
+                  "10.20.0.0/16",
+                  "0.0.0.0/0",
+                  "10.21.0.0/16",
+                  "10.20.5.0/24"
                 ],
-                "answer": "Better route"
-              },
-              {
-                "question": "Static routing is:",
-                "options": [
-                  "Automatic",
-                  "Manual"
-                ],
-                "answer": "Manual"
+                "answer": "10.20.5.0/24"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "OSPF Basics (Link-State Routing)",
-            "summary": "OSPF (Open Shortest Path First) is a link-state routing protocol used in large networks.\n\nIt calculates the shortest path using cost.\n\nKey Features:\n\nFast convergence\n\nScalable\n\nUses areas for organization\n\nImportant Terms:\n\nRouter ID → unique identifier\n\nLSA (Link-State Advertisement)\n\nSPF Algorithm (Dijkstra)\n\nBackbone Area:\n\nArea 0 is required\n\nAll areas must connect to Area 0",
+            "id": "it_advanced_dhcp_leases_and_dns_caching",
+            "title": "DHCP leases and DNS caching",
+            "summary": "A DHCP server assigns addresses from a pool for a lease period. If the pool runs out, new clients may stop getting addresses. DNS responses have a time to live (TTL) that guides caching. After an address change, some clients may keep using the cached answer until it expires.\n\nRemember\nLease age affects addresses. TTL affects cached answers.\n\nTry it\nThirty laptops already have addresses, but new ones cannot join. Identify the server-side evidence you would collect before changing anything.",
             "resources": [],
             "quiz": [
               {
-                "question": "OSPF uses:",
+                "question": "What should you check when new clients cannot obtain a DHCP lease?",
                 "options": [
-                  "Hop count",
-                  "Cost metric"
+                  "Available addresses in the pool",
+                  "Web server certificate expiry",
+                  "DNS record TTL",
+                  "Printer queue size"
                 ],
-                "answer": "Cost metric"
-              },
-              {
-                "question": "Backbone area is:",
-                "options": [
-                  "Area 1",
-                  "Area 0"
-                ],
-                "answer": "Area 0"
+                "answer": "Available addresses in the pool"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Configuring OSPF",
-            "summary": "Basic OSPF configuration:\n\nrouter ospf 1\n\nnetwork 192.168.1.0 0.0.0.255 area 0\n\nExplanation:\n\n\"1\" → process ID\n\nNetwork command defines participating interfaces\n\nWildcard mask is inverse of subnet mask\n\nExample:\n\n255.255.255.0 → 0.0.0.255\n\nVerification:\n\nshow ip ospf neighbor\n\nshow ip route",
+            "id": "it_advanced_test_from_the_client",
+            "title": "Test from the client",
+            "summary": "Check the address, prefix, and gateway first. Use the device's network settings or ipconfig on Windows, and ip addr or ip route on Linux. Test name resolution with nslookup and check the intended application. Ping is a clue because some hosts or firewalls block its probes.\n\nRemember\nSettings → path → name → service.\n\nTry it\nOn a device you manage, use nslookup example.org, then open the URL. Explain what each test tells you.",
             "resources": [],
             "quiz": [
               {
-                "question": "OSPF command starts with:",
+                "question": "DNS resolves a site, but HTTPS still fails. What should you check next?",
                 "options": [
-                  "router rip",
-                  "router ospf 1"
+                  "How to extend the DHCP pool",
+                  "The HTTPS connection and its error",
+                  "Whether the keyboard works",
+                  "Which VLAN is used by an unrelated device"
                 ],
-                "answer": "router ospf 1"
-              },
-              {
-                "question": "Wildcard mask of /24 is:",
-                "options": [
-                  "255.255.255.0",
-                  "0.0.0.255"
-                ],
-                "answer": "0.0.0.255"
+                "answer": "The HTTPS connection and its error"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "OSPF Areas and Optimization",
-            "summary": "OSPF uses areas to improve performance.\n\nTypes of Areas:\n\nBackbone Area (0)\n\nStandard Area\n\nStub Area\n\nBenefits of Areas:\n\nReduces routing table size\n\nImproves efficiency\n\nLimits LSA flooding\n\nDR/BDR Concept:\n\nDR (Designated Router)\n\nBDR (Backup DR)\n\nUsed in multi-access networks",
+            "id": "it_advanced_network_walkthrough_compare_two_clients",
+            "title": "Network walkthrough — Compare two clients",
+            "summary": "Client A has 10.20.8.14/24 and can reach 10.20.8.1. Client B has 10.20.9.22/24 on the same staff switch port profile and cannot reach 10.20.8.1. The staff plan specifies 10.20.8.0/24. Record the mismatch and two safe checks before changing settings.",
             "resources": [],
             "quiz": [
               {
-                "question": "OSPF areas improve:",
+                "question": "Which detail immediately disagrees with the staff address plan?",
                 "options": [
-                  "Speed and scalability",
-                  "Screen resolution"
+                  "Client A's successful gateway test",
+                  "The gateway's address",
+                  "Client A's network prefix",
+                  "Client B's subnet"
                 ],
-                "answer": "Speed and scalability"
-              },
-              {
-                "question": "DR stands for:",
-                "options": [
-                  "Data Router",
-                  "Designated Router"
-                ],
-                "answer": "Designated Router"
+                "answer": "Client B's subnet"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Understanding EIGRP",
-            "summary": "EIGRP is a hybrid routing protocol (distance vector + link-state features).\n\nKey Features:\n\nFast convergence\n\nEfficient updates\n\nUses DUAL algorithm\n\nMetrics used:\n\nBandwidth\n\nDelay\n\nLoad (optional)\n\nReliability (optional)",
+            "id": "it_advanced_network_walkthrough_verify_the_assigned_network",
+            "title": "Network walkthrough — Verify the assigned network",
+            "summary": "Check whether Client B has a static address or an unexpected DHCP lease, then confirm the port's VLAN assignment. After restoring the expected settings, verify its address, gateway, DNS, and intended application. A correct address alone leaves the service result untested.",
             "resources": [],
             "quiz": [
               {
-                "question": "EIGRP is:",
+                "question": "Which evidence best confirms the fix serves the user?",
                 "options": [
-                  "Only link-state",
-                  "Hybrid protocol"
+                  "The intended app works with the correct address and approved access",
+                  "The hostname changed",
+                  "The ticket's status was edited",
+                  "A new cable was installed"
                 ],
-                "answer": "Hybrid protocol"
-              },
-              {
-                "question": "EIGRP uses:",
-                "options": [
-                  "DUAL algorithm",
-                  "RIP"
-                ],
-                "answer": "DUAL algorithm"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Configuring EIGRP",
-            "summary": "Basic configuration:\n\nrouter eigrp 100\n\nnetwork 192.168.1.0\n\nno auto-summary\n\nExplanation:\n\n100 → AS number\n\nNetwork command enables EIGRP\n\nno auto-summary disables classful behavior\n\nVerification:\n\nshow ip eigrp neighbors\n\nshow ip route",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "EIGRP uses:",
-                "options": [
-                  "Area ID",
-                  "AS number"
-                ],
-                "answer": "AS number"
-              },
-              {
-                "question": "no auto-summary does:",
-                "options": [
-                  "Enables summarization",
-                  "Disables it"
-                ],
-                "answer": "Disables it"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "RIP Limitations and Use Cases",
-            "summary": "RIP (Routing Information Protocol) is a simple distance vector protocol.\n\nKey Characteristics:\n\nUses hop count\n\nMax 15 hops\n\nSlow convergence\n\nRIP v1:\n\nClassful\n\nNo subnet info\n\nRIP v2:\n\nClassless\n\nSupports authentication\n\nWhy it's outdated:\n\nNot scalable\n\nSlow for modern networks",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "RIP max hops:",
-                "options": [
-                  "10",
-                  "15"
-                ],
-                "answer": "15"
-              },
-              {
-                "question": "RIP v2 supports:",
-                "options": [
-                  "Subnetting",
-                  "No routing"
-                ],
-                "answer": "Subnetting"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Connecting Different Routing Protocols",
-            "summary": "Route redistribution allows routers to share routes between different routing protocols.\n\nExample:\n\nOSPF network connected to EIGRP network\n\nConfiguration (concept):\n\nRoutes from one protocol are injected into another.\n\nRisks:\n\nRouting loops\n\nMetric mismatch\n\nBest Practice:\n\nCareful filtering and control",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Redistribution connects:",
-                "options": [
-                  "Same protocols",
-                  "Different protocols"
-                ],
-                "answer": "Different protocols"
-              },
-              {
-                "question": "Risk of redistribution:",
-                "options": [
-                  "Faster internet",
-                  "Routing loops"
-                ],
-                "answer": "Routing loops"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Gateway of Last Resort",
-            "summary": "A default route is used when no specific route is found.\n\nConfiguration:\n\nip route 0.0.0.0 0.0.0.0 192.168.1.1\n\nUsed for:\n\nInternet access\n\nUnknown networks\n\nAlso called:\n\nGateway of last resort",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Default route is:",
-                "options": [
-                  "Specific route",
-                  "Catch-all route"
-                ],
-                "answer": "Catch-all route"
-              },
-              {
-                "question": "0.0.0.0 means:",
-                "options": [
-                  "No network",
-                  "Any network"
-                ],
-                "answer": "Any network"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Fixing Routing Issues",
-            "summary": "Common Problems:\n\nMissing routes\n\nWrong network statements\n\nNeighbor not forming\n\nIncorrect metrics\n\nTroubleshooting Commands:\n\nshow ip route\n\nshow ip protocols\n\nshow ip ospf neighbor\n\nshow ip eigrp neighbors\n\nSteps:\n\nCheck routing table\n\nVerify neighbors\n\nCheck configurations",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Check routing table:",
-                "options": [
-                  "show ip config",
-                  "show ip route"
-                ],
-                "answer": "show ip route"
-              },
-              {
-                "question": "Routing issue cause:",
-                "options": [
-                  "Wrong config",
-                  "Monitor issue"
-                ],
-                "answer": "Wrong config"
+                "answer": "The intended app works with the correct address and approved access"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_3",
-        "title": "NAT, PAT & Advanced Address Translation",
+        "id": "it_advanced_module_switching_wireless_and_dhcp_relay",
+        "title": "Switching, wireless, and DHCP relay",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding NAT in Depth",
-            "summary": "NAT (Network Address Translation) allows private IP addresses to be translated into public IP addresses.\n\nIt is used because:\n\nIPv4 addresses are limited\n\nInternal networks use private IPs\n\nNAT enables internet access\n\nKey NAT Terms:\n\nInside Local → Private IP inside network\n\nInside Global → Public IP assigned by ISP\n\nOutside Local → External device IP (as seen internally)\n\nOutside Global → Real external IP\n\nExample:\n\nPC → 192.168.1.10\n\nRouter → translates to 8.8.8.8",
+            "id": "it_advanced_read_port_and_vlan_state",
+            "title": "Read port and VLAN state",
+            "summary": "Verify link state, access VLAN, allowed trunk VLANs, and where a switch learned the device's MAC address. An up link can carry the wrong VLAN. Trace the device from its access port to the gateway before changing a trunk.\n\nWorked example\nStaff can connect on one switch but fail on another. Compare the staff VLAN on both access ports and the inter-switch trunk.",
             "resources": [],
             "quiz": [
               {
-                "question": "NAT translates:",
+                "question": "Which state proves a trunk can carry the staff VLAN as configured?",
                 "options": [
-                  "MAC addresses",
-                  "IP addresses"
+                  "The staff VLAN is permitted on the relevant trunk",
+                  "Both switches have power",
+                  "The guest VLAN is permitted",
+                  "A switch has a management address"
                 ],
-                "answer": "IP addresses"
-              },
-              {
-                "question": "Inside local is:",
-                "options": [
-                  "Public IP",
-                  "Private IP"
-                ],
-                "answer": "Private IP"
+                "answer": "The staff VLAN is permitted on the relevant trunk"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "One-to-One NAT Mapping",
-            "summary": "Static NAT maps one private IP to one public IP.\n\nUsed when:\n\nHosting servers (web, mail)\n\nExternal access is required\n\nExample:\n\n192.168.1.10 → 8.8.8.10\n\nConfiguration Example:\n\nip nat inside source static 192.168.1.10 8.8.8.10\n\nAdvantages:\n\nPermanent mapping\n\nAccessible from internet\n\nDisadvantages:\n\nUses more public IPs",
+            "id": "it_advanced_why_relays_forward_dhcp",
+            "title": "Why relays forward DHCP",
+            "summary": "Initial DHCP exchanges often use local broadcasts. Routers separate broadcast domains. A DHCP relay on the client network forwards requests to a server elsewhere, carrying information the server uses to select the right scope.\n\nWorked example\nClients on the server's own LAN get addresses, while another VLAN fails after its gateway is replaced. Inspect that VLAN's relay.",
             "resources": [],
             "quiz": [
               {
-                "question": "Static NAT is:",
+                "question": "What often connects a client VLAN to a DHCP server on another network?",
                 "options": [
-                  "Many-to-one",
-                  "One-to-one"
+                  "A DHCP relay",
+                  "An HTTP redirect",
+                  "A TLS certificate",
+                  "An NTP client"
                 ],
-                "answer": "One-to-one"
-              },
-              {
-                "question": "Used for:",
-                "options": [
-                  "Internal traffic",
-                  "Servers accessible from internet"
-                ],
-                "answer": "Servers accessible from internet"
+                "answer": "A DHCP relay"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "NAT Using IP Pools",
-            "summary": "Dynamic NAT maps private IPs to a pool of public IPs.\n\nProcess:\n\nDevice requests access\n\nRouter assigns available public IP\n\nWhen session ends → IP returns to pool\n\nExample Pool:\n\n8.8.8.10 – 8.8.8.20\n\nConfiguration Concept:\n\nip nat pool MYPOOL 8.8.8.10 8.8.8.20 netmask 255.255.255.0",
+            "id": "it_advanced_design_an_ssid_to_vlan_map",
+            "title": "Design an SSID-to-VLAN map",
+            "summary": "An SSID is a wireless network name. A managed access point may associate different SSIDs with different VLANs. Plan authentication, client subnet, intended services, and roaming checks for each SSID.\n\nWorked example\nMap Staff to VLAN 10 and Guest to VLAN 20, then verify that Guest reaches internet services and stays isolated from staff applications.",
             "resources": [],
             "quiz": [
               {
-                "question": "Dynamic NAT uses:",
+                "question": "Which check demonstrates guest isolation?",
                 "options": [
-                  "Single IP",
-                  "Pool of IPs"
+                  "Both SSIDs use the same wallpaper",
+                  "Staff and guests receive addresses in the same subnet",
+                  "Guest devices associate with the nearest access point",
+                  "Guest traffic reaches the internet but is denied access to staff services"
                 ],
-                "answer": "Pool of IPs"
-              },
-              {
-                "question": "IP is assigned:",
-                "options": [
-                  "Permanently",
-                  "Temporarily"
-                ],
-                "answer": "Temporarily"
+                "answer": "Guest traffic reaches the internet but is denied access to staff services"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "NAT Overload Explained",
-            "summary": "PAT allows multiple devices to share one public IP using port numbers.\n\nAlso called:\n\nNAT overload\n\nMost common NAT type\n\nHow it works:\n\nEach device gets a unique port\n\nRouter tracks connections using port numbers\n\nExample:\n\n192.168.1.10 → 8.8.8.8:1001\n\n192.168.1.11 → 8.8.8.8:1002\n\nConfiguration:\n\nip nat inside source list 1 interface gig0/0 overload",
+            "id": "it_advanced_lab_guest_clients_receive_no_address",
+            "title": "Lab — Guest clients receive no address",
+            "summary": "Guest joins Wi-Fi but receives a self-assigned link-local IPv4 address. Staff connects normally. Guest VLAN 20 exists at the gateway, but the access point's switch trunk allows only VLAN 10. List the leading hypothesis and post-change checks.",
             "resources": [],
             "quiz": [
               {
-                "question": "PAT uses:",
+                "question": "Which evidence identifies the first configuration mismatch?",
                 "options": [
-                  "IP only",
-                  "Ports"
+                  "Guests can see the SSID name",
+                  "The staff SSID has normal access",
+                  "The access point uplink excludes VLAN 20",
+                  "VLAN 20 is configured somewhere"
                 ],
-                "answer": "Ports"
-              },
-              {
-                "question": "PAT allows:",
-                "options": [
-                  "One device",
-                  "Many devices one IP"
-                ],
-                "answer": "Many devices one IP"
+                "answer": "The access point uplink excludes VLAN 20"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Inside and Outside Interfaces",
-            "summary": "For NAT to work, interfaces must be defined.\n\nTypes:\n\nInside interface → connected to private network\n\nOutside interface → connected to internet\n\nConfiguration Example:\n\ninterface gig0/0\n\nip nat inside\n\ninterface gig0/1\n\nip nat outside\n\nImportant:\n\nWrong assignment = NAT failure",
+            "id": "it_advanced_solution_restore_the_expected_vlan_path",
+            "title": "Solution — Restore the expected VLAN path",
+            "summary": "Confirm the intended SSID mapping and change approval, then add VLAN 20 to the relevant trunk allowlist. Verify the client receives a guest address, reaches allowed destinations, and remains blocked from staff services. If leases still fail, inspect the guest DHCP pool and relay.",
             "resources": [],
             "quiz": [
               {
-                "question": "Inside interface connects to:",
+                "question": "Why should you test both an allowed and a denied flow?",
                 "options": [
-                  "Internet",
-                  "Local network"
+                  "Every guest should reach internal servers",
+                  "An IP lease guarantees policy enforcement",
+                  "A Wi-Fi name determines every firewall rule",
+                  "The repaired VLAN should restore access while keeping isolation"
                 ],
-                "answer": "Local network"
-              },
-              {
-                "question": "Outside interface connects to:",
-                "options": [
-                  "LAN",
-                  "Internet"
-                ],
-                "answer": "Internet"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Controlling NAT with ACLs",
-            "summary": "ACLs define which traffic is translated.\n\nExample:\n\naccess-list 1 permit 192.168.1.0 0.0.0.255\n\nThen applied to NAT:\n\nip nat inside source list 1 interface gig0/0 overload\n\nImportant:\n\nOnly permitted traffic is translated",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "ACL in NAT defines:",
-                "options": [
-                  "Speed",
-                  "Which traffic is translated"
-                ],
-                "answer": "Which traffic is translated"
-              },
-              {
-                "question": "ACL uses:",
-                "options": [
-                  "MAC",
-                  "IP rules"
-                ],
-                "answer": "IP rules"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Checking NAT Operation",
-            "summary": "Useful commands:\n\nshow ip nat translations\n\nshow ip nat statistics\n\nWhat they show:\n\nActive translations\n\nNumber of hits\n\nErrors\n\nExample Output:\n\nInside → Outside mapping table",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Check NAT translations:",
-                "options": [
-                  "show ip route",
-                  "show ip nat translations"
-                ],
-                "answer": "show ip nat translations"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Fixing NAT Problems",
-            "summary": "Common Issues:\n\nMissing inside/outside config\n\nWrong ACL\n\nNo route to internet\n\nIncorrect interface\n\nTroubleshooting Steps:\n\nCheck interfaces\n\nCheck ACL\n\nCheck routing\n\nVerify translations",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "NAT issue cause:",
-                "options": [
-                  "Wrong config",
-                  "Screen problem"
-                ],
-                "answer": "Wrong config"
-              },
-              {
-                "question": "First check:",
-                "options": [
-                  "Keyboard",
-                  "Interface config"
-                ],
-                "answer": "Interface config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "NAT Drawbacks",
-            "summary": "Problems with NAT:\n\nBreaks end-to-end connectivity\n\nIssues with some applications (VoIP, VPN)\n\nAdds processing overhead\n\nNot needed in IPv6",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "NAT problem:",
-                "options": [
-                  "Improves routing",
-                  "Breaks end-to-end communication"
-                ],
-                "answer": "Breaks end-to-end communication"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Home & Enterprise NAT Setup",
-            "summary": "Scenario:\n\nCompany has 100 devices but only 1 public IP.\n\nSolution:\n\nUse PAT (NAT overload)\n\nSteps:\n\nConfigure inside/outside\n\nCreate ACL\n\nEnable NAT overload\n\nResult:\n\nAll devices access internet using one public IP",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Best NAT for many users:",
-                "options": [
-                  "Static",
-                  "PAT"
-                ],
-                "answer": "PAT"
-              },
-              {
-                "question": "PAT saves:",
-                "options": [
-                  "Bandwidth",
-                  "Public IPs"
-                ],
-                "answer": "Public IPs"
+                "answer": "The repaired VLAN should restore access while keeping isolation"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_4",
-        "title": "Access Control Lists (ACLs) – Advanced",
+        "id": "it_advanced_module_routing_and_network_boundaries",
+        "title": "Routing and network boundaries",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Deep Understanding of ACLs",
-            "summary": "An Access Control List (ACL) is used to filter network traffic based on rules.\n\nACLs control:\n\nWho can access the network\n\nWhat type of traffic is allowed\n\nWhich services are permitted\n\nHow ACLs work:\n\nProcessed top → down\n\nStops at first match\n\nImplicit \"deny all\" at the end\n\nTypes of ACLs:\n\nStandard ACL\n\nExtended ACL\n\nNamed ACL",
+            "id": "it_advanced_default_and_specific_routes",
+            "title": "Default and specific routes",
+            "summary": "Connected routes cover local subnets. Static or learned routes carry traffic beyond them, and the longest matching prefix wins. Follow the return route as well as the forward route because both are needed for two-way traffic.\n\nWorked example\nBranch traffic reaches a central firewall, but replies follow a default route elsewhere. A working outbound direction alone cannot establish an HTTP session.",
             "resources": [],
             "quiz": [
               {
-                "question": "ACL rules are processed:",
+                "question": "What should you inspect when request packets arrive but replies never reach clients?",
                 "options": [
-                  "Bottom to top",
-                  "Top to bottom"
+                  "The return route and filtering policy",
+                  "The time zone label",
+                  "Only the client's browser version",
+                  "The monitor driver"
                 ],
-                "answer": "Top to bottom"
-              },
-              {
-                "question": "Default action at end:",
-                "options": [
-                  "Permit all",
-                  "Deny all"
-                ],
-                "answer": "Deny all"
+                "answer": "The return route and filtering policy"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Filtering by Source IP",
-            "summary": "Standard ACLs filter traffic based only on the source IP address.\n\nExample:\n\naccess-list 10 permit 192.168.1.0 0.0.0.255\n\nKey Points:\n\nNumbers: 1–99\n\nLess control than extended ACLs\n\nUsually placed near destination",
+            "id": "it_advanced_nat_placement_and_verification",
+            "title": "NAT placement and verification",
+            "summary": "Source NAT changes a source address, often at an internet edge. Destination NAT directs traffic to a different destination. Use translation logs or connection state to verify the mapping when packets appear on one side and disappear on the other.\n\nWorked example\nA private client leaves a firewall as the firewall's shared public address. Logs should show the original and translated endpoints.",
             "resources": [],
             "quiz": [
               {
-                "question": "Standard ACL filters:",
+                "question": "Which evidence connects an outside connection to its original inside client?",
                 "options": [
-                  "Source only",
-                  "Source and destination"
+                  "The firewall translation record",
+                  "The app's font size",
+                  "A VLAN's display name",
+                  "A DNS TXT record"
                 ],
-                "answer": "Source only"
-              },
-              {
-                "question": "Standard ACL range:",
-                "options": [
-                  "1–99",
-                  "100–199"
-                ],
-                "answer": "1–99"
+                "answer": "The firewall translation record"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Advanced Traffic Filtering",
-            "summary": "Extended ACLs provide more control by filtering:\n\nSource IP\n\nDestination IP\n\nProtocol (TCP, UDP, ICMP)\n\nPort numbers\n\nExample:\n\naccess-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80\n\nThis allows HTTP traffic only.\n\nKey Range:\n\n100–199",
+            "id": "it_advanced_wan_latency_loss_and_mtu",
+            "title": "WAN latency, loss, and MTU",
+            "summary": "Latency measures delay, loss counts missing packets, and MTU limits packet size on a link. A path may pass small probes yet fail on larger traffic if packet size discovery breaks. Compare endpoints, packet sizes, and time patterns before blaming bandwidth.\n\nWorked example\nRemote staff can open a tiny page but large uploads stall over a tunnel. Compare with the same upload from the local network.",
             "resources": [],
             "quiz": [
               {
-                "question": "Extended ACL filters:",
+                "question": "Which finding best supports a path-size issue?",
                 "options": [
-                  "Only IP",
-                  "Multiple parameters"
+                  "The user changed their password",
+                  "The same paper printer is offline",
+                  "Both paths fail to get addresses",
+                  "Small requests succeed while larger transfers fail consistently on one path"
                 ],
-                "answer": "Multiple parameters"
-              },
-              {
-                "question": "Port filtering is in:",
-                "options": [
-                  "Standard",
-                  "Extended"
-                ],
-                "answer": "Extended"
+                "answer": "Small requests succeed while larger transfers fail consistently on one path"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Using Named ACLs",
-            "summary": "Named ACLs use names instead of numbers.\n\nBenefits:\n\nEasier to manage\n\nMore readable\n\nExample:\n\nip access-list extended WEB-TRAFFIC\n\npermit tcp any any eq 80\n\nYou can edit rules without deleting ACL.",
+            "id": "it_advanced_lab_trace_a_branch_request",
+            "title": "Lab — Trace a branch request",
+            "summary": "Branch 10.55.4.0/24 reaches a data center service. The service sees requests but replies leave on the internet interface. The data center router lacks a route for 10.55.4.0/24 and uses its default route. Identify the missing piece and one validation test.",
             "resources": [],
             "quiz": [
               {
-                "question": "Named ACL uses:",
+                "question": "Which change addresses the observed fault?",
                 "options": [
-                  "Numbers",
-                  "Names"
+                  "Restore a route back to the branch via its WAN link",
+                  "Rename the data center VLAN",
+                  "Increase the DNS TTL",
+                  "Change the branch monitor drivers"
                 ],
-                "answer": "Names"
-              },
-              {
-                "question": "Advantage:",
-                "options": [
-                  "Hard to read",
-                  "Easier management"
-                ],
-                "answer": "Easier management"
+                "answer": "Restore a route back to the branch via its WAN link"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Where and How to Apply ACLs",
-            "summary": "ACLs must be applied to interfaces to work.\n\nDirections:\n\nInbound → entering interface\n\nOutbound → leaving interface\n\nExample:\n\ninterface gig0/0\n\nip access-group 100 in\n\nImportant:\n\nWrong direction = no effect",
+            "id": "it_advanced_solution_verify_both_directions",
+            "title": "Solution — Verify both directions",
+            "summary": "Check the approved branch next hop, restore the intended return route, and verify traffic at the WAN edge and the app. Confirm the route table chooses the branch prefix over the default. Test from a branch client and record whether ordinary and larger application requests complete.",
             "resources": [],
             "quiz": [
               {
-                "question": "ACL applied using:",
+                "question": "Which result verifies the fix end to end?",
                 "options": [
-                  "ip route",
-                  "ip access-group"
+                  "A cable light stays on",
+                  "A branch client completes the original application request",
+                  "The default route is still listed",
+                  "Only the outbound request arrives"
                 ],
-                "answer": "ip access-group"
-              },
-              {
-                "question": "Inbound means:",
-                "options": [
-                  "Leaving interface",
-                  "Entering interface"
-                ],
-                "answer": "Entering interface"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Best Placement Practices",
-            "summary": "Standard ACL:\n\nPlace near destination\n\nExtended ACL:\n\nPlace near source\n\nReason:\n\nReduce unnecessary traffic\n\nImprove efficiency",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Extended ACL placement:",
-                "options": [
-                  "Near source",
-                  "Near destination"
-                ],
-                "answer": "Near source"
-              },
-              {
-                "question": "Standard ACL placement:",
-                "options": [
-                  "Near destination",
-                  "Near source"
-                ],
-                "answer": "Near destination"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Understanding Wildcard Masks",
-            "summary": "Wildcard masks are used in ACLs to define IP ranges.\n\nThey are inverse of subnet masks.\n\nExample:\n\nSubnet mask: 255.255.255.0\n\nWildcard: 0.0.0.255\n\nMeaning:\n\n0 = must match\n\n255 = ignore",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Wildcard mask of /24:",
-                "options": [
-                  "255.255.255.0",
-                  "0.0.0.255"
-                ],
-                "answer": "0.0.0.255"
-              },
-              {
-                "question": "0 means:",
-                "options": [
-                  "Ignore",
-                  "Must match"
-                ],
-                "answer": "Must match"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Fixing ACL Problems",
-            "summary": "Common Issues:\n\nWrong rule order\n\nIncorrect wildcard mask\n\nACL not applied\n\nWrong direction\n\nTroubleshooting Commands:\n\nshow access-lists\n\nshow running-config\n\nSteps:\n\nCheck rules order\n\nVerify interface\n\nTest connectivity",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "ACL issue cause:",
-                "options": [
-                  "Wrong order",
-                  "Monitor issue"
-                ],
-                "answer": "Wrong order"
-              },
-              {
-                "question": "Command to view ACLs:",
-                "options": [
-                  "show ip route",
-                  "show access-lists"
-                ],
-                "answer": "show access-lists"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Advanced Filtering Techniques",
-            "summary": "Features:\n\nTime-based ACLs\n\nReflexive ACLs\n\nDynamic ACLs\n\nExample Use:\n\nAllow access only during work hours\n\nAllow return traffic only\n\nProvides better security control",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Time-based ACL controls:",
-                "options": [
-                  "Speed",
-                  "Time access"
-                ],
-                "answer": "Time access"
-              },
-              {
-                "question": "Reflexive ACL allows:",
-                "options": [
-                  "All traffic",
-                  "Return traffic only"
-                ],
-                "answer": "Return traffic only"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Securing a Company Network with ACLs",
-            "summary": "Scenario:\n\nCompany wants:\n\nAllow web traffic\n\nBlock FTP\n\nRestrict guest access\n\nSolution:\n\nCreate extended ACL\n\nAllow port 80/443\n\nDeny FTP (port 21)\n\nApply ACL near source\n\nResult:\n\nControlled and secure network traffic",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "FTP uses port:",
-                "options": [
-                  "80",
-                  "21"
-                ],
-                "answer": "21"
-              },
-              {
-                "question": "ACL improves:",
-                "options": [
-                  "Screen quality",
-                  "Security"
-                ],
-                "answer": "Security"
+                "answer": "A branch client completes the original application request"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_5",
-        "title": "Network Security Fundamentals",
+        "id": "it_advanced_m3",
+        "title": "Systems administration",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Introduction to Network Security",
-            "summary": "Network security protects systems, devices, and data from unauthorized access and attacks.\n\nGoals of security:\n\nProtect sensitive data\n\nPrevent unauthorized access\n\nEnsure network availability\n\nCore Concept (CIA Triad):\n\nConfidentiality → Data is private\n\nIntegrity → Data is not altered\n\nAvailability → Systems are accessible\n\nExample:\n\nOnline banking must protect your data and always be available.",
+            "id": "it_advanced_linux_users_groups_and_services",
+            "title": "Linux users, groups, and services",
+            "summary": "Linux file permissions control read, write, and execute access for the owner, group, and others. Services often use dedicated accounts. On a systemd host, systemctl status shows the state of a named service and journalctl can show its logs. Start by reading status and evidence before changing permissions or restarting.\n\nRemember\nCheck the service, its account, then its logs.\n\nTry it\nOn a systemd practice machine, read the status of a known service. Record its name, state, and the most recent useful log message.",
             "resources": [],
             "quiz": [
               {
-                "question": "CIA stands for:",
+                "question": "A service can start but cannot read a required file. What should you check first?",
                 "options": [
-                  "Control Internet Access",
-                  "Confidentiality Integrity Availability"
+                  "The user's browser cache",
+                  "The monitor driver",
+                  "Its account and the file permissions",
+                  "The Wi-Fi password"
                 ],
-                "answer": "Confidentiality Integrity Availability"
-              },
-              {
-                "question": "Security ensures:",
-                "options": [
-                  "Faster screen",
-                  "Protection of data"
-                ],
-                "answer": "Protection of data"
+                "answer": "Its account and the file permissions"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Types of Cyber Attacks",
-            "summary": "DoS (Denial of Service):\n\nOverloads network to make it unavailable\n\nDDoS:\n\nAttack from multiple systems\n\nPhishing:\n\nFake emails to steal information\n\nMan-in-the-Middle:\n\nAttacker intercepts communication\n\nBrute Force:\n\nGuessing passwords",
+            "id": "it_advanced_firewall_policy_and_testing",
+            "title": "Firewall policy and testing",
+            "summary": "A firewall can permit or deny traffic based on properties such as the source, destination, and port. Write the intended flows first. Commonly, a web tier accepts HTTPS, and its database accepts connections only from the app tier. Test one allowed and one denied flow from the intended locations.\n\nRemember\nWrite the access policy, then test both sides.\n\nTry it\nCreate an access matrix for staff, guests, and the database. Include one allowed flow and one denied flow.",
             "resources": [],
             "quiz": [
               {
-                "question": "DDoS attack does:",
+                "question": "Which source needs access to the database in this example?",
                 "options": [
-                  "Encrypt data",
-                  "Overload systems"
+                  "Every guest device",
+                  "Any public internet host",
+                  "All web visitors",
+                  "The application tier"
                 ],
-                "answer": "Overload systems"
-              },
-              {
-                "question": "Phishing is:",
-                "options": [
-                  "Network cable",
-                  "Fake message attack"
-                ],
-                "answer": "Fake message attack"
+                "answer": "The application tier"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Firewall Types and Functions",
-            "summary": "A firewall filters incoming and outgoing traffic.\n\nTypes:\n\nPacket Filtering Firewall → basic filtering\n\nStateful Firewall → tracks connections\n\nNext-Generation Firewall (NGFW):\n\nDeep inspection\n\nApplication control\n\nFunctions:\n\nBlock unauthorized access\n\nAllow safe traffic",
+            "id": "it_advanced_http_tls_and_reverse_proxies",
+            "title": "HTTP, TLS, and reverse proxies",
+            "summary": "An HTTP response code helps pinpoint a fault. A 404 means the resource was not found. A 502 from a proxy means it received an invalid response from an upstream server. TLS errors can occur before HTTP is exchanged. Inspect the client error and the proxy and upstream logs at the same time.\n\nRemember\nBefore HTTP: connection or TLS. After HTTP: read the status.\n\nTry it\nExplain how you would investigate a certificate name mismatch versus a 502 after an app deployment.",
             "resources": [],
             "quiz": [
               {
-                "question": "Firewall purpose:",
+                "question": "Where should you look first when a reverse proxy starts returning 502 after a deployment?",
                 "options": [
-                  "Speed internet",
-                  "Filter traffic"
+                  "Proxy and upstream service logs",
+                  "Client DHCP lease history",
+                  "Monitor settings",
+                  "Email spam folder"
                 ],
-                "answer": "Filter traffic"
-              },
-              {
-                "question": "NGFW provides:",
-                "options": [
-                  "Basic filtering",
-                  "Advanced inspection"
-                ],
-                "answer": "Advanced inspection"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Intrusion Detection and Prevention",
-            "summary": "IDS (Intrusion Detection System):\n\nDetects threats\n\nSends alerts\n\nIPS (Intrusion Prevention System):\n\nDetects AND blocks attacks\n\nDifference:\n\nIDS = passive\n\nIPS = active",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "IDS does:",
-                "options": [
-                  "Block attacks",
-                  "Detect only"
-                ],
-                "answer": "Detect only"
-              },
-              {
-                "question": "IPS does:",
-                "options": [
-                  "Detect and block",
-                  "Monitor only"
-                ],
-                "answer": "Detect and block"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Secure Remote Access",
-            "summary": "A VPN creates a secure encrypted connection over the internet.\n\nUses:\n\nRemote work\n\nSecure communication\n\nTypes:\n\nSite-to-Site VPN\n\nRemote Access VPN\n\nProtocols:\n\nIPsec\n\nSSL",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "VPN provides:",
-                "options": [
-                  "Storage",
-                  "Encryption"
-                ],
-                "answer": "Encryption"
-              },
-              {
-                "question": "VPN is used for:",
-                "options": [
-                  "Gaming only",
-                  "Secure remote access"
-                ],
-                "answer": "Secure remote access"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Verifying Identity",
-            "summary": "Authentication ensures users are who they claim to be.\n\nMethods:\n\nPassword (something you know)\n\nBiometrics (something you are)\n\nToken/OTP (something you have)\n\nMulti-Factor Authentication (MFA):\n\nCombines multiple methods\n\nMost secure",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "MFA uses:",
-                "options": [
-                  "One method",
-                  "Multiple methods"
-                ],
-                "answer": "Multiple methods"
-              },
-              {
-                "question": "Fingerprint is:",
-                "options": [
-                  "Password",
-                  "Biometric"
-                ],
-                "answer": "Biometric"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Security Hardware & Tools",
-            "summary": "Firewall → traffic control\n\nIDS/IPS → threat detection\n\nVPN gateway → secure tunnels\n\nProxy server → hides internal network",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Proxy hides:",
-                "options": [
-                  "Screen",
-                  "Internal network"
-                ],
-                "answer": "Internal network"
-              },
-              {
-                "question": "VPN gateway provides:",
-                "options": [
-                  "Storage",
-                  "Secure connection"
-                ],
-                "answer": "Secure connection"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Securing Wi-Fi Networks",
-            "summary": "Security protocols:\n\nWEP → outdated (not secure)\n\nWPA2 → secure\n\nWPA3 → most secure\n\nBest practices:\n\nStrong password\n\nDisable SSID broadcast (optional)\n\nUse WPA3 if possible",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Most secure Wi-Fi:",
-                "options": [
-                  "WEP",
-                  "WPA3"
-                ],
-                "answer": "WPA3"
-              },
-              {
-                "question": "Weak Wi-Fi password causes:",
-                "options": [
-                  "Faster internet",
-                  "Security risk"
-                ],
-                "answer": "Security risk"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Protecting Your Network",
-            "summary": "Use strong passwords\n\nRegular updates/patching\n\nDisable unused ports\n\nUse firewalls\n\nMonitor network activity\n\nBackup data",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Good practice:",
-                "options": [
-                  "Weak password",
-                  "Strong password"
-                ],
-                "answer": "Strong password"
-              },
-              {
-                "question": "Updates are used to:",
-                "options": [
-                  "Add bugs",
-                  "Fix vulnerabilities"
-                ],
-                "answer": "Fix vulnerabilities"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Securing a Company Network",
-            "summary": "Scenario:\n\nCompany faces cyber threats.\n\nSolution:\n\nInstall firewall\n\nEnable IDS/IPS\n\nUse VPN for remote workers\n\nApply ACL rules\n\nUse MFA\n\nResult:\n\nSecure and protected network",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "VPN is used for:",
-                "options": [
-                  "Storage",
-                  "Secure remote access"
-                ],
-                "answer": "Secure remote access"
-              },
-              {
-                "question": "Firewall blocks:",
-                "options": [
-                  "Safe traffic",
-                  "Unauthorized access"
-                ],
-                "answer": "Unauthorized access"
+                "answer": "Proxy and upstream service logs"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_6",
-        "title": "Wireless Networking (Advanced)",
+        "id": "it_advanced_module_windows_administration_and_shared_services",
+        "title": "Windows administration and shared services",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Advanced Wireless Concepts",
-            "summary": "Wireless networking allows devices to communicate using radio waves instead of cables.\n\nIn advanced networks, wireless design focuses on:\n\nCoverage\n\nPerformance\n\nSecurity\n\nScalability\n\nKey Components:\n\nAccess Point (AP)\n\nWireless Controller (WLC)\n\nWireless Clients (phones, laptops)\n\nFrequencies:\n\n2.4 GHz → longer range, slower\n\n5 GHz → faster, shorter range",
+            "id": "it_advanced_local_groups_and_directory_groups",
+            "title": "Local groups and directory groups",
+            "summary": "Local groups grant access on a machine. Central directory groups can support consistent access across managed systems. Use named groups for roles so changes are traceable, and verify membership and effective rights under a test identity.\n\nWorked example\nAn auditor joins Reports Readers instead of receiving a separate grant on every folder.",
             "resources": [],
             "quiz": [
               {
-                "question": "5 GHz is:",
+                "question": "Which change scales when several people need the same approved read access?",
                 "options": [
-                  "Slower",
-                  "Faster"
+                  "Open the share to anonymous access",
+                  "Copy one person's password",
+                  "Make them local administrators",
+                  "Add them to the appropriate reader group"
                 ],
-                "answer": "Faster"
-              },
-              {
-                "question": "Wireless uses:",
-                "options": [
-                  "Cables",
-                  "Radio waves"
-                ],
-                "answer": "Radio waves"
+                "answer": "Add them to the appropriate reader group"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Wi-Fi Standards Explained",
-            "summary": "Common standards:\n\n802.11n → medium speed\n\n802.11ac → high speed\n\n802.11ax (Wi-Fi 6) → very fast, efficient\n\nDifferences:\n\nSpeed\n\nFrequency support\n\nCapacity\n\nWi-Fi 6 advantages:\n\nBetter performance in crowded areas\n\nLower latency",
+            "id": "it_advanced_share_and_filesystem_permissions",
+            "title": "Share and filesystem permissions",
+            "summary": "Remote SMB access on Windows depends on the share permissions and the filesystem's effective permissions. If either layer blocks a required action, the action fails. Check the account, its groups, and both layers before making changes.\n\nWorked example\nThe share permits changing files, but the filesystem grants Read only. A remote user can read the file and cannot edit it.",
             "resources": [],
             "quiz": [
               {
-                "question": "Wi-Fi 6 is:",
+                "question": "Which rights determine an allowed remote edit?",
                 "options": [
-                  "Slow",
-                  "Fast and efficient"
+                  "Both share and filesystem effective rights",
+                  "The share name alone",
+                  "The file extension",
+                  "The workstation time zone"
                 ],
-                "answer": "Fast and efficient"
-              },
-              {
-                "question": "802.11ac uses:",
-                "options": [
-                  "Modern standard",
-                  "Old only"
-                ],
-                "answer": "Modern standard"
+                "answer": "Both share and filesystem effective rights"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Managing Wireless Channels",
-            "summary": "Wireless networks use channels to transmit data.\n\nProblem:\n\nInterference from overlapping channels\n\nSolution:\n\nUse non-overlapping channels\n\n2.4 GHz:\n\nChannels 1, 6, 11 (recommended)\n\n5 GHz:\n\nMore channels available → less interference",
+            "id": "it_advanced_read_windows_event_evidence",
+            "title": "Read Windows event evidence",
+            "summary": "Event Viewer groups operating system, application, and security signals. Filter to the incident time and relevant source rather than treating any nearby warning as the cause. Use service status and recent changes to explain the event.\n\nWorked example\nA share becomes unavailable at 14:06 and a service-stop event appears at that time. Confirm the stopped service is actually needed for the share.",
             "resources": [],
             "quiz": [
               {
-                "question": "Recommended 2.4 GHz channels:",
+                "question": "What makes a service event relevant to an incident?",
                 "options": [
-                  "2, 4, 6",
-                  "1, 6, 11"
+                  "It is marked red somewhere",
+                  "It occurred on an unrelated machine",
+                  "Its description contains many words",
+                  "Its timing and source match the affected workflow"
                 ],
-                "answer": "1, 6, 11"
-              },
-              {
-                "question": "Interference causes:",
-                "options": [
-                  "Faster speed",
-                  "Poor performance"
-                ],
-                "answer": "Poor performance"
+                "answer": "Its timing and source match the affected workflow"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Securing Enterprise Wi-Fi",
-            "summary": "Security types:\n\nWPA2-Personal → password-based\n\nWPA2-Enterprise → uses authentication server\n\nWPA3 → latest and most secure\n\nEnterprise Security:\n\nUses RADIUS server\n\nEach user has unique login\n\nMuch more secure than shared passwords",
+            "id": "it_advanced_lab_read_succeeds_edit_fails",
+            "title": "Lab — Read succeeds, edit fails",
+            "summary": "The HR Editors group has Change on the share. On the folder, the group has Read while a separate HR Owners group has Modify. An editor can open but cannot save files. Document the exact permission mismatch and a test that preserves access boundaries.",
             "resources": [],
             "quiz": [
               {
-                "question": "Enterprise Wi-Fi uses:",
+                "question": "Which layer explains the failed save?",
                 "options": [
-                  "Shared password",
-                  "Authentication server"
+                  "A missing share name",
+                  "Filesystem permissions for HR Editors",
+                  "An expired print job",
+                  "DNS resolution"
                 ],
-                "answer": "Authentication server"
-              },
-              {
-                "question": "Most secure standard:",
-                "options": [
-                  "WPA2",
-                  "WPA3"
-                ],
-                "answer": "WPA3"
+                "answer": "Filesystem permissions for HR Editors"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "AP Operating Modes",
-            "summary": "Modes:\n\nAccess Point Mode → normal Wi-Fi\n\nRepeater Mode → extends range\n\nBridge Mode → connects networks\n\nMesh Mode → multiple APs working together\n\nUsed for:\n\nLarge buildings\n\nCampuses",
+            "id": "it_advanced_solution_adjust_the_role_boundary",
+            "title": "Solution — Adjust the role boundary",
+            "summary": "Verify the business owner wants the editor role to modify this folder. Apply the necessary filesystem permissions to the editor group on that folder, preserving the share policy. Test that an editor can edit and that a reader can open files but cannot save changes.",
             "resources": [],
             "quiz": [
               {
-                "question": "Repeater mode does:",
+                "question": "Which pair of tests proves the distinction between roles?",
                 "options": [
-                  "Block traffic",
-                  "Extend signal"
+                  "Both test users can edit",
+                  "An editor and a reader can both sign in",
+                  "Neither test user can open the share",
+                  "An editor saves and a reader's save is denied"
                 ],
-                "answer": "Extend signal"
-              },
-              {
-                "question": "Mesh is used for:",
-                "options": [
-                  "Small networks",
-                  "Large coverage"
-                ],
-                "answer": "Large coverage"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Seamless Device Movement",
-            "summary": "Roaming allows devices to move between access points without losing connection.\n\nExample:\n\nWalking in office with phone → Wi-Fi stays connected\n\nRequirements:\n\nMultiple APs\n\nSame SSID\n\nProper configuration\n\nTypes:\n\nLayer 2 roaming\n\nLayer 3 roaming",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Roaming allows:",
-                "options": [
-                  "Disconnect",
-                  "Seamless movement"
-                ],
-                "answer": "Seamless movement"
-              },
-              {
-                "question": "Same SSID is:",
-                "options": [
-                  "Required",
-                  "Optional"
-                ],
-                "answer": "Required"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Centralized Wireless Management",
-            "summary": "A Wireless LAN Controller (WLC) manages multiple access points.\n\nFunctions:\n\nCentral configuration\n\nSecurity enforcement\n\nTraffic management\n\nBenefits:\n\nEasy management\n\nScalability\n\nConsistent policies",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "WLC manages:",
-                "options": [
-                  "Routers",
-                  "Access points"
-                ],
-                "answer": "Access points"
-              },
-              {
-                "question": "Benefit of WLC:",
-                "options": [
-                  "Hard management",
-                  "Central control"
-                ],
-                "answer": "Central control"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Planning Wireless Networks",
-            "summary": "A site survey is used to design wireless coverage.\n\nGoals:\n\nIdentify coverage areas\n\nAvoid interference\n\nOptimize AP placement\n\nTools:\n\nSignal analyzers\n\nHeatmaps\n\nImportant factors:\n\nWalls\n\nDistance\n\nInterference sources",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Site survey helps:",
-                "options": [
-                  "Gaming",
-                  "Network design"
-                ],
-                "answer": "Network design"
-              },
-              {
-                "question": "Walls affect:",
-                "options": [
-                  "Signal strength",
-                  "IP address"
-                ],
-                "answer": "Signal strength"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Fixing Wi-Fi Issues",
-            "summary": "Common Problems:\n\nWeak signal\n\nInterference\n\nWrong channel\n\nAuthentication failure\n\nSolutions:\n\nChange channel\n\nMove AP\n\nCheck security settings",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Weak signal fix:",
-                "options": [
-                  "Move AP closer",
-                  "Restart monitor"
-                ],
-                "answer": "Move AP closer"
-              },
-              {
-                "question": "Interference causes:",
-                "options": [
-                  "Better speed",
-                  "Poor connection"
-                ],
-                "answer": "Poor connection"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Office Wireless Deployment",
-            "summary": "Scenario:\n\nCompany needs full Wi-Fi coverage.\n\nSolution:\n\nInstall multiple APs\n\nUse non-overlapping channels\n\nConfigure WPA3 security\n\nEnable roaming\n\nUse WLC\n\nResult:\n\nStable, secure, high-performance wireless network",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Best security:",
-                "options": [
-                  "WEP",
-                  "WPA3"
-                ],
-                "answer": "WPA3"
-              },
-              {
-                "question": "Multiple APs provide:",
-                "options": [
-                  "Less coverage",
-                  "Better coverage"
-                ],
-                "answer": "Better coverage"
+                "answer": "An editor saves and a reader's save is denied"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_7",
-        "title": "WAN Technologies",
+        "id": "it_advanced_module_linux_service_troubleshooting",
+        "title": "Linux service troubleshooting",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding WAN Architecture",
-            "summary": "A WAN (Wide Area Network) connects networks over large geographic areas.\n\nUnlike LANs, WANs rely on service providers (ISPs).\n\nKey Characteristics:\n\nHigh latency compared to LAN\n\nLower speed than LAN (generally)\n\nUses public or private infrastructure\n\nExamples:\n\nInternet\n\nCorporate branch connections",
+            "id": "it_advanced_inspect_a_booted_service",
+            "title": "Inspect a booted service",
+            "summary": "Use systemctl status on a systemd host to inspect the service state and recent messages. Use journalctl -u SERVICE to inspect relevant logs. Read the failure reason before assuming the service needs a restart.\n\nWorked example\nA service exits because a configured directory is missing. A restart repeats the problem until the expected directory or configuration is restored.",
             "resources": [],
             "quiz": [
               {
-                "question": "WAN connects:",
+                "question": "Which tool selects journal messages for a specific unit?",
                 "options": [
-                  "Single room",
-                  "Distant networks"
+                  "pwd",
+                  "df -h",
+                  "journalctl -u SERVICE",
+                  "date"
                 ],
-                "answer": "Distant networks"
-              },
-              {
-                "question": "WAN uses:",
-                "options": [
-                  "Switch only",
-                  "Service providers"
-                ],
-                "answer": "Service providers"
+                "answer": "journalctl -u SERVICE"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Legacy WAN Technologies",
-            "summary": "Older WAN technologies include:\n\nLeased Lines:\n\nDedicated connection\n\nReliable but expensive\n\nFrame Relay:\n\nPacket-switched network (now outdated)\n\nATM (Asynchronous Transfer Mode):\n\nCell-based switching\n\nWhy outdated:\n\nExpensive\n\nLess flexible\n\nReplaced by modern solutions",
+            "id": "it_advanced_check_sockets_and_dependencies",
+            "title": "Check sockets and dependencies",
+            "summary": "List listening sockets with ss -ltn on Linux. A process may run without listening on the expected port or may listen only on loopback. Verify upstream dependencies and bind address before changing a firewall.\n\nWorked example\nA web service listens on 127.0.0.1:8080. A local proxy can reach it, but an external client cannot directly connect to that address.",
             "resources": [],
             "quiz": [
               {
-                "question": "Leased line is:",
+                "question": "Which observation confirms the service is not listening on external interfaces?",
                 "options": [
-                  "Shared",
-                  "Dedicated"
+                  "The disk reports free space",
+                  "Its socket is bound only to 127.0.0.1",
+                  "The hostname resolves correctly",
+                  "Its process has an ID"
                 ],
-                "answer": "Dedicated"
-              },
-              {
-                "question": "Frame Relay is:",
-                "options": [
-                  "Modern",
-                  "Legacy"
-                ],
-                "answer": "Legacy"
+                "answer": "Its socket is bound only to 127.0.0.1"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Multi-Protocol Label Switching",
-            "summary": "MPLS improves speed by using labels instead of IP lookups.\n\nHow it works:\n\nPackets are assigned labels\n\nRouters forward based on labels\n\nBenefits:\n\nFaster routing\n\nBetter performance\n\nTraffic engineering\n\nUsed in enterprise networks",
+            "id": "it_advanced_read_disk_and_log_pressure",
+            "title": "Read disk and log pressure",
+            "summary": "Use df -h for available filesystem space and df -i for inode usage. Files and directories need inodes, so a volume that has free bytes may still refuse new files. Identify growth and retention policy before deleting data.\n\nWorked example\nA cache generated millions of tiny files. df -h looks healthy while df -i reports all inodes in use.",
             "resources": [],
             "quiz": [
               {
-                "question": "MPLS uses:",
+                "question": "Which reading explains failure to create a file when free bytes remain?",
                 "options": [
-                  "IP lookup",
-                  "Labels"
+                  "The machine has a default route",
+                  "The app is configured for HTTPS",
+                  "Inode usage is at 100%",
+                  "CPU load is low"
                 ],
-                "answer": "Labels"
-              },
-              {
-                "question": "MPLS improves:",
-                "options": [
-                  "Speed",
-                  "Screen resolution"
-                ],
-                "answer": "Speed"
+                "answer": "Inode usage is at 100%"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "WAN VPN Types",
-            "summary": "VPNs create secure tunnels over public networks.\n\nTypes:\n\nSite-to-Site VPN:\n\nConnects offices\n\nRemote Access VPN:\n\nConnects users\n\nProtocols:\n\nIPsec\n\nSSL\n\nBenefits:\n\nEncryption\n\nCost-effective\n\nSecure communication",
+            "id": "it_advanced_lab_service_starts_and_immediately_exits",
+            "title": "Lab — Service starts and immediately exits",
+            "summary": "Service catalog exits with permission denied on /srv/catalog/config.json. Its unit runs as catalog. The file belongs to root and mode 600 allows only root to read or write. Plan a minimal correction and two checks.",
             "resources": [],
             "quiz": [
               {
-                "question": "Site-to-site VPN connects:",
+                "question": "What evidence most directly explains the failure?",
                 "options": [
-                  "Users",
-                  "Networks"
+                  "The process previously had a PID",
+                  "The default route exists",
+                  "The service account lacks read access to its config file",
+                  "DNS points to the correct host"
                 ],
-                "answer": "Networks"
-              },
-              {
-                "question": "VPN provides:",
-                "options": [
-                  "Storage",
-                  "Security"
-                ],
-                "answer": "Security"
+                "answer": "The service account lacks read access to its config file"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Software-Defined WAN",
-            "summary": "SD-WAN is a modern WAN solution that uses software to manage traffic.\n\nFeatures:\n\nCentralized control\n\nUses multiple connections (MPLS + Internet)\n\nIntelligent routing\n\nBenefits:\n\nLower cost\n\nBetter performance\n\nFlexibility",
+            "id": "it_advanced_solution_grant_only_the_needed_read_access",
+            "title": "Solution — Grant only the needed read access",
+            "summary": "Confirm access to the parent directories and the expected ownership model. Restore group-scoped read access for the catalog service using the approved configuration, leaving write access with the owner. Start the unit, inspect its status and logs, and test the application response.",
             "resources": [],
             "quiz": [
               {
-                "question": "SD-WAN uses:",
+                "question": "Which result shows the fix respected the access boundary?",
                 "options": [
-                  "Hardware only",
-                  "Software control"
+                  "The service runs under root with no access review",
+                  "Catalog can read the file and unrelated accounts cannot",
+                  "Everyone can write the file",
+                  "The configuration is exposed over HTTP"
                 ],
-                "answer": "Software control"
-              },
-              {
-                "question": "Benefit of SD-WAN:",
-                "options": [
-                  "Higher cost",
-                  "Flexibility"
-                ],
-                "answer": "Flexibility"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "How the Internet Works",
-            "summary": "The Internet is a global WAN made of:\n\nISPs\n\nRouters\n\nData centers\n\nTraffic flows through multiple networks.\n\nKey Concept:\n\nBGP (Border Gateway Protocol)\n\nUsed between ISPs\n\nControls internet routing",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Internet routing protocol:",
-                "options": [
-                  "OSPF",
-                  "BGP"
-                ],
-                "answer": "BGP"
-              },
-              {
-                "question": "Internet is a:",
-                "options": [
-                  "LAN",
-                  "WAN"
-                ],
-                "answer": "WAN"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "WAN Connection Types",
-            "summary": "Common WAN interfaces:\n\nSerial connections\n\nEthernet WAN\n\nFiber connections\n\nUsed to connect:\n\nRouter → ISP\n\nImportant:\n\nCorrect configuration required",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "WAN connects to:",
-                "options": [
-                  "Printer",
-                  "ISP"
-                ],
-                "answer": "ISP"
-              },
-              {
-                "question": "Fiber is:",
-                "options": [
-                  "Slow",
-                  "Fast"
-                ],
-                "answer": "Fast"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Managing Network Traffic",
-            "summary": "QoS prioritizes important traffic.\n\nExample:\n\nVoice traffic > file downloads\n\nKey Concepts:\n\nClassification\n\nMarking\n\nQueuing\n\nPrevents:\n\nDelay\n\nPacket loss",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "QoS prioritizes:",
-                "options": [
-                  "Traffic",
-                  "Hardware"
-                ],
-                "answer": "Traffic"
-              },
-              {
-                "question": "Voice traffic needs:",
-                "options": [
-                  "Low priority",
-                  "High priority"
-                ],
-                "answer": "High priority"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Fixing WAN Issues",
-            "summary": "Common Problems:\n\nISP issues\n\nMisconfiguration\n\nHigh latency\n\nLink failure\n\nTools:\n\nPing\n\nTraceroute\n\nShow commands\n\nSteps:\n\nCheck physical link\n\nVerify config\n\nTest connectivity",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "WAN issue cause:",
-                "options": [
-                  "ISP problem",
-                  "Screen issue"
-                ],
-                "answer": "ISP problem"
-              },
-              {
-                "question": "Ping tests:",
-                "options": [
-                  "Connectivity",
-                  "Storage"
-                ],
-                "answer": "Connectivity"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Enterprise WAN Design",
-            "summary": "Scenario:\n\nCompany has multiple branches worldwide.\n\nSolution:\n\nUse MPLS for reliability\n\nUse SD-WAN for flexibility\n\nUse VPN for remote users\n\nApply QoS for voice traffic\n\nResult:\n\nEfficient and scalable WAN",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Best modern WAN:",
-                "options": [
-                  "Frame Relay",
-                  "SD-WAN"
-                ],
-                "answer": "SD-WAN"
-              },
-              {
-                "question": "QoS improves:",
-                "options": [
-                  "Traffic quality",
-                  "Screen size"
-                ],
-                "answer": "Traffic quality"
+                "answer": "Catalog can read the file and unrelated accounts cannot"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_8",
-        "title": "Network Automation",
+        "id": "it_advanced_m4",
+        "title": "Reliable operations",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "What is Network Automation?",
-            "summary": "Network automation uses software and scripts to configure, manage, and monitor network devices automatically.\n\nInstead of manual CLI configuration, automation allows:\n\nFaster deployments\n\nFewer human errors\n\nConsistent configurations\n\nWhy it matters:\n\nModern networks are large and complex\n\nManual work does not scale",
+            "id": "it_advanced_metrics_logs_and_baselines",
+            "title": "Metrics, logs, and baselines",
+            "summary": "Metrics count or measure behavior over time, such as requests per second. Logs record individual events. Compare metrics with a known-good period, then use timestamps and request IDs to connect relevant logs. Align time zones before building a timeline.\n\nRemember\nMetrics show how much. Logs show what happened.\n\nTry it\nGiven a spike in error rate at 10:15, write down which service logs, timestamps, and identifiers you want.",
             "resources": [],
             "quiz": [
               {
-                "question": "Automation reduces:",
+                "question": "Which source gives the HTTP status trend over an hour?",
                 "options": [
-                  "Errors",
-                  "Security"
+                  "One log line from yesterday",
+                  "A request error-rate metric",
+                  "A router inventory label",
+                  "A user account list"
                 ],
-                "answer": "Errors"
-              },
-              {
-                "question": "Automation replaces:",
-                "options": [
-                  "Manual configuration",
-                  "Hardware"
-                ],
-                "answer": "Manual configuration"
+                "answer": "A request error-rate metric"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "SDN Architecture",
-            "summary": "SDN separates the network into:\n\nControl Plane → makes decisions\n\nData Plane → forwards traffic\n\nA centralized controller manages the network.\n\nBenefits:\n\nCentral control\n\nProgrammability\n\nFlexibility",
+            "id": "it_advanced_change_plans_and_rollbacks",
+            "title": "Change plans and rollbacks",
+            "summary": "A change plan states scope, expected behavior, validation steps, and who owns the change. Set a rollback trigger in advance, such as an error rate above 5% for five minutes. Keep the previous working configuration available and verify service after rollback.\n\nRemember\nPlan the undo before the change.\n\nTry it\nDraft a DNS change plan with its baseline, success check, rollback trigger, and previous record value.",
             "resources": [],
             "quiz": [
               {
-                "question": "SDN separates:",
+                "question": "When should you decide the rollback trigger?",
                 "options": [
-                  "Hardware",
-                  "Control and data planes"
+                  "Once the incident is over",
+                  "After every user complains",
+                  "Before you deploy",
+                  "Only after the backup expires"
                 ],
-                "answer": "Control and data planes"
-              },
-              {
-                "question": "SDN provides:",
-                "options": [
-                  "Manual control",
-                  "Centralized control"
-                ],
-                "answer": "Centralized control"
+                "answer": "Before you deploy"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Using APIs for Network Control",
-            "summary": "API (Application Programming Interface) allows communication between software and network devices.\n\nTypes:\n\nREST APIs (most common)\n\nUsed for:\n\nConfiguring devices\n\nRetrieving data\n\nAutomating tasks\n\nExample:\n\nSending request to router to change configuration",
+            "id": "it_advanced_automating_repeatable_checks",
+            "title": "Automating repeatable checks",
+            "summary": "A small script can read a service inventory, check each expected service, and report differences. Start with read-only checks and explicit inputs. Validate results on a small sample before scheduling them. Use a clear error status when input is missing or a check fails.\n\nRemember\nInventory → check → report.\n\nTry it\nWrite pseudocode to report whether each host's HTTPS certificate expires within 30 days. Include an unreachable host outcome.",
             "resources": [],
             "quiz": [
               {
-                "question": "API allows:",
+                "question": "How should a scheduled check handle an unreachable host?",
                 "options": [
-                  "Hardware repair",
-                  "Software communication"
+                  "Mark it healthy by default",
+                  "Delete the host from inventory",
+                  "Retry forever without an alert",
+                  "Report it separately from healthy hosts"
                 ],
-                "answer": "Software communication"
-              },
-              {
-                "question": "Most common API:",
-                "options": [
-                  "FTP",
-                  "REST"
-                ],
-                "answer": "REST"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Python for Networking",
-            "summary": "Python is widely used for network automation.\n\nWhy Python:\n\nEasy to learn\n\nPowerful\n\nLarge community\n\nBasic Example:\n\nprint(\"Hello Network\")\n\nUsed for:\n\nAutomation scripts\n\nDevice configuration\n\nData analysis",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Python is used for:",
-                "options": [
-                  "Cabling",
-                  "Automation"
-                ],
-                "answer": "Automation"
-              },
-              {
-                "question": "Python is:",
-                "options": [
-                  "Hard",
-                  "Easy to learn"
-                ],
-                "answer": "Easy to learn"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Automation Tools",
-            "summary": "Popular libraries:\n\nNetmiko → connect to devices\n\nParamiko → SSH connections\n\nNAPALM → multi-vendor automation\n\nWhat they do:\n\nSend commands\n\nRetrieve outputs\n\nAutomate configs",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Netmiko is used for:",
-                "options": [
-                  "Gaming",
-                  "Network automation"
-                ],
-                "answer": "Network automation"
-              },
-              {
-                "question": "Paramiko uses:",
-                "options": [
-                  "HTTP",
-                  "SSH"
-                ],
-                "answer": "SSH"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Automating CLI Tasks",
-            "summary": "Automation scripts can configure multiple devices at once.\n\nExample:\n\nConfigure 100 routers automatically\n\nInstead of manual CLI\n\nBenefits:\n\nSaves time\n\nReduces mistakes",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Automation helps:",
-                "options": [
-                  "Slow work",
-                  "Fast configuration"
-                ],
-                "answer": "Fast configuration"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Managing Network Configurations",
-            "summary": "Tools:\n\nAnsible\n\nPuppet\n\nChef\n\nFunctions:\n\nPush configurations\n\nMaintain consistency\n\nVersion control\n\nExample:\n\nUpdate all switches at once",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Ansible is used for:",
-                "options": [
-                  "Storage",
-                  "Automation"
-                ],
-                "answer": "Automation"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Treating Network as Code",
-            "summary": "IaC means managing infrastructure using code.\n\nBenefits:\n\nRepeatable deployments\n\nVersion control\n\nAutomation\n\nExample:\n\nDeploy network configs using scripts",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "IaC uses:",
-                "options": [
-                  "Manual work",
-                  "Code"
-                ],
-                "answer": "Code"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Automated Monitoring",
-            "summary": "Modern networks use:\n\nTelemetry (real-time data)\n\nMonitoring tools\n\nSNMP (Simple Network Management Protocol)\n\nPurpose:\n\nTrack performance\n\nDetect issues early",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "SNMP is used for:",
-                "options": [
-                  "Monitoring",
-                  "Routing"
-                ],
-                "answer": "Monitoring"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Automating a Large Network",
-            "summary": "Scenario:\n\nCompany manages 500 devices.\n\nSolution:\n\nUse Python scripts\n\nUse Ansible\n\nUse APIs\n\nResult:\n\nFast deployment\n\nCentralized control\n\nFewer errors",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Best tool for automation:",
-                "options": [
-                  "Manual CLI",
-                  "Scripts"
-                ],
-                "answer": "Scripts"
+                "answer": "Report it separately from healthy hosts"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_9",
-        "title": "Troubleshooting Methodologies",
+        "id": "it_advanced_module_virtual_machines_and_service_dependencies",
+        "title": "Virtual machines and service dependencies",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Structured Troubleshooting",
-            "summary": "Troubleshooting is a step-by-step method to identify and fix problems.\n\nWhy important:\n\nMinimizes downtime\n\nEnsures reliability\n\nSaves time",
+            "id": "it_advanced_provision_a_virtual_machine",
+            "title": "Provision a virtual machine",
+            "summary": "A hypervisor shares physical resources among guests. Set sensible vCPU, memory, disk, and virtual network allocations based on workload needs. Monitor both the guest and host because contention may be outside the guest.\n\nWorked example\nSeveral guests slow down together when the host storage queue rises even though guest CPU is low.",
             "resources": [],
             "quiz": [
               {
-                "question": "Troubleshooting is:",
+                "question": "What should you investigate when many guests slow at once?",
                 "options": [
-                  "Random",
-                  "Structured process"
+                  "The guest wallpapers",
+                  "The guests' DNS suffix lengths",
+                  "Shared host resources and dependencies",
+                  "Only one user's keyboard"
                 ],
-                "answer": "Structured process"
+                "answer": "Shared host resources and dependencies"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Common Troubleshooting Methods",
-            "summary": "Top-down:\n\nStart from application layer\n\nBottom-up:\n\nStart from physical layer\n\nDivide and conquer:\n\nTest middle point",
+            "id": "it_advanced_snapshots_and_recoverable_backups",
+            "title": "Snapshots and recoverable backups",
+            "summary": "A snapshot captures virtual disk state at a point in time and often depends on the same datastore. It can help reverse a planned change. An independent backup supports recovery after losing the datastore. Test whether applications recover consistently from the captured state.\n\nWorked example\nA failed guest patch can be reversed from a snapshot. Loss of the whole datastore requires a copy it did not contain.",
             "resources": [],
             "quiz": [
               {
-                "question": "Bottom-up starts at:",
+                "question": "Which copy is useful when the datastore and its snapshots are lost?",
                 "options": [
-                  "Application",
-                  "Physical layer"
+                  "An inventory label",
+                  "An independent backup stored elsewhere",
+                  "The guest machine's name",
+                  "Another snapshot on the lost datastore"
                 ],
-                "answer": "Physical layer"
+                "answer": "An independent backup stored elsewhere"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Using OSI Model",
-            "summary": "Layer 1 → cables\n\nLayer 2 → switching\n\nLayer 3 → routing\n\nLayer 4 → ports\n\nHelps isolate issues quickly",
+            "id": "it_advanced_map_dependencies_and_startup_order",
+            "title": "Map dependencies and startup order",
+            "summary": "Services depend on storage, networking, identity, or databases. Record the startup and verification order to recover after a power loss. A running process may show unhealthy until a required dependency is ready.\n\nWorked example\nThe application starts but fails its health check until its database has finished startup and accepts connections.",
             "resources": [],
             "quiz": [
               {
-                "question": "Cable issue is:",
+                "question": "What should you verify before restoring client traffic?",
                 "options": [
-                  "Layer 1",
-                  "Layer 3"
+                  "Every VM name is visible",
+                  "The dashboard was refreshed",
+                  "Required dependencies are healthy and the app workflow passes",
+                  "Only the app process is running"
                 ],
-                "answer": "Layer 1"
+                "answer": "Required dependencies are healthy and the app workflow passes"
               }
             ]
           },
           {
-            "id": "lesson_4",
-            "title": "Frequent Issues",
-            "summary": "IP misconfiguration\n\nDNS failure\n\nRouting issues\n\nACL blocking traffic\n\nHardware failure",
+            "id": "it_advanced_lab_restore_a_three_service_stack",
+            "title": "Lab — Restore a three-service stack",
+            "summary": "A small host runs DNS, a database, and an app. After a restart, app logs show it cannot resolve db.lab. DNS has not started yet. The database VM is running. Write the recovery and verification order.",
             "resources": [],
             "quiz": [
               {
-                "question": "DNS issue affects:",
+                "question": "What is the first confirmed failed dependency?",
                 "options": [
-                  "Names resolving",
-                  "Power"
+                  "The app's memory quota",
+                  "The monitor attached to the host",
+                  "DNS resolution",
+                  "Database storage capacity"
                 ],
-                "answer": "Names resolving"
+                "answer": "DNS resolution"
               }
             ]
           },
           {
-            "id": "lesson_5",
-            "title": "Essential Tools",
-            "summary": "Ping → connectivity\n\nTraceroute → path\n\nshow commands → device status",
+            "id": "it_advanced_solution_restore_the_dependency_chain",
+            "title": "Solution — Restore the dependency chain",
+            "summary": "Bring DNS to a working state and resolve db.lab from the app network. Verify the database accepts the expected connection. Then verify the app health check and a normal user transaction before reopening access. Record the restart order in the runbook.",
             "resources": [],
             "quiz": [
               {
-                "question": "Ping tests:",
+                "question": "Which test confirms user-facing service after restoring dependencies?",
                 "options": [
-                  "Speed",
-                  "Connectivity"
+                  "The database VM appears in inventory",
+                  "The host is powered on",
+                  "A normal app transaction completes",
+                  "The DNS process has an ID"
                 ],
-                "answer": "Connectivity"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Cisco Troubleshooting Commands",
-            "summary": "show ip route\n\nshow ip interface brief\n\nshow running-config\n\nUsed to:\n\nCheck routes\n\nVerify interfaces\n\nView config",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "show ip route shows:",
-                "options": [
-                  "Files",
-                  "Routing table"
-                ],
-                "answer": "Routing table"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Identifying Performance Problems",
-            "summary": "Causes:\n\nCongestion\n\nHigh latency\n\nPacket loss\n\nSolutions:\n\nQoS\n\nUpgrade bandwidth\n\nOptimize routing",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Latency means:",
-                "options": [
-                  "Delay",
-                  "Speed"
-                ],
-                "answer": "Delay"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Advanced Issue Detection",
-            "summary": "Check VLAN assignment\n\nCheck trunk links\n\nVerify routing tables\n\nCheck gateway",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "VLAN issue cause:",
-                "options": [
-                  "Wrong assignment",
-                  "Screen"
-                ],
-                "answer": "Wrong assignment"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Fixing Security Problems",
-            "summary": "Blocked by ACL\n\nFirewall rules\n\nVPN failure\n\nAuthentication issues",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "ACL can:",
-                "options": [
-                  "Allow/deny traffic",
-                  "Increase speed"
-                ],
-                "answer": "Allow/deny traffic"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "Full Network Failure Case",
-            "summary": "Scenario:\n\nUsers cannot access internet.\n\nSteps:\n\nCheck cables\n\nCheck IP\n\nPing gateway\n\nCheck routing\n\nCheck DNS\n\nResult:\n\nProblem identified and fixed systematically",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First step:",
-                "options": [
-                  "Replace monitor",
-                  "Check basics"
-                ],
-                "answer": "Check basics"
+                "answer": "A normal app transaction completes"
               }
             ]
           }
         ]
       },
       {
-        "id": "it_advanced_final_module",
+        "id": "it_advanced_m5",
+        "title": "Recovery and practice",
+        "lessons": [
+          {
+            "id": "it_advanced_backup_schedules_and_retention",
+            "title": "Backup schedules and retention",
+            "summary": "A schedule decides how often to capture data. A retention policy decides how long to keep restore points. A daily backup may leave nearly a day of changes unrecoverable. A short retention window may miss a deletion discovered much later.\n\nRemember\nFrequency limits lost work. Retention limits how far back you can go.\n\nTry it\nDesign a schedule for a folder that changes hourly and requires being able to recover a file deleted last month.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which policy determines whether last month's backup still exists?",
+                "options": [
+                  "Retention",
+                  "Subnet mask",
+                  "Password rotation",
+                  "DNS TTL"
+                ],
+                "answer": "Retention"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_incident_handoff",
+            "title": "Incident handoff",
+            "summary": "An incident handoff tells the incoming operator what is affected, what changed, what evidence exists, and who owns each next action. Give timestamps, separate observations from hypotheses, and include the most recent verification result. State when the next status update is due.\n\nRemember\nImpact → evidence → owner → next update.\n\nTry it\nWrite a five-line handoff for an app that began returning 502 after a release, then recovered after a rollback.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What turns “check the service logs” into an actionable handoff?",
+                "options": [
+                  "Removing the incident timeline",
+                  "Assigning an owner and a time",
+                  "Calling every guess a finding",
+                  "Deleting previous test results"
+                ],
+                "answer": "Assigning an owner and a time"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_advanced_capstone_run_a_small_office",
+            "title": "Advanced capstone: Run a small office",
+            "summary": "Design a small office with separate staff and guest VLANs, one internal app, and an internet gateway. Allocate prefixes and write expected DHCP, DNS, and HTTPS behavior. Then simulate a failed app release on paper. Identify tests for each layer and describe when to roll back.\n\nRemember\nDesign the flows, test the boundaries, verify the recovery.\n\nTry it\nSubmit a diagram, an address plan, an access matrix, a five-step diagnosis, and a rollback and verification note.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Guest Wi-Fi reaches the internal app against policy. Which control should you inspect?",
+                "options": [
+                  "The office display resolution",
+                  "The app's DNS TTL alone",
+                  "The policy on traffic between guest and app networks",
+                  "The staff printer queue"
+                ],
+                "answer": "The policy on traffic between guest and app networks"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_advanced_capstone_grade_the_office_design",
+            "title": "Advanced capstone — Grade the office design",
+            "summary": "Award one point each for non-overlapping network ranges, correct switch and relay paths, an access matrix tested for allow and deny, service diagnosis supported by logs or packet observations, and explicit rollback and verification triggers. Target 5/5. Then change one fact, such as a missing return route, and show which test identifies it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What demonstrates that the guest boundary works after a change?",
+                "options": [
+                  "The trunk is up",
+                  "The gateway has a name",
+                  "Guest internet works and access to the staff app is denied",
+                  "Guests receive an address"
+                ],
+                "answer": "Guest internet works and access to the staff app is denied"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_advanced_review_module",
         "title": "Course Final Quiz",
         "lessons": [
           {
-            "id": "it_advanced_final_lesson",
-            "title": "IT Advanced Course — Final Quiz (25 Qs)",
-            "summary": "Final Course Quiz. Please complete the following questions to finish the course.",
+            "id": "it_advanced_review",
+            "title": "Advanced Review",
+            "summary": "Recall the differences between network addressing, service status, access policy, and recovery. Explain the evidence you would gather for each scenario.",
             "resources": [],
             "quiz": [
               {
-                "question": "VLANs are used for:",
+                "question": "How many usable host addresses are in a typical IPv4 /26 broadcast subnet?",
                 "options": [
-                  "Physical separation",
-                  "Logical segmentation",
-                  "Faster cabling",
-                  "Only voice traffic"
+                  "26",
+                  "64",
+                  "128",
+                  "62"
                 ],
-                "answer": "Logical segmentation"
+                "answer": "62"
               },
               {
-                "question": "Trunk ports carry:",
+                "question": "What joins switches while carrying several tagged VLANs?",
                 "options": [
-                  "One VLAN",
-                  "Multiple VLANs",
-                  "Only native VLAN",
-                  "Only VLAN 1"
+                  "Trunk",
+                  "Access port in a single VLAN",
+                  "DNS forwarder",
+                  "HTTP proxy"
                 ],
-                "answer": "Multiple VLANs"
+                "answer": "Trunk"
               },
               {
-                "question": "Inter-VLAN communication requires:",
+                "question": "A reverse proxy reports 502 after a release. Which evidence should you correlate first?",
                 "options": [
-                  "Hub",
-                  "Router or Layer 3 switch",
-                  "Access port",
-                  "VLAN 1"
+                  "DHCP reservations and printer logs",
+                  "Proxy and upstream logs",
+                  "User passwords and Wi-Fi names",
+                  "Monitor logs and keyboard drivers"
                 ],
-                "answer": "Router or Layer 3 switch"
+                "answer": "Proxy and upstream logs"
               },
               {
-                "question": "STP prevents:",
+                "question": "Which measure controls how far back you can restore?",
                 "options": [
-                  "IP conflicts",
-                  "Network loops",
-                  "VLAN mismatch",
-                  "Latency issues"
+                  "Firewall port number",
+                  "Default gateway",
+                  "Backup retention",
+                  "DNS suffix"
                 ],
-                "answer": "Network loops"
+                "answer": "Backup retention"
               },
               {
-                "question": "EtherChannel increases:",
+                "question": "Clients get leases on the server LAN but an otherwise working routed VLAN gets none. Which specific service should you check at the VLAN gateway?",
                 "options": [
-                  "Delay",
-                  "Bandwidth",
-                  "Loop prevention",
-                  "Packet loss"
+                  "Print spooler",
+                  "HTTPS certificate renewal",
+                  "DHCP relay",
+                  "File indexing"
                 ],
-                "answer": "Bandwidth"
+                "answer": "DHCP relay"
               },
               {
-                "question": "Lower administrative distance means:",
+                "question": "Which rule chooses between matching /16 and /24 routes for a destination inside both?",
                 "options": [
-                  "Worse route",
-                  "Better route",
-                  "Slower convergence",
-                  "Less secure"
+                  "Always prefer the default route",
+                  "Use whichever route was read first on screen",
+                  "Prefer the longest matching prefix",
+                  "Always prefer the larger destination range"
                 ],
-                "answer": "Better route"
+                "answer": "Prefer the longest matching prefix"
               },
               {
-                "question": "OSPF uses:",
+                "question": "A service stopped at the same time as a user problem. What makes it stronger evidence of a cause?",
                 "options": [
-                  "Hop count",
-                  "Cost metric",
-                  "Bandwidth only",
-                  "Latency"
+                  "The service is required for the failing workflow and restoration fixes it",
+                  "The log contains many entries",
+                  "The event uses a red icon",
+                  "A different machine had a warning"
                 ],
-                "answer": "Cost metric"
+                "answer": "The service is required for the failing workflow and restoration fixes it"
               },
               {
-                "question": "EIGRP is:",
+                "question": "An active app listens on 127.0.0.1:8080. Which statement is correct?",
                 "options": [
-                  "Only link-state",
-                  "Hybrid protocol",
-                  "Distance vector only",
-                  "RIP-based"
+                  "It requires a new DNS zone",
+                  "It binds to every network interface",
+                  "Other hosts need a reachable proxy or a different intended bind configuration",
+                  "Moving the log file makes the socket public"
                 ],
-                "answer": "Hybrid protocol"
+                "answer": "Other hosts need a reachable proxy or a different intended bind configuration"
               },
               {
-                "question": "RIP max hops:",
+                "question": "What does a snapshot usually depend on that an independent backup should survive losing?",
                 "options": [
-                  "10",
-                  "15",
-                  "20",
-                  "30"
+                  "The ticket category",
+                  "The workstation keyboard",
+                  "The user's display layout",
+                  "The original datastore"
                 ],
-                "answer": "15"
-              },
-              {
-                "question": "NAT translates:",
-                "options": [
-                  "MAC addresses",
-                  "IP addresses",
-                  "VLANs",
-                  "Ports only"
-                ],
-                "answer": "IP addresses"
-              },
-              {
-                "question": "PAT allows:",
-                "options": [
-                  "One device",
-                  "Many devices one IP",
-                  "Only servers",
-                  "Only dynamic NAT"
-                ],
-                "answer": "Many devices one IP"
-              },
-              {
-                "question": "Inside interface in NAT connects to:",
-                "options": [
-                  "Internet",
-                  "Local network",
-                  "VPN only",
-                  "Router loopback"
-                ],
-                "answer": "Local network"
-              },
-              {
-                "question": "ACL rules are processed:",
-                "options": [
-                  "Bottom to top",
-                  "Top to bottom",
-                  "Randomly",
-                  "By subnet"
-                ],
-                "answer": "Top to bottom"
-              },
-              {
-                "question": "Extended ACL filters:",
-                "options": [
-                  "Only source IP",
-                  "Source, destination, protocol, ports",
-                  "Only ports",
-                  "VLAN tags"
-                ],
-                "answer": "Source, destination, protocol, ports"
-              },
-              {
-                "question": "Firewall purpose:",
-                "options": [
-                  "Speed internet",
-                  "Filter traffic",
-                  "Backup data",
-                  "Assign IP addresses"
-                ],
-                "answer": "Filter traffic"
-              },
-              {
-                "question": "VPN provides:",
-                "options": [
-                  "Storage",
-                  "Encryption",
-                  "Faster speed",
-                  "Public IP"
-                ],
-                "answer": "Encryption"
-              },
-              {
-                "question": "Most secure Wi-Fi standard:",
-                "options": [
-                  "WEP",
-                  "WPA2",
-                  "WPA3",
-                  "WPA"
-                ],
-                "answer": "WPA3"
-              },
-              {
-                "question": "QoS prioritizes:",
-                "options": [
-                  "Traffic",
-                  "Hardware",
-                  "VLAN",
-                  "Users"
-                ],
-                "answer": "Traffic"
-              },
-              {
-                "question": "SD-WAN provides:",
-                "options": [
-                  "Higher cost",
-                  "Centralized software control",
-                  "Only MPLS",
-                  "Manual routing"
-                ],
-                "answer": "Centralized software control"
-              },
-              {
-                "question": "Automation reduces:",
-                "options": [
-                  "Errors",
-                  "Security",
-                  "Bandwidth",
-                  "IP addresses"
-                ],
-                "answer": "Errors"
-              },
-              {
-                "question": "Python for networking is:",
-                "options": [
-                  "Difficult",
-                  "Automation",
-                  "Cabling",
-                  "Outdated"
-                ],
-                "answer": "Automation"
-              },
-              {
-                "question": "Wireless roaming requires:",
-                "options": [
-                  "Different SSIDs",
-                  "Same SSID",
-                  "One AP only",
-                  "Wired backup"
-                ],
-                "answer": "Same SSID"
-              },
-              {
-                "question": "MPLS improves:",
-                "options": [
-                  "Labels",
-                  "Routing table size",
-                  "Switch ports",
-                  "Subnetting"
-                ],
-                "answer": "Labels"
-              },
-              {
-                "question": "Troubleshooting using OSI model:",
-                "options": [
-                  "Start at application for top-down",
-                  "Layer 1 = cables",
-                  "Layer 3 = switches",
-                  "Layer 4 = routing table"
-                ],
-                "answer": "Layer 1 = cables"
-              },
-              {
-                "question": "First step in network troubleshooting:",
-                "options": [
-                  "Replace monitor",
-                  "Check basics (cables, IP, connectivity)",
-                  "Ping external site only",
-                  "Change VLAN"
-                ],
-                "answer": "Check basics (cables, IP, connectivity)"
+                "answer": "The original datastore"
               }
             ]
           }

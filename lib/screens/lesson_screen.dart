@@ -178,7 +178,10 @@ class _LessonScreenState extends State<LessonScreen> {
                     Text('Knowledge Check',
                         style: Theme.of(context).textTheme.titleLarge),
                     const Spacer(),
-                    Text('${quizzes.length} questions',
+                    Text(
+                        quizzes.length == 1
+                            ? '1 question'
+                            : '${quizzes.length} questions',
                         style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6), fontSize: 12)),
                   ],
                 ),

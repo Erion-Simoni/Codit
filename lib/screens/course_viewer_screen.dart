@@ -288,6 +288,9 @@ class _CourseViewerScreenState extends State<CourseViewerScreen> {
                     }
                   }
                   final bool isModuleCompleted = completedLessons == module.lessons.length && module.lessons.isNotEmpty;
+                  final lessonCount = module.lessons.length == 1
+                      ? '1 lesson'
+                      : '${module.lessons.length} lessons';
 
                   return Container(
                     margin: const EdgeInsets.only(bottom: 12),
@@ -328,7 +331,7 @@ class _CourseViewerScreenState extends State<CourseViewerScreen> {
                             ),
                           ),
                           subtitle: Text(
-                            '${module.lessons.length} lessons • $completedLessons completed',
+                            '$lessonCount • $completedLessons completed',
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                               fontSize: 12,
