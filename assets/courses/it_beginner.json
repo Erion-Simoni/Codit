@@ -2,1122 +2,359 @@
   {
     "id": "it_beginner",
     "title": "IT Beginner",
-    "path": "IT",
+    "path": "IT Beginner",
     "level": "Beginner",
+    "description": "Start with computers, operating systems, and networking. Finish by diagnosing an everyday support ticket.",
     "modules": [
       {
-        "id": "module_1",
-        "title": "Introduction to IT & Networking",
+        "id": "it_beginner_m1",
+        "title": "Computers and files",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "What is Information Technology?",
-            "summary": "Information Technology (IT) refers to the use of computers, networks, and software to store, process, and share data.\n\nIT is used in almost every part of modern life including communication, business, education, and entertainment.\n\nExamples of IT:\n\nSending messages using apps\n\nBrowsing websites\n\nOnline banking\n\nCloud storage\n\nKey Terms:\n\nData: Information such as text, images, or videos\n\nHardware: Physical devices like computers and routers\n\nSoftware: Programs and applications",
+            "id": "it_beginner_what_an_it_system_does",
+            "title": "What an IT system does",
+            "summary": "An IT system takes input, processes it, stores information, and produces output. When you photograph a receipt, the camera captures input, the phone processes the image, and storage keeps the file. The display is output. Identifying the stage that failed makes a vague symptom easier to investigate.\n\nRemember\nInput → process → store → output.\n\nTry it\nClassify the keyboard, CPU, disk, and screen into those four roles.",
             "resources": [],
             "quiz": [
               {
-                "question": "What does IT stand for?",
+                "question": "Which part produces visible output?",
                 "options": [
-                  "Internet Tools",
-                  "Information Technology",
-                  "Integrated Technology"
+                  "Display",
+                  "Keyboard",
+                  "Disk",
+                  "CPU"
                 ],
-                "answer": "Information Technology"
-              },
-              {
-                "question": "Which of these is hardware?",
-                "options": [
-                  "Windows OS",
-                  "Router",
-                  "Chrome Browser"
-                ],
-                "answer": "Router"
+                "answer": "Display"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Understanding Networks",
-            "summary": "A network is a group of devices connected together to share information and resources.\n\nDevices in a network can include:\n\nComputers\n\nSmartphones\n\nPrinters\n\nServers\n\nNetworks allow devices to communicate and share data efficiently.\n\nExample:\n\nYour home Wi-Fi connects your phone, laptop, and TV into one network.",
+            "id": "it_beginner_cpu_ram_and_storage",
+            "title": "CPU, RAM, and storage",
+            "summary": "The CPU runs instructions. RAM holds the data and programs you are using right now, and its contents normally disappear when the power goes off. Storage keeps files between restarts. Many open apps can exhaust RAM even when the drive has plenty of free space.\n\nRemember\nCPU works, RAM holds now, storage holds later.\n\nTry it\nOpen your device's task manager or settings and find memory and storage usage. Predict which number changes when you close a large app.",
             "resources": [],
             "quiz": [
               {
-                "question": "What is a network?",
+                "question": "Which component typically holds an open app's working data?",
                 "options": [
-                  "A single computer",
-                  "Connected devices sharing data",
-                  "A software program"
+                  "SSD",
+                  "RAM",
+                  "Network card",
+                  "Display"
                 ],
-                "answer": "Connected devices sharing data"
-              },
-              {
-                "question": "Which device is part of a network?",
-                "options": [
-                  "Phone",
-                  "Table",
-                  "Chair"
-                ],
-                "answer": "Phone"
+                "answer": "RAM"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Types of Networks",
-            "summary": "Networks are classified based on size and coverage.\n\nLAN (Local Area Network):\n\nSmall area (home, office)\n\nHigh speed\n\nWAN (Wide Area Network):\n\nCovers large areas (countries, continents)\n\nExample: The Internet\n\nMAN (Metropolitan Area Network):\n\nCovers a city or large campus",
+            "id": "it_beginner_files_folders_and_copies",
+            "title": "Files, folders, and copies",
+            "summary": "A folder groups files. A path describes where a file lives, such as Documents/IT/notes.txt. An extension hints at a file's format. A copy creates a second file that you can edit separately. Moving a file changes its location.\n\nRemember\nName + folder = where to find it.\n\nTry it\nCreate a practice folder and a note. Copy it, change the copy, and check that the original still has the old text.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which network is used at home?",
+                "question": "Which action creates an independently editable file?",
                 "options": [
-                  "WAN",
-                  "LAN",
-                  "MAN"
+                  "Rename",
+                  "Move",
+                  "Copy",
+                  "Open"
                 ],
-                "answer": "LAN"
-              },
-              {
-                "question": "The Internet is an example of:",
-                "options": [
-                  "LAN",
-                  "WAN",
-                  "PAN"
-                ],
-                "answer": "WAN"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Internet vs Intranet",
-            "summary": "Internet:\n\nA global network accessible to everyone.\n\nIntranet:\n\nA private network used within an organization.\n\nDifferences:\n\nInternet = Public\n\nIntranet = Private",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which network is private?",
-                "options": [
-                  "Internet",
-                  "Intranet"
-                ],
-                "answer": "Intranet"
-              },
-              {
-                "question": "Google is part of:",
-                "options": [
-                  "Intranet",
-                  "Internet"
-                ],
-                "answer": "Internet"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Basic Network Devices",
-            "summary": "Router:\n\nConnects your network to the internet.\n\nSwitch:\n\nConnects devices inside a network.\n\nAccess Point:\n\nProvides wireless (Wi-Fi) connectivity.\n\nServer:\n\nProvides services like websites or files.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which device gives Wi-Fi?",
-                "options": [
-                  "Switch",
-                  "Access Point",
-                  "Monitor"
-                ],
-                "answer": "Access Point"
-              },
-              {
-                "question": "What does a router do?",
-                "options": [
-                  "Stores files",
-                  "Connects to internet",
-                  "Displays images"
-                ],
-                "answer": "Connects to internet"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "How Data Moves in a Network",
-            "summary": "When you open a website:\n\nYour device sends a request\n\nThe request goes through a router\n\nIt reaches a server on the internet\n\nThe server sends data back\n\nData travels in small pieces called packets.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data is sent in:",
-                "options": [
-                  "Blocks",
-                  "Packets",
-                  "Files"
-                ],
-                "answer": "Packets"
-              },
-              {
-                "question": "Where does data go first?",
-                "options": [
-                  "Printer",
-                  "Router",
-                  "Screen"
-                ],
-                "answer": "Router"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Cisco and CCNA Basics",
-            "summary": "Cisco is one of the largest networking companies in the world.\n\nCCNA (Cisco Certified Network Associate) is a certification that teaches:\n\nNetworking fundamentals\n\nRouting and switching\n\nSecurity basics\n\nIt is a starting point for IT careers.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "What is CCNA?",
-                "options": [
-                  "Programming language",
-                  "Networking certification",
-                  "Hardware device"
-                ],
-                "answer": "Networking certification"
-              },
-              {
-                "question": "Cisco is a:",
-                "options": [
-                  "Gaming company",
-                  "Networking company",
-                  "Social media platform"
-                ],
-                "answer": "Networking company"
+                "answer": "Copy"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_2",
-        "title": "Networking Basics",
+        "id": "it_beginner_m2",
+        "title": "Operating systems and accounts",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "What is an IP Address?",
-            "summary": "An IP Address (Internet Protocol Address) is a unique number assigned to every device on a network.\n\nIt allows devices to identify and communicate with each other.\n\nExample:\n\n192.168.1.1\n\nThink of it like a home address — it tells data where to go.\n\nTypes of IP Addresses:\n\nIPv4:\n\nMost common\n\nFormat: 4 numbers separated by dots\n\nExample: 192.168.0.1\n\nIPv6:\n\nNewer version\n\nLonger format\n\nExample: 2001:0db8:85a3::8a2e:0370:7334\n\nKey Points:\n\nEvery device needs an IP\n\nNo IP = no internet communication",
+            "id": "it_beginner_apps_processes_and_the_os",
+            "title": "Apps, processes, and the OS",
+            "summary": "An operating system, or OS, manages hardware, files, permissions, and running programs. An app is software you open. A process is a running instance of a program. An app can have several processes, for example a browser that uses separate processes for tabs.\n\nRemember\nAn app is installed. A process is running.\n\nTry it\nOpen and close a simple app while watching the process list. Only observe system processes.",
             "resources": [],
             "quiz": [
               {
-                "question": "What is an IP address used for?",
+                "question": "Where would you check whether a program is running?",
                 "options": [
-                  "Display images",
-                  "Identify devices on a network",
-                  "Store files"
+                  "Downloads folder",
+                  "Recycle bin",
+                  "Display settings",
+                  "Process list"
                 ],
-                "answer": "Identify devices on a network"
-              },
-              {
-                "question": "Which is an IPv4 address?",
-                "options": [
-                  "2001:db8::1",
-                  "192.168.1.1",
-                  "FE80::1"
-                ],
-                "answer": "192.168.1.1"
+                "answer": "Process list"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Public and Private IP Addresses",
-            "summary": "Public IP:\n\nUsed on the internet\n\nAssigned by ISP\n\nUnique globally\n\nPrivate IP:\n\nUsed inside local networks\n\nNot accessible from internet\n\nPrivate IP Ranges:\n\n192.168.x.x\n\n10.x.x.x\n\n172.16.x.x – 172.31.x.x\n\nExample:\n\nYour home:\n\nRouter → Public IP\n\nDevices → Private IP",
+            "id": "it_beginner_accounts_and_permissions",
+            "title": "Accounts and permissions",
+            "summary": "An account identifies a user. Permissions decide what that user can read, change, or manage. A standard account is suitable for everyday work. An administrator can perform system changes. Use a separate admin account when managing a shared device.\n\nRemember\nIdentity says who. Permission says what.\n\nTry it\nImagine a shared folder for class notes. Give students read access and teachers edit access. Explain why students do not need admin rights.",
             "resources": [],
             "quiz": [
               {
-                "question": "Which IP is used inside home networks?",
+                "question": "A learner needs to view a shared document. Which permission is sufficient?",
                 "options": [
-                  "Public",
-                  "Private"
+                  "Read",
+                  "Edit",
+                  "Owner",
+                  "System administrator"
                 ],
-                "answer": "Private"
-              },
-              {
-                "question": "Who gives public IP?",
-                "options": [
-                  "Router",
-                  "ISP",
-                  "Switch"
-                ],
-                "answer": "ISP"
+                "answer": "Read"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "What is a MAC Address?",
-            "summary": "A MAC (Media Access Control) Address is a unique identifier assigned to a device’s network interface.\n\nIt is permanent and set by the manufacturer.\n\nFormat Example:\n\n00:1A:2B:3C:4D:5E\n\nKey Differences:\n\nIP Address → changes (dynamic)\n\nMAC Address → fixed (hardware)\n\nUse:\n\nUsed inside local networks\n\nHelps switches identify devices",
+            "id": "it_beginner_updates_and_restarts",
+            "title": "Updates and restarts",
+            "summary": "Updates repair bugs and close known security gaps. Use the OS or application vendor's update feature, save your work, and schedule any restart. Afterward, check the version and confirm that the app you rely on still works.\n\nRemember\nSave → update → restart if needed → verify.\n\nTry it\nFind your OS version and official update screen. Write down what you would check after an update.",
             "resources": [],
             "quiz": [
               {
-                "question": "MAC address is:",
+                "question": "A device prompts for an official OS update. What should you do before restarting?",
                 "options": [
-                  "Software-based",
-                  "Hardware-based"
+                  "Delete old files at random",
+                  "Save open work",
+                  "Disable the firewall",
+                  "Share your password"
                 ],
-                "answer": "Hardware-based"
-              },
-              {
-                "question": "MAC address is used by:",
-                "options": [
-                  "Switches",
-                  "Monitors",
-                  "Printers"
-                ],
-                "answer": "Switches"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "How DNS Works",
-            "summary": "DNS translates domain names into IP addresses.\n\nExample:\n\nYou type:\n\ngoogle.com\n\nDNS converts it to:\n\n142.250.x.x\n\nWhy DNS exists:\n\nHumans remember names\n\nComputers use numbers\n\nProcess:\n\nUser enters website\n\nDNS finds IP\n\nBrowser connects to server",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "What does DNS do?",
-                "options": [
-                  "Stores files",
-                  "Converts names to IPs",
-                  "Blocks websites"
-                ],
-                "answer": "Converts names to IPs"
-              },
-              {
-                "question": "DNS helps:",
-                "options": [
-                  "Computers remember names",
-                  "Humans avoid remembering IPs"
-                ],
-                "answer": "Humans avoid remembering IPs"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "What is DHCP?",
-            "summary": "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to devices.\n\nWithout DHCP:\n\nYou must manually set IP\n\nWith DHCP:\n\nIP is assigned automatically\n\nProcess:\n\nDevice connects to network\n\nRequests IP\n\nDHCP server assigns IP\n\nCommon Example:\n\nYour home router is a DHCP server",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "DHCP is used to:",
-                "options": [
-                  "Assign IP addresses",
-                  "Store data",
-                  "Block traffic"
-                ],
-                "answer": "Assign IP addresses"
-              },
-              {
-                "question": "Without DHCP, IP must be:",
-                "options": [
-                  "Deleted",
-                  "Manual",
-                  "Random"
-                ],
-                "answer": "Manual"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "What is a Default Gateway?",
-            "summary": "A Default Gateway is the device that connects your local network to other networks (usually the internet).\n\nUsually:\n\nYour router is the default gateway\n\nExample:\n\nPC wants to access Google\n\nSends data to gateway (router)\n\nRouter sends it to internet",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Default gateway is usually:",
-                "options": [
-                  "Printer",
-                  "Router",
-                  "Switch"
-                ],
-                "answer": "Router"
-              },
-              {
-                "question": "It is used to:",
-                "options": [
-                  "Store files",
-                  "Connect networks"
-                ],
-                "answer": "Connect networks"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Ports and Protocols",
-            "summary": "Protocol:\n\nRules for communication between devices\n\nExamples:\n\nHTTP → websites\n\nHTTPS → secure websites\n\nFTP → file transfer\n\nPort:\n\nA number used to identify services on a device\n\nExamples:\n\n80 → HTTP\n\n443 → HTTPS\n\n21 → FTP\n\nSimple Idea:\n\nIP = house address\n\nPort = room inside the house",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "HTTPS uses port:",
-                "options": [
-                  "80",
-                  "443",
-                  "21"
-                ],
-                "answer": "443"
-              },
-              {
-                "question": "Protocol is:",
-                "options": [
-                  "Hardware",
-                  "Communication rules"
-                ],
-                "answer": "Communication rules"
+                "answer": "Save open work"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_3",
-        "title": "OSI Model",
+        "id": "it_beginner_m3",
+        "title": "Network basics",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Introduction to the OSI Model",
-            "summary": "The OSI Model (Open Systems Interconnection Model) is a framework used to understand how data travels through a network.\n\nIt divides networking into 7 layers, each with a specific role.\n\nWhy it matters:\n\nHelps understand networking\n\nHelps troubleshoot problems\n\nUsed in certifications like Cisco CCNA\n\n7 Layers Overview (Top → Bottom):\n\nApplication\n\nPresentation\n\nSession\n\nTransport\n\nNetwork\n\nData Link\n\nPhysical\n\nSimple Memory Tip:\n\n👉 “All People Seem To Need Data Processing”",
+            "id": "it_beginner_local_networks_and_the_internet",
+            "title": "Local networks and the internet",
+            "summary": "A local area network (LAN) connects nearby devices. Wi-Fi is one way to join a LAN. A router connects separate networks, including your LAN and the internet provider's network. A device can show strong Wi-Fi while the internet connection is down.\n\nRemember\nWi-Fi gets you onto the LAN. Routing gets you beyond it.\n\nTry it\nDraw a phone, a wireless router, and an internet provider. Mark where the LAN ends.",
             "resources": [],
             "quiz": [
               {
-                "question": "How many layers are in OSI?",
+                "question": "A phone reaches the local printer over Wi-Fi but no websites load. What has the printer test confirmed?",
                 "options": [
-                  "5",
-                  "7",
-                  "9"
+                  "Working public DNS",
+                  "Working internet service",
+                  "Local connectivity",
+                  "Working website server"
                 ],
-                "answer": "7"
-              },
-              {
-                "question": "OSI model is used to:",
-                "options": [
-                  "Store data",
-                  "Understand networking",
-                  "Build hardware"
-                ],
-                "answer": "Understand networking"
+                "answer": "Local connectivity"
               }
             ]
           },
           {
-            "id": "lesson_2",
-            "title": "Application Layer",
-            "summary": "This is the layer closest to the user.\n\nIt provides network services to applications.\n\nExamples:\n\nWeb browsers\n\nEmail apps\n\nMessaging apps\n\nProtocols:\n\nHTTP / HTTPS\n\nFTP\n\nSMTP\n\nSimple Idea:\n\n👉 This is what the user interacts with",
+            "id": "it_beginner_ip_addresses_and_the_gateway",
+            "title": "IP addresses and the gateway",
+            "summary": "An IP address identifies an interface on an IP network. A prefix identifies which addresses are local. In a simple example, 192.168.1.20/24 treats 192.168.1.50 as local and uses the default gateway to reach 192.168.2.50. A gateway is the router's address on the local network.\n\nRemember\nLocal stays local. Remote goes to the gateway.\n\nTry it\nWith 192.168.1.20/24, sort .1.44 and .2.44 into local and remote, then trace each first hop.",
             "resources": [],
             "quiz": [
               {
-                "question": "Application layer is used by:",
+                "question": "What is the first hop when the destination is outside your local network?",
                 "options": [
-                  "Users and apps",
-                  "Cables",
-                  "Hardware"
+                  "DNS resolver",
+                  "Destination printer",
+                  "File server",
+                  "Default gateway"
                 ],
-                "answer": "Users and apps"
+                "answer": "Default gateway"
               }
             ]
           },
           {
-            "id": "lesson_3",
-            "title": "Presentation Layer",
-            "summary": "This layer formats and translates data so different systems can understand it.\n\nFunctions:\n\nEncryption (security)\n\nCompression\n\nData formatting\n\nExample:\n\nConverting data into readable format\n\nEncrypting HTTPS traffic",
+            "id": "it_beginner_dhcp_dns_and_https",
+            "title": "DHCP, DNS, and HTTPS",
+            "summary": "DHCP usually leases clients an IP address and supplies network settings. DNS looks up names such as example.org and can return addresses. HTTPS then carries the web session and uses TLS to protect it in transit. Each service solves a different part of opening a site.\n\nRemember\nDHCP gives settings. DNS finds addresses. HTTPS carries the page.\n\nTry it\nTell the story of a new laptop joining Wi-Fi and then opening a web page. Name the three services in order.",
             "resources": [],
             "quiz": [
               {
-                "question": "Presentation layer handles:",
+                "question": "Which service looks up a hostname?",
                 "options": [
-                  "Encryption",
-                  "Routing",
-                  "Cables"
-                ],
-                "answer": "Encryption"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Session Layer",
-            "summary": "This layer manages communication sessions between devices.\n\nFunctions:\n\nStarts session\n\nMaintains session\n\nEnds session\n\nExample:\n\nKeeping you logged into a website",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Session layer is responsible for:",
-                "options": [
-                  "IP addressing",
-                  "Managing sessions",
-                  "Physical cables"
-                ],
-                "answer": "Managing sessions"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Transport Layer",
-            "summary": "This layer ensures reliable data delivery.\n\nProtocols:\n\nTCP (reliable, slower)\n\nUDP (faster, less reliable)\n\nFunctions:\n\nError checking\n\nData segmentation\n\nFlow control\n\nExample:\n\nTCP → web browsing\n\nUDP → video streaming",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which is reliable?",
-                "options": [
-                  "UDP",
-                  "TCP"
-                ],
-                "answer": "TCP"
-              },
-              {
-                "question": "UDP is:",
-                "options": [
-                  "Slower",
-                  "Faster but less reliable"
-                ],
-                "answer": "Faster but less reliable"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Network Layer",
-            "summary": "This layer handles IP addressing and routing.\n\nFunctions:\n\nLogical addressing (IP)\n\nPath selection\n\nDevices:\n\nRouters",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Network layer uses:",
-                "options": [
-                  "MAC address",
-                  "IP address"
-                ],
-                "answer": "IP address"
-              },
-              {
-                "question": "Which device works here?",
-                "options": [
-                  "Router",
-                  "Monitor"
-                ],
-                "answer": "Router"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Data Link Layer",
-            "summary": "This layer handles communication between devices on the same network.\n\nFunctions:\n\nMAC addressing\n\nError detection\n\nDevices:\n\nSwitches",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data link uses:",
-                "options": [
-                  "IP",
-                  "MAC"
-                ],
-                "answer": "MAC"
-              },
-              {
-                "question": "Device here:",
-                "options": [
-                  "Router",
-                  "Switch"
-                ],
-                "answer": "Switch"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Physical Layer",
-            "summary": "This is the lowest layer.\n\nIt deals with physical transmission of data.\n\nExamples:\n\nCables\n\nElectrical signals\n\nNetwork ports",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Physical layer includes:",
-                "options": [
-                  "Software",
-                  "Cables"
-                ],
-                "answer": "Cables"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "OSI Model in Action",
-            "summary": "When you send data:\n\nIt goes from Layer 7 → Layer 1 (sending)\n\nThen Layer 1 → Layer 7 (receiving)\n\nProcess:\n\nData is broken into pieces\n\nEach layer adds information\n\nRebuilt on the other side\n\nSimple Analogy:\n\nSending a package:\n\nWrite message → Pack → Ship → Deliver → Open",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Data flows:",
-                "options": [
-                  "Random",
-                  "Layer by layer"
-                ],
-                "answer": "Layer by layer"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "module_4",
-        "title": "Networking Devices & Media",
-        "lessons": [
-          {
-            "id": "lesson_1",
-            "title": "Introduction to Network Devices",
-            "summary": "Network devices are hardware components used to connect, manage, and control communication between devices in a network.\n\nThey allow data to move from one device to another.\n\nCommon Network Devices:\n\nRouter\n\nSwitch\n\nAccess Point\n\nFirewall\n\nModem\n\nSimple Idea:\n\n👉 Devices are the “infrastructure” of a network",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Network devices are:",
-                "options": [
-                  "Software",
-                  "Hardware used to connect devices",
-                  "Mobile apps"
-                ],
-                "answer": "Hardware used to connect devices"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "What is a Router?",
-            "summary": "A router connects different networks together, usually your local network to the internet.\n\nFunctions:\n\nRoutes data between networks\n\nAssigns IP addresses (DHCP)\n\nConnects to ISP\n\nExample:\n\nHome router connects:\n\nYour devices → Internet\n\nKey Point:\n\n👉 Router works at Network Layer (Layer 3)",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Router connects:",
-                "options": [
-                  "Devices only",
-                  "Networks",
-                  "Screens"
-                ],
-                "answer": "Networks"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "What is a Switch?",
-            "summary": "A switch connects devices within the same network.\n\nFunctions:\n\nUses MAC addresses\n\nSends data only to the correct device\n\nImproves network efficiency\n\nExample:\n\nOffice network connecting multiple PCs\n\nKey Point:\n\n👉 Switch works at Data Link Layer (Layer 2)",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Switch uses:",
-                "options": [
-                  "IP",
-                  "MAC"
-                ],
-                "answer": "MAC"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Router vs Switch",
-            "summary": "Router:\n\nConnects networks\n\nUses IP address\n\nWorks on Layer 3\n\nSwitch:\n\nConnects devices\n\nUses MAC address\n\nWorks on Layer 2\n\nSimple Analogy:\n\nRouter = city-to-city road\n\nSwitch = streets inside a city",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Which uses IP?",
-                "options": [
-                  "Router",
-                  "Switch"
-                ],
-                "answer": "Router"
-              },
-              {
-                "question": "Which connects devices inside network?",
-                "options": [
-                  "Switch",
-                  "Router"
-                ],
-                "answer": "Switch"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "What is an Access Point?",
-            "summary": "An Access Point (AP) provides wireless connectivity to devices.\n\nFunctions:\n\nCreates Wi-Fi network\n\nConnects wireless devices to wired network\n\nExample:\n\nHome Wi-Fi\n\nOffice wireless network\n\nKey Point:\n\n👉 Works like a wireless bridge",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Access Point provides:",
-                "options": [
-                  "Storage",
+                  "DNS",
+                  "DHCP",
+                  "HTTPS",
                   "Wi-Fi"
                 ],
-                "answer": "Wi-Fi"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "What is a Modem?",
-            "summary": "A modem connects your network to your Internet Service Provider (ISP).\n\nFunctions:\n\nConverts signals between ISP and your router\n\nExample:\n\nCable modem\n\nDSL modem\n\nSimple Idea:\n\n👉 Modem = connection to ISP",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Modem connects to:",
-                "options": [
-                  "Switch",
-                  "ISP"
-                ],
-                "answer": "ISP"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "What is a Firewall?",
-            "summary": "A firewall is a security device that monitors and controls network traffic.\n\nFunctions:\n\nBlocks unauthorized access\n\nAllows safe traffic\n\nProtects network\n\nExample:\n\nBlocking hackers\n\nAllowing web traffic",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Firewall is used for:",
-                "options": [
-                  "Speed",
-                  "Security"
-                ],
-                "answer": "Security"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Types of Network Cables",
-            "summary": "Ethernet Cable:\n\nMost common\n\nUsed in LAN\n\nFiber Optic Cable:\n\nVery fast\n\nUsed for long distances\n\nCoaxial Cable:\n\nUsed by cable internet\n\nSimple Comparison:\n\nEthernet → normal use\n\nFiber → high speed\n\nCoax → ISP connection",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Fastest cable:",
-                "options": [
-                  "Ethernet",
-                  "Fiber"
-                ],
-                "answer": "Fiber"
-              }
-            ]
-          },
-          {
-            "id": "lesson_9",
-            "title": "Network Topologies",
-            "summary": "Topology is how devices are arranged in a network.\n\nTypes:\n\nStar:\n\nAll devices connect to one central device\n\nBus:\n\nAll devices share one cable\n\nRing:\n\nDevices connected in a loop\n\nMost Common:\n\n👉 Star topology",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Most used topology:",
-                "options": [
-                  "Ring",
-                  "Star"
-                ],
-                "answer": "Star"
-              }
-            ]
-          },
-          {
-            "id": "lesson_10",
-            "title": "How a Home Network Works",
-            "summary": "Typical setup:\n\nISP → Modem → Router → Switch → Devices\n\nFlow:\n\nInternet comes from ISP\n\nModem converts signal\n\nRouter distributes network\n\nDevices connect via Wi-Fi or cable",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First device after ISP:",
-                "options": [
-                  "Router",
-                  "Modem"
-                ],
-                "answer": "Modem"
+                "answer": "DNS"
               }
             ]
           }
         ]
       },
       {
-        "id": "module_5",
-        "title": "IP Addressing & Subnetting",
+        "id": "it_beginner_m4",
+        "title": "Safe everyday operations",
         "lessons": [
           {
-            "id": "lesson_1",
-            "title": "Understanding Binary",
-            "summary": "Computers do not understand normal numbers (base 10).\n\nThey use binary (base 2) which only has:\n\n0\n\n1\n\nExample:\n\nDecimal: 5\n\nBinary: 101\n\nWhy binary matters:\n\nIP addresses are actually stored in binary, not decimal.\n\nSimple Breakdown:\n\nEach position represents a power of 2:\n\nPosition\tValue\n\n1\t128\n\n2\t64\n\n3\t32\n\n4\t16\n\n5\t8\n\n6\t4\n\n7\t2\n\n8\t1",
+            "id": "it_beginner_backups_and_restore_checks",
+            "title": "Backups and restore checks",
+            "summary": "A backup is a recoverable copy. Synchronization keeps locations aligned, so a deletion can spread to both. The 3-2-1 guideline calls for three copies, two types of storage, and one off-site copy. Test restores so you know which versions you can actually recover.\n\nRemember\nA backup earns its name when it restores.\n\nTry it\nBack up a dummy note, edit the original, and restore the earlier copy to a separate folder. Open it and check its contents.",
             "resources": [],
             "quiz": [
               {
-                "question": "Binary uses:",
+                "question": "What proves that a backup contains a usable file?",
                 "options": [
-                  "0–9",
-                  "0 and 1"
+                  "A green sync icon",
+                  "A successful test restore",
+                  "An empty destination folder",
+                  "A scheduled job name"
                 ],
-                "answer": "0 and 1"
+                "answer": "A successful test restore"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_passwords_and_mfa",
+            "title": "Passwords and MFA",
+            "summary": "Give each account a unique password and use a password manager to store it. Multi-factor authentication (MFA) adds proof from another factor, such as a security key. Save recovery codes securely so losing your main device does not lock you out.\n\nRemember\nUnique password, second factor, recovery plan.\n\nTry it\nFind the MFA settings for a practice account. Identify a second factor and where you would keep recovery codes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which practice limits damage when one site's password leaks?",
+                "options": [
+                  "Reusing the same long password",
+                  "Sharing recovery codes",
+                  "Using a different password on every site",
+                  "Turning off MFA"
+                ],
+                "answer": "Using a different password on every site"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_spotting_suspicious_requests",
+            "title": "Spotting suspicious requests",
+            "summary": "Urgency, unexpected attachments, and requests for codes deserve verification. If a message claims to be from support, contact support using a number or site you already trust. Use your organization's reporting channel and include the original message according to its guidance.\n\nRemember\nPause → verify independently → report.\n\nTry it\nWrite one sentence you could use to verify an unexpected request for a login code.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A text claims to be IT support and asks for your MFA code. What is the best next step?",
+                "options": [
+                  "Reply with the code",
+                  "Open the text's sign-in link",
+                  "Forward it to everyone",
+                  "Verify via a trusted support channel"
+                ],
+                "answer": "Verify via a trusted support channel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_m5",
+        "title": "Troubleshooting",
+        "lessons": [
+          {
+            "id": "it_beginner_scope_and_baselines",
+            "title": "Scope and baselines",
+            "summary": "Ask what broke, when it started, and who is affected. A baseline is a known-good result. Compare a failing device to a working one under similar conditions. Record the evidence and try one reversible change at a time so you can tell what helped.\n\nRemember\nScope → compare → change one thing → verify.\n\nTry it\nFor a printer that fails on one laptop, list two checks that would separate a laptop problem from a printer problem.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "A colleague can print to the same printer. What should you investigate first?",
+                "options": [
+                  "The affected laptop and its print settings",
+                  "Replace the whole printer",
+                  "Restart every user's machine",
+                  "Change the office internet provider"
+                ],
+                "answer": "The affected laptop and its print settings"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_reading_a_support_ticket",
+            "title": "Reading a support ticket",
+            "summary": "A useful ticket records the symptom, time, affected users or devices, expected result, exact error, and actions already tried. Include enough detail for someone else to repeat the check. Leave passwords and recovery codes out of the ticket.\n\nRemember\nWrite what happened, where, when, and what you tried.\n\nTry it\nTurn “internet broken” into a ticket using this clue: one laptop lost access after changing Wi-Fi, and a second device still works.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail helps another technician reproduce the issue?",
+                "options": [
+                  "A shared password",
+                  "Exact steps and error text",
+                  "A guess stated as certainty",
+                  "The word urgent alone"
+                ],
+                "answer": "Exact steps and error text"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_beginner_capstone_get_back_online",
+            "title": "Beginner capstone: Get back online",
+            "summary": "One laptop in a small office cannot open websites. A nearby laptop works on the same Wi-Fi. Start with scope, compare the two laptops' network settings, and decide which observation would implicate local connectivity, DNS, or the web service. Verify your fix by reopening the original site and a second site.\n\nRemember\nWork from what you can observe.\n\nTry it\nProduce a short ticket with scope, two observations, one reversible action, and a verification step. Use imagined results or your own devices.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Both laptops reach the gateway, but only the failing laptop cannot resolve known names. What should you compare next?",
+                "options": [
+                  "Screen brightness",
+                  "Keyboard layout",
+                  "DNS settings",
+                  "Printer toner"
+                ],
+                "answer": "DNS settings"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_review_module",
+        "title": "Course Final Quiz",
+        "lessons": [
+          {
+            "id": "it_beginner_review",
+            "title": "Beginner Review",
+            "summary": "Recall the jobs of the OS, local network, and backup before moving on to Advanced. For each question, explain your choice aloud before checking it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which component normally loses its contents when the device powers off?",
+                "options": [
+                  "SSD",
+                  "USB flash drive",
+                  "Hard disk",
+                  "RAM"
+                ],
+                "answer": "RAM"
               },
               {
-                "question": "Computers use binary because:",
+                "question": "Which setting sends traffic outside the local IP network?",
                 "options": [
-                  "It is faster for humans",
-                  "It matches electronic signals"
+                  "Default gateway",
+                  "Screen resolution",
+                  "DNS suffix",
+                  "File extension"
                 ],
-                "answer": "It matches electronic signals"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "Structure of IPv4 Address",
-            "summary": "An IPv4 address has 4 parts (octets) separated by dots.\n\nExample:\n\n192.168.1.1\n\nEach part:\n\nRange: 0–255\n\n8 bits (binary)\n\nFull Structure:\n\nTotal bits: 32\n\n4 × 8 bits\n\nImportant:\n\nEach device must have a unique IP",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "IPv4 has how many parts?",
-                "options": [
-                  "2",
-                  "4"
-                ],
-                "answer": "4"
+                "answer": "Default gateway"
               },
               {
-                "question": "Max value per octet:",
+                "question": "Which backup check tests recovery directly?",
                 "options": [
-                  "100",
-                  "255"
+                  "Count sync icons",
+                  "Open a restored copy",
+                  "Rename the backup job",
+                  "Restart the computer"
                 ],
-                "answer": "255"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "What is a Subnet Mask?",
-            "summary": "A subnet mask defines which part of an IP address is:\n\nNetwork\n\nHost\n\nExample:\n\nIP: 192.168.1.10\n\nMask: 255.255.255.0\n\nMeaning:\n\nFirst 3 parts = network\n\nLast part = host\n\nCommon Masks:\n\n255.255.255.0 → /24\n\n255.255.0.0 → /16\n\n255.0.0.0 → /8",
-            "resources": [],
-            "quiz": [
+                "answer": "Open a restored copy"
+              },
               {
-                "question": "Subnet mask is used to:",
+                "question": "Websites fail on one device while a second device works on the same Wi-Fi. Where should you begin?",
                 "options": [
-                  "Speed internet",
-                  "Divide network and host"
+                  "Replace the internet router",
+                  "Reset every account",
+                  "Compare the affected device with the working one",
+                  "Reinstall all office apps"
                 ],
-                "answer": "Divide network and host"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "CIDR Notation",
-            "summary": "CIDR is a shorter way to write subnet masks.\n\nExample:\n\n255.255.255.0 = /24\n\nMeaning:\n\n/24 → first 24 bits = network\n\nMore Examples:\n\n/8 → large network\n\n/16 → medium\n\n/24 → small",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "/24 equals:",
-                "options": [
-                  "255.255.255.0",
-                  "255.0.0.0"
-                ],
-                "answer": "255.255.255.0"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Network and Host",
-            "summary": "Every IP has two parts:\n\nNetwork:\n\nIdentifies the network\n\nHost:\n\nIdentifies device\n\nExample:\n\n192.168.1.10 /24\n\nNetwork → 192.168.1.0\n\nHost → .10",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Host identifies:",
-                "options": [
-                  "Network",
-                  "Device"
-                ],
-                "answer": "Device"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Introduction to Subnetting",
-            "summary": "Subnetting divides a large network into smaller networks.\n\nWhy use subnetting:\n\nBetter performance\n\nMore control\n\nImproved security\n\nExample:\n\n192.168.1.0 → split into:\n\n192.168.1.0\n\n192.168.1.128",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Subnetting is used to:",
-                "options": [
-                  "Combine networks",
-                  "Divide networks"
-                ],
-                "answer": "Divide networks"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Importance of Subnetting",
-            "summary": "Subnetting helps:\n\nReduce traffic\n\nImprove security\n\nOrganize networks\n\nReal Example:\n\nCompany:\n\nHR network\n\nIT network\n\nGuest network",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Subnetting improves:",
-                "options": [
-                  "Organization",
-                  "Screen resolution"
-                ],
-                "answer": "Organization"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "module_6",
-        "title": "Basic Network Configuration (CLI)",
-        "lessons": [
-          {
-            "id": "lesson_1",
-            "title": "Command Line Interface (CLI)",
-            "summary": "CLI (Command Line Interface) is a way to configure network devices using text commands instead of a graphical interface.\n\nUsed by:\n\nNetwork engineers\n\nSystem administrators\n\nWhy CLI is important:\n\nMore powerful\n\nFaster\n\nIndustry standard (especially in Cisco devices)\n\nExample:\n\nInstead of clicking buttons, you type commands.",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "CLI uses:",
-                "options": [
-                  "Mouse clicks",
-                  "Text commands"
-                ],
-                "answer": "Text commands"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "How to Access Network Devices",
-            "summary": "You can access routers/switches using:\n\nConsole cable\n\nSSH (remote)\n\nTelnet (older, not secure)\n\nMost common:\n\n👉 Console connection for beginners\n\nTools:\n\nTerminal software (like PuTTY)",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Secure remote access:",
-                "options": [
-                  "Telnet",
-                  "SSH"
-                ],
-                "answer": "SSH"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "CLI Modes Explained",
-            "summary": "Devices have different modes:\n\nUser Mode:\n\nLimited access\n\nSymbol: >\n\nPrivileged Mode:\n\nFull access\n\nCommand: enable\n\nSymbol: #\n\nConfiguration Mode:\n\nUsed to configure device\n\nCommand: configure terminal",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enter privileged mode:",
-                "options": [
-                  "start",
-                  "enable"
-                ],
-                "answer": "enable"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Essential CLI Commands",
-            "summary": "Show commands:\n\nshow running-config → current config\n\nshow ip interface brief → IP summary\n\nConfiguration commands:\n\nconfigure terminal\n\nhostname NAME\n\nSaving config:\n\nwrite memory\n\nor\n\ncopy running-config startup-config",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Show current config:",
-                "options": [
-                  "show config",
-                  "show running-config"
-                ],
-                "answer": "show running-config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Basic Device Setup",
-            "summary": "Set hostname:\n\nhostname Router1\n\nSet password:\n\nenable password 1234\n\nSecure console:\n\nline console 0\n\npassword 1234\n\nlogin\n\nImportant:\n\nAlways secure devices!",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Hostname command:",
-                "options": [
-                  "name device",
-                  "hostname NAME"
-                ],
-                "answer": "hostname NAME"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Assigning IP to Interface",
-            "summary": "Example:\n\ninterface gig0/0\n\nip address 192.168.1.1 255.255.255.0\n\nno shutdown\n\nExplanation:\n\nSelect interface\n\nAssign IP\n\nEnable interface\n\nImportant:\n\n👉 no shutdown = turns interface ON",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enable interface:",
-                "options": [
-                  "start",
-                  "no shutdown"
-                ],
-                "answer": "no shutdown"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Saving Your Work",
-            "summary": "If you don’t save, config is lost after reboot.\n\nSave command:\n\ncopy running-config startup-config\n\nSimple Idea:\n\nRunning = current\n\nStartup = saved",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Save config command:",
-                "options": [
-                  "save file",
-                  "copy running-config startup-config"
-                ],
-                "answer": "copy running-config startup-config"
-              }
-            ]
-          },
-          {
-            "id": "lesson_8",
-            "title": "Testing Connectivity",
-            "summary": "Ping command:\n\nping 192.168.1.1\n\nPurpose:\n\nCheck if device is reachable\n\nResult:\n\nSuccess → network works\n\nFail → problem exists",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Ping is used to:",
-                "options": [
-                  "Save config",
-                  "Test connectivity"
-                ],
-                "answer": "Test connectivity"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "module_7",
-        "title": "Practice, Labs & Real-World Scenarios",
-        "lessons": [
-          {
-            "id": "lesson_1",
-            "title": "Importance of Practice",
-            "summary": "Learning networking is not just theory — it requires practice.\n\nPractice helps you:\n\nUnderstand real-world problems\n\nBuild confidence\n\nPrepare for jobs\n\nKey Idea:\n\n👉 “You don’t learn networking by reading — you learn by doing”",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Networking is learned best by:",
-                "options": [
-                  "Reading only",
-                  "Practice"
-                ],
-                "answer": "Practice"
-              }
-            ]
-          },
-          {
-            "id": "lesson_2",
-            "title": "Build a Simple Network",
-            "summary": "Scenario:\n\nYou want to set up internet at home.\n\nDevices Needed:\n\nModem\n\nRouter\n\nLaptop/Phone\n\nSteps:\n\nConnect ISP → Modem\n\nConnect Modem → Router\n\nConnect devices to router\n\nTest internet\n\nGoal:\n\nUnderstand how devices connect",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First device after ISP:",
-                "options": [
-                  "Router",
-                  "Modem"
-                ],
-                "answer": "Modem"
-              }
-            ]
-          },
-          {
-            "id": "lesson_3",
-            "title": "Configure IP Address",
-            "summary": "Scenario:\n\nTwo PCs cannot communicate.\n\nFix:\n\nAssign IPs manually:\n\nPC1:\n\n192.168.1.1\n\nPC2:\n\n192.168.1.2\n\nSubnet:\n\n255.255.255.0\n\nTest:\n\nUse ping to check connection",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Same subnet is required for:",
-                "options": [
-                  "Communication",
-                  "Power supply"
-                ],
-                "answer": "Communication"
-              }
-            ]
-          },
-          {
-            "id": "lesson_4",
-            "title": "Configure a Router",
-            "summary": "Steps:\n\nenable\n\nconfigure terminal\n\nhostname MyRouter\n\ninterface gig0/0\n\nip address 192.168.1.1 255.255.255.0\n\nno shutdown\n\nGoal:\n\nLearn basic CLI\n\nConfigure device",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "Command to enter config mode:",
-                "options": [
-                  "config",
-                  "configure terminal"
-                ],
-                "answer": "configure terminal"
-              }
-            ]
-          },
-          {
-            "id": "lesson_5",
-            "title": "Fixing Network Problems",
-            "summary": "Steps to troubleshoot:\n\nCheck cables\n\nCheck IP address\n\nCheck router\n\nPing test\n\nCommon Problems:\n\nWrong IP\n\nCable unplugged\n\nRouter off",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "First troubleshooting step:",
-                "options": [
-                  "Restart everything",
-                  "Check physical connection"
-                ],
-                "answer": "Check physical connection"
-              }
-            ]
-          },
-          {
-            "id": "lesson_6",
-            "title": "Office Network Problem",
-            "summary": "Scenario:\n\nEmployees cannot access internet.\n\nPossible Causes:\n\nRouter down\n\nWrong IP\n\nDNS issue\n\nSolution Approach:\n\nPing router\n\nCheck IP\n\nCheck DNS",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "If ping fails, problem could be:",
-                "options": [
-                  "Screen issue",
-                  "Network issue"
-                ],
-                "answer": "Network issue"
-              }
-            ]
-          },
-          {
-            "id": "lesson_7",
-            "title": "Final Assessment",
-            "summary": "Questions:\n\nWhat does a router do?\n\n👉 Connects networks\n\nWhat is an IP address?\n\n👉 Device identifier\n\nWhat does DNS do?\n\n👉 Converts names to IP\n\nWhat is OSI Layer 3?\n\n👉 Network layer\n\nWhat command saves config?\n\n👉 copy running-config startup-config",
-            "resources": [],
-            "quiz": [
-              {
-                "question": "OSI Layer 2 uses:",
-                "options": [
-                  "IP",
-                  "MAC"
-                ],
-                "answer": "MAC"
+                "answer": "Compare the affected device with the working one"
               }
             ]
           }

@@ -7,6 +7,12 @@ import '../models/lesson.dart';
 class CourseService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
+  static const List<String> _itCourseFiles = [
+    'assets/courses/it_beginner.json',
+    'assets/courses/it_advanced.json',
+    'assets/courses/it_expert.json',
+  ];
+
   static const Map<String, String> _iconMapping = {
     // IT Courses
     'it_beginner': 'assets/icons/it_begginer_icon.png',
@@ -54,68 +60,27 @@ class CourseService {
   }
 
   Future<List<Course>> fetchCourses() async {
-    // Try Firestore first
+    // The app ships the IT curriculum so it is available offline and cannot
+    // be replaced with older lessons from Firestore.
+    final itCourses = await _loadAssetCourses(_itCourseFiles);
+    final itCourseIds = itCourses.map((course) => course.id).toSet();
+
     try {
       final snapshot = await _db.collection('courses').get();
       if (snapshot.docs.isNotEmpty) {
-        return snapshot.docs.map((doc) {
-          final data = doc.data();
-          final courseId = doc.id;
-          return Course(
-            id: courseId,
-            title: data['title'] ?? '',
-            path: data['path'] ?? '',
-            level: data['level'] ?? '',
-            description: data['description'] ?? '',
-            imagePath: _getIconForCourse(courseId, data['imagePath']),
-            modules: (data['modules'] as List<dynamic>? ?? []).map((m) {
-              return Module(
-                id: m['id'] ?? '',
-                title: m['title'] ?? '',
-                lessons: (m['lessons'] as List<dynamic>? ?? []).map((l) {
-                  return Lesson(
-                    id: l['id'] ?? '',
-                    title: l['title'] ?? '',
-                    summary: l['summary'] ?? '',
-                    resources:
-                        (l['resources'] as List<dynamic>? ?? []).map((r) {
-                      return Resource(
-                        type: r['type'] ?? '',
-                        title: r['title'] ?? '',
-                        url: r['url'] ?? '',
-                        description: r['description'] ?? '',
-                      );
-                    }).toList(),
-                    quiz: (l['quiz'] as List<dynamic>? ?? []).map((q) {
-                      return Quiz(
-                        question: q['question'] ?? '',
-                        options: List<String>.from(q['options'] ?? []),
-                        answer: q['answer'] ?? '',
-                      );
-                    }).toList(),
-                    handsOn: l['hands_on'] != null
-                        ? HandsOnTask(
-                            type: l['hands_on']['type'] ?? '',
-                            description: l['hands_on']['description'] ?? '',
-                          )
-                        : null,
-                  );
-                }).toList(),
-              );
-            }).toList(),
-          );
-        }).toList();
+        return [
+          ...itCourses,
+          for (final doc in snapshot.docs)
+            if (!itCourseIds.contains(doc.id)) _parseCourse(doc.id, doc.data()),
+        ];
       }
     } catch (e) {
       print('Firestore fetch failed: $e');
     }
 
-    // Fallback: load from local asset
-    try {
-      final List<String> _courseFiles = [
-        'assets/courses/it_beginner.json',
-        'assets/courses/it_advanced.json',
-        'assets/courses/it_expert.json',
+    return [
+      ...itCourses,
+      ...await _loadAssetCourses(const [
         'assets/courses/cybersecurity_beginner.json',
         'assets/courses/cybersecurity_advanced.json',
         'assets/courses/cybersecurity_expert.json',
@@ -144,70 +109,69 @@ class CourseService {
         'assets/courses/assembly_full_course.json',
         'assets/courses/php_full_course.json',
         'assets/courses/typescript_full_course.json',
-      ];
-      final List<dynamic> jsonData = [];
-      for (var file in _courseFiles) {
-        try {
-          final String jsonString = await rootBundle.loadString(file);
-          final decoded = json.decode(jsonString);
-          if (decoded is List) {
-            jsonData.addAll(decoded);
-          } else if (decoded is Map) {
-            jsonData.add(decoded);
-          }
-        } catch (e) {
-          print('Error loading $file: $e');
-        }
+      ]),
+    ];
+  }
+
+  Future<List<Course>> _loadAssetCourses(List<String> files) async {
+    final courses = <Course>[];
+    for (final file in files) {
+      try {
+        final decoded = json.decode(await rootBundle.loadString(file));
+        final entries = decoded is List ? decoded : [decoded];
+        courses.addAll(entries.map((entry) {
+          final data = entry as Map<String, dynamic>;
+          return _parseCourse(data['id'] ?? '', data);
+        }).toList());
+      } catch (e) {
+        print('Error loading $file: $e');
       }
-      print('Loaded ${jsonData.length} courses from local JSON');
-      return jsonData.map((course) {
-        final courseId = course['id'] ?? '';
-        return Course(
-          id: courseId,
-          title: course['title'] ?? '',
-          path: course['path'] ?? '',
-          level: course['level'] ?? '',
-          description: course['description'] ?? '',
-          imagePath: _getIconForCourse(courseId, course['imagePath']),
-          modules: (course['modules'] as List<dynamic>? ?? []).map((m) {
-            return Module(
-              id: m['id'] ?? '',
-              title: m['title'] ?? '',
-              lessons: (m['lessons'] as List<dynamic>? ?? []).map((l) {
-                return Lesson(
-                  id: l['id'] ?? '',
-                  title: l['title'] ?? '',
-                  summary: l['summary'] ?? '',
-                  resources: (l['resources'] as List<dynamic>? ?? []).map((r) {
-                    return Resource(
-                      type: r['type'] ?? '',
-                      title: r['title'] ?? '',
-                      url: r['url'] ?? '',
-                      description: r['description'] ?? '',
-                    );
-                  }).toList(),
-                  quiz: (l['quiz'] as List<dynamic>? ?? []).map((q) {
-                    return Quiz(
-                      question: q['question'] ?? '',
-                      options: List<String>.from(q['options'] ?? []),
-                      answer: q['answer'] ?? '',
-                    );
-                  }).toList(),
-                  handsOn: l['hands_on'] != null
-                      ? HandsOnTask(
-                          type: l['hands_on']['type'] ?? '',
-                          description: l['hands_on']['description'] ?? '',
-                        )
-                      : null,
+    }
+    return courses;
+  }
+
+  Course _parseCourse(String courseId, Map<String, dynamic> data) {
+    return Course(
+      id: courseId,
+      title: data['title'] ?? '',
+      path: data['path'] ?? '',
+      level: data['level'] ?? '',
+      description: data['description'] ?? '',
+      imagePath: _getIconForCourse(courseId, data['imagePath']),
+      modules: (data['modules'] as List<dynamic>? ?? []).map((m) {
+        return Module(
+          id: m['id'] ?? '',
+          title: m['title'] ?? '',
+          lessons: (m['lessons'] as List<dynamic>? ?? []).map((l) {
+            return Lesson(
+              id: l['id'] ?? '',
+              title: l['title'] ?? '',
+              summary: l['summary'] ?? '',
+              resources: (l['resources'] as List<dynamic>? ?? []).map((r) {
+                return Resource(
+                  type: r['type'] ?? '',
+                  title: r['title'] ?? '',
+                  url: r['url'] ?? '',
+                  description: r['description'] ?? '',
                 );
               }).toList(),
+              quiz: (l['quiz'] as List<dynamic>? ?? []).map((q) {
+                return Quiz(
+                  question: q['question'] ?? '',
+                  options: List<String>.from(q['options'] ?? []),
+                  answer: q['answer'] ?? '',
+                );
+              }).toList(),
+              handsOn: l['hands_on'] != null
+                  ? HandsOnTask(
+                      type: l['hands_on']['type'] ?? '',
+                      description: l['hands_on']['description'] ?? '',
+                    )
+                  : null,
             );
           }).toList(),
         );
-      }).toList();
-    } catch (e) {
-      print('JSON loading failed: $e');
-      return [];
-    }
+      }).toList(),
+    );
   }
 }
