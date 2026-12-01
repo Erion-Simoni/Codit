@@ -7,10 +7,13 @@ import '../models/lesson.dart';
 class CourseService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  static const List<String> _itCourseFiles = [
+  static const List<String> _bundledCourseFiles = [
     'assets/courses/it_beginner.json',
     'assets/courses/it_advanced.json',
     'assets/courses/it_expert.json',
+    'assets/courses/cybersecurity_beginner.json',
+    'assets/courses/cybersecurity_advanced.json',
+    'assets/courses/cybersecurity_expert.json',
   ];
 
   static const Map<String, String> _iconMapping = {
@@ -60,18 +63,18 @@ class CourseService {
   }
 
   Future<List<Course>> fetchCourses() async {
-    // The app ships the IT curriculum so it is available offline and cannot
-    // be replaced with older lessons from Firestore.
-    final itCourses = await _loadAssetCourses(_itCourseFiles);
-    final itCourseIds = itCourses.map((course) => course.id).toSet();
+    // Bundled curricula take precedence over older Firestore entries.
+    final bundledCourses = await _loadAssetCourses(_bundledCourseFiles);
+    final bundledCourseIds = bundledCourses.map((course) => course.id).toSet();
 
     try {
       final snapshot = await _db.collection('courses').get();
       if (snapshot.docs.isNotEmpty) {
         return [
-          ...itCourses,
+          ...bundledCourses,
           for (final doc in snapshot.docs)
-            if (!itCourseIds.contains(doc.id)) _parseCourse(doc.id, doc.data()),
+            if (!bundledCourseIds.contains(doc.id))
+              _parseCourse(doc.id, doc.data()),
         ];
       }
     } catch (e) {
@@ -79,11 +82,8 @@ class CourseService {
     }
 
     return [
-      ...itCourses,
+      ...bundledCourses,
       ...await _loadAssetCourses(const [
-        'assets/courses/cybersecurity_beginner.json',
-        'assets/courses/cybersecurity_advanced.json',
-        'assets/courses/cybersecurity_expert.json',
         'assets/courses/python_full_course.json',
         'assets/courses/C_full_course.json',
         'assets/courses/python_cybersecurity.json',
