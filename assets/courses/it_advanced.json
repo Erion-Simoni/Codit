@@ -4,7 +4,7 @@
     "title": "IT Advanced",
     "path": "IT Advanced",
     "level": "Advanced",
-    "description": "Build on the Beginner path. Configure and troubleshoot small networks, services, and routine operations.",
+    "description": "Build on IT Beginner. Work through routed networks, Windows and Linux administration, virtual machines, and service recovery.",
     "modules": [
       {
         "id": "it_advanced_m1",
@@ -123,6 +123,234 @@
                 "answer": "The HTTPS connection and its error"
               }
             ]
+          },
+          {
+            "id": "it_advanced_network_walkthrough_compare_two_clients",
+            "title": "Network walkthrough — Compare two clients",
+            "summary": "Client A has 10.20.8.14/24 and can reach 10.20.8.1. Client B has 10.20.9.22/24 on the same staff switch port profile and cannot reach 10.20.8.1. The staff plan specifies 10.20.8.0/24. Record the mismatch and two safe checks before changing settings.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail immediately disagrees with the staff address plan?",
+                "options": [
+                  "Client A's successful gateway test",
+                  "The gateway's address",
+                  "Client A's network prefix",
+                  "Client B's subnet"
+                ],
+                "answer": "Client B's subnet"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_network_walkthrough_verify_the_assigned_network",
+            "title": "Network walkthrough — Verify the assigned network",
+            "summary": "Check whether Client B has a static address or an unexpected DHCP lease, then confirm the port's VLAN assignment. After restoring the expected settings, verify its address, gateway, DNS, and intended application. A correct address alone leaves the service result untested.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence best confirms the fix serves the user?",
+                "options": [
+                  "The intended app works with the correct address and approved access",
+                  "The hostname changed",
+                  "The ticket's status was edited",
+                  "A new cable was installed"
+                ],
+                "answer": "The intended app works with the correct address and approved access"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_advanced_module_switching_wireless_and_dhcp_relay",
+        "title": "Switching, wireless, and DHCP relay",
+        "lessons": [
+          {
+            "id": "it_advanced_read_port_and_vlan_state",
+            "title": "Read port and VLAN state",
+            "summary": "Verify link state, access VLAN, allowed trunk VLANs, and where a switch learned the device's MAC address. An up link can carry the wrong VLAN. Trace the device from its access port to the gateway before changing a trunk.\n\nWorked example\nStaff can connect on one switch but fail on another. Compare the staff VLAN on both access ports and the inter-switch trunk.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which state proves a trunk can carry the staff VLAN as configured?",
+                "options": [
+                  "The staff VLAN is permitted on the relevant trunk",
+                  "Both switches have power",
+                  "The guest VLAN is permitted",
+                  "A switch has a management address"
+                ],
+                "answer": "The staff VLAN is permitted on the relevant trunk"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_why_relays_forward_dhcp",
+            "title": "Why relays forward DHCP",
+            "summary": "Initial DHCP exchanges often use local broadcasts. Routers separate broadcast domains. A DHCP relay on the client network forwards requests to a server elsewhere, carrying information the server uses to select the right scope.\n\nWorked example\nClients on the server's own LAN get addresses, while another VLAN fails after its gateway is replaced. Inspect that VLAN's relay.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What often connects a client VLAN to a DHCP server on another network?",
+                "options": [
+                  "A DHCP relay",
+                  "An HTTP redirect",
+                  "A TLS certificate",
+                  "An NTP client"
+                ],
+                "answer": "A DHCP relay"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_design_an_ssid_to_vlan_map",
+            "title": "Design an SSID-to-VLAN map",
+            "summary": "An SSID is a wireless network name. A managed access point may associate different SSIDs with different VLANs. Plan authentication, client subnet, intended services, and roaming checks for each SSID.\n\nWorked example\nMap Staff to VLAN 10 and Guest to VLAN 20, then verify that Guest reaches internet services and stays isolated from staff applications.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which check demonstrates guest isolation?",
+                "options": [
+                  "Both SSIDs use the same wallpaper",
+                  "Staff and guests receive addresses in the same subnet",
+                  "Guest devices associate with the nearest access point",
+                  "Guest traffic reaches the internet but is denied access to staff services"
+                ],
+                "answer": "Guest traffic reaches the internet but is denied access to staff services"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_lab_guest_clients_receive_no_address",
+            "title": "Lab — Guest clients receive no address",
+            "summary": "Guest joins Wi-Fi but receives a self-assigned link-local IPv4 address. Staff connects normally. Guest VLAN 20 exists at the gateway, but the access point's switch trunk allows only VLAN 10. List the leading hypothesis and post-change checks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence identifies the first configuration mismatch?",
+                "options": [
+                  "Guests can see the SSID name",
+                  "The staff SSID has normal access",
+                  "The access point uplink excludes VLAN 20",
+                  "VLAN 20 is configured somewhere"
+                ],
+                "answer": "The access point uplink excludes VLAN 20"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_solution_restore_the_expected_vlan_path",
+            "title": "Solution — Restore the expected VLAN path",
+            "summary": "Confirm the intended SSID mapping and change approval, then add VLAN 20 to the relevant trunk allowlist. Verify the client receives a guest address, reaches allowed destinations, and remains blocked from staff services. If leases still fail, inspect the guest DHCP pool and relay.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why should you test both an allowed and a denied flow?",
+                "options": [
+                  "Every guest should reach internal servers",
+                  "An IP lease guarantees policy enforcement",
+                  "A Wi-Fi name determines every firewall rule",
+                  "The repaired VLAN should restore access while keeping isolation"
+                ],
+                "answer": "The repaired VLAN should restore access while keeping isolation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_advanced_module_routing_and_network_boundaries",
+        "title": "Routing and network boundaries",
+        "lessons": [
+          {
+            "id": "it_advanced_default_and_specific_routes",
+            "title": "Default and specific routes",
+            "summary": "Connected routes cover local subnets. Static or learned routes carry traffic beyond them, and the longest matching prefix wins. Follow the return route as well as the forward route because both are needed for two-way traffic.\n\nWorked example\nBranch traffic reaches a central firewall, but replies follow a default route elsewhere. A working outbound direction alone cannot establish an HTTP session.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you inspect when request packets arrive but replies never reach clients?",
+                "options": [
+                  "The return route and filtering policy",
+                  "The time zone label",
+                  "Only the client's browser version",
+                  "The monitor driver"
+                ],
+                "answer": "The return route and filtering policy"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_nat_placement_and_verification",
+            "title": "NAT placement and verification",
+            "summary": "Source NAT changes a source address, often at an internet edge. Destination NAT directs traffic to a different destination. Use translation logs or connection state to verify the mapping when packets appear on one side and disappear on the other.\n\nWorked example\nA private client leaves a firewall as the firewall's shared public address. Logs should show the original and translated endpoints.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence connects an outside connection to its original inside client?",
+                "options": [
+                  "The firewall translation record",
+                  "The app's font size",
+                  "A VLAN's display name",
+                  "A DNS TXT record"
+                ],
+                "answer": "The firewall translation record"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_wan_latency_loss_and_mtu",
+            "title": "WAN latency, loss, and MTU",
+            "summary": "Latency measures delay, loss counts missing packets, and MTU limits packet size on a link. A path may pass small probes yet fail on larger traffic if packet size discovery breaks. Compare endpoints, packet sizes, and time patterns before blaming bandwidth.\n\nWorked example\nRemote staff can open a tiny page but large uploads stall over a tunnel. Compare with the same upload from the local network.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which finding best supports a path-size issue?",
+                "options": [
+                  "The user changed their password",
+                  "The same paper printer is offline",
+                  "Both paths fail to get addresses",
+                  "Small requests succeed while larger transfers fail consistently on one path"
+                ],
+                "answer": "Small requests succeed while larger transfers fail consistently on one path"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_lab_trace_a_branch_request",
+            "title": "Lab — Trace a branch request",
+            "summary": "Branch 10.55.4.0/24 reaches a data center service. The service sees requests but replies leave on the internet interface. The data center router lacks a route for 10.55.4.0/24 and uses its default route. Identify the missing piece and one validation test.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which change addresses the observed fault?",
+                "options": [
+                  "Restore a route back to the branch via its WAN link",
+                  "Rename the data center VLAN",
+                  "Increase the DNS TTL",
+                  "Change the branch monitor drivers"
+                ],
+                "answer": "Restore a route back to the branch via its WAN link"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_solution_verify_both_directions",
+            "title": "Solution — Verify both directions",
+            "summary": "Check the approved branch next hop, restore the intended return route, and verify traffic at the WAN edge and the app. Confirm the route table chooses the branch prefix over the default. Test from a branch client and record whether ordinary and larger application requests complete.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result verifies the fix end to end?",
+                "options": [
+                  "A cable light stays on",
+                  "A branch client completes the original application request",
+                  "The default route is still listed",
+                  "Only the outbound request arrives"
+                ],
+                "answer": "A branch client completes the original application request"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +409,198 @@
                   "Email spam folder"
                 ],
                 "answer": "Proxy and upstream service logs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_advanced_module_windows_administration_and_shared_services",
+        "title": "Windows administration and shared services",
+        "lessons": [
+          {
+            "id": "it_advanced_local_groups_and_directory_groups",
+            "title": "Local groups and directory groups",
+            "summary": "Local groups grant access on a machine. Central directory groups can support consistent access across managed systems. Use named groups for roles so changes are traceable, and verify membership and effective rights under a test identity.\n\nWorked example\nAn auditor joins Reports Readers instead of receiving a separate grant on every folder.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which change scales when several people need the same approved read access?",
+                "options": [
+                  "Open the share to anonymous access",
+                  "Copy one person's password",
+                  "Make them local administrators",
+                  "Add them to the appropriate reader group"
+                ],
+                "answer": "Add them to the appropriate reader group"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_share_and_filesystem_permissions",
+            "title": "Share and filesystem permissions",
+            "summary": "Remote SMB access on Windows depends on the share permissions and the filesystem's effective permissions. If either layer blocks a required action, the action fails. Check the account, its groups, and both layers before making changes.\n\nWorked example\nThe share permits changing files, but the filesystem grants Read only. A remote user can read the file and cannot edit it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which rights determine an allowed remote edit?",
+                "options": [
+                  "Both share and filesystem effective rights",
+                  "The share name alone",
+                  "The file extension",
+                  "The workstation time zone"
+                ],
+                "answer": "Both share and filesystem effective rights"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_read_windows_event_evidence",
+            "title": "Read Windows event evidence",
+            "summary": "Event Viewer groups operating system, application, and security signals. Filter to the incident time and relevant source rather than treating any nearby warning as the cause. Use service status and recent changes to explain the event.\n\nWorked example\nA share becomes unavailable at 14:06 and a service-stop event appears at that time. Confirm the stopped service is actually needed for the share.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a service event relevant to an incident?",
+                "options": [
+                  "It is marked red somewhere",
+                  "It occurred on an unrelated machine",
+                  "Its description contains many words",
+                  "Its timing and source match the affected workflow"
+                ],
+                "answer": "Its timing and source match the affected workflow"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_lab_read_succeeds_edit_fails",
+            "title": "Lab — Read succeeds, edit fails",
+            "summary": "The HR Editors group has Change on the share. On the folder, the group has Read while a separate HR Owners group has Modify. An editor can open but cannot save files. Document the exact permission mismatch and a test that preserves access boundaries.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which layer explains the failed save?",
+                "options": [
+                  "A missing share name",
+                  "Filesystem permissions for HR Editors",
+                  "An expired print job",
+                  "DNS resolution"
+                ],
+                "answer": "Filesystem permissions for HR Editors"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_solution_adjust_the_role_boundary",
+            "title": "Solution — Adjust the role boundary",
+            "summary": "Verify the business owner wants the editor role to modify this folder. Apply the necessary filesystem permissions to the editor group on that folder, preserving the share policy. Test that an editor can edit and that a reader can open files but cannot save changes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which pair of tests proves the distinction between roles?",
+                "options": [
+                  "Both test users can edit",
+                  "An editor and a reader can both sign in",
+                  "Neither test user can open the share",
+                  "An editor saves and a reader's save is denied"
+                ],
+                "answer": "An editor saves and a reader's save is denied"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_advanced_module_linux_service_troubleshooting",
+        "title": "Linux service troubleshooting",
+        "lessons": [
+          {
+            "id": "it_advanced_inspect_a_booted_service",
+            "title": "Inspect a booted service",
+            "summary": "Use systemctl status on a systemd host to inspect the service state and recent messages. Use journalctl -u SERVICE to inspect relevant logs. Read the failure reason before assuming the service needs a restart.\n\nWorked example\nA service exits because a configured directory is missing. A restart repeats the problem until the expected directory or configuration is restored.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which tool selects journal messages for a specific unit?",
+                "options": [
+                  "pwd",
+                  "df -h",
+                  "journalctl -u SERVICE",
+                  "date"
+                ],
+                "answer": "journalctl -u SERVICE"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_check_sockets_and_dependencies",
+            "title": "Check sockets and dependencies",
+            "summary": "List listening sockets with ss -ltn on Linux. A process may run without listening on the expected port or may listen only on loopback. Verify upstream dependencies and bind address before changing a firewall.\n\nWorked example\nA web service listens on 127.0.0.1:8080. A local proxy can reach it, but an external client cannot directly connect to that address.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which observation confirms the service is not listening on external interfaces?",
+                "options": [
+                  "The disk reports free space",
+                  "Its socket is bound only to 127.0.0.1",
+                  "The hostname resolves correctly",
+                  "Its process has an ID"
+                ],
+                "answer": "Its socket is bound only to 127.0.0.1"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_read_disk_and_log_pressure",
+            "title": "Read disk and log pressure",
+            "summary": "Use df -h for available filesystem space and df -i for inode usage. Files and directories need inodes, so a volume that has free bytes may still refuse new files. Identify growth and retention policy before deleting data.\n\nWorked example\nA cache generated millions of tiny files. df -h looks healthy while df -i reports all inodes in use.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which reading explains failure to create a file when free bytes remain?",
+                "options": [
+                  "The machine has a default route",
+                  "The app is configured for HTTPS",
+                  "Inode usage is at 100%",
+                  "CPU load is low"
+                ],
+                "answer": "Inode usage is at 100%"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_lab_service_starts_and_immediately_exits",
+            "title": "Lab — Service starts and immediately exits",
+            "summary": "Service catalog exits with permission denied on /srv/catalog/config.json. Its unit runs as catalog. The file belongs to root and mode 600 allows only root to read or write. Plan a minimal correction and two checks.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What evidence most directly explains the failure?",
+                "options": [
+                  "The process previously had a PID",
+                  "The default route exists",
+                  "The service account lacks read access to its config file",
+                  "DNS points to the correct host"
+                ],
+                "answer": "The service account lacks read access to its config file"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_solution_grant_only_the_needed_read_access",
+            "title": "Solution — Grant only the needed read access",
+            "summary": "Confirm access to the parent directories and the expected ownership model. Restore group-scoped read access for the catalog service using the approved configuration, leaving write access with the owner. Start the unit, inspect its status and logs, and test the application response.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result shows the fix respected the access boundary?",
+                "options": [
+                  "The service runs under root with no access review",
+                  "Catalog can read the file and unrelated accounts cannot",
+                  "Everyone can write the file",
+                  "The configuration is exposed over HTTP"
+                ],
+                "answer": "Catalog can read the file and unrelated accounts cannot"
               }
             ]
           }
@@ -247,6 +667,102 @@
         ]
       },
       {
+        "id": "it_advanced_module_virtual_machines_and_service_dependencies",
+        "title": "Virtual machines and service dependencies",
+        "lessons": [
+          {
+            "id": "it_advanced_provision_a_virtual_machine",
+            "title": "Provision a virtual machine",
+            "summary": "A hypervisor shares physical resources among guests. Set sensible vCPU, memory, disk, and virtual network allocations based on workload needs. Monitor both the guest and host because contention may be outside the guest.\n\nWorked example\nSeveral guests slow down together when the host storage queue rises even though guest CPU is low.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you investigate when many guests slow at once?",
+                "options": [
+                  "The guest wallpapers",
+                  "The guests' DNS suffix lengths",
+                  "Shared host resources and dependencies",
+                  "Only one user's keyboard"
+                ],
+                "answer": "Shared host resources and dependencies"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_snapshots_and_recoverable_backups",
+            "title": "Snapshots and recoverable backups",
+            "summary": "A snapshot captures virtual disk state at a point in time and often depends on the same datastore. It can help reverse a planned change. An independent backup supports recovery after losing the datastore. Test whether applications recover consistently from the captured state.\n\nWorked example\nA failed guest patch can be reversed from a snapshot. Loss of the whole datastore requires a copy it did not contain.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which copy is useful when the datastore and its snapshots are lost?",
+                "options": [
+                  "An inventory label",
+                  "An independent backup stored elsewhere",
+                  "The guest machine's name",
+                  "Another snapshot on the lost datastore"
+                ],
+                "answer": "An independent backup stored elsewhere"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_map_dependencies_and_startup_order",
+            "title": "Map dependencies and startup order",
+            "summary": "Services depend on storage, networking, identity, or databases. Record the startup and verification order to recover after a power loss. A running process may show unhealthy until a required dependency is ready.\n\nWorked example\nThe application starts but fails its health check until its database has finished startup and accepts connections.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you verify before restoring client traffic?",
+                "options": [
+                  "Every VM name is visible",
+                  "The dashboard was refreshed",
+                  "Required dependencies are healthy and the app workflow passes",
+                  "Only the app process is running"
+                ],
+                "answer": "Required dependencies are healthy and the app workflow passes"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_lab_restore_a_three_service_stack",
+            "title": "Lab — Restore a three-service stack",
+            "summary": "A small host runs DNS, a database, and an app. After a restart, app logs show it cannot resolve db.lab. DNS has not started yet. The database VM is running. Write the recovery and verification order.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the first confirmed failed dependency?",
+                "options": [
+                  "The app's memory quota",
+                  "The monitor attached to the host",
+                  "DNS resolution",
+                  "Database storage capacity"
+                ],
+                "answer": "DNS resolution"
+              }
+            ]
+          },
+          {
+            "id": "it_advanced_solution_restore_the_dependency_chain",
+            "title": "Solution — Restore the dependency chain",
+            "summary": "Bring DNS to a working state and resolve db.lab from the app network. Verify the database accepts the expected connection. Then verify the app health check and a normal user transaction before reopening access. Record the restart order in the runbook.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which test confirms user-facing service after restoring dependencies?",
+                "options": [
+                  "The database VM appears in inventory",
+                  "The host is powered on",
+                  "A normal app transaction completes",
+                  "The DNS process has an ID"
+                ],
+                "answer": "A normal app transaction completes"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "it_advanced_m5",
         "title": "Recovery and practice",
         "lessons": [
@@ -303,6 +819,24 @@
                 "answer": "The policy on traffic between guest and app networks"
               }
             ]
+          },
+          {
+            "id": "it_advanced_advanced_capstone_grade_the_office_design",
+            "title": "Advanced capstone — Grade the office design",
+            "summary": "Award one point each for non-overlapping network ranges, correct switch and relay paths, an access matrix tested for allow and deny, service diagnosis supported by logs or packet observations, and explicit rollback and verification triggers. Target 5/5. Then change one fact, such as a missing return route, and show which test identifies it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What demonstrates that the guest boundary works after a change?",
+                "options": [
+                  "The trunk is up",
+                  "The gateway has a name",
+                  "Guest internet works and access to the staff app is denied",
+                  "Guests receive an address"
+                ],
+                "answer": "Guest internet works and access to the staff app is denied"
+              }
+            ]
           }
         ]
       },
@@ -355,6 +889,56 @@
                   "DNS suffix"
                 ],
                 "answer": "Backup retention"
+              },
+              {
+                "question": "Clients get leases on the server LAN but an otherwise working routed VLAN gets none. Which specific service should you check at the VLAN gateway?",
+                "options": [
+                  "Print spooler",
+                  "HTTPS certificate renewal",
+                  "DHCP relay",
+                  "File indexing"
+                ],
+                "answer": "DHCP relay"
+              },
+              {
+                "question": "Which rule chooses between matching /16 and /24 routes for a destination inside both?",
+                "options": [
+                  "Always prefer the default route",
+                  "Use whichever route was read first on screen",
+                  "Prefer the longest matching prefix",
+                  "Always prefer the larger destination range"
+                ],
+                "answer": "Prefer the longest matching prefix"
+              },
+              {
+                "question": "A service stopped at the same time as a user problem. What makes it stronger evidence of a cause?",
+                "options": [
+                  "The service is required for the failing workflow and restoration fixes it",
+                  "The log contains many entries",
+                  "The event uses a red icon",
+                  "A different machine had a warning"
+                ],
+                "answer": "The service is required for the failing workflow and restoration fixes it"
+              },
+              {
+                "question": "An active app listens on 127.0.0.1:8080. Which statement is correct?",
+                "options": [
+                  "It requires a new DNS zone",
+                  "It binds to every network interface",
+                  "Other hosts need a reachable proxy or a different intended bind configuration",
+                  "Moving the log file makes the socket public"
+                ],
+                "answer": "Other hosts need a reachable proxy or a different intended bind configuration"
+              },
+              {
+                "question": "What does a snapshot usually depend on that an independent backup should survive losing?",
+                "options": [
+                  "The ticket category",
+                  "The workstation keyboard",
+                  "The user's display layout",
+                  "The original datastore"
+                ],
+                "answer": "The original datastore"
               }
             ]
           }

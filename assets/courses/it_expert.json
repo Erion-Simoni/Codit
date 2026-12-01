@@ -4,7 +4,7 @@
     "title": "IT Expert",
     "path": "IT Expert",
     "level": "Expert",
-    "description": "Build on Advanced to design, operate, and recover resilient enterprise services. Finish with an architecture review and incident exercise.",
+    "description": "Build on IT Advanced. Design resilient routing, container, and data services. Prove capacity, observability, and recovery in a capstone.",
     "modules": [
       {
         "id": "it_expert_m1",
@@ -123,6 +123,234 @@
                 "answer": "Being on the office network"
               }
             ]
+          },
+          {
+            "id": "it_expert_resilience_walkthrough_lose_a_zone",
+            "title": "Resilience walkthrough — Lose a zone",
+            "summary": "Two zones each handle 600 requests per second at safe load. Peak demand is 900. Calculate the shortfall after losing one zone and outline a test to prove how your system behaves.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How much capacity is missing after one zone fails?",
+                "options": [
+                  "300 requests per second",
+                  "No capacity is missing",
+                  "600 requests per second",
+                  "100 requests per second"
+                ],
+                "answer": "300 requests per second"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_resilience_walkthrough_plan_capacity_before_testing",
+            "title": "Resilience walkthrough — Plan capacity before testing",
+            "summary": "One zone handles 600 requests per second and peak demand is 900. Increase verified per-zone capacity to at least 900 plus suitable margin, reduce load through a documented degradation mode, or redesign placement. Test by removing a zone under representative load and measuring error rate and tail latency.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What proves the new design is resilient at peak?",
+                "options": [
+                  "The app has two names",
+                  "The surviving path sustains peak demand within its service objective",
+                  "Both instances pass an idle probe",
+                  "The architecture diagram shows two zones"
+                ],
+                "answer": "The surviving path sustains peak demand within its service objective"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_expert_module_enterprise_routing_and_hybrid_connectivity",
+        "title": "Enterprise routing and hybrid connectivity",
+        "lessons": [
+          {
+            "id": "it_expert_follow_route_selection_across_domains",
+            "title": "Follow route selection across domains",
+            "summary": "Interior routing reacts to internal topology. Border routing applies reachability policy across domains. At a handoff, check the advertised prefix, accepted prefix, selected path, and installed forwarding entry separately.\n\nWorked example\nIf an edge receives a route but policy filters it, the route can appear in neighbor diagnostics while never being selected.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which step confirms traffic can actually use an accepted route?",
+                "options": [
+                  "The remote AS appears in inventory",
+                  "The prefix is written in a ticket",
+                  "Verify the installed forwarding entry and test the path",
+                  "The neighbor name is correct"
+                ],
+                "answer": "Verify the installed forwarding entry and test the path"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_plan_resilient_site_to_cloud_links",
+            "title": "Plan resilient site-to-cloud links",
+            "summary": "Draw each site's private routes, interconnect, backup tunnel, DNS forwarding path, and shared failure points. Check that address ranges do not overlap and verify convergence in both directions. Set acceptable failover time and application behavior beforehand.\n\nWorked example\nIf the primary circuit and backup tunnel share one physical last mile, losing that line can remove both paths.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is a meaningful redundancy test?",
+                "options": [
+                  "Run simultaneous pings only during normal operation",
+                  "Rename the secondary link",
+                  "Check that both links share a provider",
+                  "Remove one real failure domain and verify the app from the site"
+                ],
+                "answer": "Remove one real failure domain and verify the app from the site"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_align_routing_and_stateful_inspection",
+            "title": "Align routing and stateful inspection",
+            "summary": "A stateful firewall observes connection establishment and return traffic. Asymmetric routing can put the two directions through separate devices that do not share state. Plan route preferences, firewall placement, and failover behavior together.\n\nWorked example\nAfter a path switch, a SYN leaves through Firewall A and its reply enters Firewall B. B may drop it because it lacks matching state.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What evidence best supports a state asymmetry diagnosis?",
+                "options": [
+                  "The app's hostname was approved",
+                  "Both VLANs exist",
+                  "Direction-specific traffic appears on different stateful firewalls without shared state",
+                  "A server has adequate memory"
+                ],
+                "answer": "Direction-specific traffic appears on different stateful firewalls without shared state"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_lab_a_backup_route_never_takes_over",
+            "title": "Lab — A backup route never takes over",
+            "summary": "A site advertises 10.60.0.0/16 through two hubs. The standby neighbor reports receiving the /16, but its inbound policy allows only /24 prefixes. The primary hub fails. Identify the boundary rejecting the route and define failover acceptance.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What explains why the standby route is missing?",
+                "options": [
+                  "The app has insufficient disks",
+                  "The site uses an internal VLAN",
+                  "The destination has a short DNS name",
+                  "The standby inbound policy rejects the advertised /16"
+                ],
+                "answer": "The standby inbound policy rejects the advertised /16"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_solution_verify_acceptance_and_forwarding",
+            "title": "Solution — Verify acceptance and forwarding",
+            "summary": "Compare policy with the approved route inventory and allow only the intended prefix through the standby. Verify the accepted route and forwarding entry, then test return reachability, a representative application transaction, and convergence time during a planned failover. Restore the primary path and retest.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What provides the strongest failover evidence?",
+                "options": [
+                  "The path carries traffic after the maximum recovery time",
+                  "The standby answers ping without serving the target app",
+                  "A complete app transaction over the standby within the time target",
+                  "A neighbor shows the route in its received list"
+                ],
+                "answer": "A complete app transaction over the standby within the time target"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_expert_module_containers_scheduling_and_persistent_data",
+        "title": "Containers, scheduling, and persistent data",
+        "lessons": [
+          {
+            "id": "it_expert_separate_image_container_and_service",
+            "title": "Separate image, container, and service",
+            "summary": "An image packages application files and dependencies. A running container is an instance of that image. A service or load balancer provides stable access to changing instances. Deploy reproducible images using immutable references when possible.\n\nWorked example\nTwo app containers can restart with new addresses while a stable service name continues to reach healthy instances.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should callers use when backend addresses change frequently?",
+                "options": [
+                  "The build file's name",
+                  "One container's old IP",
+                  "The stable service endpoint",
+                  "A host's local disk path"
+                ],
+                "answer": "The stable service endpoint"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_readiness_liveness_and_resource_pressure",
+            "title": "Readiness, liveness, and resource pressure",
+            "summary": "A readiness probe decides whether to route new work to an instance. Liveness decides whether to restart an unhealthy instance. Using a shared database outage as liveness can restart every app instance and worsen recovery. Review memory limits and restart reasons when instances repeatedly terminate.\n\nWorked example\nKeep a process alive during a brief shared database outage when restarting it cannot help.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should an instance that is starting up and cannot serve requests report?",
+                "options": [
+                  "Permanently deleted",
+                  "Healthy regardless of its state",
+                  "Unready while it initializes",
+                  "Ready before it accepts traffic"
+                ],
+                "answer": "Unready while it initializes"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_decide_what_must_persist",
+            "title": "Decide what must persist",
+            "summary": "A container's writable layer is usually disposable. Put durable application data in a persistent volume or managed data service with a tested backup strategy. Identify which state can be rebuilt and how to verify the persistent copy after a restart.\n\nWorked example\nA replaced booking container should recover reservations from durable storage, while a local cache can be rebuilt.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Where should the only copy of booking records live?",
+                "options": [
+                  "Inside an image build log",
+                  "In a single dashboard cache",
+                  "In a durable data service or persistent volume with recovery tested",
+                  "In the container's temporary writable layer"
+                ],
+                "answer": "In a durable data service or persistent volume with recovery tested"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_lab_diagnose_restarting_replicas",
+            "title": "Lab — Diagnose restarting replicas",
+            "summary": "After a release, every replica restarts repeatedly. The app process initializes normally. A shared database has brief timeouts, and the new liveness probe fails whenever a query times out. Specify distinct probe behavior and how to test it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What turned the database timeouts into repeated restarts?",
+                "options": [
+                  "The liveness probe treats dependency timeouts as process failure",
+                  "The app image uses a fixed reference",
+                  "The workload reads persistent data",
+                  "The service has a stable name"
+                ],
+                "answer": "The liveness probe treats dependency timeouts as process failure"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_solution_separate_routing_from_restart_decisions",
+            "title": "Solution — Separate routing from restart decisions",
+            "summary": "Use liveness to detect a process that cannot recover by itself. Use readiness to hold traffic while an instance cannot serve, taking care that a shared check does not remove all useful capacity. Simulate a brief database interruption and check restarts, ready replicas, error rate, and recovery.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What result best verifies the liveness fix?",
+                "options": [
+                  "A brief dependency outage no longer restarts healthy app processes",
+                  "The service accepts traffic before startup finishes",
+                  "All replicas restart in sync",
+                  "Durable data moves into the image"
+                ],
+                "answer": "A brief dependency outage no longer restarts healthy app processes"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +409,102 @@
                   "A canary label appearing in logs"
                 ],
                 "answer": "Crossing a predefined error threshold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_expert_module_observability_and_distributed_diagnosis",
+        "title": "Observability and distributed diagnosis",
+        "lessons": [
+          {
+            "id": "it_expert_connect_metrics_logs_and_traces",
+            "title": "Connect metrics, logs, and traces",
+            "summary": "Metrics show aggregate behavior. Logs record individual events. Traces connect operations across services using a trace identifier and per-operation spans. Start with a user symptom and follow the evidence across the request path.\n\nWorked example\nA slow checkout trace spends 1.8 seconds in inventory and 40 milliseconds in payments. Investigate inventory first.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which data best shows which service consumed most of one request's time?",
+                "options": [
+                  "A distributed trace",
+                  "A weekly uptime total",
+                  "A host inventory",
+                  "A backup job name"
+                ],
+                "answer": "A distributed trace"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_interpret_latency_percentiles",
+            "title": "Interpret latency percentiles",
+            "summary": "A p95 latency of 400 ms means roughly 95% of measured requests complete in 400 ms or less. Averages can hide a slow minority. Compare percentile, request volume, and errors over the same time window to avoid drawing conclusions from sparse data.\n\nWorked example\nAverage latency stays near 180 ms while p99 jumps after a release. A small portion of users experiences a much slower service.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which metric highlights the slowest one percent boundary?",
+                "options": [
+                  "The most common DNS response",
+                  "Total disk size",
+                  "p99 latency",
+                  "Average CPU usage"
+                ],
+                "answer": "p99 latency"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_choose_actionable_alerts",
+            "title": "Choose actionable alerts",
+            "summary": "An alert should identify user impact, urgency, and an owner with an action. Alert on sustained symptoms when possible, then use resource signals to investigate. Add meaningful dashboard and runbook references in the alert.\n\nWorked example\nAn alert on sustained booking error rate sends the on-call engineer to the rollout and dependency dashboards.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes an on-call alert actionable?",
+                "options": [
+                  "A clear impact, owner, and next check",
+                  "A metric name alone",
+                  "A warning with no affected service",
+                  "A color change with no threshold"
+                ],
+                "answer": "A clear impact, owner, and next check"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_lab_read_a_slow_checkout_trace",
+            "title": "Lab — Read a slow checkout trace",
+            "summary": "Checkout p95 rises from 320 ms to 1.4 s with steady request volume. Trace c42 spends 1.1 s waiting for a database connection, then 45 ms executing the query. CPU is steady. Name your leading hypothesis and one measurement that would check it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Where does trace c42 spend most of its time?",
+                "options": [
+                  "Executing the SQL query",
+                  "Waiting to acquire a database connection",
+                  "Rendering the client screen",
+                  "Computing a DNS answer"
+                ],
+                "answer": "Waiting to acquire a database connection"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_solution_verify_a_saturated_pool",
+            "title": "Solution — Verify a saturated pool",
+            "summary": "Check pool utilization, waiters, and acquisition time over the incident window. Compare traces from healthy and slow instances. Investigate long-held connections or higher concurrency before increasing pool size because the database may have its own limit. Verify checkout p95 after the fix.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which measurement tests the leading hypothesis directly?",
+                "options": [
+                  "The number of replicas in a diagram",
+                  "Days since a domain was registered",
+                  "Pool wait time and pending acquisition count over the affected interval",
+                  "The font used in the dashboard"
+                ],
+                "answer": "Pool wait time and pending acquisition count over the affected interval"
               }
             ]
           }
@@ -247,6 +571,198 @@
         ]
       },
       {
+        "id": "it_expert_module_data_service_reliability",
+        "title": "Data service reliability",
+        "lessons": [
+          {
+            "id": "it_expert_understand_replication_and_read_lag",
+            "title": "Understand replication and read lag",
+            "summary": "Replication copies changes between data nodes. Asynchronous replicas may trail the primary. Reads from those replicas can return older data even while writes succeed. Measure lag and decide which workflows require a fresh read.\n\nWorked example\nA user saves a booking and immediately opens its details. A lagging replica can briefly show that no booking exists.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which change best suits a workflow that must see its own recent write?",
+                "options": [
+                  "Assume all replicas update immediately",
+                  "Renew the web certificate",
+                  "Lower the image size",
+                  "Use a read path with the required consistency guarantee"
+                ],
+                "answer": "Use a read path with the required consistency guarantee"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_plan_promotion_and_write_ownership",
+            "title": "Plan promotion and write ownership",
+            "summary": "Failover promotes a healthy replica when the primary is unavailable. Prevent two nodes from accepting writes independently during a network partition. Check quorum or fencing and verify which node is authoritative before opening writes.\n\nWorked example\nAfter losing contact with its peer, an old primary must be prevented from accepting writes if the peer is promoted.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which condition needs verification before reopening writes?",
+                "options": [
+                  "The same hostname is printed on every log",
+                  "Both nodes can write separately",
+                  "Only the intended authoritative node can accept writes",
+                  "All dashboards show green"
+                ],
+                "answer": "Only the intended authoritative node can accept writes"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_restore_to_a_point_in_time",
+            "title": "Restore to a point in time",
+            "summary": "A base backup plus a complete series of transaction logs can recover data to an earlier point. Restore in isolation, select a point before the damaging change, and check integrity and important workflows. Record lost committed writes and recovery time.\n\nWorked example\nA mistaken bulk update happened at 14:07. Restore to an appropriate point just before the change and validate sample records.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What allows recovery between two full backups?",
+                "options": [
+                  "The app image tag alone",
+                  "A larger dashboard",
+                  "A list of database usernames",
+                  "Usable transaction logs covering the interval"
+                ],
+                "answer": "Usable transaction logs covering the interval"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_lab_restore_a_damaged_tenant_table",
+            "title": "Lab — Restore a damaged tenant table",
+            "summary": "A backup completed at 13:00 and transaction logs are available through 14:20. A bad migration began at 14:10 and changed records immediately. The team detects it at 14:20. Choose a restore boundary and checks before reopening writes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which restore target preserves the most recent known-good state?",
+                "options": [
+                  "After the next weekly backup",
+                  "Just before the 14:10 change",
+                  "The end of the bad migration",
+                  "14:20 regardless of contents"
+                ],
+                "answer": "Just before the 14:10 change"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_solution_validate_data_before_switching_writes",
+            "title": "Solution — Validate data before switching writes",
+            "summary": "Restore the backup into isolation and replay valid logs only up to the pre-change point. Compare record counts and representative tenant records. Identify valid writes made afterward for separate reconciliation. Authorize one write path, record evidence of lost or replayed changes, and test a business transaction.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which check verifies the recovered records are usable?",
+                "options": [
+                  "Representative tenant records and a normal transaction validate",
+                  "A new hostname appears",
+                  "The restore file has today's date",
+                  "A database process is running"
+                ],
+                "answer": "Representative tenant records and a normal transaction validate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_expert_module_fleet_operations_and_cloud_cost",
+        "title": "Fleet operations and cloud cost",
+        "lessons": [
+          {
+            "id": "it_expert_define_a_fleet_rollout_contract",
+            "title": "Define a fleet rollout contract",
+            "summary": "A fleet rollout needs inventory, desired version, prerequisites, batch sizes, and a clear stop condition. Record which hosts were skipped and why. Verify representative user workflows before promoting each batch.\n\nWorked example\nA batch pauses automatically when healthy target count falls below the rollout threshold.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which condition is most useful as a rollout stop trigger?",
+                "options": [
+                  "A shortened deployment ticket",
+                  "An unrelated workstation restart",
+                  "A measured breach of the agreed healthy-target threshold",
+                  "A matching device color"
+                ],
+                "answer": "A measured breach of the agreed healthy-target threshold"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_measure_capacity_and_unit_cost",
+            "title": "Measure capacity and unit cost",
+            "summary": "Total spend can rise while cost per transaction falls if the service handles more demand efficiently. Normalize cost by requests or another business unit. Review idle resources, peak headroom, and dependency costs before resizing.\n\nWorked example\nA service spends $600 to handle 300,000 requests. Its cost is $2 per thousand requests.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which data supports a pricing and capacity comparison?",
+                "options": [
+                  "An isolated account balance",
+                  "The on-call schedule",
+                  "Resource spend, workload volume, and performance over matching windows",
+                  "The length of the resource name"
+                ],
+                "answer": "Resource spend, workload volume, and performance over matching windows"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_plan_safe_scaling_limits",
+            "title": "Plan safe scaling limits",
+            "summary": "Automatic scaling reacts to demand or saturation. It needs sensible bounds and startup time. Scaling the app tier can exhaust database connections, storage throughput, or quotas. Test the full system under a representative load shape.\n\nWorked example\nDoubling replicas doubles potential database connections unless each replica's pool is limited.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you check before doubling app replicas?",
+                "options": [
+                  "The logo resolution",
+                  "The resulting connection demand against database capacity",
+                  "The number of desktop icons",
+                  "The route description length"
+                ],
+                "answer": "The resulting connection demand against database capacity"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_lab_choose_capacity_and_spend_limits",
+            "title": "Lab — Choose capacity and spend limits",
+            "summary": "Eight replicas can each handle 120 requests per second within the latency target. One zone holds four replicas. Peak demand is 600 requests per second. Each replica opens up to 15 database connections and the database allows 180. Calculate capacity after zone loss and assess six replicas per zone.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How much capacity remains with four surviving replicas?",
+                "options": [
+                  "480 requests per second",
+                  "960 requests per second",
+                  "720 requests per second",
+                  "600 requests per second"
+                ],
+                "answer": "480 requests per second"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_solution_validate_the_engineering_trade_off",
+            "title": "Solution — Validate the engineering trade-off",
+            "summary": "Four replicas handle 480 requests per second, so the current design misses peak by 120. Six survivors handle 720. Twelve total replicas can open up to 180 connections, leaving no room for admin work or spikes. Review pool caps or database headroom, then load-test a zonal failure and measure unit cost.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What risk remains with twelve replicas at their current pool limit?",
+                "options": [
+                  "They cannot use load balancing",
+                  "They can never reach peak capacity",
+                  "They can exhaust the database connection allowance",
+                  "They always use half the current database capacity"
+                ],
+                "answer": "They can exhaust the database connection allowance"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "it_expert_m5",
         "title": "Enterprise operations",
         "lessons": [
@@ -301,6 +817,24 @@
                   "A standby had a different hostname"
                 ],
                 "answer": "Measured data loss stayed within the specified window"
+              }
+            ]
+          },
+          {
+            "id": "it_expert_expert_capstone_grade_the_booking_recovery",
+            "title": "Expert capstone — Grade the booking recovery",
+            "summary": "Score one point each for independent failure domains and measured surviving capacity, scoped access, a user-facing SLO with an error budget, a timed restore with data-loss evidence, and a tested rollout stop and rollback plan. Target 5/5. Explain one design trade-off and one postmortem action with an owner and due date.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence earns the recovery point?",
+                "options": [
+                  "A restarted service that has not passed a user transaction",
+                  "Measured recovery time and measured data loss against their targets",
+                  "A recent backup verified without timing the restore",
+                  "An accurate restore whose duration and data loss were not measured"
+                ],
+                "answer": "Measured recovery time and measured data loss against their targets"
               }
             ]
           }
@@ -365,6 +899,56 @@
                   "A measurable outcome, an owner, and a due date"
                 ],
                 "answer": "A measurable outcome, an owner, and a due date"
+              },
+              {
+                "question": "Which check detects a shared failure across primary and backup links?",
+                "options": [
+                  "Trace physical and provider dependencies for each path",
+                  "Count ports on the app server",
+                  "Record the site's DNS TTL",
+                  "Compare the link labels"
+                ],
+                "answer": "Trace physical and provider dependencies for each path"
+              },
+              {
+                "question": "A deployment replaces containers and loses newly uploaded files. Which design change addresses the cause?",
+                "options": [
+                  "Rename the image tag",
+                  "Reduce DNS TTL alone",
+                  "Increase the probe interval alone",
+                  "Store durable uploads outside the disposable container layer"
+                ],
+                "answer": "Store durable uploads outside the disposable container layer"
+              },
+              {
+                "question": "Which signal directly reflects the slowest portion of a service's response times?",
+                "options": [
+                  "Total user records",
+                  "Tail latency percentile",
+                  "Number of labels on a log event",
+                  "Server uptime since boot"
+                ],
+                "answer": "Tail latency percentile"
+              },
+              {
+                "question": "What directly guards against conflicting writes during failover?",
+                "options": [
+                  "Route reads to the lowest-latency node",
+                  "Wait for DNS cache expiry while both nodes accept writes",
+                  "Increase backup retention on both nodes",
+                  "Verify single write ownership through quorum or fencing"
+                ],
+                "answer": "Verify single write ownership through quorum or fencing"
+              },
+              {
+                "question": "Monthly spend increases from $400 to $600 as traffic doubles from 100,000 to 200,000 requests. What happened to cost per thousand?",
+                "options": [
+                  "It doubled to $8",
+                  "It rose from $3 to $4",
+                  "It fell from $4 to $3",
+                  "It stayed at $4"
+                ],
+                "answer": "It fell from $4 to $3"
               }
             ]
           }

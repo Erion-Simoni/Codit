@@ -4,7 +4,7 @@
     "title": "IT Beginner",
     "path": "IT Beginner",
     "level": "Beginner",
-    "description": "Start with computers, operating systems, and networking. Finish by diagnosing an everyday support ticket.",
+    "description": "Start with devices, files, accounts, and the command line. Practice network and help-desk diagnosis, then verify a documented fix.",
     "modules": [
       {
         "id": "it_beginner_m1",
@@ -123,6 +123,234 @@
                 "answer": "Save open work"
               }
             ]
+          },
+          {
+            "id": "it_beginner_support_walkthrough_a_slow_laptop",
+            "title": "Support walkthrough — A slow laptop",
+            "summary": "A laptop reports 94% RAM in use, 40% of its SSD used, and 18% CPU usage. The slowdown began after opening 30 browser tabs. Write down a likely bottleneck, your first reversible action, and a reading you would compare afterward.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which reading most strongly supports a memory bottleneck?",
+                "options": [
+                  "The laptop is plugged in",
+                  "40% of the SSD used",
+                  "94% RAM in use",
+                  "18% CPU usage"
+                ],
+                "answer": "94% RAM in use"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_support_walkthrough_verify_your_diagnosis",
+            "title": "Support walkthrough — Verify your diagnosis",
+            "summary": "High memory usage and many open tabs make memory pressure a reasonable hypothesis. Save work, close unused tabs, and compare memory usage and responsiveness. If both improve, record the before and after readings. If they do not, check the process list and other resources before drawing a conclusion.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which outcome best supports your original hypothesis?",
+                "options": [
+                  "A reboot temporarily hides the symptom",
+                  "Memory use falls and the original task becomes responsive",
+                  "The drive's brand appears in Settings",
+                  "The screen is dimmer than before"
+                ],
+                "answer": "Memory use falls and the original task becomes responsive"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_windows_and_linux_essentials",
+        "title": "Windows and Linux essentials",
+        "lessons": [
+          {
+            "id": "it_beginner_navigate_by_path",
+            "title": "Navigate by path",
+            "summary": "A drive letter identifies a Windows volume, as in C:/Users/Ana. Linux organizes mounted volumes beneath the root directory /. An absolute path starts at a root or drive; a relative path is interpreted from the current folder.\n\nWorked example\nIf you are in /home/ana, reports/june.txt refers to /home/ana/reports/june.txt.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "From /home/ana, what does reports/june.txt refer to?",
+                "options": [
+                  "/home/reports/june.txt",
+                  "/home/ana/june.txt",
+                  "/home/ana/reports/june.txt",
+                  "/reports/june.txt"
+                ],
+                "answer": "/home/ana/reports/june.txt"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_read_the_command_line_safely",
+            "title": "Read the command line safely",
+            "summary": "A shell accepts text commands. On Linux, pwd prints the current path and ls lists its contents. In PowerShell, Get-Location shows the current path and Get-ChildItem lists files. Use quotes around paths with spaces and verify the target before any command that changes files.\n\nWorked example\nIn PowerShell, Get-ChildItem \"C:/Practice/Week 1\" lists a folder whose name contains a space.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you use to establish which folder a relative command will use?",
+                "options": [
+                  "pwd or Get-Location",
+                  "The machine's serial number",
+                  "A display setting",
+                  "A browser bookmark"
+                ],
+                "answer": "pwd or Get-Location"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_know_when_a_service_is_involved",
+            "title": "Know when a service is involved",
+            "summary": "A program started by a user may disappear when they sign out. A system service can run in the background under its own account. Windows Services and Linux service-status tools show whether a named service is running. Check dependency and error details before restarting.\n\nWorked example\nIf the print queue service has stopped, several users on one print server may be affected at once.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence most directly confirms a service stopped?",
+                "options": [
+                  "The service manager reports it as stopped",
+                  "The desktop icon is missing",
+                  "One user logged out",
+                  "A spreadsheet is large"
+                ],
+                "answer": "The service manager reports it as stopped"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_find_the_training_log",
+            "title": "Lab — Find the training log",
+            "summary": "A Linux handoff says to read records/demo.log. Your shell reports /home/lee as the current folder. Team files live in /srv/training/records, and a second demo.log is in /home/lee/records. Provide a command-line navigation plan that distinguishes the two files without changing either.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which absolute path names the team's file?",
+                "options": [
+                  "/home/lee/records/demo.log",
+                  "/srv/records/lee/demo.log",
+                  "/records/demo.log",
+                  "/srv/training/records/demo.log"
+                ],
+                "answer": "/srv/training/records/demo.log"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_verify_the_full_path",
+            "title": "Solution — Verify the full path",
+            "summary": "Use pwd to record the starting folder, then run ls /srv/training/records to confirm the team file is there. Open /srv/training/records/demo.log with a read-only viewer. Using records/demo.log from /home/lee would read Lee's copy. Record the absolute path in your handoff.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why is the absolute path valuable in the handoff?",
+                "options": [
+                  "It grants write access automatically",
+                  "It removes duplicate files",
+                  "It identifies the same file regardless of the reader's starting folder",
+                  "It changes the log timestamp"
+                ],
+                "answer": "It identifies the same file regardless of the reader's starting folder"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_storage_and_device_support",
+        "title": "Storage and device support",
+        "lessons": [
+          {
+            "id": "it_beginner_space_partitions_and_volumes",
+            "title": "Space, partitions, and volumes",
+            "summary": "A physical drive supplies storage capacity. A partition divides that capacity into areas. A filesystem organizes data inside a usable volume. An OS can report an almost full volume even when another volume on the same drive has free space.\n\nWorked example\nWindows may show a full C: and an almost empty D: on the same physical SSD.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What limits a new file saved to C:?",
+                "options": [
+                  "Available network addresses",
+                  "Combined free space on all devices",
+                  "Free space on C:",
+                  "The screen resolution"
+                ],
+                "answer": "Free space on C:"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_follow_the_peripheral_connection",
+            "title": "Follow the peripheral connection",
+            "summary": "Trace power, cable or wireless link, OS detection, driver, then application selection. Change one item at a time. Test with an approved known-good accessory or port before replacing hardware.\n\nWorked example\nA microphone appears in system settings but a meeting app still uses the built-in microphone. Start with the app's input selection.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which check distinguishes an app selection issue from a completely undetected device?",
+                "options": [
+                  "Adjust the screen refresh rate",
+                  "Change the default gateway",
+                  "Delete browser history",
+                  "Look for the device in the OS input list"
+                ],
+                "answer": "Look for the device in the OS input list"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_read_resource_measurements_in_context",
+            "title": "Read resource measurements in context",
+            "summary": "A busy CPU, high memory pressure, slow disk, and weak network can all feel like a slow device. Measure while reproducing the symptom and compare against an idle baseline. A single spike is useful only when its timing matches the problem.\n\nWorked example\nWhen opening a large local file, disk activity rises while network traffic stays flat. The disk is a better first lead than Wi-Fi.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a resource measurement useful for a slowdown?",
+                "options": [
+                  "It is expressed as a percentage",
+                  "It was measured on an unrelated device",
+                  "It was taken during the slowdown and compared with normal behavior",
+                  "It appears at the top of the list"
+                ],
+                "answer": "It was taken during the slowdown and compared with normal behavior"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_an_external_display_stays_blank",
+            "title": "Lab — An external display stays blank",
+            "summary": "The laptop detects a dock and a USB keyboard attached to it. The display is powered on and set to HDMI 2, but the cable is plugged into HDMI 1. Another colleague suggests reinstalling drivers. List the first reversible test and explain how you would verify it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you change first?",
+                "options": [
+                  "Reset the office router",
+                  "Replace the keyboard",
+                  "Select HDMI 1 on the display",
+                  "Reinstall the laptop OS"
+                ],
+                "answer": "Select HDMI 1 on the display"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_isolate_the_display_path",
+            "title": "Solution — Isolate the display path",
+            "summary": "Select HDMI 1 and check whether the desktop appears. If it does, verify the expected resolution and repeat a disconnect/reconnect check. If it stays blank, check OS display detection and try a known-good cable while holding other conditions steady. Record results instead of guessing which part failed.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What provides the clearest evidence that a cable is the issue?",
+                "options": [
+                  "Changing the laptop wallpaper",
+                  "Only the cable changes and the same connection starts working",
+                  "The monitor power light turns on",
+                  "All accessories are replaced at once"
+                ],
+                "answer": "Only the cable changes and the same connection starts working"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +409,102 @@
                   "Wi-Fi"
                 ],
                 "answer": "DNS"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_read_a_network_from_link_to_application",
+        "title": "Read a network from link to application",
+        "lessons": [
+          {
+            "id": "it_beginner_frames_packets_and_requests",
+            "title": "Frames, packets, and requests",
+            "summary": "Ethernet and Wi-Fi carry data across a local link. IP addresses route packets across networks. TCP or UDP connects applications through ports. At the top, services such as HTTPS define the request or response. Keeping these roles separate helps select a meaningful test.\n\nWorked example\nA link light establishes a local signal. A successful web request exercises the network path and the web server.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result provides the strongest evidence that an HTTPS service works for this client?",
+                "options": [
+                  "The client has a Wi-Fi icon",
+                  "The client receives the expected HTTPS response",
+                  "A link light is on",
+                  "The gateway is printed on a label"
+                ],
+                "answer": "The client receives the expected HTTPS response"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_ports_and_services",
+            "title": "Ports and services",
+            "summary": "Ports identify transport endpoints so one host can run multiple services. HTTPS commonly uses TCP 443, while other transports and ports may be configured. Verify the correct host and service when interpreting a network test.\n\nWorked example\nA host responds to ping but a browser reports a refused connection. The host is reachable, while the web service still needs checking.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does a successful ping to a server confirm in this test?",
+                "options": [
+                  "The server returned the expected page",
+                  "The app accepted a login",
+                  "The HTTPS certificate is valid",
+                  "The server answered an IP-level probe"
+                ],
+                "answer": "The server answered an IP-level probe"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_wi_fi_signal_and_interference",
+            "title": "Wi-Fi signal and interference",
+            "summary": "A strong signal can coexist with congestion or interference. Compare near and far from the access point, then compare with a wired connection if available. Record time, location, and whether other devices experience the same behavior.\n\nWorked example\nVideo calls fail only in a busy room at lunchtime but work over Ethernet. Test the wireless conditions at the affected time.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which comparison best isolates the wireless link?",
+                "options": [
+                  "Two different apps on two different days",
+                  "Same laptop and service, tested over Wi-Fi and Ethernet",
+                  "A printer and a headset on separate networks",
+                  "The browser version and the display resolution"
+                ],
+                "answer": "Same laptop and service, tested over Wi-Fi and Ethernet"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_find_the_first_failing_layer",
+            "title": "Lab — Find the first failing layer",
+            "summary": "A laptop gets an IP, reaches its gateway, resolves portal.example, and receives HTTP 503 from the portal. Mark which steps show local, name-resolution, and application evidence. Name the owner you would contact and what you would send.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does HTTP 503 point to first?",
+                "options": [
+                  "Service unavailability at the application or proxy",
+                  "A disconnected keyboard",
+                  "An empty DHCP pool",
+                  "Missing Wi-Fi association"
+                ],
+                "answer": "Service unavailability at the application or proxy"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_escalate_with_layer_evidence",
+            "title": "Solution — Escalate with layer evidence",
+            "summary": "The assigned IP and gateway reply support basic local connectivity. The DNS answer supports name resolution. HTTP 503 proves there was an HTTP response but indicates a service issue. Send the URL, timestamp, and response code to the portal operator, and ask a second client to confirm scope.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which observation proves the browser reached an HTTP responder?",
+                "options": [
+                  "The printed gateway label",
+                  "The HTTP 503 response",
+                  "The laptop's IP address",
+                  "A cached Wi-Fi name"
+                ],
+                "answer": "The HTTP 503 response"
               }
             ]
           }
@@ -247,6 +571,198 @@
         ]
       },
       {
+        "id": "it_beginner_module_profiles_updates_and_recovery",
+        "title": "Profiles, updates, and recovery",
+        "lessons": [
+          {
+            "id": "it_beginner_user_profiles_and_settings",
+            "title": "User profiles and settings",
+            "summary": "A user profile holds personal settings and often local files. If one account fails on a shared computer and another works, compare profile-specific configuration and permissions. Back up relevant files before migration or repair.\n\nWorked example\nAn app starts for the support account but fails for a student. Compare app settings and file access under the student's account.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you investigate first when a fault follows one account across shared computers?",
+                "options": [
+                  "The office printer toner",
+                  "The building's electric supply",
+                  "The monitor cable on every computer",
+                  "Account or profile settings"
+                ],
+                "answer": "Account or profile settings"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_roll_back_an_update_decision",
+            "title": "Roll back an update decision",
+            "summary": "Record the previous version and reported symptom. Check vendor guidance and whether a rollback is supported. An update failure can share timing with other changes, so reproduce the issue and compare another device when possible.\n\nWorked example\nA scanner stops working after an official driver update. Compare driver version and detection against another scanner workstation before rolling it back.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What evidence strengthens a link between a failure and an update?",
+                "options": [
+                  "The update has a short name",
+                  "Both events happened in the same calendar month",
+                  "The user remembers a different wallpaper",
+                  "The fault is reproduced on the new version and clears on a validated previous version"
+                ],
+                "answer": "The fault is reproduced on the new version and clears on a validated previous version"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_restore_a_usable_workspace",
+            "title": "Restore a usable workspace",
+            "summary": "A file backup can recover documents, while a system image or managed deployment can rebuild an environment. Restore into a separate location first when sensible. Verify that important files open and required applications run under the right account.\n\nWorked example\nA restored spreadsheet is useful only after its contents and access are checked.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which check proves that a recovered workspace serves its user?",
+                "options": [
+                  "The device starts responding to ping",
+                  "The support ticket was closed",
+                  "Every file has a green icon",
+                  "The user opens the needed documents and completes a normal task"
+                ],
+                "answer": "The user opens the needed documents and completes a normal task"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_a_document_vanished",
+            "title": "Lab — A document vanished",
+            "summary": "A shared training sheet was deleted at 11:10. Sync removed it from both devices. Backups at 08:00 and 11:00 contain copies, and the 11:00 version has the latest edits. Write a recovery plan that preserves both versions until the owner checks the result.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which version should you restore first for the owner to review?",
+                "options": [
+                  "Only the 08:00 backup",
+                  "The current synced folder",
+                  "A blank spreadsheet",
+                  "The 11:00 backup"
+                ],
+                "answer": "The 11:00 backup"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_recover_in_a_separate_folder",
+            "title": "Solution — Recover in a separate folder",
+            "summary": "Restore the 11:00 copy into a recovery folder. Compare its date and contents with the expected edits. Keep the 08:00 version available if anything is missing. Once the owner approves, copy the verified file back with the intended permissions and confirm it opens from a second device.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What reduces risk before overwriting a shared location?",
+                "options": [
+                  "Name both backups the same",
+                  "Delete the older backup immediately",
+                  "Turn off all access checks",
+                  "Restore to a separate folder and validate with the owner"
+                ],
+                "answer": "Restore to a separate folder and validate with the owner"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it_beginner_module_help_desk_tools_and_priorities",
+        "title": "Help desk tools and priorities",
+        "lessons": [
+          {
+            "id": "it_beginner_triage_by_impact_and_urgency",
+            "title": "Triage by impact and urgency",
+            "summary": "Impact describes how many people or business activities are affected. Urgency reflects how quickly harm grows. Use both to decide the next action and report scope changes promptly.\n\nWorked example\nA billing service outage at the end of a deadline needs faster attention than a request for a second monitor.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which information is most useful for prioritizing a report?",
+                "options": [
+                  "The length of the ticket title",
+                  "The technician's preferred browser",
+                  "Who is affected and what time-sensitive work is blocked",
+                  "The display brand"
+                ],
+                "answer": "Who is affected and what time-sensitive work is blocked"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_reproduce_and_compare",
+            "title": "Reproduce and compare",
+            "summary": "Write a reproducible sequence with expected and actual behavior. Compare one variable at a time, such as account, device, or network. Record any attempted step so another technician can continue without repeating it.\n\nWorked example\nThe same user succeeds on a second computer using the same network. Begin with differences on the first device.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which comparison keeps the account and network constant?",
+                "options": [
+                  "Same device and user, a different network",
+                  "Different service and operating system",
+                  "Same user and network, different device",
+                  "Different user, network, and application"
+                ],
+                "answer": "Same user and network, different device"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_close_the_loop_with_verification",
+            "title": "Close the loop with verification",
+            "summary": "Summarize the finding and the change in language the requester can check. Ask them to retry the original workflow, record the result, and leave a short prevention or follow-up note if there is remaining work.\n\nWorked example\nAfter restoring printing, ask the requester to print the same document to the same queue.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a support ticket ready to close?",
+                "options": [
+                  "The original workflow has been verified and documented",
+                  "The technician has no more guesses",
+                  "A configuration value changed",
+                  "The system is powered on"
+                ],
+                "answer": "The original workflow has been verified and documented"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_lab_route_two_simultaneous_tickets",
+            "title": "Lab — Route two simultaneous tickets",
+            "summary": "At 08:50 one employee requests a keyboard swap. At 09:00 an entire help desk cannot sign into the ticket portal before opening. The server health page is available. Write a priority order and the first two pieces of evidence you will collect.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which ticket should you investigate first?",
+                "options": [
+                  "Only the request with the shorter description",
+                  "The team-wide ticket portal sign-in failure",
+                  "Cancel both until the afternoon",
+                  "The keyboard request"
+                ],
+                "answer": "The team-wide ticket portal sign-in failure"
+              }
+            ]
+          },
+          {
+            "id": "it_beginner_solution_prioritize_evidence_of_impact",
+            "title": "Solution — Prioritize evidence of impact",
+            "summary": "Start with the ticket portal because it blocks the whole team. Capture the exact sign-in error and timestamp, then confirm scope with a different user or an approved status check. Escalate with those findings. Leave the keyboard request assigned for later follow-up unless its urgency changes.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail should the escalation include?",
+                "options": [
+                  "Only the phrase portal broken",
+                  "The keyboard's packaging",
+                  "The sign-in error and time, confirmed on multiple accounts",
+                  "Every user's password"
+                ],
+                "answer": "The sign-in error and time, confirmed on multiple accounts"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "it_beginner_m5",
         "title": "Troubleshooting",
         "lessons": [
@@ -303,6 +819,24 @@
                 "answer": "DNS settings"
               }
             ]
+          },
+          {
+            "id": "it_beginner_beginner_capstone_score_your_support_case",
+            "title": "Beginner capstone — Score your support case",
+            "summary": "Use the Get back online scenario. Award yourself one point each for a clear scope, a working comparison, evidence distinguishing connectivity from DNS, a reversible change, and verification using the original and a second site. Target 5/5. If you miss a point, revise the corresponding part of your ticket and run the scenario again.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What earns the verification point?",
+                "options": [
+                  "The network icon looks normal",
+                  "Both the original site and a second site work after the change",
+                  "The ticket was assigned",
+                  "The laptop was restarted"
+                ],
+                "answer": "Both the original site and a second site work after the change"
+              }
+            ]
           }
         ]
       },
@@ -355,6 +889,56 @@
                   "Reinstall all office apps"
                 ],
                 "answer": "Compare the affected device with the working one"
+              },
+              {
+                "question": "Which Linux command shows the current working folder?",
+                "options": [
+                  "pwd",
+                  "cat",
+                  "ls",
+                  "mkdir"
+                ],
+                "answer": "pwd"
+              },
+              {
+                "question": "Which check should you perform first when one meeting app cannot hear a detected microphone?",
+                "options": [
+                  "Reformat the volume",
+                  "Check the microphone selected by that app",
+                  "Reset the DNS cache",
+                  "Replace the system board"
+                ],
+                "answer": "Check the microphone selected by that app"
+              },
+              {
+                "question": "A site loads on a wired connection but fails over Wi-Fi in one room. What is the most focused next test?",
+                "options": [
+                  "Change the site's content",
+                  "Increase backup retention",
+                  "Compare wireless signal and congestion in that room",
+                  "Replace the web server certificate"
+                ],
+                "answer": "Compare wireless signal and congestion in that room"
+              },
+              {
+                "question": "An old document returns from backup but is empty. What conclusion is justified?",
+                "options": [
+                  "The restore still needs a usable version",
+                  "The user account is disabled",
+                  "The internet connection is broken",
+                  "Recovery is complete because a file exists"
+                ],
+                "answer": "The restore still needs a usable version"
+              },
+              {
+                "question": "A repair changed a setting but the user still cannot complete their task. What should you do?",
+                "options": [
+                  "Close the ticket because the configuration matches its target",
+                  "Repeat the same change without collecting further evidence",
+                  "Escalate as a confirmed hardware failure immediately",
+                  "Record the failed verification and continue diagnosing the original workflow"
+                ],
+                "answer": "Record the failed verification and continue diagnosing the original workflow"
               }
             ]
           }

@@ -4,7 +4,7 @@
     "title": "Cybersecurity Advanced",
     "path": "Cybersecurity",
     "level": "Advanced",
-    "description": "Build on Beginner by securing shared services, interpreting security signals, and practicing incident response.",
+    "description": "Build on Cybersecurity Beginner. Harden endpoints, networks, applications, and cloud services, then investigate an alert.",
     "modules": [
       {
         "id": "cybersecurity_advanced_m1",
@@ -123,6 +123,234 @@
                 "answer": "A critical service is exposed to the internet"
               }
             ]
+          },
+          {
+            "id": "cybersecurity_advanced_access_walkthrough_an_employee_changes_teams",
+            "title": "Access walkthrough — An employee changes teams",
+            "summary": "Mira moves from payroll to support. Her new group is Support Readers, but her account still belongs to Payroll Editors and there is no approved overlap. Write the update you would request and two checks after it is applied.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which group membership requires removal?",
+                "options": [
+                  "Every group regardless of role",
+                  "Payroll Editors",
+                  "Only her username",
+                  "Support Readers"
+                ],
+                "answer": "Payroll Editors"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_access_walkthrough_verify_effective_rights",
+            "title": "Access walkthrough — Verify effective rights",
+            "summary": "Record the approved role change and remove Payroll Editors. Check for direct grants or other groups that still permit payroll edits. Verify Mira can open a support record but cannot edit payroll, using approved test procedures. Note the result and the access review owner.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What verifies the old privilege is gone?",
+                "options": [
+                  "A payroll edit is denied under Mira's effective rights",
+                  "The ticket contains a screenshot of her avatar",
+                  "The old group name is hidden in the sidebar",
+                  "Mira can still sign in"
+                ],
+                "answer": "A payroll edit is denied under Mira's effective rights"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_advanced_module_endpoint_management_and_hardening",
+        "title": "Endpoint management and hardening",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_build_a_managed_endpoint_inventory",
+            "title": "Build a managed endpoint inventory",
+            "summary": "Inventory links each device to its owner, operating system, encryption status, management enrollment, and last check-in. Compare discovered devices with the expected list. Missing telemetry leaves device health unknown and needs follow-up.\n\nWorked example\nA machine absent from the dashboard may have missed enrollment or may have been retired. Check ownership before removing it from scope.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should a missing endpoint record prompt?",
+                "options": [
+                  "Verify ownership, enrollment, and last known state",
+                  "Assume protection is healthy",
+                  "Exclude all similar devices",
+                  "Give the device shared admin rights"
+                ],
+                "answer": "Verify ownership, enrollment, and last known state"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_layer_endpoint_protections",
+            "title": "Layer endpoint protections",
+            "summary": "An endpoint baseline combines timely patching, disk encryption, restricted administrator access, and endpoint monitoring. Application allowlisting can restrict what approved systems can run. Deploy changes in stages and verify required business applications still work.\n\nWorked example\nA new policy first goes to a test group that runs the expected finance applications.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why use a representative test group?",
+                "options": [
+                  "It grants administrators to every user",
+                  "It removes the need for monitoring",
+                  "It reveals compatibility problems before wider rollout",
+                  "It automatically encrypts all backups"
+                ],
+                "answer": "It reveals compatibility problems before wider rollout"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_read_endpoint_status_and_exceptions",
+            "title": "Read endpoint status and exceptions",
+            "summary": "Distinguish installed, active, and reporting for an endpoint agent. A device may have the software but lack a current connection. Define a freshness target, track approved exceptions with expiry, and confirm how users can report unexpected blocks.\n\nWorked example\nAn agent last checked in 18 days ago even though the install list still marks it present.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What best confirms an agent currently provides useful visibility?",
+                "options": [
+                  "The device name includes managed",
+                  "Recent valid telemetry and a successful approved test event",
+                  "The installer was downloaded",
+                  "Its inventory entry remains visible"
+                ],
+                "answer": "Recent valid telemetry and a successful approved test event"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_lab_reconcile_the_endpoint_dashboard",
+            "title": "Lab — Reconcile the endpoint dashboard",
+            "summary": "The inventory lists 60 devices. Fifty-four sent valid telemetry today, four are approved offline training devices, and two have no recent telemetry or approved exception. Prepare a status report and a follow-up for the unexplained devices.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How many devices have unexplained gaps?",
+                "options": [
+                  "2",
+                  "4",
+                  "6",
+                  "54"
+                ],
+                "answer": "2"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_solution_keep_exceptions_and_gaps_visible",
+            "title": "Solution — Keep exceptions and gaps visible",
+            "summary": "Report 54 reporting, four documented exceptions, and two unexplained gaps. Assign owners to verify the two missing devices and restore coverage or document a supported exception. If reporting on the 56 currently expected devices, label coverage 54/56, about 96%. Also disclose total inventory.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why should the report name its denominator?",
+                "options": [
+                  "It automatically fixes agents",
+                  "It removes the need to check inventory",
+                  "Readers can tell whether exceptions were included or excluded",
+                  "It makes every endpoint healthy"
+                ],
+                "answer": "Readers can tell whether exceptions were included or excluded"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_advanced_module_network_defense_and_traffic_evidence",
+        "title": "Network defense and traffic evidence",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_recognize_allowed_network_flows",
+            "title": "Recognize allowed network flows",
+            "summary": "Write a baseline of permitted source, destination, protocol, and purpose. Review it with service owners. Security logs should record enough detail to distinguish intended traffic from flows that need investigation.\n\nWorked example\nManaged employees use HTTPS to reach the payroll app. The database network only accepts connections from the application tier.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which fact makes a flow easier to validate?",
+                "options": [
+                  "The route diagram has many colors",
+                  "A documented business purpose and expected endpoints",
+                  "A user chose a short hostname",
+                  "The flow appears in a spreadsheet without owners"
+                ],
+                "answer": "A documented business purpose and expected endpoints"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_read_a_firewall_record",
+            "title": "Read a firewall record",
+            "summary": "A firewall log may include time, source, destination, port, action, and rule ID. A deny tells you a device enforced a rule for that connection attempt. Correlate repeated denials with the approved flow map and change history before escalating.\n\nWorked example\nA new approved app may generate denied logs after deployment if the expected rule is missing.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which field helps identify the policy that made a firewall decision?",
+                "options": [
+                  "The device wallpaper",
+                  "Rule ID",
+                  "The screen resolution",
+                  "The length of the hostname"
+                ],
+                "answer": "Rule ID"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_validate_segmentation_after_change",
+            "title": "Validate segmentation after change",
+            "summary": "Test approved traffic from the right source and verify expected denies from another network. Record the observed result and the corresponding policy event. Check management paths and monitoring dependencies before calling the boundary complete.\n\nWorked example\nAfter a guest network change, verify guests can reach an allowed internet endpoint and are denied access to an internal app.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which test pair gives the strongest boundary evidence?",
+                "options": [
+                  "The device can display its IP",
+                  "Expected traffic succeeds and prohibited traffic is denied and logged",
+                  "Two harmless apps appear in inventory",
+                  "Both test users can reach everything"
+                ],
+                "answer": "Expected traffic succeeds and prohibited traffic is denied and logged"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_lab_read_the_denied_web_request",
+            "title": "Lab — Read the denied web request",
+            "summary": "Expected rule F12 permits Staff to Payroll on TCP 443. Log E16 shows Guest → Payroll 443, deny rule F99. Log E17 shows Staff → Payroll 443, allow F12. Someone proposes opening Payroll to Guest because a visitor complained. Compare both records with policy.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does E16 show in this design?",
+                "options": [
+                  "The firewall silently allowed guests",
+                  "The staff rule should be deleted",
+                  "The guest boundary worked as intended",
+                  "Payroll is unreachable for every user"
+                ],
+                "answer": "The guest boundary worked as intended"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_solution_distinguish_enforcement_from_failure",
+            "title": "Solution — Distinguish enforcement from failure",
+            "summary": "E16 matches the expected guest denial, while E17 confirms an allowed staff flow. Verify whether the visitor has an approved business need before considering a scoped access change. Record the two results and use a staff app transaction to confirm that permitted use still works.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result verifies the permitted workflow beyond a firewall allow?",
+                "options": [
+                  "An anonymous guest can edit payroll",
+                  "The rule list is exported",
+                  "A guest receives a DHCP lease",
+                  "An authorized staff user completes a payroll transaction"
+                ],
+                "answer": "An authorized staff user completes a payroll transaction"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +409,198 @@
                   "An older app version"
                 ],
                 "answer": "Encryption in transit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_advanced_module_secure_development_and_web_controls",
+        "title": "Secure development and web controls",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_separate_validation_and_authorization",
+            "title": "Separate validation and authorization",
+            "summary": "Validate incoming data against expected types, ranges, and format. Separately check whether the caller can do the requested action to the resource. Enforce both on the server and write tests for valid, invalid, and unauthorized requests.\n\nWorked example\nAn amount can be a valid number while the caller still lacks permission to change the transaction.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which test proves a valid request does not bypass authorization?",
+                "options": [
+                  "A valid update from a read-only account is denied",
+                  "The request fits its data schema",
+                  "An editor sees a save button",
+                  "A user can enter a number"
+                ],
+                "answer": "A valid update from a read-only account is denied"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_bind_data_in_database_queries",
+            "title": "Bind data in database queries",
+            "summary": "Parameterized queries give the database an instruction and separate data values. Use your database library's parameter API and treat user-entered values as data. Keep database accounts scoped to the operations the service needs.\n\nWorked example\nA report filter passes a search value through a bound parameter and uses a read-only database role.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which practice keeps a search term separate from the database instruction?",
+                "options": [
+                  "Write the full query and secrets to logs",
+                  "Append it directly to the instruction string",
+                  "Bind it as a query parameter",
+                  "Grant the report job ownership of all tables"
+                ],
+                "answer": "Bind it as a query parameter"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_manage_credentials_in_application_delivery",
+            "title": "Manage credentials in application delivery",
+            "summary": "Keep deployment credentials outside source control. Inject only needed secrets into a scoped workload at runtime. If a credential appears in a repository, revoke or rotate it and check usage records. Removing the visible line alone does not revoke previously exposed access.\n\nWorked example\nA deployment token appears in a historical commit. Treat it as exposed and investigate where it was used.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What immediately reduces risk from an exposed active credential?",
+                "options": [
+                  "Revoke or rotate it through the provider",
+                  "Reduce the code font size",
+                  "Only delete a comment in the repository",
+                  "Rename the branch"
+                ],
+                "answer": "Revoke or rotate it through the provider"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_lab_review_a_document_portal_change",
+            "title": "Lab — Review a document portal change",
+            "summary": "A portal adds document edits. The client hides the edit button from reviewers, but the server endpoint checks only whether the user has signed in. The database uses a parameterized update. Draft a code review finding and a regression test using a reviewer account.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What server-side check is missing?",
+                "options": [
+                  "Whether the update value is data",
+                  "Whether the browser has a title",
+                  "Whether the caller may edit this document",
+                  "Whether the app uses a 24-hour clock"
+                ],
+                "answer": "Whether the caller may edit this document"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_solution_enforce_the_permission_at_the_action",
+            "title": "Solution — Enforce the permission at the action",
+            "summary": "Require the edit role and its resource scope before updating the document. Test that an authorized editor succeeds and a signed-in reviewer gets a denial without changing data. Preserve parameter binding and record a safe audit identifier for the decision. Verify the reviewer can still read when allowed.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result distinguishes authorization from input validation?",
+                "options": [
+                  "The editor can see the button",
+                  "Malformed input returns an error",
+                  "A well-formed edit is denied for a read-only user",
+                  "An authorized editor uses a valid title"
+                ],
+                "answer": "A well-formed edit is denied for a read-only user"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_advanced_module_cloud_controls_and_data_boundaries",
+        "title": "Cloud controls and data boundaries",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_review_storage_access_paths",
+            "title": "Review storage access paths",
+            "summary": "Cloud storage access may depend on identity grants, resource policy, sharing links, and public access settings. Review effective access from intended and unintended identities using approved test procedures. Document where access is granted.\n\nWorked example\nAn internal storage container may still have a broadly shared link created separately from team roles.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which method verifies access policy from a user perspective?",
+                "options": [
+                  "Count folders",
+                  "Test with approved authorized and unauthorized identities",
+                  "Read only the container name",
+                  "Assume encryption controls who can read"
+                ],
+                "answer": "Test with approved authorized and unauthorized identities"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_separate_management_and_workload_access",
+            "title": "Separate management and workload access",
+            "summary": "Cloud administrators manage resources, while workloads need narrowly scoped access to runtime data or services. Keep administration separate from execution. Use distinct audit events to verify both types of activity.\n\nWorked example\nAn image service can read uploads with its workload identity. A deployment role manages the service without needing access to the images.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should an image processing workload receive?",
+                "options": [
+                  "Only the runtime access it needs to its inputs and outputs",
+                  "Unlimited access to unrelated files",
+                  "The cloud administrator's permanent credentials",
+                  "Ownership of every account"
+                ],
+                "answer": "Only the runtime access it needs to its inputs and outputs"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_find_drift_with_change_records",
+            "title": "Find drift with change records",
+            "summary": "Compare current cloud configuration to the approved baseline. Correlate drift with policy event records and planned change approvals. Correct the specific mismatch through the authoritative configuration and recheck access.\n\nWorked example\nA test storage resource turns public after a manual change. Review the actor and approval, then restore the expected resource policy.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What establishes whether changed access was expected?",
+                "options": [
+                  "Compare the configuration event with the approved change record",
+                  "Review the monitor's serial number",
+                  "Count application users",
+                  "Check the resource's icon"
+                ],
+                "answer": "Compare the configuration event with the approved change record"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_lab_investigate_cloud_storage_drift",
+            "title": "Lab — Investigate cloud storage drift",
+            "summary": "The policy inventory expects private access for staff-reports. An audit event at 12:07 enabled public read. No approved change is listed. An approved external test identity can now read a dummy object. Record evidence and choose a scoped protective action.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which immediate change targets the confirmed drift?",
+                "options": [
+                  "Delete all storage and audit logs",
+                  "Disable the whole provider network",
+                  "Suspend all staff accounts",
+                  "Remove public read for that storage resource"
+                ],
+                "answer": "Remove public read for that storage resource"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_solution_restore_and_verify_private_access",
+            "title": "Solution — Restore and verify private access",
+            "summary": "Preserve the audit event and tested access result. Restore private access through the approved configuration path, check authorized staff access and external denial, and look for associated access logs to assess potential exposure. Escalate confirmed exposure according to policy.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which test verifies the restriction and preserves intended use?",
+                "options": [
+                  "All staff access fails",
+                  "The audit record is removed",
+                  "External identity is denied while an authorized staff identity can read",
+                  "The dummy object was renamed"
+                ],
+                "answer": "External identity is denied while an authorized staff identity can read"
               }
             ]
           }
@@ -247,6 +667,102 @@
         ]
       },
       {
+        "id": "cybersecurity_advanced_module_security_operations_workflows",
+        "title": "Security operations workflows",
+        "lessons": [
+          {
+            "id": "cybersecurity_advanced_normalize_alerts_for_triage",
+            "title": "Normalize alerts for triage",
+            "summary": "Normalize event time, account, resource, action, and outcome across sources. Keep a pointer to the original raw event for review. Distinguish the time an event occurred from when the collector ingested it.\n\nWorked example\nA role grant logged at 09:04 but ingested at 09:09 belongs at 09:04 in the incident timeline.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which timestamp represents when the action happened?",
+                "options": [
+                  "Event time",
+                  "Ticket closure time",
+                  "Dashboard creation time",
+                  "Alert owner assignment time"
+                ],
+                "answer": "Event time"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_scope_an_endpoint_investigation",
+            "title": "Scope an endpoint investigation",
+            "summary": "Correlate endpoint status, user sign-ins, and file or application events using identifiers and matching times. Identify whether the event appears on one device or several. Follow the approved response plan when isolation or user interruption is needed.\n\nWorked example\nAn event on host W21 shares a user and time window with a suspicious sign-in. Check for matching activity on other managed devices.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which observation broadens incident scope?",
+                "options": [
+                  "The same confirmed event appears on another managed endpoint",
+                  "The first event came with a long description",
+                  "A technician changed dashboard theme",
+                  "An unrelated printer was restarted"
+                ],
+                "answer": "The same confirmed event appears on another managed endpoint"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_write_a_reusable_response_playbook",
+            "title": "Write a reusable response playbook",
+            "summary": "A playbook states the trigger, checks, escalation thresholds, approved actions, verification, and owners. Include different paths for confirmed and unconfirmed events. Rehearse it with synthetic events so responders know when to ask for approval.\n\nWorked example\nFor a privileged grant alert, confirm the approval record before deciding whether to revoke the grant or escalate.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What belongs before a disruptive action in the playbook?",
+                "options": [
+                  "A requirement to erase the alert",
+                  "Evidence and approval criteria for taking that action",
+                  "A request for every user's password",
+                  "A rule to guess from the alert title"
+                ],
+                "answer": "Evidence and approval criteria for taking that action"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_lab_sort_an_alert_queue",
+            "title": "Lab — Sort an alert queue",
+            "summary": "Event A is a confirmed unexpected payroll role grant. Event B is an approved change matching its ticket and owner. Event C is a low-confidence failed sign-in from an external address. Write a priority, rationale, and next evidence source for each.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which event should receive immediate investigation?",
+                "options": [
+                  "Event B, the verified approved change",
+                  "Event C solely because it was external",
+                  "Event A, the unexpected privileged grant",
+                  "All three are conclusively the same incident"
+                ],
+                "answer": "Event A, the unexpected privileged grant"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_advanced_solution_assign_follow_up_by_evidence",
+            "title": "Solution — Assign follow-up by evidence",
+            "summary": "Escalate A and collect the identity audit trail and subsequent access under that account. Document B as expected after reconciling its exact scope and time. Keep C available for correlation and raise priority if matching activity or repeated patterns support it. State what evidence would change the decision.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why keep the record of Event C even at low priority?",
+                "options": [
+                  "It replaces the identity audit log",
+                  "It can support later correlation if new evidence appears",
+                  "It grants the responder extra privileges",
+                  "It proves an intrusion by itself"
+                ],
+                "answer": "It can support later correlation if new evidence appears"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "cybersecurity_advanced_m5",
         "title": "Incident response and recovery",
         "lessons": [
@@ -303,6 +819,24 @@
                 "answer": "Compare the grant with the approved change record and sign-in context"
               }
             ]
+          },
+          {
+            "id": "cybersecurity_advanced_advanced_capstone_grade_the_role_change_investigation",
+            "title": "Advanced capstone — Grade the role-change investigation",
+            "summary": "Award one point each for a normalized timeline with event IDs, a clear impact and scope, comparison with approved change evidence, a scoped containment decision and its owner, and tested recovery with positive and negative access checks. Target 5/5. Explain one uncertainty and the evidence that could resolve it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What earns the scope point?",
+                "options": [
+                  "State affected identities or resources and show the supporting evidence",
+                  "Mark all services affected without checking",
+                  "List account passwords",
+                  "Assume every after-hours change is malicious"
+                ],
+                "answer": "State affected identities or resources and show the supporting evidence"
+              }
+            ]
           }
         ]
       },
@@ -355,6 +889,56 @@
                   "A private guess"
                 ],
                 "answer": "Recorded source, timestamps, and handlers"
+              },
+              {
+                "question": "Which evidence shows an installed endpoint agent is working now?",
+                "options": [
+                  "A device name marked protected",
+                  "Current valid events from that endpoint",
+                  "A three-year-old inventory entry",
+                  "An installer exists on a share"
+                ],
+                "answer": "Current valid events from that endpoint"
+              },
+              {
+                "question": "Which log pair best demonstrates a new segmentation policy?",
+                "options": [
+                  "A backup report and a printer queue entry",
+                  "Two unrelated DNS answers",
+                  "Two identical allow events from the same source",
+                  "Expected authorized flow allowed and expected unauthorized flow denied"
+                ],
+                "answer": "Expected authorized flow allowed and expected unauthorized flow denied"
+              },
+              {
+                "question": "What is the appropriate first protective action when a still-active deployment credential appears in a repository?",
+                "options": [
+                  "Only change indentation",
+                  "Revoke or rotate the credential and review usage",
+                  "Hide the repository file without revoking access",
+                  "Use the same credential in more services"
+                ],
+                "answer": "Revoke or rotate the credential and review usage"
+              },
+              {
+                "question": "A test confirms that a dummy storage object was publicly readable. What evidence helps determine whether real records were accessed?",
+                "options": [
+                  "The approved rollback, treated as proof of no prior access",
+                  "The policy change alone, treated as proof of access to every object",
+                  "Relevant storage access logs or corroborating delivery records",
+                  "The authorized staff access test performed after the rollback"
+                ],
+                "answer": "Relevant storage access logs or corroborating delivery records"
+              },
+              {
+                "question": "An audit event occurred at 10:01 and arrived at 10:12. Which timestamp places the action on the timeline?",
+                "options": [
+                  "The time the ticket is closed",
+                  "10:01, the recorded event time",
+                  "The analyst's next shift",
+                  "10:12, the ingestion time"
+                ],
+                "answer": "10:01, the recorded event time"
               }
             ]
           }

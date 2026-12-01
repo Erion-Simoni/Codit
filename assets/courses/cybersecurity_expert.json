@@ -4,7 +4,7 @@
     "title": "Cybersecurity Expert",
     "path": "Cybersecurity",
     "level": "Expert",
-    "description": "Build on Advanced to design security controls, measure detection coverage, and lead an incident recovery exercise.",
+    "description": "Build on Cybersecurity Advanced. Design controls, measure detection quality, scope an incident, and lead a recovery exercise.",
     "modules": [
       {
         "id": "cybersecurity_expert_m1",
@@ -123,6 +123,234 @@
                 "answer": "An enforced expiry and owner review"
               }
             ]
+          },
+          {
+            "id": "cybersecurity_expert_architecture_walkthrough_a_new_payroll_export",
+            "title": "Architecture walkthrough — A new payroll export",
+            "summary": "A payroll portal adds an export to a vendor-managed store. The browser, payroll app, vendor store, and identity provider have separate trust boundaries. Draw the data flow, identify who may export, and choose a control at the vendor boundary.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What changed enough to justify a threat-model review?",
+                "options": [
+                  "Sensitive data now crosses a new trust boundary",
+                  "The portal received a new icon",
+                  "The app's title is shorter",
+                  "A printer was renamed"
+                ],
+                "answer": "Sensitive data now crosses a new trust boundary"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_architecture_walkthrough_bound_the_export",
+            "title": "Architecture walkthrough — Bound the export",
+            "summary": "Give a scoped export workload access only to its approved destination, encrypt the transfer, and audit the actor, destination, and outcome. Use dummy records to verify authorized export and denial to an unapproved destination. Confirm who owns approved retention and deletion on the vendor side.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which test proves the allowed destination scope?",
+                "options": [
+                  "The approved destination accepts a dummy export and an unapproved destination is denied",
+                  "The service starts on schedule",
+                  "The store has a label",
+                  "All destinations accept exports"
+                ],
+                "answer": "The approved destination accepts a dummy export and an unapproved destination is denied"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_expert_module_data_security_keys_and_recovery",
+        "title": "Data security, keys, and recovery",
+        "lessons": [
+          {
+            "id": "cybersecurity_expert_classify_data_across_its_lifecycle",
+            "title": "Classify data across its lifecycle",
+            "summary": "Record data type, purpose, owner, access restrictions, storage locations, and retention. Trace copies created by exports, caches, backups, and analytics. Use synthetic or minimized data when testing workflows that do not need live records.\n\nWorked example\nA payroll export creates copies in a job workspace and vendor store. Both copies need ownership and retention decisions.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the most complete next step after mapping the primary database?",
+                "options": [
+                  "Trace downstream copies and assign handling and retention requirements",
+                  "Ignore exports because the database is encrypted",
+                  "Grant all services access",
+                  "Keep every copy forever"
+                ],
+                "answer": "Trace downstream copies and assign handling and retention requirements"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_separate_key_custody_from_data_access",
+            "title": "Separate key custody from data access",
+            "summary": "Envelope encryption uses a data key for data and a wrapping key to protect that key. Design who can use keys and who can administer them. A storage permission alone should not automatically grant key administration. Verify recovery access while keeping key material protected.\n\nWorked example\nA backup operator can trigger a restore while a key policy determines which workload can decrypt it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which separation reduces the power of a storage administrator?",
+                "options": [
+                  "Store wrapping and data keys publicly",
+                  "Limit key administration to an independent scoped role",
+                  "Give storage administrators all key privileges",
+                  "Log every raw key in a support ticket"
+                ],
+                "answer": "Limit key administration to an independent scoped role"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_protect_immutable_recovery_copies",
+            "title": "Protect immutable recovery copies",
+            "summary": "Protect recovery copies from routine production changes using isolation, immutable retention where appropriate, and separate recovery access. Immutability preserves the stored copy within its configured window. Test restoration with approved credentials and evidence because an undeletable but unreadable backup is unusable.\n\nWorked example\nKeep a protected backup outside the routine application account, and regularly restore a sample in isolation.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence establishes that protected backup data is usable?",
+                "options": [
+                  "An object has a retention label",
+                  "An authorized timed restore validates representative records",
+                  "A dashboard shows how many copies exist",
+                  "A production job says completed"
+                ],
+                "answer": "An authorized timed restore validates representative records"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_lab_choose_a_recoverable_backup",
+            "title": "Lab — Choose a recoverable backup",
+            "summary": "A service has copies A, B, and C. Production administrators can delete A. B is protected for 30 days, but its key was retired without a successful restore. C is independently protected and restored to a test environment last week using an approved key path. Choose the best current recovery evidence and list follow-up for B.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which copy has the strongest demonstrated recovery evidence?",
+                "options": [
+                  "All three have identical proof",
+                  "B, because retention alone proves it can decrypt",
+                  "A, because production admins can delete it",
+                  "C, the protected and successfully restored copy"
+                ],
+                "answer": "C, the protected and successfully restored copy"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_solution_prove_access_to_data_and_keys",
+            "title": "Solution — Prove access to data and keys",
+            "summary": "Start from C and verify the selected version meets the recovery objective. Investigate B in isolation to learn whether the required key can be safely recovered. Test representative records and document key owners and restore evidence. Protect future copies from production deletion without making authorized recovery impossible.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What explains why B is insufficient by itself?",
+                "options": [
+                  "Its copy has a label",
+                  "It was stored outside the app",
+                  "Retention protects the stored copy but does not prove decryption",
+                  "Its retention period can be read"
+                ],
+                "answer": "Retention protects the stored copy but does not prove decryption"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_expert_module_third_party_access_and_assurance",
+        "title": "Third-party access and assurance",
+        "lessons": [
+          {
+            "id": "cybersecurity_expert_review_a_vendor_integration",
+            "title": "Review a vendor integration",
+            "summary": "For each vendor, document the data it receives, the roles it can use, the systems it can reach, and how access ends. Define the business owner, incident notice process, and service dependencies before onboarding.\n\nWorked example\nA billing vendor needs one export folder and a scoped workload credential. Keep owners and offboarding steps in the integration record.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which question most directly evaluates a vendor's access scope?",
+                "options": [
+                  "What color is its dashboard?",
+                  "Which resources and actions are permitted under its identity?",
+                  "How long is the company name?",
+                  "Which browser does the vendor prefer?"
+                ],
+                "answer": "Which resources and actions are permitted under its identity?"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_evaluate_evidence_for_a_stated_control",
+            "title": "Evaluate evidence for a stated control",
+            "summary": "A policy says what should happen. Evidence shows whether it operated for the audited period and scope. Ask how the sample was chosen, which systems were included, and whether exceptions were recorded.\n\nWorked example\nA vendor says departing users lose access in one day. Review a dated sample linking departures to actual revocations.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which item best supports a claim about timely vendor offboarding?",
+                "options": [
+                  "An undated access-policy cover page",
+                  "A logo on a slide",
+                  "A list of possible future controls",
+                  "A dated sample connecting termination and revocation records"
+                ],
+                "answer": "A dated sample connecting termination and revocation records"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_plan_integration_exit_and_recovery",
+            "title": "Plan integration exit and recovery",
+            "summary": "Document how to revoke credentials, transfer or delete data, and verify that workflows continue after ending an integration. Include retention exceptions and dependencies that need replacement. Rehearse with scoped test identities and dummy data.\n\nWorked example\nBefore ending a document-transfer contract, test a replacement export and verify the old identity is denied.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How should the owner verify access removal?",
+                "options": [
+                  "Remove every unrelated staff account",
+                  "Confirm the former integration identity is denied and review its audit trail",
+                  "Delete the support ticket",
+                  "Rename the integration in inventory"
+                ],
+                "answer": "Confirm the former integration identity is denied and review its audit trail"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_lab_assess_a_vendor_handoff",
+            "title": "Lab — Assess a vendor handoff",
+            "summary": "Vendor S reads a daily dummy export from Store A. A replacement service now handles delivery, but Vendor S still has an active token and keeps a historical copy for a documented period. Draft the offboarding actions and separate retained-data handling from live access.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should happen to the unused active token?",
+                "options": [
+                  "Share it with the replacement vendor",
+                  "Revoke it through the approved process",
+                  "Remove its label but leave it valid",
+                  "Keep it active until historical copies age out"
+                ],
+                "answer": "Revoke it through the approved process"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_solution_revoke_access_and_verify_continuity",
+            "title": "Solution — Revoke access and verify continuity",
+            "summary": "Revoke Vendor S's token and test that its identity cannot read Store A. Verify the replacement can receive the expected dummy export. Record the historical-copy retention deadline and who will obtain deletion evidence when it expires. Assign the business owner a follow-up date.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence verifies continuity after offboarding?",
+                "options": [
+                  "The replacement receives the correct export and the old vendor access is denied",
+                  "The retained-data deadline was recorded without testing live delivery",
+                  "The old token was revoked, but the replacement delivery was never exercised",
+                  "The replacement receives a dummy export while the old token remains active"
+                ],
+                "answer": "The replacement receives the correct export and the old vendor access is denied"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +409,198 @@
                   "A guess with no source"
                 ],
                 "answer": "The shared identifier and the event time window"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_expert_module_detection_validation_and_coverage_gaps",
+        "title": "Detection validation and coverage gaps",
+        "lessons": [
+          {
+            "id": "cybersecurity_expert_measure_precision_and_recall",
+            "title": "Measure precision and recall",
+            "summary": "Precision is the fraction of raised alerts that are true positives. Recall is the fraction of labeled concerning cases that were detected. Measure both with a defined dataset. A rule with high precision may still miss many relevant cases.\n\nWorked example\nIf a rule flags eight correct cases out of ten alerts and there are sixteen concerning cases total, precision is 80% and recall 50%.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What denominator is used for recall?",
+                "options": [
+                  "Only false positives",
+                  "All labeled concerning cases",
+                  "All distinct dashboards",
+                  "All raised alerts"
+                ],
+                "answer": "All labeled concerning cases"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_track_delivery_and_missing_fields",
+            "title": "Track delivery and missing fields",
+            "summary": "A detection can fail when a source stops reporting or changes format. Track event freshness, parse errors, and required fields. Test collection as well as rule logic so a missing feed does not look like normal silence.\n\nWorked example\nRole-grant records arrive, but the parser no longer extracts the target role. A rule filtering administrator grants may then miss them.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should alert on a missing required field after a format change?",
+                "options": [
+                  "A backup naming rule",
+                  "A policy about user passwords",
+                  "A telemetry quality check independent of alert count",
+                  "A monitor temperature plot"
+                ],
+                "answer": "A telemetry quality check independent of alert count"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_run_a_controlled_regression_set",
+            "title": "Run a controlled regression set",
+            "summary": "Use labeled events with stable expected results. Include boundary conditions like clock skew, a valid exception, missing fields, and repeated or delayed records. Record the rule version and explain any changed result.\n\nWorked example\nA rule must trigger for a synthetic unapproved production grant while staying quiet for an approved grant in the same scope.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a rule regression test repeatable?",
+                "options": [
+                  "Only the analyst's memory",
+                  "A changing set of unlabeled live logs",
+                  "A dashboard screenshot without source data",
+                  "Fixed inputs, expected outcomes, and a recorded rule version"
+                ],
+                "answer": "Fixed inputs, expected outcomes, and a recorded rule version"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_lab_compute_coverage_from_labeled_events",
+            "title": "Lab — Compute coverage from labeled events",
+            "summary": "A synthetic set contains 20 concerning events and 80 expected normal events. The rule raises 18 alerts. Six are normal events. Calculate true positives, precision, and recall. Decide whether fewer alerts alone would demonstrate improvement.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How many concerning events did the rule detect?",
+                "options": [
+                  "18",
+                  "6",
+                  "12",
+                  "20"
+                ],
+                "answer": "12"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_solution_report_the_missed_cases",
+            "title": "Solution — Report the missed cases",
+            "summary": "Twelve alerts are true positives and six are false positives. Precision is 12/18, about 67%, and recall is 12/20, or 60%. Eight concerning cases were missed. Compare any replacement against the same labeled data and check missing cases and ingestion quality before approving it.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What must be checked alongside improved precision?",
+                "options": [
+                  "Whether the number of normal events is larger in an unrelated dataset",
+                  "Whether the alert count is smaller regardless of missed cases",
+                  "Whether every alert reached the queue, regardless of the cases never detected",
+                  "Whether recall and important-case coverage remain acceptable"
+                ],
+                "answer": "Whether recall and important-case coverage remain acceptable"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_expert_module_defensive_forensics_and_scoping",
+        "title": "Defensive forensics and scoping",
+        "lessons": [
+          {
+            "id": "cybersecurity_expert_build_an_evidence_inventory",
+            "title": "Build an evidence inventory",
+            "summary": "List sources, retention windows, reliability, access owners, and what each source can establish. Prioritize evidence at risk of expiring under approved procedures. Keep originals protected and distinguish captured facts from inferences.\n\nWorked example\nSign-in logs may show authentication while storage logs show actual reads. Collect both if you need to assess data access.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which source is best evidence that a sensitive object was read?",
+                "options": [
+                  "A firewall inventory label",
+                  "An appropriate storage access event for that object",
+                  "A sign-in event by itself",
+                  "The device purchase date"
+                ],
+                "answer": "An appropriate storage access event for that object"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_normalize_privacy_sensitive_evidence",
+            "title": "Normalize privacy-sensitive evidence",
+            "summary": "Use stable identifiers and UTC for correlation while preserving original time and records. Minimize unnecessary personal data in working summaries. Restrict access to evidence by role and authorized case scope.\n\nWorked example\nA distribution report can use case IDs and aggregated counts while the restricted evidence record holds necessary identifiers.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which material should go in a broad stakeholder update?",
+                "options": [
+                  "Unrelated private records",
+                  "The full forensic collection without access review",
+                  "Confirmed impact and next steps with only necessary identifying detail",
+                  "Every raw log and all tokens"
+                ],
+                "answer": "Confirmed impact and next steps with only necessary identifying detail"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_express_confidence_and_limitations",
+            "title": "Express confidence and limitations",
+            "summary": "Document what is confirmed, what is plausible, and which questions remain open. Missing telemetry neither proves nor disproves an event. Use corroborating sources and update confidence as evidence arrives.\n\nWorked example\nAn export request succeeded, but object access logs have a two-hour gap. The request is confirmed while downstream collection remains uncertain.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should a report say about an unobserved time window with missing logs?",
+                "options": [
+                  "There was definitely no activity",
+                  "Every object was definitely read",
+                  "The missing evidence proves who acted",
+                  "The logs cannot establish what happened during the gap"
+                ],
+                "answer": "The logs cannot establish what happened during the gap"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_lab_scope_a_payroll_export",
+            "title": "Lab — Scope a payroll export",
+            "summary": "At 12:04 identity event I17 shows a new role grant. At 12:09 app event A61 records an export created by that identity. Storage events from 12:00 to 13:00 are unavailable. Write the confirmed timeline, open question, and a permitted evidence source that could reduce uncertainty.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is supported by the available evidence?",
+                "options": [
+                  "No one accessed the export",
+                  "Every payroll record was downloaded",
+                  "A grant and export creation occurred, while downstream access is unconfirmed",
+                  "The storage outage proves attacker identity"
+                ],
+                "answer": "A grant and export creation occurred, while downstream access is unconfirmed"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_solution_separate_creation_from_delivery",
+            "title": "Solution — Separate creation from delivery",
+            "summary": "Record I17 and A61 with times and source IDs. Report that export creation is confirmed. Verify the operator and check approved delivery receipts, object history, or a permitted destination audit to determine who received it. Note the storage gap and retain the original records with protected access.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which new evidence could support a confirmed transfer?",
+                "options": [
+                  "A renamed report folder",
+                  "A dated delivery receipt matching the export identifier and intended destination",
+                  "A different service's weekly summary",
+                  "An unrelated successful user login"
+                ],
+                "answer": "A dated delivery receipt matching the export identifier and intended destination"
               }
             ]
           }
@@ -247,6 +667,102 @@
         ]
       },
       {
+        "id": "cybersecurity_expert_module_control_assurance_and_incident_program_design",
+        "title": "Control assurance and incident program design",
+        "lessons": [
+          {
+            "id": "cybersecurity_expert_set_remediation_targets_by_risk",
+            "title": "Set remediation targets by risk",
+            "summary": "Define time targets using asset criticality, data sensitivity, exposure, and available mitigations. Track when each finding was verified and who owns it. Measure aging and approved exceptions instead of relying only on open-ticket totals.\n\nWorked example\nAn exposed payroll component with confirmed risk gets an earlier due date than an isolated temporary environment with compensating controls.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which measure shows whether urgent items meet the policy?",
+                "options": [
+                  "Length of the asset list",
+                  "Percentage of in-scope urgent findings remediated within their target",
+                  "Number of dashboard users",
+                  "Total closed tickets with no severity"
+                ],
+                "answer": "Percentage of in-scope urgent findings remediated within their target"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_design_a_control_test",
+            "title": "Design a control test",
+            "summary": "Describe the control claim, scope, expected evidence, pass condition, and how failures are handled. Test both the permitted and denied workflows where appropriate. Record gaps in the sample and include the period tested.\n\nWorked example\nFor a payroll access review, sample revoked accounts and verify they can no longer perform the protected action.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which evidence directly tests the stated control?",
+                "options": [
+                  "A list of unrelated test accounts",
+                  "Expected allowed and denied actions observed under defined test identities",
+                  "The number of meetings this month",
+                  "Only an approved policy title"
+                ],
+                "answer": "Expected allowed and denied actions observed under defined test identities"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_translate_findings_into_decisions",
+            "title": "Translate findings into decisions",
+            "summary": "Explain the service impact, evidence strength, options, trade-offs, and named decision owner. Track temporary mitigations until the permanent solution has measurable acceptance criteria. Give leaders a concise record and keep detailed evidence accessible to authorized responders.\n\nWorked example\nA proposed logging fix should include its reliability target and who will verify representative events after deployment.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What makes a control improvement ready to close?",
+                "options": [
+                  "The policy has a new cover page",
+                  "The alert channel changed names",
+                  "The meeting ended",
+                  "The owner verified an outcome against a measurable acceptance criterion"
+                ],
+                "answer": "The owner verified an outcome against a measurable acceptance criterion"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_lab_audit_a_remediation_report",
+            "title": "Lab — Audit a remediation report",
+            "summary": "A team says 95% of urgent findings met a 14-day target. It excluded six approved exceptions and three overdue findings without showing a denominator. Request the information needed to evaluate the claim and draft a corrected reporting layout.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What do you need to check the percentage?",
+                "options": [
+                  "A new ticket name for each finding",
+                  "The report's font size",
+                  "Counts, scope, window, treatment of exceptions, and open overdue items",
+                  "Only the highest possible score"
+                ],
+                "answer": "Counts, scope, window, treatment of exceptions, and open overdue items"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_solution_make_the_metric_auditable",
+            "title": "Solution — Make the metric auditable",
+            "summary": "List the eligible population, on-time fixes, overdue closures, open overdue items, and approved exceptions with scope and expiry. Show how the numerator and denominator are formed. Keep overdue items visible even when reporting a separate exception-adjusted rate. Assign follow-up for unresolved risk.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Why must open overdue items stay visible?",
+                "options": [
+                  "A report that omits them can overstate control performance",
+                  "Exceptions never have owners",
+                  "Open items prove every control failed",
+                  "They automatically count as on-time fixes"
+                ],
+                "answer": "A report that omits them can overstate control performance"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "cybersecurity_expert_m5",
         "title": "Program assurance",
         "lessons": [
@@ -301,6 +817,24 @@
                   "A drill with no success criteria"
                 ],
                 "answer": "Tested controls, traceable detection evidence, and verified recovery checks"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_expert_expert_capstone_grade_the_payroll_response",
+            "title": "Expert capstone — Grade the payroll response",
+            "summary": "Score one point each for control evidence across trust boundaries, detection results with precision and recall or labeled outcomes, a timeline that states uncertainties, an approved containment decision with an impact check, and recovery evidence for activity, access, and data integrity. Target 5/5. Assign an owner and due date to the highest-priority improvement.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which deliverable earns the detection point?",
+                "options": [
+                  "A rule description with expected behavior but no observed outcomes",
+                  "A passing positive test that leaves all normal scenarios untested",
+                  "A lower alert count reported without misses or ground truth",
+                  "Labeled event outcomes that show what alerted and what was missed"
+                ],
+                "answer": "Labeled event outcomes that show what alerted and what was missed"
               }
             ]
           }
@@ -365,6 +899,56 @@
                   "Verify business workflows, access policy, and data integrity"
                 ],
                 "answer": "Verify business workflows, access policy, and data integrity"
+              },
+              {
+                "question": "Which design gives evidence that backups withstand production compromise and support recovery?",
+                "options": [
+                  "A replica controlled by the same unrestricted identity",
+                  "An immutable copy with an unavailable key",
+                  "Independent protection plus a successful approved restore",
+                  "Shared administrator access and a job-success icon"
+                ],
+                "answer": "Independent protection plus a successful approved restore"
+              },
+              {
+                "question": "A vendor policy says access is reviewed quarterly. What evidence is most convincing for the last quarter?",
+                "options": [
+                  "A vendor brochure",
+                  "An undated general policy alone",
+                  "A dated review with scoped accounts, decisions, and follow-up actions",
+                  "A list of products with prices"
+                ],
+                "answer": "A dated review with scoped accounts, decisions, and follow-up actions"
+              },
+              {
+                "question": "A rule correctly flags nine events and raises ten alerts. Twelve labeled concerning events existed. What is recall?",
+                "options": [
+                  "120%",
+                  "75%",
+                  "10%",
+                  "90%"
+                ],
+                "answer": "75%"
+              },
+              {
+                "question": "What is the correct conclusion when telemetry is missing for the exact incident window?",
+                "options": [
+                  "Mark the activity as uncertain and seek corroboration",
+                  "Discard the rest of the timeline",
+                  "Declare there was no activity",
+                  "Assume everything was compromised"
+                ],
+                "answer": "Mark the activity as uncertain and seek corroboration"
+              },
+              {
+                "question": "Which item makes a risk exception defensible in an audit?",
+                "options": [
+                  "A permanent undocumented approval",
+                  "A scoped reason, compensating control, owner, and expiry",
+                  "A ticket title saying exception",
+                  "A waived test with no record"
+                ],
+                "answer": "A scoped reason, compensating control, owner, and expiry"
               }
             ]
           }

@@ -4,7 +4,7 @@
     "title": "Cybersecurity Beginner",
     "path": "Cybersecurity",
     "level": "Beginner",
-    "description": "Start with everyday security decisions, then practice protecting an account and responding to a suspicious sign-in.",
+    "description": "Secure accounts, devices, and connections. Practice recognizing suspicious requests and recovering access and data.",
     "modules": [
       {
         "id": "cybersecurity_beginner_m1",
@@ -123,6 +123,138 @@
                 "answer": "Other active sessions and recovery settings"
               }
             ]
+          },
+          {
+            "id": "cybersecurity_beginner_account_walkthrough_an_unusual_sign_in",
+            "title": "Account walkthrough — An unusual sign-in",
+            "summary": "At 09:12 an alert claims you signed in from a new device. You were working offline, and the email includes a Review link. The official app also shows an unfamiliar session started at 09:10. Write your first three actions and one verification check.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Where should you investigate the alert?",
+                "options": [
+                  "Through the email's Review link",
+                  "Through a number listed only in the email",
+                  "In a third-party password tester",
+                  "In the official app's account activity"
+                ],
+                "answer": "In the official app's account activity"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_account_walkthrough_verify_recovery",
+            "title": "Account walkthrough — Verify recovery",
+            "summary": "Open the official account recovery flow from a trusted device. Report if it is a work account. Revoke the unfamiliar session where supported, update credentials as needed, and inspect recovery settings and MFA methods. Verify that only your expected sessions and recovery methods remain.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which result directly verifies session cleanup?",
+                "options": [
+                  "The MFA prompt stopped showing once",
+                  "The email was archived",
+                  "The app theme changed",
+                  "The unfamiliar session no longer appears in official account activity"
+                ],
+                "answer": "The unfamiliar session no longer appears in official account activity"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_beginner_module_browser_and_application_permissions",
+        "title": "Browser and application permissions",
+        "lessons": [
+          {
+            "id": "cybersecurity_beginner_session_state_on_shared_devices",
+            "title": "Session state on shared devices",
+            "summary": "Browsers may keep cookies that let a service recognize a session. On a shared device, avoid saving credentials, sign out of the service, and confirm its account page asks you to sign in again. Use a device you trust for sensitive actions.\n\nWorked example\nClosing a tab can leave a signed-in page available when another person reopens the browser.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What verifies sign-out in the same browser?",
+                "options": [
+                  "The tab was closed",
+                  "The account avatar was moved",
+                  "Opening the account page again requires sign-in",
+                  "The browser window changed size"
+                ],
+                "answer": "Opening the account page again requires sign-in"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_review_app_permissions",
+            "title": "Review app permissions",
+            "summary": "An app may request access to a camera, microphone, contacts, or location. Match permissions to what you use the app for. Prefer a narrow permission such as allowing location while the app is open if the feature only needs it then.\n\nWorked example\nA map may need location while showing directions. A basic stopwatch usually has little reason to access contacts.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "When a feature no longer needs access to your contacts, what is the focused action?",
+                "options": [
+                  "Review and revoke its contact permission",
+                  "Disable every system update",
+                  "Clear the phone's screen lock",
+                  "Share the contacts with another service first"
+                ],
+                "answer": "Review and revoke its contact permission"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_recognize_official_app_distribution",
+            "title": "Recognize official app distribution",
+            "summary": "Use the platform's app store or a verified vendor page. Check the publisher and the requested permissions. Apply updates through that trusted channel. A familiar icon and many downloads cannot establish who published the app.\n\nWorked example\nAn airline's site links to its official app listing. Compare the publisher listed there with a look-alike search result.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which source is best for confirming the correct app listing?",
+                "options": [
+                  "The first search result regardless of publisher",
+                  "An ad with the same icon",
+                  "The link from the verified vendor site",
+                  "A reposted installer"
+                ],
+                "answer": "The link from the verified vendor site"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_lab_review_a_flashlight_app",
+            "title": "Lab — Review a flashlight app",
+            "summary": "A fictional flashlight app asks for camera access to support an optional camera-preview mode, full contacts access, and continuous location. You only need its basic torch. Decide which permissions to deny and how you will verify the torch feature.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which permission decision matches the basic torch requirement?",
+                "options": [
+                  "Allow all requested permissions and check only whether the torch works",
+                  "Allow contacts so the basic torch can use stored profiles",
+                  "Allow continuous location because the torch may be used outdoors",
+                  "Deny contacts and location, and leave the optional camera preview off"
+                ],
+                "answer": "Deny contacts and location, and leave the optional camera preview off"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_solution_keep_the_access_narrow",
+            "title": "Solution — Keep the access narrow",
+            "summary": "Deny contacts and location. Leave the optional preview disabled and deny camera access unless the OS requires it for a feature you choose. Test the normal torch using the OS control or the app without extra permissions. Remove the app if it will not provide the basic function within those limits.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you do if a permission request has no clear role in a needed function?",
+                "options": [
+                  "Enable it permanently by default",
+                  "Keep it denied and review whether to use the app",
+                  "Share a recovery code to unlock it",
+                  "Disable backups to compensate"
+                ],
+                "answer": "Keep it denied and review whether to use the app"
+              }
+            ]
           }
         ]
       },
@@ -181,6 +313,102 @@
                   "Whether the page uses a dark theme"
                 ],
                 "answer": "Whether the domain belongs to the retailer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_beginner_module_wi_fi_and_safe_connections",
+        "title": "Wi-Fi and safe connections",
+        "lessons": [
+          {
+            "id": "cybersecurity_beginner_know_the_network_you_joined",
+            "title": "Know the network you joined",
+            "summary": "A Wi-Fi name identifies what a network advertises. Similar names can appear in one location. Confirm the official network name with the venue, consider mobile data for sensitive work, and disable automatic joining for networks you only use once.\n\nWorked example\nAt a library, check the published Wi-Fi name before selecting one of several similar choices.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the most reliable way to verify the library's network name?",
+                "options": [
+                  "Pick the longest network name",
+                  "Assume the strongest signal is correct",
+                  "Use a name supplied by an unknown message",
+                  "Ask staff or check an official sign"
+                ],
+                "answer": "Ask staff or check an official sign"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_read_connection_warnings",
+            "title": "Read connection warnings",
+            "summary": "A certificate warning can reflect the wrong host, an expired certificate, or a clock problem. Stop before entering sensitive data. Check the intended address and device time, and contact the service using a trusted channel if the warning remains.\n\nWorked example\nA bookmarked site shows an expired certificate on a correctly timed device. Verify the issue with the service owner.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How should you handle a certificate warning on a banking site?",
+                "options": [
+                  "Proceed and enter the password",
+                  "Disable alerts permanently",
+                  "Send a recovery code to anyone who offers help",
+                  "Stop and verify through the bank's official channel"
+                ],
+                "answer": "Stop and verify through the bank's official channel"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_know_what_a_vpn_changes",
+            "title": "Know what a VPN changes",
+            "summary": "A VPN carries selected network traffic through an encrypted tunnel to a provider or organization. It changes where that traffic exits and who operates part of the path. Continue verifying site addresses and account prompts even while connected.\n\nWorked example\nAn organization may require a managed VPN for internal apps. The same VPN does not verify whether a message really came from IT.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What still requires verification when a VPN is connected?",
+                "options": [
+                  "The destination site and unexpected requests for account access",
+                  "The monitor resolution",
+                  "The number of local files",
+                  "The keyboard layout"
+                ],
+                "answer": "The destination site and unexpected requests for account access"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_lab_three_networks_at_a_venue",
+            "title": "Lab — Three networks at a venue",
+            "summary": "A venue sign says Maple-Guest. Your phone lists Maple-Guest, Maple-WiFi, and Maple-Staff. You need to check a payout statement in an official app. Choose a network strategy, then record a check you would perform if the app shows a certificate warning.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which available option avoids relying on the venue Wi-Fi?",
+                "options": [
+                  "Join the staff network",
+                  "Choose whichever network is first",
+                  "Use the phone's mobile data",
+                  "Join Maple-WiFi without verification"
+                ],
+                "answer": "Use the phone's mobile data"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_solution_verify_the_network_and_the_service",
+            "title": "Solution — Verify the network and the service",
+            "summary": "Use mobile data if it is available and appropriate. If guest Wi-Fi is needed, verify Maple-Guest through the venue and open the payout service through its official app. Stop if a certificate warning appears, verify the device time and intended address, and contact official support if it persists.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What does choosing a verified SSID establish?",
+                "options": [
+                  "Every site on that network is trustworthy",
+                  "The intended local network name was verified",
+                  "A certificate warning can be ignored",
+                  "All account alerts are genuine"
+                ],
+                "answer": "The intended local network name was verified"
               }
             ]
           }
@@ -247,6 +475,294 @@
         ]
       },
       {
+        "id": "cybersecurity_beginner_module_data_sharing_and_account_recovery",
+        "title": "Data sharing and account recovery",
+        "lessons": [
+          {
+            "id": "cybersecurity_beginner_set_expiration_for_temporary_sharing",
+            "title": "Set expiration for temporary sharing",
+            "summary": "Use named recipients and use an expiry when access should end. Check whether a link works for anyone who has it or only named accounts. Review what recipients can copy or edit before sharing sensitive files.\n\nWorked example\nA volunteer needs a schedule for one weekend. Give view access and remove it after the event.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which setting limits temporary access most directly?",
+                "options": [
+                  "An anonymous shared account",
+                  "Named view access with an expiration",
+                  "A public editing link",
+                  "A permanent owner grant"
+                ],
+                "answer": "Named view access with an expiration"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_protect_account_recovery_methods",
+            "title": "Protect account recovery methods",
+            "summary": "Recovery channels can grant access when regular sign-in is unavailable. Keep your recovery email and phone number current, secure the recovery email, and store recovery codes where you can access them after losing the device.\n\nWorked example\nA lost phone may be both the daily device and the only place you stored backup codes. Keep a second protected copy.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which storage arrangement preserves access if the phone is lost?",
+                "options": [
+                  "Codes are shared with any caller",
+                  "Codes are posted publicly",
+                  "The only codes are kept on the lost phone",
+                  "Recovery codes stored separately in a secured location"
+                ],
+                "answer": "Recovery codes stored separately in a secured location"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_securely_retire_a_device",
+            "title": "Securely retire a device",
+            "summary": "Back up and verify the data you need. Follow the vendor or workplace process for removing accounts and erasing the device. Confirm the device reaches its setup screen and is removed from account device lists where expected.\n\nWorked example\nBefore handing down a tablet, verify a photo restore and follow the platform's erase procedure.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which should come before erasing a device that contains needed data?",
+                "options": [
+                  "Post the passcode",
+                  "Verify a usable backup",
+                  "Transfer the signed-in device without changes",
+                  "Remove every backup copy"
+                ],
+                "answer": "Verify a usable backup"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_lab_revoke_a_temporary_share",
+            "title": "Lab — Revoke a temporary share",
+            "summary": "A team shared a budget through an anyone-with-link URL. Only two named reviewers still need it, through Friday. Draw the desired access state and describe one test from an approved account and one from outside the list.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which replacement best matches the request?",
+                "options": [
+                  "Keep the public link active indefinitely",
+                  "Give all accounts permanent edit access",
+                  "Give both reviewers ownership",
+                  "Named view access for two reviewers through Friday"
+                ],
+                "answer": "Named view access for two reviewers through Friday"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_solution_check_both_access_outcomes",
+            "title": "Solution — Check both access outcomes",
+            "summary": "Disable the public link and grant named view access to the two reviewers. Set expiry or a removal reminder for Friday. Verify a reviewer can open the budget and an account outside the list cannot. Document who owns the removal check and keep the review record private.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which observation shows that the public access was removed?",
+                "options": [
+                  "The sharing dialogue was closed",
+                  "An account outside the reviewer list cannot open the file",
+                  "The budget file has a new title",
+                  "A reviewer can edit everything"
+                ],
+                "answer": "An account outside the reviewer list cannot open the file"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_beginner_module_social_engineering_and_verification",
+        "title": "Social engineering and verification",
+        "lessons": [
+          {
+            "id": "cybersecurity_beginner_handle_high_pressure_calls",
+            "title": "Handle high-pressure calls",
+            "summary": "A caller can claim authority and display a familiar number. If they request codes, payment, or remote access, end the call and use a known directory or official support route. Report what was requested and whether anything was shared.\n\nWorked example\nA caller claims your manager approved an urgent software install. Verify it with the help desk through the company directory.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How should you confirm a caller requesting remote access was really support?",
+                "options": [
+                  "Install the tool before checking",
+                  "End the call and contact support through the known directory",
+                  "Trust the displayed caller name",
+                  "Read out the sign-in code first"
+                ],
+                "answer": "End the call and contact support through the known directory"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_handle_invoice_and_payment_changes",
+            "title": "Handle invoice and payment changes",
+            "summary": "Treat new bank details and urgent payment routing as changes that require independent confirmation. Use an established vendor contact and the organization's approval procedure. Record approval and what changed before updating payment records.\n\nWorked example\nAn email thread asks for bank details to be switched. Call the vendor using the stored number and follow the approval steps.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What contact should verify new vendor bank details?",
+                "options": [
+                  "A phone number added to the same change email",
+                  "Any caller who says they are finance",
+                  "The established contact already in the vendor record",
+                  "An anonymous reply address"
+                ],
+                "answer": "The established contact already in the vendor record"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_preserve_and_report_a_suspicious_message",
+            "title": "Preserve and report a suspicious message",
+            "summary": "Report suspicious messages through the approved channel. Record the sender shown, time, request, and any actions you took. Use the reporting feature or follow IT guidance on preserving the original. Avoid posting the message and its links in public channels.\n\nWorked example\nIf a message asked for a code and you declined, include that fact so responders can assess exposure.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which report detail helps responders scope what happened?",
+                "options": [
+                  "The full contents of unrelated private documents",
+                  "A guess stated as a verified cause",
+                  "Whether the user approved, clicked, or shared anything",
+                  "The user's actual password"
+                ],
+                "answer": "Whether the user approved, clicked, or shared anything"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_lab_two_events_one_quick_decision",
+            "title": "Lab — Two events, one quick decision",
+            "summary": "At 16:20 a caller asks for a sign-in code. At 16:23 an app shows an unexpected MFA prompt. You denied it. Write your immediate action and a three-line report with timestamps, what was requested, and what you did.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What is the best immediate step?",
+                "options": [
+                  "Wait until the prompt expires and erase all notes",
+                  "Approve the prompt to trace the caller",
+                  "Share a recovery code in the report",
+                  "Deny the prompt and verify account activity through the official service"
+                ],
+                "answer": "Deny the prompt and verify account activity through the official service"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_solution_build_a_concise_security_report",
+            "title": "Solution — Build a concise security report",
+            "summary": "Record that a caller requested a code at 16:20 and an MFA prompt appeared at 16:23. State that you denied the prompt and whether you shared any information. Check official account activity and use the approved reporting channel. Preserve times and distinguish a possible connection from a confirmed one.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How should you describe the relationship between the call and the prompt?",
+                "options": [
+                  "The call can be ignored because a prompt was denied",
+                  "They occurred close together and may be related",
+                  "The prompt came from a confirmed coworker",
+                  "The call definitively caused it based on timing alone"
+                ],
+                "answer": "They occurred close together and may be related"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cybersecurity_beginner_module_safe_file_and_device_habits",
+        "title": "Safe file and device habits",
+        "lessons": [
+          {
+            "id": "cybersecurity_beginner_evaluate_unexpected_files",
+            "title": "Evaluate unexpected files",
+            "summary": "Check whether you expected the document, its sender, and its purpose. Confirm through a known channel when an attachment is surprising. Follow workplace guidance for reporting a file before opening it. Official update settings and approved sources are safer than instructions inside a document.\n\nWorked example\nA supposed invoice asks for extra software to display its content. Verify the invoice with the vendor before taking action.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which action has the least risk when an attachment is unexpected?",
+                "options": [
+                  "Reply with your password",
+                  "Verify the request independently before opening the file",
+                  "Upload it to any public site",
+                  "Enable everything requested by the document"
+                ],
+                "answer": "Verify the request independently before opening the file"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_manage_removable_storage",
+            "title": "Manage removable storage",
+            "summary": "Use approved removable media and follow the device policy. Do not connect unknown drives. Sensitive files need appropriate encryption and handling. Record where important copies live so a single misplaced device does not break recovery.\n\nWorked example\nFor a classroom loaner drive, copy only required non-sensitive practice files or follow the course's approved encrypted method.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "How should you handle a USB drive found in an office lobby?",
+                "options": [
+                  "Run any installer it contains",
+                  "Copy all its files to a shared folder",
+                  "Hand it to the approved IT or lost-property process",
+                  "Plug it into the closest work computer"
+                ],
+                "answer": "Hand it to the approved IT or lost-property process"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_respond_to_a_device_warning",
+            "title": "Respond to a device warning",
+            "summary": "A security tool may quarantine a file or alert on an outdated setting. Record the warning and timestamp, follow the approved response guidance, and check whether normal work is safe to continue. Contact support before restoring anything quarantined.\n\nWorked example\nIf a warning flags an attachment you never needed, preserve the report details and leave the file quarantined.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "What should you verify before restoring a quarantined file?",
+                "options": [
+                  "That approved support assessed the file and authorized restoration",
+                  "That the file name is familiar",
+                  "That the alert can be dismissed",
+                  "That the file icon looks normal"
+                ],
+                "answer": "That approved support assessed the file and authorized restoration"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_lab_a_suspicious_attachment_was_quarantined",
+            "title": "Lab — A suspicious attachment was quarantined",
+            "summary": "An employee opened an unexpected attachment. The endpoint app reports it was quarantined at 10:44 and gives event E203. The message claims to be from payroll. Write a report that distinguishes confirmed observations from uncertainty.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which fact has the strongest evidence?",
+                "options": [
+                  "The sender was definitely payroll",
+                  "The issue is fully resolved without a check",
+                  "The whole network is confirmed affected",
+                  "The endpoint tool recorded quarantine as E203 at 10:44"
+                ],
+                "answer": "The endpoint tool recorded quarantine as E203 at 10:44"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity_beginner_solution_preserve_the_warning_and_verify_status",
+            "title": "Solution — Preserve the warning and verify status",
+            "summary": "Note the file opening, the time and identifier of the quarantine, and the claimed sender. Report through the approved path and leave the file quarantined. Support can confirm what the tool blocked and what additional checks are required. State that sender identity and wider impact remain unverified.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which detail most helps support locate the warning?",
+                "options": [
+                  "A guess about who sent the attachment",
+                  "The employee's sign-in code",
+                  "The endpoint event identifier and time",
+                  "The name of an unrelated program"
+                ],
+                "answer": "The endpoint event identifier and time"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "cybersecurity_beginner_m5",
         "title": "Everyday response",
         "lessons": [
@@ -303,6 +819,24 @@
                 "answer": "A restored photo opens and matches the expected copy"
               }
             ]
+          },
+          {
+            "id": "cybersecurity_beginner_beginner_capstone_score_the_phone_recovery",
+            "title": "Beginner capstone — Score the phone recovery",
+            "summary": "Use the Secure a new phone scenario. Award one point each for using the official recovery channel, verifying sessions and recovery settings, setting up MFA on the new phone, confirming a secure device lock, and opening a restored photo to check it. Target 5/5. Record what you would do differently if a recovery method was no longer available.",
+            "resources": [],
+            "quiz": [
+              {
+                "question": "Which step earns the data-recovery point?",
+                "options": [
+                  "Read the backup's filename",
+                  "See a sync icon",
+                  "Confirm the phone has a network connection",
+                  "Open and verify a restored photo"
+                ],
+                "answer": "Open and verify a restored photo"
+              }
+            ]
           }
         ]
       },
@@ -355,6 +889,56 @@
                   "A completed reboot"
                 ],
                 "answer": "A successful test restore"
+              },
+              {
+                "question": "What shows a shared browser no longer has an active session for the site?",
+                "options": [
+                  "The account tab changed color",
+                  "The computer's clock is correct",
+                  "The browser was minimized",
+                  "Reopening the account page requires authentication"
+                ],
+                "answer": "Reopening the account page requires authentication"
+              },
+              {
+                "question": "A correctly timed device shows a certificate warning on an official app. What should a user do?",
+                "options": [
+                  "Continue if Wi-Fi is fast",
+                  "Share the device recovery code with the venue",
+                  "Turn off account protection",
+                  "Pause sensitive activity and verify with official support"
+                ],
+                "answer": "Pause sensitive activity and verify with official support"
+              },
+              {
+                "question": "Which test should follow switching from a public link to named access?",
+                "options": [
+                  "Check both an authorized viewer and an unauthorized viewer",
+                  "Ask everyone to reuse the old link",
+                  "Remove the file extension",
+                  "Check only the owner's access"
+                ],
+                "answer": "Check both an authorized viewer and an unauthorized viewer"
+              },
+              {
+                "question": "What is actionable evidence in a phone-based social engineering report?",
+                "options": [
+                  "Time, request, and whether any information was shared",
+                  "A guess about the caller's career",
+                  "A password dump",
+                  "A screenshot with no context"
+                ],
+                "answer": "Time, request, and whether any information was shared"
+              },
+              {
+                "question": "What is the focused response to an unfamiliar file quarantined by endpoint protection?",
+                "options": [
+                  "Disable endpoint protection",
+                  "Share the file publicly",
+                  "Leave it quarantined and report the event with context",
+                  "Restore it to check what it does"
+                ],
+                "answer": "Leave it quarantined and report the event with context"
               }
             ]
           }
